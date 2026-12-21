@@ -1,0 +1,671 @@
+{
+  "aggregate": {
+    "n_seeds": 3,
+    "mean_probe_auc": 0.7064591906721537,
+    "baseline_unknown": 0.36571428571428566,
+    "chosen_unknown": 0.40809523809523807,
+    "baseline_balanced": 0.7397936507936508,
+    "chosen_balanced": 0.7384761904761904,
+    "chosen_thresholds": [
+      0.7,
+      0.8,
+      0.7
+    ]
+  },
+  "seeds": [
+    {
+      "seed": 0,
+      "probe_auc": 0.7079218106995885,
+      "selected_C": 0.1,
+      "baseline": {
+        "true": 0.9625,
+        "false": 0.924,
+        "unknown": 0.3271428571428571,
+        "balanced_acc": 0.7378809523809524,
+        "unknown_error_false_share": 0.8301486199575372
+      },
+      "chosen": {
+        "threshold": 0.7,
+        "val": {
+          "true": 0.9166666666666666,
+          "false": 0.8933333333333333,
+          "unknown": 0.37962962962962965,
+          "balanced_acc": 0.7298765432098766,
+          "unknown_error_false_share": 0.8238805970149253
+        },
+        "test": {
+          "true": 0.9625,
+          "false": 0.884,
+          "unknown": 0.36857142857142855,
+          "balanced_acc": 0.7383571428571428,
+          "unknown_error_false_share": 0.834841628959276
+        }
+      },
+      "candidates": [
+        {
+          "threshold": 0.05,
+          "val": {
+            "true": 0.21666666666666667,
+            "false": 0.0,
+            "unknown": 0.987037037037037,
+            "balanced_acc": 0.4012345679012346,
+            "unknown_error_false_share": 0.0
+          },
+          "test": {
+            "true": 0.175,
+            "false": 0.0,
+            "unknown": 0.9871428571428571,
+            "balanced_acc": 0.3873809523809524,
+            "unknown_error_false_share": 0.0
+          }
+        },
+        {
+          "threshold": 0.1,
+          "val": {
+            "true": 0.5,
+            "false": 0.0,
+            "unknown": 0.9796296296296296,
+            "balanced_acc": 0.49320987654320986,
+            "unknown_error_false_share": 0.0
+          },
+          "test": {
+            "true": 0.425,
+            "false": 0.002,
+            "unknown": 0.9757142857142858,
+            "balanced_acc": 0.4675714285714286,
+            "unknown_error_false_share": 0.0
+          }
+        },
+        {
+          "threshold": 0.15,
+          "val": {
+            "true": 0.5833333333333334,
+            "false": 0.006666666666666667,
+            "unknown": 0.9685185185185186,
+            "balanced_acc": 0.5195061728395062,
+            "unknown_error_false_share": 0.0
+          },
+          "test": {
+            "true": 0.6,
+            "false": 0.006,
+            "unknown": 0.9671428571428572,
+            "balanced_acc": 0.5243809523809524,
+            "unknown_error_false_share": 0.043478260869565216
+          }
+        },
+        {
+          "threshold": 0.2,
+          "val": {
+            "true": 0.65,
+            "false": 0.023333333333333334,
+            "unknown": 0.9592592592592593,
+            "balanced_acc": 0.5441975308641975,
+            "unknown_error_false_share": 0.045454545454545456
+          },
+          "test": {
+            "true": 0.6875,
+            "false": 0.018,
+            "unknown": 0.9628571428571429,
+            "balanced_acc": 0.5561190476190476,
+            "unknown_error_false_share": 0.07692307692307693
+          }
+        },
+        {
+          "threshold": 0.3,
+          "val": {
+            "true": 0.8333333333333334,
+            "false": 0.08666666666666667,
+            "unknown": 0.937037037037037,
+            "balanced_acc": 0.6190123456790123,
+            "unknown_error_false_share": 0.20588235294117646
+          },
+          "test": {
+            "true": 0.8375,
+            "false": 0.104,
+            "unknown": 0.9342857142857143,
+            "balanced_acc": 0.6252619047619047,
+            "unknown_error_false_share": 0.32608695652173914
+          }
+        },
+        {
+          "threshold": 0.4,
+          "val": {
+            "true": 0.85,
+            "false": 0.21,
+            "unknown": 0.8888888888888888,
+            "balanced_acc": 0.6496296296296297,
+            "unknown_error_false_share": 0.45
+          },
+          "test": {
+            "true": 0.9,
+            "false": 0.238,
+            "unknown": 0.8542857142857143,
+            "balanced_acc": 0.6640952380952381,
+            "unknown_error_false_share": 0.6078431372549019
+          }
+        },
+        {
+          "threshold": 0.5,
+          "val": {
+            "true": 0.8666666666666667,
+            "false": 0.4266666666666667,
+            "unknown": 0.7777777777777778,
+            "balanced_acc": 0.6903703703703704,
+            "unknown_error_false_share": 0.6666666666666666
+          },
+          "test": {
+            "true": 0.9375,
+            "false": 0.432,
+            "unknown": 0.7271428571428571,
+            "balanced_acc": 0.6988809523809524,
+            "unknown_error_false_share": 0.7277486910994765
+          }
+        },
+        {
+          "threshold": 0.6,
+          "val": {
+            "true": 0.8833333333333333,
+            "false": 0.7,
+            "unknown": 0.5351851851851852,
+            "balanced_acc": 0.7061728395061729,
+            "unknown_error_false_share": 0.796812749003984
+          },
+          "test": {
+            "true": 0.9625,
+            "false": 0.73,
+            "unknown": 0.5257142857142857,
+            "balanced_acc": 0.7394047619047619,
+            "unknown_error_false_share": 0.8192771084337349
+          }
+        },
+        {
+          "threshold": 0.7,
+          "val": {
+            "true": 0.9166666666666666,
+            "false": 0.8933333333333333,
+            "unknown": 0.37962962962962965,
+            "balanced_acc": 0.7298765432098766,
+            "unknown_error_false_share": 0.8238805970149253
+          },
+          "test": {
+            "true": 0.9625,
+            "false": 0.884,
+            "unknown": 0.36857142857142855,
+            "balanced_acc": 0.7383571428571428,
+            "unknown_error_false_share": 0.834841628959276
+          }
+        },
+        {
+          "threshold": 0.8,
+          "val": {
+            "true": 0.9166666666666666,
+            "false": 0.92,
+            "unknown": 0.34814814814814815,
+            "balanced_acc": 0.7282716049382717,
+            "unknown_error_false_share": 0.8238636363636364
+          },
+          "test": {
+            "true": 0.9625,
+            "false": 0.924,
+            "unknown": 0.33,
+            "balanced_acc": 0.7388333333333333,
+            "unknown_error_false_share": 0.8315565031982942
+          }
+        },
+        {
+          "threshold": 0.9,
+          "val": {
+            "true": 0.9166666666666666,
+            "false": 0.9233333333333333,
+            "unknown": 0.34814814814814815,
+            "balanced_acc": 0.7293827160493827,
+            "unknown_error_false_share": 0.8238636363636364
+          },
+          "test": {
+            "true": 0.9625,
+            "false": 0.924,
+            "unknown": 0.3271428571428571,
+            "balanced_acc": 0.7378809523809524,
+            "unknown_error_false_share": 0.8301486199575372
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1,
+      "probe_auc": 0.7269135802469135,
+      "selected_C": 10.0,
+      "baseline": {
+        "true": 0.9875,
+        "false": 0.84,
+        "unknown": 0.4,
+        "balanced_acc": 0.7425,
+        "unknown_error_false_share": 0.85
+      },
+      "chosen": {
+        "threshold": 0.8,
+        "val": {
+          "true": 0.9333333333333333,
+          "false": 0.8566666666666667,
+          "unknown": 0.4462962962962963,
+          "balanced_acc": 0.745432098765432,
+          "unknown_error_false_share": 0.842809364548495
+        },
+        "test": {
+          "true": 0.9625,
+          "false": 0.84,
+          "unknown": 0.41714285714285715,
+          "balanced_acc": 0.7398809523809523,
+          "unknown_error_false_share": 0.8725490196078431
+        }
+      },
+      "candidates": [
+        {
+          "threshold": 0.05,
+          "val": {
+            "true": 0.5166666666666667,
+            "false": 0.0,
+            "unknown": 0.9796296296296296,
+            "balanced_acc": 0.4987654320987655,
+            "unknown_error_false_share": 0.0
+          },
+          "test": {
+            "true": 0.2875,
+            "false": 0.0,
+            "unknown": 0.99,
+            "balanced_acc": 0.4258333333333333,
+            "unknown_error_false_share": 0.0
+          }
+        },
+        {
+          "threshold": 0.1,
+          "val": {
+            "true": 0.6666666666666666,
+            "false": 0.0,
+            "unknown": 0.9629629629629629,
+            "balanced_acc": 0.5432098765432098,
+            "unknown_error_false_share": 0.0
+          },
+          "test": {
+            "true": 0.5625,
+            "false": 0.0,
+            "unknown": 0.98,
+            "balanced_acc": 0.5141666666666667,
+            "unknown_error_false_share": 0.0
+          }
+        },
+        {
+          "threshold": 0.15,
+          "val": {
+            "true": 0.7,
+            "false": 0.0033333333333333335,
+            "unknown": 0.9574074074074074,
+            "balanced_acc": 0.5535802469135802,
+            "unknown_error_false_share": 0.0
+          },
+          "test": {
+            "true": 0.7125,
+            "false": 0.006,
+            "unknown": 0.9757142857142858,
+            "balanced_acc": 0.5647380952380953,
+            "unknown_error_false_share": 0.0
+          }
+        },
+        {
+          "threshold": 0.2,
+          "val": {
+            "true": 0.75,
+            "false": 0.01,
+            "unknown": 0.9481481481481482,
+            "balanced_acc": 0.5693827160493827,
+            "unknown_error_false_share": 0.07142857142857142
+          },
+          "test": {
+            "true": 0.75,
+            "false": 0.016,
+            "unknown": 0.97,
+            "balanced_acc": 0.5786666666666667,
+            "unknown_error_false_share": 0.09523809523809523
+          }
+        },
+        {
+          "threshold": 0.3,
+          "val": {
+            "true": 0.8,
+            "false": 0.09333333333333334,
+            "unknown": 0.9185185185185185,
+            "balanced_acc": 0.6039506172839507,
+            "unknown_error_false_share": 0.3181818181818182
+          },
+          "test": {
+            "true": 0.8,
+            "false": 0.1,
+            "unknown": 0.94,
+            "balanced_acc": 0.6133333333333333,
+            "unknown_error_false_share": 0.47619047619047616
+          }
+        },
+        {
+          "threshold": 0.4,
+          "val": {
+            "true": 0.8333333333333334,
+            "false": 0.24,
+            "unknown": 0.8574074074074074,
+            "balanced_acc": 0.6435802469135802,
+            "unknown_error_false_share": 0.5714285714285714
+          },
+          "test": {
+            "true": 0.875,
+            "false": 0.28,
+            "unknown": 0.85,
+            "balanced_acc": 0.6683333333333333,
+            "unknown_error_false_share": 0.7333333333333333
+          }
+        },
+        {
+          "threshold": 0.5,
+          "val": {
+            "true": 0.8666666666666667,
+            "false": 0.5066666666666667,
+            "unknown": 0.7111111111111111,
+            "balanced_acc": 0.6948148148148149,
+            "unknown_error_false_share": 0.7692307692307693
+          },
+          "test": {
+            "true": 0.9375,
+            "false": 0.486,
+            "unknown": 0.7228571428571429,
+            "balanced_acc": 0.7154523809523811,
+            "unknown_error_false_share": 0.8298969072164949
+          }
+        },
+        {
+          "threshold": 0.6,
+          "val": {
+            "true": 0.8666666666666667,
+            "false": 0.7233333333333334,
+            "unknown": 0.5907407407407408,
+            "balanced_acc": 0.7269135802469137,
+            "unknown_error_false_share": 0.832579185520362
+          },
+          "test": {
+            "true": 0.95,
+            "false": 0.678,
+            "unknown": 0.5814285714285714,
+            "balanced_acc": 0.7364761904761905,
+            "unknown_error_false_share": 0.863481228668942
+          }
+        },
+        {
+          "threshold": 0.7,
+          "val": {
+            "true": 0.8833333333333333,
+            "false": 0.8433333333333334,
+            "unknown": 0.4962962962962963,
+            "balanced_acc": 0.7409876543209877,
+            "unknown_error_false_share": 0.8529411764705882
+          },
+          "test": {
+            "true": 0.9625,
+            "false": 0.806,
+            "unknown": 0.4642857142857143,
+            "balanced_acc": 0.7442619047619048,
+            "unknown_error_false_share": 0.8773333333333333
+          }
+        },
+        {
+          "threshold": 0.8,
+          "val": {
+            "true": 0.9333333333333333,
+            "false": 0.8566666666666667,
+            "unknown": 0.4462962962962963,
+            "balanced_acc": 0.745432098765432,
+            "unknown_error_false_share": 0.842809364548495
+          },
+          "test": {
+            "true": 0.9625,
+            "false": 0.84,
+            "unknown": 0.41714285714285715,
+            "balanced_acc": 0.7398809523809523,
+            "unknown_error_false_share": 0.8725490196078431
+          }
+        },
+        {
+          "threshold": 0.9,
+          "val": {
+            "true": 0.95,
+            "false": 0.8566666666666667,
+            "unknown": 0.42777777777777776,
+            "balanced_acc": 0.7448148148148147,
+            "unknown_error_false_share": 0.8187702265372169
+          },
+          "test": {
+            "true": 0.975,
+            "false": 0.84,
+            "unknown": 0.40285714285714286,
+            "balanced_acc": 0.7392857142857143,
+            "unknown_error_false_share": 0.854066985645933
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "probe_auc": 0.6845421810699589,
+      "selected_C": 1.0,
+      "baseline": {
+        "true": 0.925,
+        "false": 0.922,
+        "unknown": 0.37,
+        "balanced_acc": 0.739,
+        "unknown_error_false_share": 0.8798185941043084
+      },
+      "chosen": {
+        "threshold": 0.7,
+        "val": {
+          "true": 0.9,
+          "false": 0.85,
+          "unknown": 0.43703703703703706,
+          "balanced_acc": 0.7290123456790124,
+          "unknown_error_false_share": 0.8421052631578947
+        },
+        "test": {
+          "true": 0.925,
+          "false": 0.848,
+          "unknown": 0.43857142857142856,
+          "balanced_acc": 0.7371904761904763,
+          "unknown_error_false_share": 0.8702290076335878
+        }
+      },
+      "candidates": [
+        {
+          "threshold": 0.05,
+          "val": {
+            "true": 0.23333333333333334,
+            "false": 0.0,
+            "unknown": 0.9962962962962963,
+            "balanced_acc": 0.40987654320987654,
+            "unknown_error_false_share": 0.0
+          },
+          "test": {
+            "true": 0.175,
+            "false": 0.0,
+            "unknown": 0.9871428571428571,
+            "balanced_acc": 0.3873809523809524,
+            "unknown_error_false_share": 0.0
+          }
+        },
+        {
+          "threshold": 0.1,
+          "val": {
+            "true": 0.5333333333333333,
+            "false": 0.0,
+            "unknown": 0.975925925925926,
+            "balanced_acc": 0.5030864197530864,
+            "unknown_error_false_share": 0.0
+          },
+          "test": {
+            "true": 0.3625,
+            "false": 0.0,
+            "unknown": 0.97,
+            "balanced_acc": 0.44416666666666665,
+            "unknown_error_false_share": 0.0
+          }
+        },
+        {
+          "threshold": 0.15,
+          "val": {
+            "true": 0.6333333333333333,
+            "false": 0.0033333333333333335,
+            "unknown": 0.9666666666666667,
+            "balanced_acc": 0.5344444444444444,
+            "unknown_error_false_share": 0.0
+          },
+          "test": {
+            "true": 0.5625,
+            "false": 0.002,
+            "unknown": 0.9657142857142857,
+            "balanced_acc": 0.5100714285714286,
+            "unknown_error_false_share": 0.0
+          }
+        },
+        {
+          "threshold": 0.2,
+          "val": {
+            "true": 0.7333333333333333,
+            "false": 0.006666666666666667,
+            "unknown": 0.9592592592592593,
+            "balanced_acc": 0.5664197530864198,
+            "unknown_error_false_share": 0.0
+          },
+          "test": {
+            "true": 0.6375,
+            "false": 0.01,
+            "unknown": 0.9571428571428572,
+            "balanced_acc": 0.5348809523809525,
+            "unknown_error_false_share": 0.03333333333333333
+          }
+        },
+        {
+          "threshold": 0.3,
+          "val": {
+            "true": 0.8,
+            "false": 0.06333333333333334,
+            "unknown": 0.924074074074074,
+            "balanced_acc": 0.5958024691358025,
+            "unknown_error_false_share": 0.21951219512195122
+          },
+          "test": {
+            "true": 0.8,
+            "false": 0.068,
+            "unknown": 0.9271428571428572,
+            "balanced_acc": 0.5983809523809525,
+            "unknown_error_false_share": 0.27450980392156865
+          }
+        },
+        {
+          "threshold": 0.4,
+          "val": {
+            "true": 0.85,
+            "false": 0.20333333333333334,
+            "unknown": 0.8648148148148148,
+            "balanced_acc": 0.6393827160493827,
+            "unknown_error_false_share": 0.4931506849315068
+          },
+          "test": {
+            "true": 0.875,
+            "false": 0.2,
+            "unknown": 0.8614285714285714,
+            "balanced_acc": 0.6454761904761904,
+            "unknown_error_false_share": 0.5463917525773195
+          }
+        },
+        {
+          "threshold": 0.5,
+          "val": {
+            "true": 0.8666666666666667,
+            "false": 0.4,
+            "unknown": 0.7537037037037037,
+            "balanced_acc": 0.6734567901234567,
+            "unknown_error_false_share": 0.6766917293233082
+          },
+          "test": {
+            "true": 0.8875,
+            "false": 0.406,
+            "unknown": 0.7471428571428571,
+            "balanced_acc": 0.6802142857142858,
+            "unknown_error_false_share": 0.7457627118644068
+          }
+        },
+        {
+          "threshold": 0.6,
+          "val": {
+            "true": 0.9,
+            "false": 0.66,
+            "unknown": 0.5851851851851851,
+            "balanced_acc": 0.7150617283950617,
+            "unknown_error_false_share": 0.7946428571428571
+          },
+          "test": {
+            "true": 0.925,
+            "false": 0.658,
+            "unknown": 0.6028571428571429,
+            "balanced_acc": 0.7286190476190476,
+            "unknown_error_false_share": 0.8273381294964028
+          }
+        },
+        {
+          "threshold": 0.7,
+          "val": {
+            "true": 0.9,
+            "false": 0.85,
+            "unknown": 0.43703703703703706,
+            "balanced_acc": 0.7290123456790124,
+            "unknown_error_false_share": 0.8421052631578947
+          },
+          "test": {
+            "true": 0.925,
+            "false": 0.848,
+            "unknown": 0.43857142857142856,
+            "balanced_acc": 0.7371904761904763,
+            "unknown_error_false_share": 0.8702290076335878
+          }
+        },
+        {
+          "threshold": 0.8,
+          "val": {
+            "true": 0.9,
+            "false": 0.9,
+            "unknown": 0.37037037037037035,
+            "balanced_acc": 0.7234567901234569,
+            "unknown_error_false_share": 0.8529411764705882
+          },
+          "test": {
+            "true": 0.925,
+            "false": 0.916,
+            "unknown": 0.37142857142857144,
+            "balanced_acc": 0.7374761904761905,
+            "unknown_error_false_share": 0.8795454545454545
+          }
+        },
+        {
+          "threshold": 0.9,
+          "val": {
+            "true": 0.9,
+            "false": 0.91,
+            "unknown": 0.3685185185185185,
+            "balanced_acc": 0.726172839506173,
+            "unknown_error_false_share": 0.8533724340175953
+          },
+          "test": {
+            "true": 0.925,
+            "false": 0.922,
+            "unknown": 0.37,
+            "balanced_acc": 0.739,
+            "unknown_error_false_share": 0.8798185941043084
+          }
+        }
+      ]
+    }
+  ]
+}

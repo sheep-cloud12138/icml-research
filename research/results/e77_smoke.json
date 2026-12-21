@@ -1,0 +1,504 @@
+{
+  "scope": "tiny Transformer; E49 clean prompt-orbit folds; explicit consistency intervention",
+  "config": {
+    "out": "research\\results\\e77_smoke.json",
+    "folds": [
+      0
+    ],
+    "seeds": [
+      0
+    ],
+    "epochs": 2,
+    "patience": 3,
+    "variants": 4,
+    "consistency_weight": 0.5
+  },
+  "summary": {
+    "RR_one": {
+      "native": {
+        "balanced_acc": 0.3333333333333333,
+        "true_acc": 0.0,
+        "false_acc": 1.0,
+        "unknown_acc": 0.0
+      },
+      "canonical": {
+        "balanced_acc": 0.3333333333333333,
+        "true_acc": 0.0,
+        "false_acc": 1.0,
+        "unknown_acc": 0.0
+      },
+      "raw_unseen": {
+        "balanced_acc": 0.3333333333333333,
+        "true_acc": 0.0,
+        "false_acc": 1.0,
+        "unknown_acc": 0.0
+      }
+    },
+    "RR_two": {
+      "native": {
+        "balanced_acc": 0.3333333333333333,
+        "true_acc": 1.0,
+        "false_acc": 0.0,
+        "unknown_acc": 0.0
+      },
+      "canonical": {
+        "balanced_acc": 0.3333333333333333,
+        "true_acc": 1.0,
+        "false_acc": 0.0,
+        "unknown_acc": 0.0
+      },
+      "raw_unseen": {
+        "balanced_acc": 0.3333333333333333,
+        "true_acc": 1.0,
+        "false_acc": 0.0,
+        "unknown_acc": 0.0
+      }
+    },
+    "RR_consistency": {
+      "native": {
+        "balanced_acc": 0.3333333333333333,
+        "true_acc": 1.0,
+        "false_acc": 0.0,
+        "unknown_acc": 0.0
+      },
+      "canonical": {
+        "balanced_acc": 0.3333333333333333,
+        "true_acc": 1.0,
+        "false_acc": 0.0,
+        "unknown_acc": 0.0
+      },
+      "raw_unseen": {
+        "balanced_acc": 0.3333333333333333,
+        "true_acc": 1.0,
+        "false_acc": 0.0,
+        "unknown_acc": 0.0
+      }
+    }
+  },
+  "gap_native_canonical": {
+    "RR_two": 0.0,
+    "RR_consistency": 0.0
+  },
+  "paired_fold_bootstrap": {
+    "consistency_minus_two": {
+      "native_balanced_acc": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "positive_folds": 0,
+        "n_folds": 1
+      },
+      "native_true_acc": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "positive_folds": 0,
+        "n_folds": 1
+      },
+      "native_false_acc": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "positive_folds": 0,
+        "n_folds": 1
+      },
+      "native_unknown_acc": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "positive_folds": 0,
+        "n_folds": 1
+      },
+      "canonical_balanced_acc": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "positive_folds": 0,
+        "n_folds": 1
+      },
+      "canonical_true_acc": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "positive_folds": 0,
+        "n_folds": 1
+      },
+      "canonical_false_acc": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "positive_folds": 0,
+        "n_folds": 1
+      },
+      "canonical_unknown_acc": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "positive_folds": 0,
+        "n_folds": 1
+      },
+      "raw_unseen_balanced_acc": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "positive_folds": 0,
+        "n_folds": 1
+      },
+      "raw_unseen_true_acc": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "positive_folds": 0,
+        "n_folds": 1
+      },
+      "raw_unseen_false_acc": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "positive_folds": 0,
+        "n_folds": 1
+      },
+      "raw_unseen_unknown_acc": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "positive_folds": 0,
+        "n_folds": 1
+      }
+    },
+    "two_minus_one": {
+      "native_balanced_acc": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "positive_folds": 0,
+        "n_folds": 1
+      },
+      "native_true_acc": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "positive_folds": 1,
+        "n_folds": 1
+      },
+      "native_false_acc": {
+        "mean": -1.0,
+        "ci95": [
+          -1.0,
+          -1.0
+        ],
+        "positive_folds": 0,
+        "n_folds": 1
+      },
+      "native_unknown_acc": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "positive_folds": 0,
+        "n_folds": 1
+      },
+      "canonical_balanced_acc": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "positive_folds": 0,
+        "n_folds": 1
+      },
+      "canonical_true_acc": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "positive_folds": 1,
+        "n_folds": 1
+      },
+      "canonical_false_acc": {
+        "mean": -1.0,
+        "ci95": [
+          -1.0,
+          -1.0
+        ],
+        "positive_folds": 0,
+        "n_folds": 1
+      },
+      "canonical_unknown_acc": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "positive_folds": 0,
+        "n_folds": 1
+      },
+      "raw_unseen_balanced_acc": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "positive_folds": 0,
+        "n_folds": 1
+      },
+      "raw_unseen_true_acc": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "positive_folds": 1,
+        "n_folds": 1
+      },
+      "raw_unseen_false_acc": {
+        "mean": -1.0,
+        "ci95": [
+          -1.0,
+          -1.0
+        ],
+        "positive_folds": 0,
+        "n_folds": 1
+      },
+      "raw_unseen_unknown_acc": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "positive_folds": 0,
+        "n_folds": 1
+      }
+    },
+    "consistency_minus_one": {
+      "native_balanced_acc": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "positive_folds": 0,
+        "n_folds": 1
+      },
+      "native_true_acc": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "positive_folds": 1,
+        "n_folds": 1
+      },
+      "native_false_acc": {
+        "mean": -1.0,
+        "ci95": [
+          -1.0,
+          -1.0
+        ],
+        "positive_folds": 0,
+        "n_folds": 1
+      },
+      "native_unknown_acc": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "positive_folds": 0,
+        "n_folds": 1
+      },
+      "canonical_balanced_acc": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "positive_folds": 0,
+        "n_folds": 1
+      },
+      "canonical_true_acc": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "positive_folds": 1,
+        "n_folds": 1
+      },
+      "canonical_false_acc": {
+        "mean": -1.0,
+        "ci95": [
+          -1.0,
+          -1.0
+        ],
+        "positive_folds": 0,
+        "n_folds": 1
+      },
+      "canonical_unknown_acc": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "positive_folds": 0,
+        "n_folds": 1
+      },
+      "raw_unseen_balanced_acc": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "positive_folds": 0,
+        "n_folds": 1
+      },
+      "raw_unseen_true_acc": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "positive_folds": 1,
+        "n_folds": 1
+      },
+      "raw_unseen_false_acc": {
+        "mean": -1.0,
+        "ci95": [
+          -1.0,
+          -1.0
+        ],
+        "positive_folds": 0,
+        "n_folds": 1
+      },
+      "raw_unseen_unknown_acc": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "positive_folds": 0,
+        "n_folds": 1
+      }
+    }
+  },
+  "status": {
+    "E77-P1": false,
+    "E77-P2": true,
+    "E77-P3": false,
+    "E77-P4": false
+  },
+  "rows": [
+    {
+      "fold": 0,
+      "seed": 0,
+      "condition": "RR_one",
+      "val_balanced_acc": 0.3333333333333333,
+      "results": {
+        "native": {
+          "balanced_acc": 0.3333333333333333,
+          "true_acc": 0.0,
+          "false_acc": 1.0,
+          "unknown_acc": 0.0
+        },
+        "canonical": {
+          "balanced_acc": 0.3333333333333333,
+          "true_acc": 0.0,
+          "false_acc": 1.0,
+          "unknown_acc": 0.0
+        },
+        "raw_unseen": {
+          "balanced_acc": 0.3333333333333333,
+          "true_acc": 0.0,
+          "false_acc": 1.0,
+          "unknown_acc": 0.0
+        }
+      },
+      "elapsed_seconds": 3.3760602000402287
+    },
+    {
+      "fold": 0,
+      "seed": 0,
+      "condition": "RR_two",
+      "val_balanced_acc": 0.3333333333333333,
+      "results": {
+        "native": {
+          "balanced_acc": 0.3333333333333333,
+          "true_acc": 1.0,
+          "false_acc": 0.0,
+          "unknown_acc": 0.0
+        },
+        "canonical": {
+          "balanced_acc": 0.3333333333333333,
+          "true_acc": 1.0,
+          "false_acc": 0.0,
+          "unknown_acc": 0.0
+        },
+        "raw_unseen": {
+          "balanced_acc": 0.3333333333333333,
+          "true_acc": 1.0,
+          "false_acc": 0.0,
+          "unknown_acc": 0.0
+        }
+      },
+      "elapsed_seconds": 3.8292024000547826
+    },
+    {
+      "fold": 0,
+      "seed": 0,
+      "condition": "RR_consistency",
+      "val_balanced_acc": 0.3333333333333333,
+      "results": {
+        "native": {
+          "balanced_acc": 0.3333333333333333,
+          "true_acc": 1.0,
+          "false_acc": 0.0,
+          "unknown_acc": 0.0
+        },
+        "canonical": {
+          "balanced_acc": 0.3333333333333333,
+          "true_acc": 1.0,
+          "false_acc": 0.0,
+          "unknown_acc": 0.0
+        },
+        "raw_unseen": {
+          "balanced_acc": 0.3333333333333333,
+          "true_acc": 1.0,
+          "false_acc": 0.0,
+          "unknown_acc": 0.0
+        }
+      },
+      "elapsed_seconds": 4.0917593000340275
+    }
+  ],
+  "elapsed_seconds": 11.327115099993534
+}

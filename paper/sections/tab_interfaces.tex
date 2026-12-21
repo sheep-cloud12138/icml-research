@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Four interfaces on identical test facts (E50; five folds, three seeds).
+Rows are training representations; columns are test interfaces. The first letter
+is the symbol coordinate and the second is the fact coordinate. Thus $\CR$ train
+means random symbols with canonical facts; the $\CR$ test interface means a
+same-vocabulary random symbol permutation with canonical facts. Cells are macro
+balanced accuracy. Chance is $1/3$.}
+\label{tab:interfaces}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Train & $\CC$ test & $\CR$ test & $\RC$ test & $\RR$ test \\
+\midrule
+$\CC$ & $0.825$ & $0.399$ & $0.580$ & $0.335$ \\
+$\CR$ & $0.891$ & $0.927$ & $0.439$ & $0.463$ \\
+$\RR$ & $0.710$ & $0.723$ & $0.720$ & $0.724$ \\
+\bottomrule
+\end{tabular}
+\end{table}

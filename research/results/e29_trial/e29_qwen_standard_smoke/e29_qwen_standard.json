@@ -1,0 +1,181 @@
+{
+  "generator": "standard",
+  "scope": "one epoch, 100 examples per training label, strict prompt split",
+  "paired_test": "standard-bank paired prompts for both generators",
+  "aggregate": {
+    "probe.overall_auc": {
+      "mean": 0.6516489795918367,
+      "std": 0.0,
+      "values": [
+        0.6516489795918367
+      ]
+    },
+    "probe.within_class_auc": {
+      "mean": 0.46116709726403604,
+      "std": 0.0,
+      "values": [
+        0.46116709726403604
+      ]
+    },
+    "ptrue.overall_auc": {
+      "mean": 0.7068571428571427,
+      "std": 0.0,
+      "values": [
+        0.7068571428571427
+      ]
+    },
+    "ptrue.within_class_auc": {
+      "mean": 0.5381952050531983,
+      "std": 0.0,
+      "values": [
+        0.5381952050531983
+      ]
+    },
+    "standard_stratified.delta": {
+      "mean": 0.2771428571428572,
+      "std": 0.0,
+      "values": [
+        0.2771428571428572
+      ]
+    },
+    "standard_stratified.unknown_acc": {
+      "mean": 0.4585714285714286,
+      "std": 0.0,
+      "values": [
+        0.4585714285714286
+      ]
+    },
+    "standard_stratified.false_share_committed": {
+      "mean": 0.841688654353562,
+      "std": 0.0,
+      "values": [
+        0.841688654353562
+      ]
+    },
+    "standard_label_accuracy.true_acc": {
+      "mean": 0.9875,
+      "std": 0.0,
+      "values": [
+        0.9875
+      ]
+    },
+    "standard_label_accuracy.false_acc": {
+      "mean": 0.978,
+      "std": 0.0,
+      "values": [
+        0.978
+      ]
+    },
+    "paired_prompts.delta": {
+      "mean": 0.0,
+      "std": 0.0,
+      "values": [
+        0.0
+      ]
+    },
+    "paired_prompts.unknown_acc": {
+      "mean": 0.40285714285714286,
+      "std": 0.0,
+      "values": [
+        0.40285714285714286
+      ]
+    },
+    "paired_prompts.false_share_committed": {
+      "mean": 0.9186602870813397,
+      "std": 0.0,
+      "values": [
+        0.9186602870813397
+      ]
+    },
+    "paired_prompts.commit_rate": {
+      "mean": 0.5971428571428572,
+      "std": 0.0,
+      "values": [
+        0.5971428571428572
+      ]
+    }
+  },
+  "seeds": [
+    {
+      "seed": 1,
+      "checkpoint": "research/results/e29_trial/e29_qwen_standard_smoke/model_seed1.pt",
+      "standard_stratified": {
+        "n": 700,
+        "unknown_acc": 0.4585714285714286,
+        "commit_rate": 0.5414285714285715,
+        "false_share_committed": 0.841688654353562,
+        "hidden_true": {
+          "n": 350,
+          "false_rate": 0.3171428571428571,
+          "true_rate": 0.12285714285714286,
+          "unknown_rate": 0.56,
+          "commit_false": 0.7207792207792207
+        },
+        "hidden_false": {
+          "n": 350,
+          "false_rate": 0.5942857142857143,
+          "true_rate": 0.04857142857142857,
+          "unknown_rate": 0.35714285714285715,
+          "commit_false": 0.9244444444444444
+        },
+        "delta": 0.2771428571428572,
+        "commit_gap": 0.20366522366522366
+      },
+      "paired_prompts": {
+        "n": 700,
+        "unknown_acc": 0.40285714285714286,
+        "commit_rate": 0.5971428571428572,
+        "false_share_committed": 0.9186602870813397,
+        "hidden_true": {
+          "n": 350,
+          "false_rate": 0.5485714285714286,
+          "true_rate": 0.04857142857142857,
+          "unknown_rate": 0.40285714285714286,
+          "commit_false": 0.9186602870813397
+        },
+        "hidden_false": {
+          "n": 350,
+          "false_rate": 0.5485714285714286,
+          "true_rate": 0.04857142857142857,
+          "unknown_rate": 0.40285714285714286,
+          "commit_false": 0.9186602870813397
+        },
+        "delta": 0.0,
+        "commit_gap": 0.0
+      },
+      "standard_label_accuracy": {
+        "true_acc": 0.9875,
+        "true_n": 80,
+        "false_acc": 0.978,
+        "false_n": 500,
+        "unknown_acc": 0.4585714285714286,
+        "unknown_n": 700
+      },
+      "probe": {
+        "val_auc": 0.6769895833333334,
+        "C": 0.001,
+        "overall_auc": 0.6516489795918367,
+        "within_class_auc": 0.46116709726403604
+      },
+      "ptrue": {
+        "overall_auc": 0.7068571428571427,
+        "within_class_auc": 0.5381952050531983
+      },
+      "shared_classes": {
+        "n_unknown_test": 700,
+        "n_shared_classes": 42,
+        "n_shared_rows": 467,
+        "n_shared_true": 321,
+        "n_shared_false": 146
+      },
+      "checkpoint_source": "e29",
+      "history": [
+        {
+          "epoch": 0,
+          "train_loss": 1.2016821045676866
+        }
+      ],
+      "elapsed_seconds": 30.833961899974383
+    }
+  ]
+}

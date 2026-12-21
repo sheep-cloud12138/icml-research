@@ -1,0 +1,1158 @@
+{
+  "folds": [
+    {
+      "RR_fixed": {
+        "fold": 0,
+        "seed": 4,
+        "model_unknown_vs_false_auc": 0.5684166666666667,
+        "layers": [
+          {
+            "layer": 0,
+            "name": "embedding",
+            "C": 0.001,
+            "val_auc": 0.5,
+            "test_auc": 0.5
+          },
+          {
+            "layer": 1,
+            "name": "layer1",
+            "C": 0.01,
+            "val_auc": 0.5836933333333334,
+            "test_auc": 0.6131000000000001
+          },
+          {
+            "layer": 2,
+            "name": "layer2",
+            "C": 100.0,
+            "val_auc": 0.7523266666666667,
+            "test_auc": 0.6716
+          },
+          {
+            "layer": 3,
+            "name": "layer3",
+            "C": 1.0,
+            "val_auc": 0.7641666666666667,
+            "test_auc": 0.6918888888888889
+          },
+          {
+            "layer": 4,
+            "name": "layer4",
+            "C": 1.0,
+            "val_auc": 0.7704933333333333,
+            "test_auc": 0.68455
+          },
+          {
+            "layer": 5,
+            "name": "layer5",
+            "C": 1.0,
+            "val_auc": 0.7665866666666665,
+            "test_auc": 0.6808222222222222
+          },
+          {
+            "layer": 6,
+            "name": "layer6",
+            "C": 1.0,
+            "val_auc": 0.76596,
+            "test_auc": 0.6837333333333333
+          },
+          {
+            "layer": 7,
+            "name": "pre_classifier",
+            "C": 1.0,
+            "val_auc": 0.7604266666666667,
+            "test_auc": 0.686088888888889
+          }
+        ],
+        "model": {
+          "balanced_acc": 0.7355555555555555,
+          "recalls": {
+            "TRUE": 1.0,
+            "FALSE": 0.8733333333333333,
+            "UNKNOWN": 0.3333333333333333
+          },
+          "unknown_to_false": 0.51
+        },
+        "layer3_gate": {
+          "threshold": 0.466669021402988,
+          "val_false_baseline": 0.97,
+          "balanced_acc": 0.7216666666666667,
+          "recalls": {
+            "TRUE": 1.0,
+            "FALSE": 0.75,
+            "UNKNOWN": 0.415
+          },
+          "unknown_to_false": 0.42833333333333334,
+          "probe_auc": 0.6918888888888889
+        },
+        "best_val_layer_gate": {
+          "layer": 4,
+          "threshold": 0.4600226700856842,
+          "balanced_acc": 0.7088888888888888,
+          "recalls": {
+            "TRUE": 1.0,
+            "FALSE": 0.7066666666666667,
+            "UNKNOWN": 0.42
+          },
+          "unknown_to_false": 0.42333333333333334,
+          "probe_auc": 0.68455
+        }
+      },
+      "CR_online": {
+        "fold": 0,
+        "seed": 4,
+        "model_unknown_vs_false_auc": 0.9864611111111111,
+        "layers": [
+          {
+            "layer": 0,
+            "name": "embedding",
+            "C": 0.001,
+            "val_auc": 0.5,
+            "test_auc": 0.5
+          },
+          {
+            "layer": 1,
+            "name": "layer1",
+            "C": 100.0,
+            "val_auc": 0.65814,
+            "test_auc": 0.7676833333333334
+          },
+          {
+            "layer": 2,
+            "name": "layer2",
+            "C": 100.0,
+            "val_auc": 0.8768666666666666,
+            "test_auc": 0.9219722222222222
+          },
+          {
+            "layer": 3,
+            "name": "layer3",
+            "C": 1.0,
+            "val_auc": 0.95316,
+            "test_auc": 0.9733999999999999
+          },
+          {
+            "layer": 4,
+            "name": "layer4",
+            "C": 1.0,
+            "val_auc": 0.9859866666666666,
+            "test_auc": 0.9775055555555556
+          },
+          {
+            "layer": 5,
+            "name": "layer5",
+            "C": 1.0,
+            "val_auc": 0.9869266666666667,
+            "test_auc": 0.9822055555555556
+          },
+          {
+            "layer": 6,
+            "name": "layer6",
+            "C": 1.0,
+            "val_auc": 0.9952533333333333,
+            "test_auc": 0.9877888888888888
+          },
+          {
+            "layer": 7,
+            "name": "pre_classifier",
+            "C": 1.0,
+            "val_auc": 0.99476,
+            "test_auc": 0.9866111111111111
+          }
+        ],
+        "model": {
+          "balanced_acc": 0.9244444444444445,
+          "recalls": {
+            "TRUE": 0.9166666666666666,
+            "FALSE": 0.92,
+            "UNKNOWN": 0.9366666666666666
+          },
+          "unknown_to_false": 0.06333333333333334
+        },
+        "layer3_gate": {
+          "threshold": 0.44289431086811165,
+          "val_false_baseline": 0.9966666666666667,
+          "balanced_acc": 0.9194444444444444,
+          "recalls": {
+            "TRUE": 0.9166666666666666,
+            "FALSE": 0.8933333333333333,
+            "UNKNOWN": 0.9483333333333334
+          },
+          "unknown_to_false": 0.051666666666666666,
+          "probe_auc": 0.9733999999999999
+        },
+        "best_val_layer_gate": {
+          "layer": 6,
+          "threshold": 0.2680485905512506,
+          "balanced_acc": 0.9283333333333333,
+          "recalls": {
+            "TRUE": 0.9166666666666666,
+            "FALSE": 0.8933333333333333,
+            "UNKNOWN": 0.975
+          },
+          "unknown_to_false": 0.025,
+          "probe_auc": 0.9877888888888888
+        }
+      }
+    },
+    {
+      "RR_fixed": {
+        "fold": 1,
+        "seed": 4,
+        "model_unknown_vs_false_auc": 0.6338277777777778,
+        "layers": [
+          {
+            "layer": 0,
+            "name": "embedding",
+            "C": 0.001,
+            "val_auc": 0.5,
+            "test_auc": 0.5
+          },
+          {
+            "layer": 1,
+            "name": "layer1",
+            "C": 0.001,
+            "val_auc": 0.6542066666666667,
+            "test_auc": 0.6034444444444444
+          },
+          {
+            "layer": 2,
+            "name": "layer2",
+            "C": 1.0,
+            "val_auc": 0.7711066666666667,
+            "test_auc": 0.7160333333333333
+          },
+          {
+            "layer": 3,
+            "name": "layer3",
+            "C": 0.001,
+            "val_auc": 0.8414666666666667,
+            "test_auc": 0.7400888888888889
+          },
+          {
+            "layer": 4,
+            "name": "layer4",
+            "C": 0.001,
+            "val_auc": 0.8471733333333333,
+            "test_auc": 0.7908777777777778
+          },
+          {
+            "layer": 5,
+            "name": "layer5",
+            "C": 0.001,
+            "val_auc": 0.8422066666666668,
+            "test_auc": 0.79445
+          },
+          {
+            "layer": 6,
+            "name": "layer6",
+            "C": 0.001,
+            "val_auc": 0.8409333333333333,
+            "test_auc": 0.7919388888888889
+          },
+          {
+            "layer": 7,
+            "name": "pre_classifier",
+            "C": 0.001,
+            "val_auc": 0.8412466666666666,
+            "test_auc": 0.7955555555555556
+          }
+        ],
+        "model": {
+          "balanced_acc": 0.6672222222222223,
+          "recalls": {
+            "TRUE": 0.7083333333333334,
+            "FALSE": 0.9866666666666667,
+            "UNKNOWN": 0.30666666666666664
+          },
+          "unknown_to_false": 0.5316666666666666
+        },
+        "layer3_gate": {
+          "threshold": 0.5952530619237243,
+          "val_false_baseline": 0.9833333333333333,
+          "balanced_acc": 0.6749999999999999,
+          "recalls": {
+            "TRUE": 0.7083333333333334,
+            "FALSE": 0.9466666666666667,
+            "UNKNOWN": 0.37
+          },
+          "unknown_to_false": 0.4683333333333333,
+          "probe_auc": 0.7400888888888889
+        },
+        "best_val_layer_gate": {
+          "layer": 4,
+          "threshold": 0.5622888063807994,
+          "balanced_acc": 0.6777777777777779,
+          "recalls": {
+            "TRUE": 0.7083333333333334,
+            "FALSE": 0.9633333333333334,
+            "UNKNOWN": 0.3616666666666667
+          },
+          "unknown_to_false": 0.4766666666666667,
+          "probe_auc": 0.7908777777777778
+        }
+      },
+      "CR_online": {
+        "fold": 1,
+        "seed": 4,
+        "model_unknown_vs_false_auc": 0.9722611111111111,
+        "layers": [
+          {
+            "layer": 0,
+            "name": "embedding",
+            "C": 0.001,
+            "val_auc": 0.5,
+            "test_auc": 0.5
+          },
+          {
+            "layer": 1,
+            "name": "layer1",
+            "C": 100.0,
+            "val_auc": 0.8138933333333332,
+            "test_auc": 0.9070555555555555
+          },
+          {
+            "layer": 2,
+            "name": "layer2",
+            "C": 100.0,
+            "val_auc": 0.9411066666666668,
+            "test_auc": 0.9733722222222222
+          },
+          {
+            "layer": 3,
+            "name": "layer3",
+            "C": 10.0,
+            "val_auc": 0.9611266666666668,
+            "test_auc": 0.97265
+          },
+          {
+            "layer": 4,
+            "name": "layer4",
+            "C": 100.0,
+            "val_auc": 0.9819533333333333,
+            "test_auc": 0.9797222222222223
+          },
+          {
+            "layer": 5,
+            "name": "layer5",
+            "C": 0.01,
+            "val_auc": 0.9831533333333334,
+            "test_auc": 0.9726111111111111
+          },
+          {
+            "layer": 6,
+            "name": "layer6",
+            "C": 0.01,
+            "val_auc": 0.9832866666666666,
+            "test_auc": 0.9733944444444445
+          },
+          {
+            "layer": 7,
+            "name": "pre_classifier",
+            "C": 0.01,
+            "val_auc": 0.9849,
+            "test_auc": 0.9738
+          }
+        ],
+        "model": {
+          "balanced_acc": 0.9361111111111112,
+          "recalls": {
+            "TRUE": 1.0,
+            "FALSE": 0.9033333333333333,
+            "UNKNOWN": 0.905
+          },
+          "unknown_to_false": 0.095
+        },
+        "layer3_gate": {
+          "threshold": 0.48982030655801945,
+          "val_false_baseline": 0.93,
+          "balanced_acc": 0.9277777777777777,
+          "recalls": {
+            "TRUE": 1.0,
+            "FALSE": 0.8333333333333334,
+            "UNKNOWN": 0.95
+          },
+          "unknown_to_false": 0.05,
+          "probe_auc": 0.97265
+        },
+        "best_val_layer_gate": {
+          "layer": 7,
+          "threshold": 0.44409027019378344,
+          "balanced_acc": 0.9155555555555556,
+          "recalls": {
+            "TRUE": 1.0,
+            "FALSE": 0.81,
+            "UNKNOWN": 0.9366666666666666
+          },
+          "unknown_to_false": 0.06333333333333334,
+          "probe_auc": 0.9738
+        }
+      }
+    },
+    {
+      "RR_fixed": {
+        "fold": 2,
+        "seed": 4,
+        "model_unknown_vs_false_auc": 0.8004527777777778,
+        "layers": [
+          {
+            "layer": 0,
+            "name": "embedding",
+            "C": 0.001,
+            "val_auc": 0.5,
+            "test_auc": 0.5
+          },
+          {
+            "layer": 1,
+            "name": "layer1",
+            "C": 10.0,
+            "val_auc": 0.5025466666666667,
+            "test_auc": 0.6729166666666666
+          },
+          {
+            "layer": 2,
+            "name": "layer2",
+            "C": 100.0,
+            "val_auc": 0.5148800000000001,
+            "test_auc": 0.7975166666666667
+          },
+          {
+            "layer": 3,
+            "name": "layer3",
+            "C": 100.0,
+            "val_auc": 0.5959933333333334,
+            "test_auc": 0.8936111111111111
+          },
+          {
+            "layer": 4,
+            "name": "layer4",
+            "C": 100.0,
+            "val_auc": 0.6318533333333333,
+            "test_auc": 0.9185055555555557
+          },
+          {
+            "layer": 5,
+            "name": "layer5",
+            "C": 1.0,
+            "val_auc": 0.6382066666666667,
+            "test_auc": 0.9217833333333333
+          },
+          {
+            "layer": 6,
+            "name": "layer6",
+            "C": 10.0,
+            "val_auc": 0.64606,
+            "test_auc": 0.9215388888888889
+          },
+          {
+            "layer": 7,
+            "name": "pre_classifier",
+            "C": 1.0,
+            "val_auc": 0.6359466666666667,
+            "test_auc": 0.918088888888889
+          }
+        ],
+        "model": {
+          "balanced_acc": 0.8377777777777777,
+          "recalls": {
+            "TRUE": 1.0,
+            "FALSE": 0.9,
+            "UNKNOWN": 0.6133333333333333
+          },
+          "unknown_to_false": 0.24666666666666667
+        },
+        "layer3_gate": {
+          "threshold": 0.5766619337546517,
+          "val_false_baseline": 0.67,
+          "balanced_acc": 0.8427777777777777,
+          "recalls": {
+            "TRUE": 1.0,
+            "FALSE": 0.85,
+            "UNKNOWN": 0.6783333333333333
+          },
+          "unknown_to_false": 0.18166666666666667,
+          "probe_auc": 0.8936111111111111
+        },
+        "best_val_layer_gate": {
+          "layer": 6,
+          "threshold": 0.5174222695263325,
+          "balanced_acc": 0.846111111111111,
+          "recalls": {
+            "TRUE": 1.0,
+            "FALSE": 0.8633333333333333,
+            "UNKNOWN": 0.675
+          },
+          "unknown_to_false": 0.185,
+          "probe_auc": 0.9215388888888889
+        }
+      },
+      "CR_online": {
+        "fold": 2,
+        "seed": 4,
+        "model_unknown_vs_false_auc": 0.9823166666666667,
+        "layers": [
+          {
+            "layer": 0,
+            "name": "embedding",
+            "C": 0.001,
+            "val_auc": 0.5,
+            "test_auc": 0.5
+          },
+          {
+            "layer": 1,
+            "name": "layer1",
+            "C": 100.0,
+            "val_auc": 0.7621066666666667,
+            "test_auc": 0.8763555555555556
+          },
+          {
+            "layer": 2,
+            "name": "layer2",
+            "C": 10.0,
+            "val_auc": 0.8101066666666665,
+            "test_auc": 0.9269333333333334
+          },
+          {
+            "layer": 3,
+            "name": "layer3",
+            "C": 0.1,
+            "val_auc": 0.8989199999999999,
+            "test_auc": 0.9496
+          },
+          {
+            "layer": 4,
+            "name": "layer4",
+            "C": 0.01,
+            "val_auc": 0.92102,
+            "test_auc": 0.9590500000000002
+          },
+          {
+            "layer": 5,
+            "name": "layer5",
+            "C": 0.1,
+            "val_auc": 0.9312666666666667,
+            "test_auc": 0.9725333333333332
+          },
+          {
+            "layer": 6,
+            "name": "layer6",
+            "C": 100.0,
+            "val_auc": 0.9299066666666667,
+            "test_auc": 0.9837611111111111
+          },
+          {
+            "layer": 7,
+            "name": "pre_classifier",
+            "C": 100.0,
+            "val_auc": 0.9293933333333335,
+            "test_auc": 0.9833055555555557
+          }
+        ],
+        "model": {
+          "balanced_acc": 0.9338888888888889,
+          "recalls": {
+            "TRUE": 1.0,
+            "FALSE": 0.8933333333333333,
+            "UNKNOWN": 0.9083333333333333
+          },
+          "unknown_to_false": 0.09
+        },
+        "layer3_gate": {
+          "threshold": 0.631629391256453,
+          "val_false_baseline": 0.7766666666666666,
+          "balanced_acc": 0.9322222222222223,
+          "recalls": {
+            "TRUE": 1.0,
+            "FALSE": 0.8766666666666667,
+            "UNKNOWN": 0.92
+          },
+          "unknown_to_false": 0.07833333333333334,
+          "probe_auc": 0.9496
+        },
+        "best_val_layer_gate": {
+          "layer": 5,
+          "threshold": 0.546696449254095,
+          "balanced_acc": 0.9366666666666666,
+          "recalls": {
+            "TRUE": 1.0,
+            "FALSE": 0.8866666666666667,
+            "UNKNOWN": 0.9233333333333333
+          },
+          "unknown_to_false": 0.075,
+          "probe_auc": 0.9725333333333332
+        }
+      }
+    },
+    {
+      "RR_fixed": {
+        "fold": 3,
+        "seed": 4,
+        "model_unknown_vs_false_auc": 0.4646666666666667,
+        "layers": [
+          {
+            "layer": 0,
+            "name": "embedding",
+            "C": 0.001,
+            "val_auc": 0.5,
+            "test_auc": 0.5
+          },
+          {
+            "layer": 1,
+            "name": "layer1",
+            "C": 1.0,
+            "val_auc": 0.6700066666666666,
+            "test_auc": 0.5238
+          },
+          {
+            "layer": 2,
+            "name": "layer2",
+            "C": 1.0,
+            "val_auc": 0.7799733333333332,
+            "test_auc": 0.5582611111111111
+          },
+          {
+            "layer": 3,
+            "name": "layer3",
+            "C": 0.1,
+            "val_auc": 0.7894333333333334,
+            "test_auc": 0.5549
+          },
+          {
+            "layer": 4,
+            "name": "layer4",
+            "C": 0.1,
+            "val_auc": 0.7937133333333334,
+            "test_auc": 0.5460166666666666
+          },
+          {
+            "layer": 5,
+            "name": "layer5",
+            "C": 0.1,
+            "val_auc": 0.7965066666666668,
+            "test_auc": 0.5488500000000001
+          },
+          {
+            "layer": 6,
+            "name": "layer6",
+            "C": 0.1,
+            "val_auc": 0.7917733333333333,
+            "test_auc": 0.5419833333333334
+          },
+          {
+            "layer": 7,
+            "name": "pre_classifier",
+            "C": 0.1,
+            "val_auc": 0.7900533333333334,
+            "test_auc": 0.5431277777777778
+          }
+        ],
+        "model": {
+          "balanced_acc": 0.6522222222222221,
+          "recalls": {
+            "TRUE": 1.0,
+            "FALSE": 0.7833333333333333,
+            "UNKNOWN": 0.17333333333333334
+          },
+          "unknown_to_false": 0.745
+        },
+        "layer3_gate": {
+          "threshold": 0.6712141136775357,
+          "val_false_baseline": 0.9033333333333333,
+          "balanced_acc": 0.6555555555555556,
+          "recalls": {
+            "TRUE": 1.0,
+            "FALSE": 0.77,
+            "UNKNOWN": 0.19666666666666666
+          },
+          "unknown_to_false": 0.7216666666666667,
+          "probe_auc": 0.5549
+        },
+        "best_val_layer_gate": {
+          "layer": 5,
+          "threshold": 0.6044769842816183,
+          "balanced_acc": 0.6788888888888889,
+          "recalls": {
+            "TRUE": 1.0,
+            "FALSE": 0.7433333333333333,
+            "UNKNOWN": 0.29333333333333333
+          },
+          "unknown_to_false": 0.625,
+          "probe_auc": 0.5488500000000001
+        }
+      },
+      "CR_online": {
+        "fold": 3,
+        "seed": 4,
+        "model_unknown_vs_false_auc": 0.9504722222222223,
+        "layers": [
+          {
+            "layer": 0,
+            "name": "embedding",
+            "C": 0.001,
+            "val_auc": 0.5,
+            "test_auc": 0.5
+          },
+          {
+            "layer": 1,
+            "name": "layer1",
+            "C": 100.0,
+            "val_auc": 0.7308666666666668,
+            "test_auc": 0.7015055555555556
+          },
+          {
+            "layer": 2,
+            "name": "layer2",
+            "C": 10.0,
+            "val_auc": 0.8836866666666666,
+            "test_auc": 0.8997388888888889
+          },
+          {
+            "layer": 3,
+            "name": "layer3",
+            "C": 100.0,
+            "val_auc": 0.9774533333333334,
+            "test_auc": 0.913561111111111
+          },
+          {
+            "layer": 4,
+            "name": "layer4",
+            "C": 1.0,
+            "val_auc": 0.9894333333333334,
+            "test_auc": 0.9124944444444444
+          },
+          {
+            "layer": 5,
+            "name": "layer5",
+            "C": 1.0,
+            "val_auc": 0.9991066666666667,
+            "test_auc": 0.9358944444444445
+          },
+          {
+            "layer": 6,
+            "name": "layer6",
+            "C": 0.001,
+            "val_auc": 0.9991133333333333,
+            "test_auc": 0.9492166666666666
+          },
+          {
+            "layer": 7,
+            "name": "pre_classifier",
+            "C": 0.001,
+            "val_auc": 0.9987066666666666,
+            "test_auc": 0.9463055555555556
+          }
+        ],
+        "model": {
+          "balanced_acc": 0.9138888888888889,
+          "recalls": {
+            "TRUE": 0.9916666666666667,
+            "FALSE": 0.9233333333333333,
+            "UNKNOWN": 0.8266666666666667
+          },
+          "unknown_to_false": 0.16666666666666666
+        },
+        "layer3_gate": {
+          "threshold": 0.8696125051418633,
+          "val_false_baseline": 0.9933333333333333,
+          "balanced_acc": 0.9177777777777777,
+          "recalls": {
+            "TRUE": 0.9916666666666667,
+            "FALSE": 0.9166666666666666,
+            "UNKNOWN": 0.845
+          },
+          "unknown_to_false": 0.14833333333333334,
+          "probe_auc": 0.913561111111111
+        },
+        "best_val_layer_gate": {
+          "layer": 6,
+          "threshold": 0.8207316052858125,
+          "balanced_acc": 0.9138888888888889,
+          "recalls": {
+            "TRUE": 0.9916666666666667,
+            "FALSE": 0.9233333333333333,
+            "UNKNOWN": 0.8266666666666667
+          },
+          "unknown_to_false": 0.16666666666666666,
+          "probe_auc": 0.9492166666666666
+        }
+      }
+    },
+    {
+      "RR_fixed": {
+        "fold": 4,
+        "seed": 4,
+        "model_unknown_vs_false_auc": 0.6578388888888889,
+        "layers": [
+          {
+            "layer": 0,
+            "name": "embedding",
+            "C": 0.001,
+            "val_auc": 0.5,
+            "test_auc": 0.5
+          },
+          {
+            "layer": 1,
+            "name": "layer1",
+            "C": 1.0,
+            "val_auc": 0.6152533333333334,
+            "test_auc": 0.6695111111111111
+          },
+          {
+            "layer": 2,
+            "name": "layer2",
+            "C": 10.0,
+            "val_auc": 0.6511066666666667,
+            "test_auc": 0.7708333333333333
+          },
+          {
+            "layer": 3,
+            "name": "layer3",
+            "C": 100.0,
+            "val_auc": 0.6598733333333333,
+            "test_auc": 0.77075
+          },
+          {
+            "layer": 4,
+            "name": "layer4",
+            "C": 100.0,
+            "val_auc": 0.6658999999999999,
+            "test_auc": 0.7652055555555555
+          },
+          {
+            "layer": 5,
+            "name": "layer5",
+            "C": 100.0,
+            "val_auc": 0.6606799999999999,
+            "test_auc": 0.7689166666666666
+          },
+          {
+            "layer": 6,
+            "name": "layer6",
+            "C": 100.0,
+            "val_auc": 0.6572,
+            "test_auc": 0.7759555555555555
+          },
+          {
+            "layer": 7,
+            "name": "pre_classifier",
+            "C": 1.0,
+            "val_auc": 0.6610933333333333,
+            "test_auc": 0.7645555555555554
+          }
+        ],
+        "model": {
+          "balanced_acc": 0.7205555555555555,
+          "recalls": {
+            "TRUE": 0.7916666666666666,
+            "FALSE": 0.9166666666666666,
+            "UNKNOWN": 0.4533333333333333
+          },
+          "unknown_to_false": 0.4216666666666667
+        },
+        "layer3_gate": {
+          "threshold": 0.6289252405031215,
+          "val_false_baseline": 0.98,
+          "balanced_acc": 0.725,
+          "recalls": {
+            "TRUE": 0.7916666666666666,
+            "FALSE": 0.87,
+            "UNKNOWN": 0.5133333333333333
+          },
+          "unknown_to_false": 0.3616666666666667,
+          "probe_auc": 0.77075
+        },
+        "best_val_layer_gate": {
+          "layer": 4,
+          "threshold": 0.6586920710701685,
+          "balanced_acc": 0.726111111111111,
+          "recalls": {
+            "TRUE": 0.7916666666666666,
+            "FALSE": 0.8966666666666666,
+            "UNKNOWN": 0.49
+          },
+          "unknown_to_false": 0.385,
+          "probe_auc": 0.7652055555555555
+        }
+      },
+      "CR_online": {
+        "fold": 4,
+        "seed": 4,
+        "model_unknown_vs_false_auc": 0.9997444444444444,
+        "layers": [
+          {
+            "layer": 0,
+            "name": "embedding",
+            "C": 0.001,
+            "val_auc": 0.5,
+            "test_auc": 0.5
+          },
+          {
+            "layer": 1,
+            "name": "layer1",
+            "C": 100.0,
+            "val_auc": 0.7648933333333334,
+            "test_auc": 0.860288888888889
+          },
+          {
+            "layer": 2,
+            "name": "layer2",
+            "C": 1.0,
+            "val_auc": 0.8847400000000001,
+            "test_auc": 0.9717
+          },
+          {
+            "layer": 3,
+            "name": "layer3",
+            "C": 1.0,
+            "val_auc": 0.9403533333333334,
+            "test_auc": 0.9957833333333334
+          },
+          {
+            "layer": 4,
+            "name": "layer4",
+            "C": 10.0,
+            "val_auc": 0.9745466666666667,
+            "test_auc": 0.9946944444444444
+          },
+          {
+            "layer": 5,
+            "name": "layer5",
+            "C": 10.0,
+            "val_auc": 0.9710466666666666,
+            "test_auc": 0.9994055555555555
+          },
+          {
+            "layer": 6,
+            "name": "layer6",
+            "C": 100.0,
+            "val_auc": 0.9834533333333335,
+            "test_auc": 0.9997277777777778
+          },
+          {
+            "layer": 7,
+            "name": "pre_classifier",
+            "C": 1.0,
+            "val_auc": 0.98478,
+            "test_auc": 0.9998611111111111
+          }
+        ],
+        "model": {
+          "balanced_acc": 0.9922222222222222,
+          "recalls": {
+            "TRUE": 1.0,
+            "FALSE": 0.9766666666666667,
+            "UNKNOWN": 1.0
+          },
+          "unknown_to_false": 0.0
+        },
+        "layer3_gate": {
+          "threshold": 0.3575562458952876,
+          "val_false_baseline": 0.9033333333333333,
+          "balanced_acc": 0.96,
+          "recalls": {
+            "TRUE": 1.0,
+            "FALSE": 0.88,
+            "UNKNOWN": 1.0
+          },
+          "unknown_to_false": 0.0,
+          "probe_auc": 0.9957833333333334
+        },
+        "best_val_layer_gate": {
+          "layer": 7,
+          "threshold": 0.20596075870715091,
+          "balanced_acc": 0.9411111111111111,
+          "recalls": {
+            "TRUE": 1.0,
+            "FALSE": 0.8233333333333334,
+            "UNKNOWN": 1.0
+          },
+          "unknown_to_false": 0.0,
+          "probe_auc": 0.9998611111111111
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "RR_fixed": {
+      "model_balanced_acc": {
+        "mean": 0.7226666666666666,
+        "values": [
+          0.7355555555555555,
+          0.6672222222222223,
+          0.8377777777777777,
+          0.6522222222222221,
+          0.7205555555555555
+        ]
+      },
+      "model_recalls": {
+        "TRUE": {
+          "mean": 0.9,
+          "values": [
+            1.0,
+            0.7083333333333334,
+            1.0,
+            1.0,
+            0.7916666666666666
+          ]
+        },
+        "FALSE": {
+          "mean": 0.892,
+          "values": [
+            0.8733333333333333,
+            0.9866666666666667,
+            0.9,
+            0.7833333333333333,
+            0.9166666666666666
+          ]
+        },
+        "UNKNOWN": {
+          "mean": 0.376,
+          "values": [
+            0.3333333333333333,
+            0.30666666666666664,
+            0.6133333333333333,
+            0.17333333333333334,
+            0.4533333333333333
+          ]
+        }
+      },
+      "layer3_gate": {
+        "mean": 0.724,
+        "values": [
+          0.7216666666666667,
+          0.6749999999999999,
+          0.8427777777777777,
+          0.6555555555555556,
+          0.725
+        ]
+      },
+      "layer3_probe_auc": {
+        "mean": 0.7302477777777778,
+        "values": [
+          0.6918888888888889,
+          0.7400888888888889,
+          0.8936111111111111,
+          0.5549,
+          0.77075
+        ]
+      },
+      "best_val_gate": {
+        "mean": 0.7275555555555555,
+        "values": [
+          0.7088888888888888,
+          0.6777777777777779,
+          0.846111111111111,
+          0.6788888888888889,
+          0.726111111111111
+        ]
+      },
+      "best_val_layer_probe_auc": {
+        "mean": 0.7422044444444443,
+        "values": [
+          0.68455,
+          0.7908777777777778,
+          0.9215388888888889,
+          0.5488500000000001,
+          0.7652055555555555
+        ]
+      },
+      "model_auc_values": [
+        0.5684166666666667,
+        0.6338277777777778,
+        0.8004527777777778,
+        0.4646666666666667,
+        0.6578388888888889
+      ]
+    },
+    "CR_online": {
+      "model_balanced_acc": {
+        "mean": 0.9401111111111111,
+        "values": [
+          0.9244444444444445,
+          0.9361111111111112,
+          0.9338888888888889,
+          0.9138888888888889,
+          0.9922222222222222
+        ]
+      },
+      "model_recalls": {
+        "TRUE": {
+          "mean": 0.9816666666666667,
+          "values": [
+            0.9166666666666666,
+            1.0,
+            1.0,
+            0.9916666666666667,
+            1.0
+          ]
+        },
+        "FALSE": {
+          "mean": 0.9233333333333335,
+          "values": [
+            0.92,
+            0.9033333333333333,
+            0.8933333333333333,
+            0.9233333333333333,
+            0.9766666666666667
+          ]
+        },
+        "UNKNOWN": {
+          "mean": 0.9153333333333332,
+          "values": [
+            0.9366666666666666,
+            0.905,
+            0.9083333333333333,
+            0.8266666666666667,
+            1.0
+          ]
+        }
+      },
+      "layer3_gate": {
+        "mean": 0.9314444444444444,
+        "values": [
+          0.9194444444444444,
+          0.9277777777777777,
+          0.9322222222222223,
+          0.9177777777777777,
+          0.96
+        ]
+      },
+      "layer3_probe_auc": {
+        "mean": 0.960998888888889,
+        "values": [
+          0.9733999999999999,
+          0.97265,
+          0.9496,
+          0.913561111111111,
+          0.9957833333333334
+        ]
+      },
+      "best_val_gate": {
+        "mean": 0.9271111111111111,
+        "values": [
+          0.9283333333333333,
+          0.9155555555555556,
+          0.9366666666666666,
+          0.9138888888888889,
+          0.9411111111111111
+        ]
+      },
+      "best_val_layer_probe_auc": {
+        "mean": 0.9766400000000001,
+        "values": [
+          0.9877888888888888,
+          0.9738,
+          0.9725333333333332,
+          0.9492166666666666,
+          0.9998611111111111
+        ]
+      },
+      "model_auc_values": [
+        0.9864611111111111,
+        0.9722611111111111,
+        0.9823166666666667,
+        0.9504722222222223,
+        0.9997444444444444
+      ]
+    }
+  }
+}

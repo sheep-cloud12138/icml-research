@@ -1,0 +1,74 @@
+\section{Task and Invariance Group}
+\label{sec:task}
+
+\paragraph{Open-world partial orders.}
+Let $U=\{0,\ldots,n-1\}$. A prompt consists of positive facts
+$D^+\subseteq U\times U$, negative facts $D^-\subseteq U\times U$, and a query
+$q=(a,b)$. A completion is a partial order $P$ on $U$ that contains every
+positive fact and no negative fact. The open-world label is
+\begin{equation}
+y(D,q)=\!
+\begin{cases}
+  \True & \text{if all completions have } a\preceq_P b,\\
+\False & \text{if no completion has } a\preceq_P b,\\
+\Unk & \text{otherwise}.
+\end{cases}
+\end{equation}
+Thus \Unk{} means that the prompt leaves the query genuinely undetermined; it is
+not a missing label or a synonym for \False{}. We use the exact version-space
+trichotomy \citep{ansari2026identifiability} as a label oracle, not as a new
+theoretical contribution. For $n=4$, all $219$ labeled partial orders are
+enumerable. Templates contain three positive facts, two negative facts, and a
+query that is not itself a direct fact; the exact label is computed from the
+version space. The three classes are balanced during training.
+
+\paragraph{The two label-preserving symmetries.}
+Two transformations leave every label unchanged. A symbol permutation
+$\sigma\in S_n$ relabels all entities, and a fact permutation
+$\tau\in S_m$ reorders the $m=5$ facts:
+\begin{equation}
+\begin{aligned}
+g&=(\sigma,\tau),\\
+g(D^+,D^-,q)&=(\sigma D^+,\sigma D^-,\sigma q,\tau(D^+,D^-)).
+\end{aligned}
+\end{equation}
+The group is $G=S_n\times S_m$, with $y(gx)=y(x)$ for every $g\in G$. A prompt
+is serialized as
+\texttt{BOS OPEN [FACT $s_i$ $\to$ $s_j$] ... QUERY $s_a$ $\to$ $s_b$ EOS},
+with a separate token for a negative fact. In the four-element experiments the
+seen vocabulary is $\{0,1,2,3\}$. We distinguish this vocabulary from the new
+token IDs $\{4,5,6,7\}$ used only in the raw-unseen column.
+
+\paragraph{Canonicalization.}
+For a prompt $x$, let $\pi(x)$ be the lexicographically smallest serialization
+over all $g\in G$. The map is a complete invariant of the prompt orbit: two
+prompts have the same canonical key exactly when they differ by a symbol
+permutation and a fact reorder. On the four-element task the group has
+$4!\cdot5!=2{,}880$ elements and $\pi$ is computed exactly by enumeration. A
+model that receives $\pi(x)$ is invariant by construction. We apply the two
+coordinates of $\pi$ independently, which gives four interfaces:
+\begin{center}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & canonical symbols & random symbols \\
+\midrule
+canonical facts & CC & CR \\
+random facts & RC & RR \\
+\bottomrule
+\end{tabular}
+\end{center}
+The first letter denotes symbols and the second denotes facts. The table is an
+evaluation interface, not a training condition. This distinction is central:
+the same four labels also name the four corners of the training factorial.
+
+\paragraph{Splits.}
+A random IID split would leave the same canonical structure in training and test
+under another name. We therefore group all templates by the canonical prompt key
+$\pi(t)$ and assign whole groups to five folds. For every fold, two groups are
+held out for validation and test and the remaining groups form training. We
+resample a balanced pool of $6{,}000$ training, $900$ validation, and $1{,}020$
+test templates. The canonical-key overlap between train, validation, and test is
+zero in every fold. All main numbers in this paper use this clean prompt-orbit
+split. The earlier fact-group split is not pooled with it.
+

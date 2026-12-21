@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "created": "2026-11-02",
+    "timezone": "Asia/Hong_Kong",
+    "rule": "Frozen before the 124M-scale synthetic replication."
+  },
+  "LM124": {
+    "hypothesis": "At approximately 124M parameters, MTP can learn the goal-conditioned Path-Star route, but the representation remains output-local.",
+    "quantitative_prediction": {
+      "parameter_count": "115M-135M",
+      "layers": 17,
+      "d_model": 768,
+      "batch_size": 32,
+      "steps": 1200,
+      "paired_goal_accuracy": ">= 0.50",
+      "first_step_accuracy": ">= 0.80",
+      "block1_arm_choice_probe": "<= 0.60",
+      "final_layer_step1_probe": ">= 0.70"
+    },
+    "failure_meaning": "Failure at 124M would show that scale alone does not establish the mechanism and that a full FineWeb natural-language replication is required before making a broad claim."
+  },
+  "LM124E": {
+    "hypothesis": "A shorter two-hop Path-Star variant will converge at 124M scale within the local compute envelope and reveal whether size changes the local-versus-route outcome.",
+    "quantitative_prediction": {
+      "parameter_count": "115M-135M",
+      "layers": 17,
+      "d_model": 768,
+      "arm_length": 2,
+      "batch_size": 32,
+      "steps": 600,
+      "first_step_accuracy": ">= 0.45",
+      "block1_arm_choice_probe": "<= 0.60"
+    },
+    "failure_meaning": "A second underfit run would remain inconclusive for scale."
+  },
+  "LM124E2": {
+    "hypothesis": "With 1200 steps, the 120.8M model should reach either the local-policy regime or an actual route on the two-hop task.",
+    "quantitative_prediction": {
+      "parameter_count": "115M-135M",
+      "layers": 17,
+      "d_model": 768,
+      "arm_length": 2,
+      "batch_size": 32,
+      "steps": 1200,
+      "either_local_move_or_paired_goal": ">= 0.80"
+    },
+    "failure_meaning": "Continued underfit prevents any 124M mechanism claim."
+  }
+}

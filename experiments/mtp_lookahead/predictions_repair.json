@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "created": "2026-11-01",
+    "timezone": "Asia/Hong_Kong",
+    "rule": "Frozen before goal-paired supervision experiments.",
+    "method": "For every graph, add the alternate endpoint query and a candidate-only cross entropy over the arm-first nodes for both queries. This gives paired goal supervision without changing the source encoder."
+  },
+  "R1": {
+    "hypothesis": "Goal-paired supervision breaks the local-action symmetry and raises correct-route accuracy well above the local-policy ceiling.",
+    "quantitative_prediction": {
+      "steps": 1000,
+      "arms": 2,
+      "mtp_paired_first_step_accuracy": ">= 0.85",
+      "mtp_paired_paired_goal_accuracy": ">= 0.80",
+      "mtp_paired_goal_sensitivity": ">= 0.75",
+      "mtp_paired_minus_marginal_first_step": ">= 0.20"
+    },
+    "failure_meaning": "If paired supervision also remains at the 0.50 exact ceiling, the task's optimization barrier is more fundamental than the loss's lack of goal pairing."
+  },
+  "R2": {
+    "hypothesis": "The repaired route state becomes linearly readable earlier than in marginal MTP.",
+    "quantitative_prediction": {
+      "block1_arm_choice_probe": ">= 0.65",
+      "block2_arm_choice_probe": ">= 0.80"
+    },
+    "failure_meaning": "Correct behavior without a readable state would indicate a distributed or highly non-linear route circuit."
+  }
+}

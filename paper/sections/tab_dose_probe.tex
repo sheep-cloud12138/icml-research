@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Fact-order dose response with random symbols (E62; five folds, two
+seeds). $p_{\mathrm{fact}}=1$ means every training fact is randomly ordered.
+Balanced accuracy is on the test draw with the same fact-order distribution;
+the probe is the E57 layer-3 linear probe trained on the condition's training
+representation. The probe--behavior correlation across the ten cells is
+$0.864$; the high end is a plateau, not a strict monotone decline.}
+\label{tab:dose-probe}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$p_{\mathrm{fact}}$ & Balanced & \Unk{} recall & Probe AUROC \\
+\midrule
+$0.00$ & $0.927$ & $0.924$ & $0.961$ \\
+$0.25$ & $0.900$ & $0.862$ & $0.926$ \\
+$0.50$ & $0.815$ & $0.726$ & $0.821$ \\
+$0.75$ & $0.722$ & $0.478$ & $0.737$ \\
+$1.00$ & $0.749$ & $0.465$ & $0.744$ \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,70 @@
+\section{Experimental Protocol}
+\label{sec:protocol}
+
+\paragraph{Tiny Transformer.}
+The main model is a six-layer encoder-only Transformer with width $128$, four
+attention heads, feed-forward width $512$, dropout $0.05$, learned positional
+embeddings, and a three-way linear classifier on the final-token representation.
+It is trained for at most $16$ epochs with AdamW (learning rate $10^{-3}$, weight
+decay $0.01$, batch size $128$) and early stopping on a disjoint validation group
+fold. Every run is independent across five folds and five seeds unless noted.
+A run takes seconds on a laptop GPU; all experiments in the paper are small enough
+to rerun on a workstation.
+
+\paragraph{Training conditions.}
+We use four representations in the factorial and cross-evaluation:
+\begin{itemize}[leftmargin=*,topsep=2pt,itemsep=1pt]
+\item $\R\R$: random symbols and random fact order;
+\item $\C\R$: canonical symbols and random fact order;
+\item $\R\C$: random symbols and canonical fact order;
+\item $\C\C$: canonical symbols and canonical fact order.
+\end{itemize}
+The notation is ordered as (symbols, facts). A condition is trained with its own
+representation and evaluated either natively or under one of the four test
+representations. For random test representations we average the class
+probabilities of eight independent nuisance draws; for canonical representations
+the draw is deterministic. The eight-variant average is reported separately from
+the mean single-variant accuracy to rule out an inference-time ensembling artifact.
+
+\paragraph{Canonical-feature baseline.}
+To check that the canonical representation contains enough information for a
+non-neural learner, we train a histogram gradient-boosted classifier on the
+canonical adjacency matrix, the query indicator, the transitive closure, and the
+positive/negative fact counts. It uses $300$ iterations, learning rate $0.05$,
+$15$ leaves, and L2 regularization $1.0$.
+
+\paragraph{Pythia.}
+For an external model family we fine-tune Pythia-70M with a three-way head on the
+final non-padding token. Prompts are rendered as text with the same facts and
+letters $a$--$d$; unseen names are $e$--$h$. We train on fold $0$ for up to four
+epochs with batch size $32$, learning rate $2\times10^{-5}$, and early stopping on
+the disjoint validation fold, for three seeds. The model, tokenizer, and head are
+trained end-to-end.
+
+\paragraph{Latin-square task.}
+The second task uses the twelve $3\times3$ Latin squares. A prompt contains two
+positive cell-value facts, two negative cell-value facts, and a query cell-value
+claim. All facts and the query use distinct cells. A completion is one of the
+twelve Latin squares consistent with the facts; the label is
+$\True$ if every completion agrees with the query, $\False$ if none does, and
+$\Unk$ otherwise. The nuisance group is $S_3^{\text{row}}\times
+S_3^{\text{col}}\times S_3^{\text{value}}$ together with fact reordering. We
+build $2{,}068$ canonical prompt groups, hold out whole groups in five folds,
+and run the same $\R\R$ versus $\C\C$ comparison with five seeds. The bank has
+$3{,}000$ templates per label before splitting.
+
+\paragraph{Metrics and inference.}
+We report macro balanced accuracy over $\True$, $\False$, and $\Unk$, per-class
+recall, the UNKNOWN prediction rate, and the seen-to-unseen drop. For the main
+four-element result we also report a paired group bootstrap that resamples whole
+canonical fact groups within each fold and uses the same resampled groups for the
+random and canonical runs. All means are over runs; confidence intervals are
+reported where the resampling unit is meaningful.
+
+\paragraph{Pre-registration.}
+Each experiment was written, including directional predictions and stop
+conditions, before it was run. We kept the predictions unchanged and report
+failures in Appendix~\ref{app:predictions}. The failed predictions are not
+cosmetic: the original factorial hypothesis was that symbol canonicalization
+would dominate, and the data reversed it. The asymmetric recipe emerged from
+that reversal, not from post-hoc tuning.

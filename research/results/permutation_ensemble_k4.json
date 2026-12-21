@@ -1,0 +1,48 @@
+{
+  "standard": {
+    "single": {
+      "overall": 0.75,
+      "unknown_acc": 0.6371428571428572,
+      "forced_acc": 0.886206896551724,
+      "unknown_false_rate": 0.26457142857142857,
+      "unknown_true_rate": 0.09828571428571428
+    },
+    "mean": {
+      "overall": 0.77796875,
+      "unknown_acc": 0.6651428571428571,
+      "forced_acc": 0.9141379310344828,
+      "unknown_false_rate": 0.2542857142857143,
+      "unknown_true_rate": 0.08057142857142859
+    },
+    "vote": {
+      "overall": 0.750625,
+      "unknown_acc": 0.5865714285714285,
+      "forced_acc": 0.9486206896551723,
+      "unknown_false_rate": 0.3077142857142857,
+      "unknown_true_rate": 0.10571428571428572
+    }
+  },
+  "balanced": {
+    "single": {
+      "overall": 0.7546875,
+      "unknown_acc": 0.646,
+      "forced_acc": 0.8858620689655172,
+      "unknown_false_rate": 0.2531428571428571,
+      "unknown_true_rate": 0.10085714285714284
+    },
+    "mean": {
+      "overall": 0.7899999999999998,
+      "unknown_acc": 0.6851428571428572,
+      "forced_acc": 0.9165517241379311,
+      "unknown_false_rate": 0.23485714285714288,
+      "unknown_true_rate": 0.07999999999999999
+    },
+    "vote": {
+      "overall": 0.7559375,
+      "unknown_acc": 0.6005714285714285,
+      "forced_acc": 0.9434482758620689,
+      "unknown_false_rate": 0.2968571428571429,
+      "unknown_true_rate": 0.10257142857142858
+    }
+  }
+}

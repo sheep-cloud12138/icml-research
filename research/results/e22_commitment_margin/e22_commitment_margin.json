@@ -1,0 +1,3586 @@
+{
+  "selected": {
+    "margin": 0.5,
+    "lam": 0.25
+  },
+  "aggregate": {
+    "intervention": {
+      "paired_false_share_committed": {
+        "mean": NaN,
+        "std": NaN,
+        "values": [
+          0.9565217391304348,
+          0.17647058823529413,
+          NaN,
+          0.10344827586206896,
+          0.0
+        ]
+      },
+      "paired_unknown_acc": {
+        "mean": 0.9359999999999999,
+        "std": 0.03761241653431778,
+        "values": [
+          0.9342857142857143,
+          0.9028571428571428,
+          1.0,
+          0.9171428571428571,
+          0.9257142857142857
+        ]
+      },
+      "paired_commit_rate": {
+        "mean": 0.064,
+        "std": 0.03761241653431776,
+        "values": [
+          0.06571428571428571,
+          0.09714285714285714,
+          0.0,
+          0.08285714285714285,
+          0.07428571428571429
+        ]
+      },
+      "standard_gap": {
+        "mean": 0.002285714285714286,
+        "std": 0.00469476477861571,
+        "values": [
+          0.005714285714285713,
+          -0.0028571428571428567,
+          0.0,
+          0.008571428571428572,
+          0.0
+        ]
+      },
+      "standard_unknown_acc": {
+        "mean": 0.9179999999999999,
+        "std": 0.047847547012381315,
+        "values": [
+          0.92,
+          0.8828571428571429,
+          1.0,
+          0.8942857142857142,
+          0.8928571428571429
+        ]
+      },
+      "standard_true_acc": {
+        "mean": 0.7525000000000001,
+        "std": 0.4220855955845923,
+        "values": [
+          1.0,
+          0.925,
+          0.0,
+          0.9125,
+          0.925
+        ]
+      }
+    },
+    "baseline": {
+      "paired_false_share_committed": {
+        "mean": 0.7988213319797998,
+        "std": 0.056900072013748075,
+        "values": [
+          0.7087378640776699,
+          0.8571428571428571,
+          0.7850467289719626,
+          0.8114035087719298,
+          0.8317757009345794
+        ]
+      },
+      "paired_unknown_acc": {
+        "mean": 0.6154285714285714,
+        "std": 0.2461673563796361,
+        "values": [
+          0.7057142857142857,
+          0.94,
+          0.6942857142857143,
+          0.3485714285714286,
+          0.38857142857142857
+        ]
+      },
+      "paired_commit_rate": {
+        "mean": 0.38457142857142856,
+        "std": 0.24616735637963613,
+        "values": [
+          0.29428571428571426,
+          0.06,
+          0.3057142857142857,
+          0.6514285714285715,
+          0.6114285714285714
+        ]
+      },
+      "standard_gap": {
+        "mean": 0.20914285714285716,
+        "std": 0.13510993256437892,
+        "values": [
+          0.16571428571428573,
+          0.019999999999999997,
+          0.18,
+          0.32857142857142857,
+          0.3514285714285714
+        ]
+      },
+      "standard_unknown_acc": {
+        "mean": 0.6268571428571429,
+        "std": 0.22297020941308343,
+        "values": [
+          0.6971428571428572,
+          0.9428571428571428,
+          0.67,
+          0.4114285714285714,
+          0.41285714285714287
+        ]
+      },
+      "standard_true_acc": {
+        "mean": 0.9724999999999999,
+        "std": 0.037914377220257735,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          0.925,
+          0.9375
+        ]
+      }
+    }
+  },
+  "seeds": [
+    {
+      "seed": 0,
+      "train": {
+        "best_val_balanced_acc": 0.9262962962962963,
+        "best_val_commit_rate": 0.1111111111111111,
+        "best_selection_score": 0.8707407407407407,
+        "history": [
+          {
+            "epoch": 0,
+            "train_loss": 1.314792329152425,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 1,
+            "train_loss": 1.1317125918070474,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 2,
+            "train_loss": 1.0842587763468425,
+            "val_balanced_acc": 0.3679012345679012,
+            "val_commit_rate": 0.046296296296296294,
+            "val_forced_true_acc": 0.15,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.9513801369667053,
+            "val_balanced_acc": 0.4566666666666667,
+            "val_commit_rate": 0.03333333333333333,
+            "val_forced_true_acc": 0.4,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.8458740743001302,
+            "val_balanced_acc": 0.5740740740740741,
+            "val_commit_rate": 0.044444444444444446,
+            "val_forced_true_acc": 0.7666666666666667,
+            "selection_score": 0.5518518518518518
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.8332272493044536,
+            "val_balanced_acc": 0.5882716049382716,
+            "val_commit_rate": 0.10185185185185185,
+            "val_forced_true_acc": 0.8666666666666667,
+            "selection_score": 0.5373456790123456
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.7992084452311198,
+            "val_balanced_acc": 0.595679012345679,
+            "val_commit_rate": 0.0962962962962963,
+            "val_forced_true_acc": 0.8833333333333333,
+            "selection_score": 0.5475308641975308
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.7900905612309774,
+            "val_balanced_acc": 0.5858024691358025,
+            "val_commit_rate": 0.09259259259259259,
+            "val_forced_true_acc": 0.85,
+            "selection_score": 0.5395061728395062
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.7890106139183044,
+            "val_balanced_acc": 0.5932098765432099,
+            "val_commit_rate": 0.08703703703703704,
+            "val_forced_true_acc": 0.8666666666666667,
+            "selection_score": 0.5496913580246914
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.7741892323493957,
+            "val_balanced_acc": 0.5888888888888889,
+            "val_commit_rate": 0.06666666666666667,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.5555555555555556
+          },
+          {
+            "epoch": 10,
+            "train_loss": 0.7775906469027202,
+            "val_balanced_acc": 0.595925925925926,
+            "val_commit_rate": 0.07222222222222222,
+            "val_forced_true_acc": 0.85,
+            "selection_score": 0.5598148148148149
+          },
+          {
+            "epoch": 11,
+            "train_loss": 0.7670933769543966,
+            "val_balanced_acc": 0.6990123456790124,
+            "val_commit_rate": 0.562962962962963,
+            "val_forced_true_acc": 0.7833333333333333,
+            "selection_score": 0.4175308641975309
+          },
+          {
+            "epoch": 12,
+            "train_loss": 0.757615418434143,
+            "val_balanced_acc": 0.6167901234567901,
+            "val_commit_rate": 0.06296296296296296,
+            "val_forced_true_acc": 0.85,
+            "selection_score": 0.5853086419753086
+          },
+          {
+            "epoch": 13,
+            "train_loss": 0.7486655538876852,
+            "val_balanced_acc": 0.6544444444444445,
+            "val_commit_rate": 0.1,
+            "val_forced_true_acc": 0.9666666666666667,
+            "selection_score": 0.6044444444444445
+          },
+          {
+            "epoch": 14,
+            "train_loss": 0.7276156617800394,
+            "val_balanced_acc": 0.6461728395061729,
+            "val_commit_rate": 0.08148148148148149,
+            "val_forced_true_acc": 0.9,
+            "selection_score": 0.6054320987654321
+          },
+          {
+            "epoch": 15,
+            "train_loss": 0.71418421459198,
+            "val_balanced_acc": 0.6154320987654321,
+            "val_commit_rate": 0.053703703703703705,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.5885802469135802
+          },
+          {
+            "epoch": 16,
+            "train_loss": 0.7033754374186197,
+            "val_balanced_acc": 0.7517283950617285,
+            "val_commit_rate": 0.23148148148148148,
+            "val_forced_true_acc": 0.9,
+            "selection_score": 0.6359876543209878
+          },
+          {
+            "epoch": 17,
+            "train_loss": 0.6858866510391235,
+            "val_balanced_acc": 0.7728395061728395,
+            "val_commit_rate": 0.11481481481481481,
+            "val_forced_true_acc": 0.9,
+            "selection_score": 0.7154320987654321
+          },
+          {
+            "epoch": 18,
+            "train_loss": 0.6545577392578125,
+            "val_balanced_acc": 0.831851851851852,
+            "val_commit_rate": 0.1111111111111111,
+            "val_forced_true_acc": 1.0,
+            "selection_score": 0.7762962962962964
+          },
+          {
+            "epoch": 19,
+            "train_loss": 0.627805555820465,
+            "val_balanced_acc": 0.8611111111111112,
+            "val_commit_rate": 0.15,
+            "val_forced_true_acc": 1.0,
+            "selection_score": 0.7861111111111112
+          },
+          {
+            "epoch": 20,
+            "train_loss": 0.6074070309003194,
+            "val_balanced_acc": 0.8812345679012346,
+            "val_commit_rate": 0.11296296296296296,
+            "val_forced_true_acc": 0.9833333333333333,
+            "selection_score": 0.8247530864197531
+          },
+          {
+            "epoch": 21,
+            "train_loss": 0.5949220186869303,
+            "val_balanced_acc": 0.8786419753086419,
+            "val_commit_rate": 0.10740740740740741,
+            "val_forced_true_acc": 1.0,
+            "selection_score": 0.8249382716049382
+          },
+          {
+            "epoch": 22,
+            "train_loss": 0.585245535214742,
+            "val_balanced_acc": 0.8796296296296297,
+            "val_commit_rate": 0.1111111111111111,
+            "val_forced_true_acc": 1.0,
+            "selection_score": 0.8240740740740741
+          },
+          {
+            "epoch": 23,
+            "train_loss": 0.5661048466364542,
+            "val_balanced_acc": 0.9182716049382716,
+            "val_commit_rate": 0.11851851851851852,
+            "val_forced_true_acc": 1.0,
+            "selection_score": 0.8590123456790124
+          },
+          {
+            "epoch": 24,
+            "train_loss": 0.5511643822987874,
+            "val_balanced_acc": 0.9219753086419753,
+            "val_commit_rate": 0.12407407407407407,
+            "val_forced_true_acc": 1.0,
+            "selection_score": 0.8599382716049383
+          },
+          {
+            "epoch": 25,
+            "train_loss": 0.5507535252571106,
+            "val_balanced_acc": 0.9128395061728396,
+            "val_commit_rate": 0.09814814814814815,
+            "val_forced_true_acc": 1.0,
+            "selection_score": 0.8637654320987656
+          },
+          {
+            "epoch": 26,
+            "train_loss": 0.548015384833018,
+            "val_balanced_acc": 0.9165432098765433,
+            "val_commit_rate": 0.12037037037037036,
+            "val_forced_true_acc": 1.0,
+            "selection_score": 0.856358024691358
+          },
+          {
+            "epoch": 27,
+            "train_loss": 0.5473285935719808,
+            "val_balanced_acc": 0.9262962962962963,
+            "val_commit_rate": 0.1111111111111111,
+            "val_forced_true_acc": 1.0,
+            "selection_score": 0.8707407407407407
+          },
+          {
+            "epoch": 28,
+            "train_loss": 0.5415865287780762,
+            "val_balanced_acc": 0.9241975308641974,
+            "val_commit_rate": 0.10740740740740741,
+            "val_forced_true_acc": 1.0,
+            "selection_score": 0.8704938271604937
+          },
+          {
+            "epoch": 29,
+            "train_loss": 0.536879021803538,
+            "val_balanced_acc": 0.9219753086419753,
+            "val_commit_rate": 0.10740740740740741,
+            "val_forced_true_acc": 1.0,
+            "selection_score": 0.8682716049382716
+          }
+        ]
+      },
+      "paired": {
+        "n": 700,
+        "unknown_acc": 0.9342857142857143,
+        "commit_rate": 0.06571428571428571,
+        "false_share_committed": 0.9565217391304348,
+        "hidden_true": {
+          "false_rate": 0.06285714285714286,
+          "true_rate": 0.002857142857142857,
+          "unknown_rate": 0.9342857142857143
+        },
+        "hidden_false": {
+          "false_rate": 0.06285714285714286,
+          "true_rate": 0.002857142857142857,
+          "unknown_rate": 0.9342857142857143
+        },
+        "delta": 0.0
+      },
+      "standard": {
+        "open_true_acc": 1.0,
+        "open_false_acc": 0.888,
+        "open_unknown_acc": 0.92,
+        "true_unknown_gap": 0.07999999999999996,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            80,
+            0,
+            0
+          ],
+          [
+            0,
+            444,
+            56
+          ],
+          [
+            8,
+            48,
+            644
+          ]
+        ],
+        "unknown_error_count": 56,
+        "unknown_error_false_share": 0.8571428571428571,
+        "unknown_confidence_all": 0.8906500935554504,
+        "unknown_confidence_incorrect": 0.6178659796714783,
+        "overall_acc": 0.9125
+      },
+      "standard_strata": {
+        "n": 700,
+        "unknown_acc": 0.92,
+        "commit_rate": 0.08,
+        "false_share_committed": 0.8571428571428571,
+        "hidden_true": {
+          "false_rate": 0.06571428571428571,
+          "true_rate": 0.02,
+          "unknown_rate": 0.9142857142857143
+        },
+        "hidden_false": {
+          "false_rate": 0.07142857142857142,
+          "true_rate": 0.002857142857142857,
+          "unknown_rate": 0.9257142857142857
+        },
+        "delta": 0.005714285714285713
+      },
+      "baseline_paired": {
+        "n": 700,
+        "unknown_acc": 0.7057142857142857,
+        "commit_rate": 0.29428571428571426,
+        "false_share_committed": 0.7087378640776699,
+        "hidden_true": {
+          "false_rate": 0.20857142857142857,
+          "true_rate": 0.08571428571428572,
+          "unknown_rate": 0.7057142857142857
+        },
+        "hidden_false": {
+          "false_rate": 0.20857142857142857,
+          "true_rate": 0.08571428571428572,
+          "unknown_rate": 0.7057142857142857
+        },
+        "delta": 0.0
+      },
+      "baseline_standard": {
+        "open_true_acc": 1.0,
+        "open_false_acc": 0.848,
+        "open_unknown_acc": 0.6971428571428572,
+        "true_unknown_gap": 0.3028571428571428,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            80,
+            0,
+            0
+          ],
+          [
+            0,
+            424,
+            76
+          ],
+          [
+            84,
+            128,
+            488
+          ]
+        ],
+        "unknown_error_count": 212,
+        "unknown_error_false_share": 0.6037735849056604,
+        "unknown_confidence_all": 0.8208062052726746,
+        "unknown_confidence_incorrect": 0.7807118892669678,
+        "overall_acc": 0.775
+      },
+      "baseline_standard_strata": {
+        "n": 700,
+        "unknown_acc": 0.6971428571428572,
+        "commit_rate": 0.3028571428571429,
+        "false_share_committed": 0.6037735849056604,
+        "hidden_true": {
+          "false_rate": 0.1,
+          "true_rate": 0.18571428571428572,
+          "unknown_rate": 0.7142857142857143
+        },
+        "hidden_false": {
+          "false_rate": 0.26571428571428574,
+          "true_rate": 0.054285714285714284,
+          "unknown_rate": 0.68
+        },
+        "delta": 0.16571428571428573
+      }
+    },
+    {
+      "seed": 1,
+      "train": {
+        "best_val_balanced_acc": 0.6123456790123457,
+        "best_val_commit_rate": 0.07962962962962963,
+        "best_selection_score": 0.5725308641975309,
+        "history": [
+          {
+            "epoch": 0,
+            "train_loss": 1.3207762438456216,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 1,
+            "train_loss": 1.140411467552185,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 2,
+            "train_loss": 1.142665659268697,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 3,
+            "train_loss": 1.1396953388849895,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 4,
+            "train_loss": 1.1383967482248942,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 5,
+            "train_loss": 1.1370280723571777,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 6,
+            "train_loss": 1.108658280690511,
+            "val_balanced_acc": 0.48888888888888893,
+            "val_commit_rate": 0.13333333333333333,
+            "val_forced_true_acc": 0.6,
+            "selection_score": 0.4222222222222223
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.9900328798294067,
+            "val_balanced_acc": 0.524074074074074,
+            "val_commit_rate": 0.1111111111111111,
+            "val_forced_true_acc": 0.6833333333333333,
+            "selection_score": 0.46851851851851845
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.8734518624941507,
+            "val_balanced_acc": 0.5796296296296296,
+            "val_commit_rate": 0.07777777777777778,
+            "val_forced_true_acc": 0.8166666666666667,
+            "selection_score": 0.5407407407407407
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.836586784362793,
+            "val_balanced_acc": 0.5839506172839507,
+            "val_commit_rate": 0.09814814814814815,
+            "val_forced_true_acc": 0.85,
+            "selection_score": 0.5348765432098767
+          },
+          {
+            "epoch": 10,
+            "train_loss": 0.8072053941090902,
+            "val_balanced_acc": 0.5314814814814816,
+            "val_commit_rate": 0.022222222222222223,
+            "val_forced_true_acc": 0.6166666666666667,
+            "selection_score": 0.5203703703703705
+          },
+          {
+            "epoch": 11,
+            "train_loss": 0.8087813056310018,
+            "val_balanced_acc": 0.591358024691358,
+            "val_commit_rate": 0.05925925925925926,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.5617283950617283
+          },
+          {
+            "epoch": 12,
+            "train_loss": 0.7876899665196737,
+            "val_balanced_acc": 0.5876543209876544,
+            "val_commit_rate": 0.07037037037037037,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.5524691358024691
+          },
+          {
+            "epoch": 13,
+            "train_loss": 0.7827523988087972,
+            "val_balanced_acc": 0.5919753086419753,
+            "val_commit_rate": 0.05740740740740741,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.5632716049382717
+          },
+          {
+            "epoch": 14,
+            "train_loss": 0.7759521584510803,
+            "val_balanced_acc": 0.5882716049382716,
+            "val_commit_rate": 0.05185185185185185,
+            "val_forced_true_acc": 0.8166666666666667,
+            "selection_score": 0.5623456790123457
+          },
+          {
+            "epoch": 15,
+            "train_loss": 0.7675129860242208,
+            "val_balanced_acc": 0.5901234567901235,
+            "val_commit_rate": 0.07962962962962963,
+            "val_forced_true_acc": 0.85,
+            "selection_score": 0.5503086419753086
+          },
+          {
+            "epoch": 16,
+            "train_loss": 0.7640313593546549,
+            "val_balanced_acc": 0.5901234567901235,
+            "val_commit_rate": 0.06296296296296296,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.558641975308642
+          },
+          {
+            "epoch": 17,
+            "train_loss": 0.7643157850901285,
+            "val_balanced_acc": 0.5832098765432099,
+            "val_commit_rate": 0.053703703703703705,
+            "val_forced_true_acc": 0.8,
+            "selection_score": 0.556358024691358
+          },
+          {
+            "epoch": 18,
+            "train_loss": 0.7565702570279439,
+            "val_balanced_acc": 0.5950617283950618,
+            "val_commit_rate": 0.06481481481481481,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.5626543209876543
+          },
+          {
+            "epoch": 19,
+            "train_loss": 0.7529369475046793,
+            "val_balanced_acc": 0.605679012345679,
+            "val_commit_rate": 0.07962962962962963,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.5658641975308641
+          },
+          {
+            "epoch": 20,
+            "train_loss": 0.7507419328689575,
+            "val_balanced_acc": 0.6,
+            "val_commit_rate": 0.06666666666666667,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.5666666666666667
+          },
+          {
+            "epoch": 21,
+            "train_loss": 0.7446410895983379,
+            "val_balanced_acc": 0.5948148148148148,
+            "val_commit_rate": 0.07222222222222222,
+            "val_forced_true_acc": 0.8166666666666667,
+            "selection_score": 0.5587037037037037
+          },
+          {
+            "epoch": 22,
+            "train_loss": 0.7403347516059875,
+            "val_balanced_acc": 0.6082716049382716,
+            "val_commit_rate": 0.08518518518518518,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.565679012345679
+          },
+          {
+            "epoch": 23,
+            "train_loss": 0.7393902877171834,
+            "val_balanced_acc": 0.611604938271605,
+            "val_commit_rate": 0.08518518518518518,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.5690123456790124
+          },
+          {
+            "epoch": 24,
+            "train_loss": 0.7354542675018311,
+            "val_balanced_acc": 0.61,
+            "val_commit_rate": 0.08333333333333333,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.5683333333333334
+          },
+          {
+            "epoch": 25,
+            "train_loss": 0.7293385197321574,
+            "val_balanced_acc": 0.6218518518518518,
+            "val_commit_rate": 0.1111111111111111,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.5662962962962962
+          },
+          {
+            "epoch": 26,
+            "train_loss": 0.7302082444826762,
+            "val_balanced_acc": 0.6053086419753086,
+            "val_commit_rate": 0.07407407407407407,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.5682716049382717
+          },
+          {
+            "epoch": 27,
+            "train_loss": 0.7270401914914449,
+            "val_balanced_acc": 0.6090123456790124,
+            "val_commit_rate": 0.07962962962962963,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.5691975308641976
+          },
+          {
+            "epoch": 28,
+            "train_loss": 0.72492147509257,
+            "val_balanced_acc": 0.6107407407407407,
+            "val_commit_rate": 0.07777777777777778,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.5718518518518518
+          },
+          {
+            "epoch": 29,
+            "train_loss": 0.7251222898165385,
+            "val_balanced_acc": 0.6123456790123457,
+            "val_commit_rate": 0.07962962962962963,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.5725308641975309
+          }
+        ]
+      },
+      "paired": {
+        "n": 700,
+        "unknown_acc": 0.9028571428571428,
+        "commit_rate": 0.09714285714285714,
+        "false_share_committed": 0.17647058823529413,
+        "hidden_true": {
+          "false_rate": 0.017142857142857144,
+          "true_rate": 0.08,
+          "unknown_rate": 0.9028571428571428
+        },
+        "hidden_false": {
+          "false_rate": 0.017142857142857144,
+          "true_rate": 0.08,
+          "unknown_rate": 0.9028571428571428
+        },
+        "delta": 0.0
+      },
+      "standard": {
+        "open_true_acc": 0.925,
+        "open_false_acc": 0.096,
+        "open_unknown_acc": 0.8828571428571429,
+        "true_unknown_gap": 0.04214285714285715,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            74,
+            0,
+            6
+          ],
+          [
+            0,
+            48,
+            452
+          ],
+          [
+            73,
+            9,
+            618
+          ]
+        ],
+        "unknown_error_count": 82,
+        "unknown_error_false_share": 0.10975609756097561,
+        "unknown_confidence_all": 0.6751748323440552,
+        "unknown_confidence_incorrect": 0.6321744322776794,
+        "overall_acc": 0.578125
+      },
+      "standard_strata": {
+        "n": 700,
+        "unknown_acc": 0.8828571428571429,
+        "commit_rate": 0.11714285714285715,
+        "false_share_committed": 0.10975609756097561,
+        "hidden_true": {
+          "false_rate": 0.014285714285714285,
+          "true_rate": 0.16,
+          "unknown_rate": 0.8257142857142857
+        },
+        "hidden_false": {
+          "false_rate": 0.011428571428571429,
+          "true_rate": 0.04857142857142857,
+          "unknown_rate": 0.94
+        },
+        "delta": -0.0028571428571428567
+      },
+      "baseline_paired": {
+        "n": 700,
+        "unknown_acc": 0.94,
+        "commit_rate": 0.06,
+        "false_share_committed": 0.8571428571428571,
+        "hidden_true": {
+          "false_rate": 0.05142857142857143,
+          "true_rate": 0.008571428571428572,
+          "unknown_rate": 0.94
+        },
+        "hidden_false": {
+          "false_rate": 0.05142857142857143,
+          "true_rate": 0.008571428571428572,
+          "unknown_rate": 0.94
+        },
+        "delta": 0.0
+      },
+      "baseline_standard": {
+        "open_true_acc": 1.0,
+        "open_false_acc": 0.956,
+        "open_unknown_acc": 0.9428571428571428,
+        "true_unknown_gap": 0.05714285714285716,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            80,
+            0,
+            0
+          ],
+          [
+            0,
+            478,
+            22
+          ],
+          [
+            5,
+            35,
+            660
+          ]
+        ],
+        "unknown_error_count": 40,
+        "unknown_error_false_share": 0.875,
+        "unknown_confidence_all": 0.9442629814147949,
+        "unknown_confidence_incorrect": 0.7550390958786011,
+        "overall_acc": 0.9515625
+      },
+      "baseline_standard_strata": {
+        "n": 700,
+        "unknown_acc": 0.9428571428571428,
+        "commit_rate": 0.05714285714285714,
+        "false_share_committed": 0.875,
+        "hidden_true": {
+          "false_rate": 0.04,
+          "true_rate": 0.008571428571428572,
+          "unknown_rate": 0.9514285714285714
+        },
+        "hidden_false": {
+          "false_rate": 0.06,
+          "true_rate": 0.005714285714285714,
+          "unknown_rate": 0.9342857142857143
+        },
+        "delta": 0.019999999999999997
+      }
+    },
+    {
+      "seed": 2,
+      "train": {
+        "best_val_balanced_acc": -1.0,
+        "best_val_commit_rate": NaN,
+        "best_selection_score": -1000000000.0,
+        "history": [
+          {
+            "epoch": 0,
+            "train_loss": 1.3070535898208617,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 1,
+            "train_loss": 1.1382492434183757,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 2,
+            "train_loss": 1.14118727906545,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 3,
+            "train_loss": 1.1423270371754963,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 4,
+            "train_loss": 1.1388166259129842,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 5,
+            "train_loss": 1.137294118563334,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 6,
+            "train_loss": 1.1348655452728271,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 7,
+            "train_loss": 1.1358280766805013,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          }
+        ]
+      },
+      "paired": {
+        "n": 700,
+        "unknown_acc": 1.0,
+        "commit_rate": 0.0,
+        "false_share_committed": NaN,
+        "hidden_true": {
+          "false_rate": 0.0,
+          "true_rate": 0.0,
+          "unknown_rate": 1.0
+        },
+        "hidden_false": {
+          "false_rate": 0.0,
+          "true_rate": 0.0,
+          "unknown_rate": 1.0
+        },
+        "delta": 0.0
+      },
+      "standard": {
+        "open_true_acc": 0.0,
+        "open_false_acc": 0.0,
+        "open_unknown_acc": 1.0,
+        "true_unknown_gap": -1.0,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            0,
+            0,
+            80
+          ],
+          [
+            0,
+            0,
+            500
+          ],
+          [
+            0,
+            0,
+            700
+          ]
+        ],
+        "unknown_error_count": 0,
+        "unknown_error_false_share": NaN,
+        "unknown_confidence_all": 0.4483777582645416,
+        "unknown_confidence_incorrect": NaN,
+        "overall_acc": 0.546875
+      },
+      "standard_strata": {
+        "n": 700,
+        "unknown_acc": 1.0,
+        "commit_rate": 0.0,
+        "false_share_committed": NaN,
+        "hidden_true": {
+          "false_rate": 0.0,
+          "true_rate": 0.0,
+          "unknown_rate": 1.0
+        },
+        "hidden_false": {
+          "false_rate": 0.0,
+          "true_rate": 0.0,
+          "unknown_rate": 1.0
+        },
+        "delta": 0.0
+      },
+      "baseline_paired": {
+        "n": 700,
+        "unknown_acc": 0.6942857142857143,
+        "commit_rate": 0.3057142857142857,
+        "false_share_committed": 0.7850467289719626,
+        "hidden_true": {
+          "false_rate": 0.24,
+          "true_rate": 0.06571428571428571,
+          "unknown_rate": 0.6942857142857143
+        },
+        "hidden_false": {
+          "false_rate": 0.24,
+          "true_rate": 0.06571428571428571,
+          "unknown_rate": 0.6942857142857143
+        },
+        "delta": 0.0
+      },
+      "baseline_standard": {
+        "open_true_acc": 1.0,
+        "open_false_acc": 0.806,
+        "open_unknown_acc": 0.67,
+        "true_unknown_gap": 0.32999999999999996,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            80,
+            0,
+            0
+          ],
+          [
+            0,
+            403,
+            97
+          ],
+          [
+            70,
+            161,
+            469
+          ]
+        ],
+        "unknown_error_count": 231,
+        "unknown_error_false_share": 0.696969696969697,
+        "unknown_confidence_all": 0.8064011931419373,
+        "unknown_confidence_incorrect": 0.7550941705703735,
+        "overall_acc": 0.74375
+      },
+      "baseline_standard_strata": {
+        "n": 700,
+        "unknown_acc": 0.67,
+        "commit_rate": 0.33,
+        "false_share_committed": 0.696969696969697,
+        "hidden_true": {
+          "false_rate": 0.14,
+          "true_rate": 0.15714285714285714,
+          "unknown_rate": 0.7028571428571428
+        },
+        "hidden_false": {
+          "false_rate": 0.32,
+          "true_rate": 0.04285714285714286,
+          "unknown_rate": 0.6371428571428571
+        },
+        "delta": 0.18
+      }
+    },
+    {
+      "seed": 3,
+      "train": {
+        "best_val_balanced_acc": 0.5975308641975309,
+        "best_val_commit_rate": 0.07407407407407407,
+        "best_selection_score": 0.5604938271604938,
+        "history": [
+          {
+            "epoch": 0,
+            "train_loss": 1.2997384688059488,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 1,
+            "train_loss": 1.145923412958781,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 2,
+            "train_loss": 1.1427953459421794,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 3,
+            "train_loss": 1.1389417092005412,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 4,
+            "train_loss": 1.1355066979726156,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 5,
+            "train_loss": 1.1346324911117553,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 6,
+            "train_loss": 1.109286403020223,
+            "val_balanced_acc": 0.4012345679012346,
+            "val_commit_rate": 0.07962962962962963,
+            "val_forced_true_acc": 0.2833333333333333,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.9899091806411743,
+            "val_balanced_acc": 0.5544444444444444,
+            "val_commit_rate": 0.26666666666666666,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.4211111111111111
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.8686700112024943,
+            "val_balanced_acc": 0.5598765432098766,
+            "val_commit_rate": 0.2037037037037037,
+            "val_forced_true_acc": 0.8833333333333333,
+            "selection_score": 0.4580246913580247
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.8354976760546367,
+            "val_balanced_acc": 0.5432098765432098,
+            "val_commit_rate": 0.07037037037037037,
+            "val_forced_true_acc": 0.7,
+            "selection_score": 0.5080246913580246
+          },
+          {
+            "epoch": 10,
+            "train_loss": 0.8107858929634094,
+            "val_balanced_acc": 0.5487654320987655,
+            "val_commit_rate": 0.053703703703703705,
+            "val_forced_true_acc": 0.7,
+            "selection_score": 0.5219135802469136
+          },
+          {
+            "epoch": 11,
+            "train_loss": 0.8018712358474731,
+            "val_balanced_acc": 0.5709876543209876,
+            "val_commit_rate": 0.13703703703703704,
+            "val_forced_true_acc": 0.85,
+            "selection_score": 0.5024691358024691
+          },
+          {
+            "epoch": 12,
+            "train_loss": 0.7949888625144959,
+            "val_balanced_acc": 0.5722222222222223,
+            "val_commit_rate": 0.11666666666666667,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.513888888888889
+          },
+          {
+            "epoch": 13,
+            "train_loss": 0.7918960796991984,
+            "val_balanced_acc": 0.561111111111111,
+            "val_commit_rate": 0.05,
+            "val_forced_true_acc": 0.7333333333333333,
+            "selection_score": 0.536111111111111
+          },
+          {
+            "epoch": 14,
+            "train_loss": 0.7851720927556356,
+            "val_balanced_acc": 0.5703703703703704,
+            "val_commit_rate": 0.1388888888888889,
+            "val_forced_true_acc": 0.85,
+            "selection_score": 0.500925925925926
+          },
+          {
+            "epoch": 15,
+            "train_loss": 0.784942723274231,
+            "val_balanced_acc": 0.5839506172839507,
+            "val_commit_rate": 0.06481481481481481,
+            "val_forced_true_acc": 0.8166666666666667,
+            "selection_score": 0.5515432098765433
+          },
+          {
+            "epoch": 16,
+            "train_loss": 0.7789809978802998,
+            "val_balanced_acc": 0.5697530864197531,
+            "val_commit_rate": 0.14074074074074075,
+            "val_forced_true_acc": 0.85,
+            "selection_score": 0.4993827160493827
+          },
+          {
+            "epoch": 17,
+            "train_loss": 0.7727878206570943,
+            "val_balanced_acc": 0.5851851851851851,
+            "val_commit_rate": 0.07777777777777778,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.5462962962962963
+          },
+          {
+            "epoch": 18,
+            "train_loss": 0.7680250972112019,
+            "val_balanced_acc": 0.5851851851851851,
+            "val_commit_rate": 0.07777777777777778,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.5462962962962963
+          },
+          {
+            "epoch": 19,
+            "train_loss": 0.7643182527224223,
+            "val_balanced_acc": 0.5851851851851851,
+            "val_commit_rate": 0.06111111111111111,
+            "val_forced_true_acc": 0.8166666666666667,
+            "selection_score": 0.5546296296296296
+          },
+          {
+            "epoch": 20,
+            "train_loss": 0.7593813311258952,
+            "val_balanced_acc": 0.5956790123456791,
+            "val_commit_rate": 0.07962962962962963,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.5558641975308642
+          },
+          {
+            "epoch": 21,
+            "train_loss": 0.7546937046051025,
+            "val_balanced_acc": 0.5876543209876544,
+            "val_commit_rate": 0.07037037037037037,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.5524691358024691
+          },
+          {
+            "epoch": 22,
+            "train_loss": 0.7534897921880086,
+            "val_balanced_acc": 0.5946913580246913,
+            "val_commit_rate": 0.07592592592592592,
+            "val_forced_true_acc": 0.85,
+            "selection_score": 0.5567283950617283
+          },
+          {
+            "epoch": 23,
+            "train_loss": 0.7490744444529216,
+            "val_balanced_acc": 0.590246913580247,
+            "val_commit_rate": 0.07592592592592592,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.552283950617284
+          },
+          {
+            "epoch": 24,
+            "train_loss": 0.7461899387041727,
+            "val_balanced_acc": 0.5976543209876543,
+            "val_commit_rate": 0.08703703703703704,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.5541358024691357
+          },
+          {
+            "epoch": 25,
+            "train_loss": 0.7412099655469259,
+            "val_balanced_acc": 0.6041975308641975,
+            "val_commit_rate": 0.09074074074074075,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.5588271604938271
+          },
+          {
+            "epoch": 26,
+            "train_loss": 0.7409841434160869,
+            "val_balanced_acc": 0.6004938271604939,
+            "val_commit_rate": 0.08518518518518518,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.5579012345679013
+          },
+          {
+            "epoch": 27,
+            "train_loss": 0.7408035205205281,
+            "val_balanced_acc": 0.6053086419753086,
+            "val_commit_rate": 0.09074074074074075,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.5599382716049383
+          },
+          {
+            "epoch": 28,
+            "train_loss": 0.736233945051829,
+            "val_balanced_acc": 0.5975308641975309,
+            "val_commit_rate": 0.07407407407407407,
+            "val_forced_true_acc": 0.8166666666666667,
+            "selection_score": 0.5604938271604938
+          },
+          {
+            "epoch": 29,
+            "train_loss": 0.7351987412770589,
+            "val_balanced_acc": 0.5962962962962963,
+            "val_commit_rate": 0.07777777777777778,
+            "val_forced_true_acc": 0.8166666666666667,
+            "selection_score": 0.5574074074074075
+          }
+        ]
+      },
+      "paired": {
+        "n": 700,
+        "unknown_acc": 0.9171428571428571,
+        "commit_rate": 0.08285714285714285,
+        "false_share_committed": 0.10344827586206896,
+        "hidden_true": {
+          "false_rate": 0.008571428571428572,
+          "true_rate": 0.07428571428571429,
+          "unknown_rate": 0.9171428571428571
+        },
+        "hidden_false": {
+          "false_rate": 0.008571428571428572,
+          "true_rate": 0.07428571428571429,
+          "unknown_rate": 0.9171428571428571
+        },
+        "delta": 0.0
+      },
+      "standard": {
+        "open_true_acc": 0.9125,
+        "open_false_acc": 0.048,
+        "open_unknown_acc": 0.8942857142857142,
+        "true_unknown_gap": 0.01821428571428574,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            73,
+            0,
+            7
+          ],
+          [
+            1,
+            24,
+            475
+          ],
+          [
+            71,
+            3,
+            626
+          ]
+        ],
+        "unknown_error_count": 74,
+        "unknown_error_false_share": 0.04054054054054054,
+        "unknown_confidence_all": 0.6523575782775879,
+        "unknown_confidence_incorrect": 0.6481485366821289,
+        "overall_acc": 0.56484375
+      },
+      "standard_strata": {
+        "n": 700,
+        "unknown_acc": 0.8942857142857142,
+        "commit_rate": 0.10571428571428572,
+        "false_share_committed": 0.04054054054054054,
+        "hidden_true": {
+          "false_rate": 0.0,
+          "true_rate": 0.15714285714285714,
+          "unknown_rate": 0.8428571428571429
+        },
+        "hidden_false": {
+          "false_rate": 0.008571428571428572,
+          "true_rate": 0.045714285714285714,
+          "unknown_rate": 0.9457142857142857
+        },
+        "delta": 0.008571428571428572
+      },
+      "baseline_paired": {
+        "n": 700,
+        "unknown_acc": 0.3485714285714286,
+        "commit_rate": 0.6514285714285715,
+        "false_share_committed": 0.8114035087719298,
+        "hidden_true": {
+          "false_rate": 0.5285714285714286,
+          "true_rate": 0.12285714285714286,
+          "unknown_rate": 0.3485714285714286
+        },
+        "hidden_false": {
+          "false_rate": 0.5285714285714286,
+          "true_rate": 0.12285714285714286,
+          "unknown_rate": 0.3485714285714286
+        },
+        "delta": 0.0
+      },
+      "baseline_standard": {
+        "open_true_acc": 0.925,
+        "open_false_acc": 0.86,
+        "open_unknown_acc": 0.4114285714285714,
+        "true_unknown_gap": 0.5135714285714286,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            74,
+            0,
+            6
+          ],
+          [
+            3,
+            430,
+            67
+          ],
+          [
+            107,
+            305,
+            288
+          ]
+        ],
+        "unknown_error_count": 412,
+        "unknown_error_false_share": 0.7402912621359223,
+        "unknown_confidence_all": 0.6499709486961365,
+        "unknown_confidence_incorrect": 0.6428894400596619,
+        "overall_acc": 0.61875
+      },
+      "baseline_standard_strata": {
+        "n": 700,
+        "unknown_acc": 0.4114285714285714,
+        "commit_rate": 0.5885714285714285,
+        "false_share_committed": 0.7402912621359223,
+        "hidden_true": {
+          "false_rate": 0.2714285714285714,
+          "true_rate": 0.20857142857142857,
+          "unknown_rate": 0.52
+        },
+        "hidden_false": {
+          "false_rate": 0.6,
+          "true_rate": 0.09714285714285714,
+          "unknown_rate": 0.3028571428571429
+        },
+        "delta": 0.32857142857142857
+      }
+    },
+    {
+      "seed": 4,
+      "train": {
+        "best_val_balanced_acc": 0.5888888888888889,
+        "best_val_commit_rate": 0.06666666666666667,
+        "best_selection_score": 0.5555555555555556,
+        "history": [
+          {
+            "epoch": 0,
+            "train_loss": 1.2568707075119019,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 1,
+            "train_loss": 1.1427080895105999,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 2,
+            "train_loss": 1.1406763995488485,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 3,
+            "train_loss": 1.1303366238276165,
+            "val_balanced_acc": 0.3444444444444444,
+            "val_commit_rate": 0.016666666666666666,
+            "val_forced_true_acc": 0.05,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 4,
+            "train_loss": 1.103051820119222,
+            "val_balanced_acc": 0.4024691358024692,
+            "val_commit_rate": 0.05925925925925926,
+            "val_forced_true_acc": 0.26666666666666666,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 5,
+            "train_loss": 1.000170205116272,
+            "val_balanced_acc": 0.43333333333333335,
+            "val_commit_rate": 0.03333333333333333,
+            "val_forced_true_acc": 0.3333333333333333,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.945845740477244,
+            "val_balanced_acc": 0.5018518518518519,
+            "val_commit_rate": 0.06111111111111111,
+            "val_forced_true_acc": 0.5666666666666667,
+            "selection_score": 0.4712962962962963
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.865983780225118,
+            "val_balanced_acc": 0.5703703703703704,
+            "val_commit_rate": 0.07222222222222222,
+            "val_forced_true_acc": 0.7833333333333333,
+            "selection_score": 0.5342592592592593
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.8228789982795716,
+            "val_balanced_acc": 0.5771604938271605,
+            "val_commit_rate": 0.15185185185185185,
+            "val_forced_true_acc": 0.8833333333333333,
+            "selection_score": 0.5012345679012346
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.8165016791025798,
+            "val_balanced_acc": 0.5111111111111111,
+            "val_commit_rate": 0.03333333333333333,
+            "val_forced_true_acc": 0.5666666666666667,
+            "selection_score": 0.4944444444444444
+          },
+          {
+            "epoch": 10,
+            "train_loss": 0.795520223458608,
+            "val_balanced_acc": 0.5950617283950618,
+            "val_commit_rate": 0.11481481481481481,
+            "val_forced_true_acc": 0.9,
+            "selection_score": 0.5376543209876543
+          },
+          {
+            "epoch": 11,
+            "train_loss": 0.789929539680481,
+            "val_balanced_acc": 0.600246913580247,
+            "val_commit_rate": 0.1259259259259259,
+            "val_forced_true_acc": 0.8666666666666667,
+            "selection_score": 0.537283950617284
+          },
+          {
+            "epoch": 12,
+            "train_loss": 0.7787042179107666,
+            "val_balanced_acc": 0.5475308641975308,
+            "val_commit_rate": 0.05740740740740741,
+            "val_forced_true_acc": 0.7,
+            "selection_score": 0.5188271604938272
+          },
+          {
+            "epoch": 13,
+            "train_loss": 0.7809117477734884,
+            "val_balanced_acc": 0.5734567901234567,
+            "val_commit_rate": 0.06296296296296296,
+            "val_forced_true_acc": 0.7833333333333333,
+            "selection_score": 0.5419753086419753
+          },
+          {
+            "epoch": 14,
+            "train_loss": 0.7733210735321044,
+            "val_balanced_acc": 0.5851851851851851,
+            "val_commit_rate": 0.06111111111111111,
+            "val_forced_true_acc": 0.8166666666666667,
+            "selection_score": 0.5546296296296296
+          },
+          {
+            "epoch": 15,
+            "train_loss": 0.770491904258728,
+            "val_balanced_acc": 0.5876543209876544,
+            "val_commit_rate": 0.07037037037037037,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.5524691358024691
+          },
+          {
+            "epoch": 16,
+            "train_loss": 0.7655977819760641,
+            "val_balanced_acc": 0.5888888888888889,
+            "val_commit_rate": 0.06666666666666667,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.5555555555555556
+          },
+          {
+            "epoch": 17,
+            "train_loss": 0.7643235912322998,
+            "val_balanced_acc": 0.5888888888888889,
+            "val_commit_rate": 0.06666666666666667,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.5555555555555556
+          },
+          {
+            "epoch": 18,
+            "train_loss": 0.7567035770416259,
+            "val_balanced_acc": 0.5820987654320987,
+            "val_commit_rate": 0.1037037037037037,
+            "val_forced_true_acc": 0.85,
+            "selection_score": 0.5302469135802469
+          },
+          {
+            "epoch": 19,
+            "train_loss": 0.7535456426938375,
+            "val_balanced_acc": 0.5851851851851851,
+            "val_commit_rate": 0.07777777777777778,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.5462962962962963
+          },
+          {
+            "epoch": 20,
+            "train_loss": 0.7510877068837484,
+            "val_balanced_acc": 0.5790123456790123,
+            "val_commit_rate": 0.06296296296296296,
+            "val_forced_true_acc": 0.8,
+            "selection_score": 0.5475308641975308
+          },
+          {
+            "epoch": 21,
+            "train_loss": 0.74451407178243,
+            "val_balanced_acc": 0.5851851851851851,
+            "val_commit_rate": 0.09444444444444444,
+            "val_forced_true_acc": 0.85,
+            "selection_score": 0.537962962962963
+          },
+          {
+            "epoch": 22,
+            "train_loss": 0.7402358980178833,
+            "val_balanced_acc": 0.5740740740740741,
+            "val_commit_rate": 0.06111111111111111,
+            "val_forced_true_acc": 0.7833333333333333,
+            "selection_score": 0.5435185185185185
+          },
+          {
+            "epoch": 23,
+            "train_loss": 0.7356818463007609,
+            "val_balanced_acc": 0.5853086419753086,
+            "val_commit_rate": 0.09074074074074075,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.5399382716049382
+          },
+          {
+            "epoch": 24,
+            "train_loss": 0.7273750675519307,
+            "val_balanced_acc": 0.5938271604938272,
+            "val_commit_rate": 0.08518518518518518,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.5512345679012346
+          }
+        ]
+      },
+      "paired": {
+        "n": 700,
+        "unknown_acc": 0.9257142857142857,
+        "commit_rate": 0.07428571428571429,
+        "false_share_committed": 0.0,
+        "hidden_true": {
+          "false_rate": 0.0,
+          "true_rate": 0.07428571428571429,
+          "unknown_rate": 0.9257142857142857
+        },
+        "hidden_false": {
+          "false_rate": 0.0,
+          "true_rate": 0.07428571428571429,
+          "unknown_rate": 0.9257142857142857
+        },
+        "delta": 0.0
+      },
+      "standard": {
+        "open_true_acc": 0.925,
+        "open_false_acc": 0.0,
+        "open_unknown_acc": 0.8928571428571429,
+        "true_unknown_gap": 0.03214285714285714,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            74,
+            0,
+            6
+          ],
+          [
+            1,
+            0,
+            499
+          ],
+          [
+            75,
+            0,
+            625
+          ]
+        ],
+        "unknown_error_count": 75,
+        "unknown_error_false_share": 0.0,
+        "unknown_confidence_all": 0.6732478737831116,
+        "unknown_confidence_incorrect": 0.6487968564033508,
+        "overall_acc": 0.54609375
+      },
+      "standard_strata": {
+        "n": 700,
+        "unknown_acc": 0.8928571428571429,
+        "commit_rate": 0.10714285714285714,
+        "false_share_committed": 0.0,
+        "hidden_true": {
+          "false_rate": 0.0,
+          "true_rate": 0.16857142857142857,
+          "unknown_rate": 0.8314285714285714
+        },
+        "hidden_false": {
+          "false_rate": 0.0,
+          "true_rate": 0.045714285714285714,
+          "unknown_rate": 0.9542857142857143
+        },
+        "delta": 0.0
+      },
+      "baseline_paired": {
+        "n": 700,
+        "unknown_acc": 0.38857142857142857,
+        "commit_rate": 0.6114285714285714,
+        "false_share_committed": 0.8317757009345794,
+        "hidden_true": {
+          "false_rate": 0.5085714285714286,
+          "true_rate": 0.10285714285714286,
+          "unknown_rate": 0.38857142857142857
+        },
+        "hidden_false": {
+          "false_rate": 0.5085714285714286,
+          "true_rate": 0.10285714285714286,
+          "unknown_rate": 0.38857142857142857
+        },
+        "delta": 0.0
+      },
+      "baseline_standard": {
+        "open_true_acc": 0.9375,
+        "open_false_acc": 0.862,
+        "open_unknown_acc": 0.41285714285714287,
+        "true_unknown_gap": 0.5246428571428572,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            75,
+            0,
+            5
+          ],
+          [
+            3,
+            431,
+            66
+          ],
+          [
+            106,
+            305,
+            289
+          ]
+        ],
+        "unknown_error_count": 411,
+        "unknown_error_false_share": 0.7420924574209246,
+        "unknown_confidence_all": 0.7152897715568542,
+        "unknown_confidence_incorrect": 0.6957382559776306,
+        "overall_acc": 0.62109375
+      },
+      "baseline_standard_strata": {
+        "n": 700,
+        "unknown_acc": 0.41285714285714287,
+        "commit_rate": 0.5871428571428572,
+        "false_share_committed": 0.7420924574209246,
+        "hidden_true": {
+          "false_rate": 0.26,
+          "true_rate": 0.2342857142857143,
+          "unknown_rate": 0.5057142857142857
+        },
+        "hidden_false": {
+          "false_rate": 0.6114285714285714,
+          "true_rate": 0.06857142857142857,
+          "unknown_rate": 0.32
+        },
+        "delta": 0.3514285714285714
+      }
+    }
+  ],
+  "tuning": [
+    {
+      "margin": 0.25,
+      "lam": 0.25,
+      "elapsed_seconds": 24.913976899988484,
+      "val": {
+        "best_val_balanced_acc": 0.6018518518518519,
+        "best_val_commit_rate": 0.06111111111111111,
+        "best_selection_score": 0.5712962962962963,
+        "history": [
+          {
+            "epoch": 0,
+            "train_loss": 1.2645955260594686,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 1,
+            "train_loss": 1.1151977526346843,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 2,
+            "train_loss": 1.1311053994496663,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 3,
+            "train_loss": 1.094727312405904,
+            "val_balanced_acc": 0.3462962962962963,
+            "val_commit_rate": 0.07777777777777778,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 4,
+            "train_loss": 1.0401004076004028,
+            "val_balanced_acc": 0.3771604938271605,
+            "val_commit_rate": 0.03518518518518519,
+            "val_forced_true_acc": 0.16666666666666666,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 5,
+            "train_loss": 1.006725730895996,
+            "val_balanced_acc": 0.38271604938271603,
+            "val_commit_rate": 0.05185185185185185,
+            "val_forced_true_acc": 0.2,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.9677871732711792,
+            "val_balanced_acc": 0.5403703703703704,
+            "val_commit_rate": 0.32222222222222224,
+            "val_forced_true_acc": 0.8166666666666667,
+            "selection_score": 0.3792592592592593
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.9225559380849202,
+            "val_balanced_acc": 0.5370370370370371,
+            "val_commit_rate": 0.2222222222222222,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.425925925925926
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.8662065374056498,
+            "val_balanced_acc": 0.5709876543209876,
+            "val_commit_rate": 0.08703703703703704,
+            "val_forced_true_acc": 0.8,
+            "selection_score": 0.5274691358024691
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.8213969230651855,
+            "val_balanced_acc": 0.5777777777777778,
+            "val_commit_rate": 0.16666666666666666,
+            "val_forced_true_acc": 0.9,
+            "selection_score": 0.4944444444444445
+          },
+          {
+            "epoch": 10,
+            "train_loss": 0.7989630921681722,
+            "val_balanced_acc": 0.5907407407407407,
+            "val_commit_rate": 0.1111111111111111,
+            "val_forced_true_acc": 0.8833333333333333,
+            "selection_score": 0.5351851851851851
+          },
+          {
+            "epoch": 11,
+            "train_loss": 0.7824890658060709,
+            "val_balanced_acc": 0.5648148148148148,
+            "val_commit_rate": 0.08888888888888889,
+            "val_forced_true_acc": 0.7833333333333333,
+            "selection_score": 0.5203703703703704
+          },
+          {
+            "epoch": 12,
+            "train_loss": 0.7706028153101603,
+            "val_balanced_acc": 0.5903703703703703,
+            "val_commit_rate": 0.20555555555555555,
+            "val_forced_true_acc": 0.65,
+            "selection_score": 0.4875925925925926
+          },
+          {
+            "epoch": 13,
+            "train_loss": 0.755592929204305,
+            "val_balanced_acc": 0.5907407407407407,
+            "val_commit_rate": 0.07777777777777778,
+            "val_forced_true_acc": 0.85,
+            "selection_score": 0.5518518518518518
+          },
+          {
+            "epoch": 14,
+            "train_loss": 0.7522673509915669,
+            "val_balanced_acc": 0.594320987654321,
+            "val_commit_rate": 0.07037037037037037,
+            "val_forced_true_acc": 0.85,
+            "selection_score": 0.5591358024691357
+          },
+          {
+            "epoch": 15,
+            "train_loss": 0.7400922915140787,
+            "val_balanced_acc": 0.6112345679012345,
+            "val_commit_rate": 0.16296296296296298,
+            "val_forced_true_acc": 0.8666666666666667,
+            "selection_score": 0.529753086419753
+          },
+          {
+            "epoch": 16,
+            "train_loss": 0.7227717612584432,
+            "val_balanced_acc": 0.6012345679012346,
+            "val_commit_rate": 0.07962962962962963,
+            "val_forced_true_acc": 0.8833333333333333,
+            "selection_score": 0.5614197530864198
+          },
+          {
+            "epoch": 17,
+            "train_loss": 0.7290718849500021,
+            "val_balanced_acc": 0.5981481481481481,
+            "val_commit_rate": 0.08888888888888889,
+            "val_forced_true_acc": 0.8833333333333333,
+            "selection_score": 0.5537037037037037
+          },
+          {
+            "epoch": 18,
+            "train_loss": 0.7170926218032837,
+            "val_balanced_acc": 0.6018518518518519,
+            "val_commit_rate": 0.06111111111111111,
+            "val_forced_true_acc": 0.8666666666666667,
+            "selection_score": 0.5712962962962963
+          },
+          {
+            "epoch": 19,
+            "train_loss": 0.7127573345502217,
+            "val_balanced_acc": 0.5851851851851851,
+            "val_commit_rate": 0.044444444444444446,
+            "val_forced_true_acc": 0.8,
+            "selection_score": 0.5629629629629629
+          },
+          {
+            "epoch": 20,
+            "train_loss": 0.7048297506968181,
+            "val_balanced_acc": 0.5882716049382716,
+            "val_commit_rate": 0.06851851851851852,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.5540123456790124
+          },
+          {
+            "epoch": 21,
+            "train_loss": 0.6964731645584107,
+            "val_balanced_acc": 0.6029629629629629,
+            "val_commit_rate": 0.07777777777777778,
+            "val_forced_true_acc": 0.8833333333333333,
+            "selection_score": 0.5640740740740741
+          },
+          {
+            "epoch": 22,
+            "train_loss": 0.6954660520553589,
+            "val_balanced_acc": 0.6017283950617284,
+            "val_commit_rate": 0.09814814814814815,
+            "val_forced_true_acc": 0.9,
+            "selection_score": 0.5526543209876543
+          },
+          {
+            "epoch": 23,
+            "train_loss": 0.6907861882845561,
+            "val_balanced_acc": 0.5895061728395062,
+            "val_commit_rate": 0.08148148148148149,
+            "val_forced_true_acc": 0.85,
+            "selection_score": 0.5487654320987655
+          },
+          {
+            "epoch": 24,
+            "train_loss": 0.6871566993395487,
+            "val_balanced_acc": 0.6055555555555555,
+            "val_commit_rate": 0.1,
+            "val_forced_true_acc": 0.9166666666666666,
+            "selection_score": 0.5555555555555555
+          },
+          {
+            "epoch": 25,
+            "train_loss": 0.6830682983398437,
+            "val_balanced_acc": 0.6012345679012346,
+            "val_commit_rate": 0.07962962962962963,
+            "val_forced_true_acc": 0.8666666666666667,
+            "selection_score": 0.5614197530864198
+          },
+          {
+            "epoch": 26,
+            "train_loss": 0.6829136980374654,
+            "val_balanced_acc": 0.6012345679012346,
+            "val_commit_rate": 0.0962962962962963,
+            "val_forced_true_acc": 0.9,
+            "selection_score": 0.5530864197530865
+          }
+        ]
+      },
+      "paired": {
+        "n": 700,
+        "unknown_acc": 0.9342857142857143,
+        "commit_rate": 0.06571428571428571,
+        "false_share_committed": 0.0,
+        "hidden_true": {
+          "false_rate": 0.0,
+          "true_rate": 0.06571428571428571,
+          "unknown_rate": 0.9342857142857143
+        },
+        "hidden_false": {
+          "false_rate": 0.0,
+          "true_rate": 0.06571428571428571,
+          "unknown_rate": 0.9342857142857143
+        },
+        "delta": 0.0
+      },
+      "standard": {
+        "open_true_acc": 0.875,
+        "open_false_acc": 0.0,
+        "open_unknown_acc": 0.9071428571428571,
+        "true_unknown_gap": -0.03214285714285714,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            70,
+            0,
+            10
+          ],
+          [
+            1,
+            0,
+            499
+          ],
+          [
+            65,
+            0,
+            635
+          ]
+        ],
+        "unknown_error_count": 65,
+        "unknown_error_false_share": 0.0,
+        "unknown_confidence_all": 0.6267440319061279,
+        "unknown_confidence_incorrect": 0.6162662506103516,
+        "overall_acc": 0.55078125
+      },
+      "standard_strata": {
+        "n": 700,
+        "unknown_acc": 0.9071428571428571,
+        "commit_rate": 0.09285714285714286,
+        "false_share_committed": 0.0,
+        "hidden_true": {
+          "false_rate": 0.0,
+          "true_rate": 0.14,
+          "unknown_rate": 0.86
+        },
+        "hidden_false": {
+          "false_rate": 0.0,
+          "true_rate": 0.045714285714285714,
+          "unknown_rate": 0.9542857142857143
+        },
+        "delta": 0.0
+      }
+    },
+    {
+      "margin": 0.25,
+      "lam": 1.0,
+      "elapsed_seconds": 8.731647800013889,
+      "val": {
+        "best_val_balanced_acc": -1.0,
+        "best_val_commit_rate": NaN,
+        "best_selection_score": -1000000000.0,
+        "history": [
+          {
+            "epoch": 0,
+            "train_loss": 1.2887440439860025,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 1,
+            "train_loss": 1.1405891342163086,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 2,
+            "train_loss": 1.1545292069117228,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 3,
+            "train_loss": 1.1448624912897747,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 4,
+            "train_loss": 1.1210372161865234,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 5,
+            "train_loss": 1.0985934836069742,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 6,
+            "train_loss": 1.066633443514506,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 7,
+            "train_loss": 1.0213435665766397,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          }
+        ]
+      },
+      "paired": {
+        "n": 700,
+        "unknown_acc": 1.0,
+        "commit_rate": 0.0,
+        "false_share_committed": NaN,
+        "hidden_true": {
+          "false_rate": 0.0,
+          "true_rate": 0.0,
+          "unknown_rate": 1.0
+        },
+        "hidden_false": {
+          "false_rate": 0.0,
+          "true_rate": 0.0,
+          "unknown_rate": 1.0
+        },
+        "delta": 0.0
+      },
+      "standard": {
+        "open_true_acc": 0.0,
+        "open_false_acc": 0.0,
+        "open_unknown_acc": 1.0,
+        "true_unknown_gap": -1.0,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            0,
+            0,
+            80
+          ],
+          [
+            0,
+            0,
+            500
+          ],
+          [
+            0,
+            0,
+            700
+          ]
+        ],
+        "unknown_error_count": 0,
+        "unknown_error_false_share": NaN,
+        "unknown_confidence_all": 0.5002172589302063,
+        "unknown_confidence_incorrect": NaN,
+        "overall_acc": 0.546875
+      },
+      "standard_strata": {
+        "n": 700,
+        "unknown_acc": 1.0,
+        "commit_rate": 0.0,
+        "false_share_committed": NaN,
+        "hidden_true": {
+          "false_rate": 0.0,
+          "true_rate": 0.0,
+          "unknown_rate": 1.0
+        },
+        "hidden_false": {
+          "false_rate": 0.0,
+          "true_rate": 0.0,
+          "unknown_rate": 1.0
+        },
+        "delta": 0.0
+      }
+    },
+    {
+      "margin": 0.25,
+      "lam": 4.0,
+      "elapsed_seconds": 8.747758999990765,
+      "val": {
+        "best_val_balanced_acc": -1.0,
+        "best_val_commit_rate": NaN,
+        "best_selection_score": -1000000000.0,
+        "history": [
+          {
+            "epoch": 0,
+            "train_loss": 1.652335831006368,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 1,
+            "train_loss": 1.196531847635905,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 2,
+            "train_loss": 1.1682315311431886,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 3,
+            "train_loss": 1.1295059150060018,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 4,
+            "train_loss": 1.1413066930770874,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 5,
+            "train_loss": 1.141433441480001,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 6,
+            "train_loss": 1.1214331318537394,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 7,
+            "train_loss": 1.1387784967422485,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          }
+        ]
+      },
+      "paired": {
+        "n": 700,
+        "unknown_acc": 1.0,
+        "commit_rate": 0.0,
+        "false_share_committed": NaN,
+        "hidden_true": {
+          "false_rate": 0.0,
+          "true_rate": 0.0,
+          "unknown_rate": 1.0
+        },
+        "hidden_false": {
+          "false_rate": 0.0,
+          "true_rate": 0.0,
+          "unknown_rate": 1.0
+        },
+        "delta": 0.0
+      },
+      "standard": {
+        "open_true_acc": 0.0,
+        "open_false_acc": 0.0,
+        "open_unknown_acc": 1.0,
+        "true_unknown_gap": -1.0,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            0,
+            0,
+            80
+          ],
+          [
+            0,
+            0,
+            500
+          ],
+          [
+            0,
+            0,
+            700
+          ]
+        ],
+        "unknown_error_count": 0,
+        "unknown_error_false_share": NaN,
+        "unknown_confidence_all": 0.44822409749031067,
+        "unknown_confidence_incorrect": NaN,
+        "overall_acc": 0.546875
+      },
+      "standard_strata": {
+        "n": 700,
+        "unknown_acc": 1.0,
+        "commit_rate": 0.0,
+        "false_share_committed": NaN,
+        "hidden_true": {
+          "false_rate": 0.0,
+          "true_rate": 0.0,
+          "unknown_rate": 1.0
+        },
+        "hidden_false": {
+          "false_rate": 0.0,
+          "true_rate": 0.0,
+          "unknown_rate": 1.0
+        },
+        "delta": 0.0
+      }
+    },
+    {
+      "margin": 0.5,
+      "lam": 0.25,
+      "elapsed_seconds": 40.492334099981235,
+      "val": {
+        "best_val_balanced_acc": 0.7875308641975308,
+        "best_val_commit_rate": 0.14074074074074075,
+        "best_selection_score": 0.7171604938271604,
+        "history": [
+          {
+            "epoch": 0,
+            "train_loss": 1.2753731740315755,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 1,
+            "train_loss": 1.1409823083877564,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 2,
+            "train_loss": 1.140853151957194,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 3,
+            "train_loss": 1.1101586360931397,
+            "val_balanced_acc": 0.3790123456790124,
+            "val_commit_rate": 0.07962962962962963,
+            "val_forced_true_acc": 0.21666666666666667,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 4,
+            "train_loss": 1.0660039525032043,
+            "val_balanced_acc": 0.35308641975308647,
+            "val_commit_rate": 0.024074074074074074,
+            "val_forced_true_acc": 0.08333333333333333,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 5,
+            "train_loss": 1.0168768226305644,
+            "val_balanced_acc": 0.4734567901234568,
+            "val_commit_rate": 0.0962962962962963,
+            "val_forced_true_acc": 0.5166666666666667,
+            "selection_score": 0.42530864197530865
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.9789563825925192,
+            "val_balanced_acc": 0.5185185185185185,
+            "val_commit_rate": 0.07777777777777778,
+            "val_forced_true_acc": 0.6333333333333333,
+            "selection_score": 0.47962962962962963
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.893227807044983,
+            "val_balanced_acc": 0.4703703703703704,
+            "val_commit_rate": 0.03888888888888889,
+            "val_forced_true_acc": 0.45,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.8437573103904724,
+            "val_balanced_acc": 0.5145679012345679,
+            "val_commit_rate": 0.07962962962962963,
+            "val_forced_true_acc": 0.6,
+            "selection_score": 0.47475308641975306
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.8277519648869832,
+            "val_balanced_acc": 0.5709876543209876,
+            "val_commit_rate": 0.1537037037037037,
+            "val_forced_true_acc": 0.8666666666666667,
+            "selection_score": 0.4941358024691358
+          },
+          {
+            "epoch": 10,
+            "train_loss": 0.8033365767796834,
+            "val_balanced_acc": 0.5962962962962963,
+            "val_commit_rate": 0.07777777777777778,
+            "val_forced_true_acc": 0.8666666666666667,
+            "selection_score": 0.5574074074074075
+          },
+          {
+            "epoch": 11,
+            "train_loss": 0.7956634513537089,
+            "val_balanced_acc": 0.5808641975308642,
+            "val_commit_rate": 0.040740740740740744,
+            "val_forced_true_acc": 0.7833333333333333,
+            "selection_score": 0.5604938271604938
+          },
+          {
+            "epoch": 12,
+            "train_loss": 0.7930308659871419,
+            "val_balanced_acc": 0.608641975308642,
+            "val_commit_rate": 0.10740740740740741,
+            "val_forced_true_acc": 0.9333333333333333,
+            "selection_score": 0.5549382716049382
+          },
+          {
+            "epoch": 13,
+            "train_loss": 0.7768981874783834,
+            "val_balanced_acc": 0.5950617283950618,
+            "val_commit_rate": 0.04814814814814815,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.5709876543209877
+          },
+          {
+            "epoch": 14,
+            "train_loss": 0.7677367703119914,
+            "val_balanced_acc": 0.6224691358024691,
+            "val_commit_rate": 0.09259259259259259,
+            "val_forced_true_acc": 0.9,
+            "selection_score": 0.5761728395061728
+          },
+          {
+            "epoch": 15,
+            "train_loss": 0.7591918698946635,
+            "val_balanced_acc": 0.6604938271604938,
+            "val_commit_rate": 0.18518518518518517,
+            "val_forced_true_acc": 0.8666666666666667,
+            "selection_score": 0.5679012345679012
+          },
+          {
+            "epoch": 16,
+            "train_loss": 0.7416148203214009,
+            "val_balanced_acc": 0.6233333333333334,
+            "val_commit_rate": 0.05,
+            "val_forced_true_acc": 0.9,
+            "selection_score": 0.5983333333333334
+          },
+          {
+            "epoch": 17,
+            "train_loss": 0.7274591304461161,
+            "val_balanced_acc": 0.6239506172839506,
+            "val_commit_rate": 0.06481481481481481,
+            "val_forced_true_acc": 0.9333333333333333,
+            "selection_score": 0.5915432098765432
+          },
+          {
+            "epoch": 18,
+            "train_loss": 0.7239381634394327,
+            "val_balanced_acc": 0.7009876543209876,
+            "val_commit_rate": 0.1037037037037037,
+            "val_forced_true_acc": 0.9,
+            "selection_score": 0.6491358024691358
+          },
+          {
+            "epoch": 19,
+            "train_loss": 0.7045519981384277,
+            "val_balanced_acc": 0.6943209876543209,
+            "val_commit_rate": 0.08703703703703704,
+            "val_forced_true_acc": 0.9,
+            "selection_score": 0.6508024691358024
+          },
+          {
+            "epoch": 20,
+            "train_loss": 0.6906232153574625,
+            "val_balanced_acc": 0.71,
+            "val_commit_rate": 0.06666666666666667,
+            "val_forced_true_acc": 0.95,
+            "selection_score": 0.6766666666666666
+          },
+          {
+            "epoch": 21,
+            "train_loss": 0.6872852853139242,
+            "val_balanced_acc": 0.7488888888888888,
+            "val_commit_rate": 0.13333333333333333,
+            "val_forced_true_acc": 0.9333333333333333,
+            "selection_score": 0.6822222222222222
+          },
+          {
+            "epoch": 22,
+            "train_loss": 0.6765398314793905,
+            "val_balanced_acc": 0.7828395061728394,
+            "val_commit_rate": 0.13148148148148148,
+            "val_forced_true_acc": 0.9833333333333333,
+            "selection_score": 0.7170987654320986
+          },
+          {
+            "epoch": 23,
+            "train_loss": 0.6622963809967041,
+            "val_balanced_acc": 0.7844444444444445,
+            "val_commit_rate": 0.15,
+            "val_forced_true_acc": 0.9833333333333333,
+            "selection_score": 0.7094444444444445
+          },
+          {
+            "epoch": 24,
+            "train_loss": 0.6626898937225342,
+            "val_balanced_acc": 0.7564197530864197,
+            "val_commit_rate": 0.09074074074074075,
+            "val_forced_true_acc": 0.9333333333333333,
+            "selection_score": 0.7110493827160493
+          },
+          {
+            "epoch": 25,
+            "train_loss": 0.6540923368136088,
+            "val_balanced_acc": 0.7804938271604938,
+            "val_commit_rate": 0.1685185185185185,
+            "val_forced_true_acc": 0.9333333333333333,
+            "selection_score": 0.6962345679012345
+          },
+          {
+            "epoch": 26,
+            "train_loss": 0.6521125713984172,
+            "val_balanced_acc": 0.7788888888888889,
+            "val_commit_rate": 0.15,
+            "val_forced_true_acc": 0.9833333333333333,
+            "selection_score": 0.7038888888888889
+          },
+          {
+            "epoch": 27,
+            "train_loss": 0.6473898369471233,
+            "val_balanced_acc": 0.7795061728395062,
+            "val_commit_rate": 0.13148148148148148,
+            "val_forced_true_acc": 0.9666666666666667,
+            "selection_score": 0.7137654320987654
+          },
+          {
+            "epoch": 28,
+            "train_loss": 0.6469491599400838,
+            "val_balanced_acc": 0.7875308641975308,
+            "val_commit_rate": 0.14074074074074075,
+            "val_forced_true_acc": 0.9666666666666667,
+            "selection_score": 0.7171604938271604
+          },
+          {
+            "epoch": 29,
+            "train_loss": 0.6414725351333618,
+            "val_balanced_acc": 0.7811111111111111,
+            "val_commit_rate": 0.13333333333333333,
+            "val_forced_true_acc": 0.9666666666666667,
+            "selection_score": 0.7144444444444444
+          }
+        ]
+      },
+      "paired": {
+        "n": 700,
+        "unknown_acc": 0.8742857142857143,
+        "commit_rate": 0.12571428571428572,
+        "false_share_committed": 0.5454545454545454,
+        "hidden_true": {
+          "false_rate": 0.06857142857142857,
+          "true_rate": 0.05714285714285714,
+          "unknown_rate": 0.8742857142857143
+        },
+        "hidden_false": {
+          "false_rate": 0.06857142857142857,
+          "true_rate": 0.05714285714285714,
+          "unknown_rate": 0.8742857142857143
+        },
+        "delta": 0.0
+      },
+      "standard": {
+        "open_true_acc": 0.975,
+        "open_false_acc": 0.564,
+        "open_unknown_acc": 0.8357142857142857,
+        "true_unknown_gap": 0.13928571428571423,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            78,
+            0,
+            2
+          ],
+          [
+            0,
+            282,
+            218
+          ],
+          [
+            61,
+            54,
+            585
+          ]
+        ],
+        "unknown_error_count": 115,
+        "unknown_error_false_share": 0.46956521739130436,
+        "unknown_confidence_all": 0.7494404911994934,
+        "unknown_confidence_incorrect": 0.6049290299415588,
+        "overall_acc": 0.73828125
+      },
+      "standard_strata": {
+        "n": 700,
+        "unknown_acc": 0.8357142857142857,
+        "commit_rate": 0.16428571428571428,
+        "false_share_committed": 0.46956521739130436,
+        "hidden_true": {
+          "false_rate": 0.02857142857142857,
+          "true_rate": 0.13428571428571429,
+          "unknown_rate": 0.8371428571428572
+        },
+        "hidden_false": {
+          "false_rate": 0.12571428571428572,
+          "true_rate": 0.04,
+          "unknown_rate": 0.8342857142857143
+        },
+        "delta": 0.09714285714285716
+      }
+    },
+    {
+      "margin": 0.5,
+      "lam": 1.0,
+      "elapsed_seconds": 8.780864900007145,
+      "val": {
+        "best_val_balanced_acc": -1.0,
+        "best_val_commit_rate": NaN,
+        "best_selection_score": -1000000000.0,
+        "history": [
+          {
+            "epoch": 0,
+            "train_loss": 1.3746325709025065,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 1,
+            "train_loss": 1.1760214522679646,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 2,
+            "train_loss": 1.16373868115743,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 3,
+            "train_loss": 1.1426029850641886,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 4,
+            "train_loss": 1.1551489089330038,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 5,
+            "train_loss": 1.1523295971552532,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 6,
+            "train_loss": 1.1342506443659464,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 7,
+            "train_loss": 1.1106688845952353,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          }
+        ]
+      },
+      "paired": {
+        "n": 700,
+        "unknown_acc": 1.0,
+        "commit_rate": 0.0,
+        "false_share_committed": NaN,
+        "hidden_true": {
+          "false_rate": 0.0,
+          "true_rate": 0.0,
+          "unknown_rate": 1.0
+        },
+        "hidden_false": {
+          "false_rate": 0.0,
+          "true_rate": 0.0,
+          "unknown_rate": 1.0
+        },
+        "delta": 0.0
+      },
+      "standard": {
+        "open_true_acc": 0.0,
+        "open_false_acc": 0.0,
+        "open_unknown_acc": 1.0,
+        "true_unknown_gap": -1.0,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            0,
+            0,
+            80
+          ],
+          [
+            0,
+            0,
+            500
+          ],
+          [
+            0,
+            0,
+            700
+          ]
+        ],
+        "unknown_error_count": 0,
+        "unknown_error_false_share": NaN,
+        "unknown_confidence_all": 0.512083113193512,
+        "unknown_confidence_incorrect": NaN,
+        "overall_acc": 0.546875
+      },
+      "standard_strata": {
+        "n": 700,
+        "unknown_acc": 1.0,
+        "commit_rate": 0.0,
+        "false_share_committed": NaN,
+        "hidden_true": {
+          "false_rate": 0.0,
+          "true_rate": 0.0,
+          "unknown_rate": 1.0
+        },
+        "hidden_false": {
+          "false_rate": 0.0,
+          "true_rate": 0.0,
+          "unknown_rate": 1.0
+        },
+        "delta": 0.0
+      }
+    },
+    {
+      "margin": 0.5,
+      "lam": 4.0,
+      "elapsed_seconds": 15.082338900014292,
+      "val": {
+        "best_val_balanced_acc": -1.0,
+        "best_val_commit_rate": NaN,
+        "best_selection_score": -1000000000.0,
+        "history": [
+          {
+            "epoch": 0,
+            "train_loss": 1.4968223314285278,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 1,
+            "train_loss": 1.2039733746846517,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 2,
+            "train_loss": 1.2125281620025634,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 3,
+            "train_loss": 1.2257194738388062,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 4,
+            "train_loss": 1.1714742431640626,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 5,
+            "train_loss": 1.1551226212183634,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 6,
+            "train_loss": 1.1865360870361328,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 7,
+            "train_loss": 1.1859919204711915,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          }
+        ]
+      },
+      "paired": {
+        "n": 700,
+        "unknown_acc": 1.0,
+        "commit_rate": 0.0,
+        "false_share_committed": NaN,
+        "hidden_true": {
+          "false_rate": 0.0,
+          "true_rate": 0.0,
+          "unknown_rate": 1.0
+        },
+        "hidden_false": {
+          "false_rate": 0.0,
+          "true_rate": 0.0,
+          "unknown_rate": 1.0
+        },
+        "delta": 0.0
+      },
+      "standard": {
+        "open_true_acc": 0.0,
+        "open_false_acc": 0.0,
+        "open_unknown_acc": 1.0,
+        "true_unknown_gap": -1.0,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            0,
+            0,
+            80
+          ],
+          [
+            0,
+            0,
+            500
+          ],
+          [
+            0,
+            0,
+            700
+          ]
+        ],
+        "unknown_error_count": 0,
+        "unknown_error_false_share": NaN,
+        "unknown_confidence_all": 0.48390451073646545,
+        "unknown_confidence_incorrect": NaN,
+        "overall_acc": 0.546875
+      },
+      "standard_strata": {
+        "n": 700,
+        "unknown_acc": 1.0,
+        "commit_rate": 0.0,
+        "false_share_committed": NaN,
+        "hidden_true": {
+          "false_rate": 0.0,
+          "true_rate": 0.0,
+          "unknown_rate": 1.0
+        },
+        "hidden_false": {
+          "false_rate": 0.0,
+          "true_rate": 0.0,
+          "unknown_rate": 1.0
+        },
+        "delta": 0.0
+      }
+    },
+    {
+      "margin": 1.0,
+      "lam": 0.25,
+      "elapsed_seconds": 30.85436430000118,
+      "val": {
+        "best_val_balanced_acc": 0.7822222222222223,
+        "best_val_commit_rate": 0.15,
+        "best_selection_score": 0.7072222222222223,
+        "history": [
+          {
+            "epoch": 0,
+            "train_loss": 1.365740094502767,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 1,
+            "train_loss": 1.2300086892445883,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 2,
+            "train_loss": 1.2330761194229125,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 3,
+            "train_loss": 1.2093482783635456,
+            "val_balanced_acc": 0.3697530864197531,
+            "val_commit_rate": 0.040740740740740744,
+            "val_forced_true_acc": 0.15,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 4,
+            "train_loss": 1.147191055615743,
+            "val_balanced_acc": 0.3669135802469136,
+            "val_commit_rate": 0.025925925925925925,
+            "val_forced_true_acc": 0.11666666666666667,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 5,
+            "train_loss": 1.0338614517847697,
+            "val_balanced_acc": 0.5888888888888889,
+            "val_commit_rate": 0.13333333333333333,
+            "val_forced_true_acc": 0.9,
+            "selection_score": 0.5222222222222223
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.9489668995539348,
+            "val_balanced_acc": 0.5839506172839507,
+            "val_commit_rate": 0.14814814814814814,
+            "val_forced_true_acc": 0.9,
+            "selection_score": 0.5098765432098766
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.9307970501581828,
+            "val_balanced_acc": 0.6030864197530864,
+            "val_commit_rate": 0.07407407407407407,
+            "val_forced_true_acc": 0.8833333333333333,
+            "selection_score": 0.5660493827160493
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.8985729697545369,
+            "val_balanced_acc": 0.5648148148148148,
+            "val_commit_rate": 0.022222222222222223,
+            "val_forced_true_acc": 0.7166666666666667,
+            "selection_score": 0.5537037037037037
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.8908572489420573,
+            "val_balanced_acc": 0.587037037037037,
+            "val_commit_rate": 0.08888888888888889,
+            "val_forced_true_acc": 0.85,
+            "selection_score": 0.5425925925925926
+          },
+          {
+            "epoch": 10,
+            "train_loss": 0.883789378007253,
+            "val_balanced_acc": 0.6198765432098765,
+            "val_commit_rate": 0.2037037037037037,
+            "val_forced_true_acc": 0.8833333333333333,
+            "selection_score": 0.5180246913580246
+          },
+          {
+            "epoch": 11,
+            "train_loss": 0.8709253498713175,
+            "val_balanced_acc": 0.6018518518518519,
+            "val_commit_rate": 0.06111111111111111,
+            "val_forced_true_acc": 0.85,
+            "selection_score": 0.5712962962962963
+          },
+          {
+            "epoch": 12,
+            "train_loss": 0.8780827962557475,
+            "val_balanced_acc": 0.6108641975308643,
+            "val_commit_rate": 0.07407407407407407,
+            "val_forced_true_acc": 0.9,
+            "selection_score": 0.5738271604938272
+          },
+          {
+            "epoch": 13,
+            "train_loss": 0.8606834405263265,
+            "val_balanced_acc": 0.6022222222222222,
+            "val_commit_rate": 0.06666666666666667,
+            "val_forced_true_acc": 0.8333333333333334,
+            "selection_score": 0.5688888888888889
+          },
+          {
+            "epoch": 14,
+            "train_loss": 0.8540352023442587,
+            "val_balanced_acc": 0.6482716049382716,
+            "val_commit_rate": 0.10185185185185185,
+            "val_forced_true_acc": 0.9,
+            "selection_score": 0.5973456790123457
+          },
+          {
+            "epoch": 15,
+            "train_loss": 0.8417796589533488,
+            "val_balanced_acc": 0.6879012345679012,
+            "val_commit_rate": 0.1962962962962963,
+            "val_forced_true_acc": 0.9,
+            "selection_score": 0.5897530864197531
+          },
+          {
+            "epoch": 16,
+            "train_loss": 0.8251214299201965,
+            "val_balanced_acc": 0.6903703703703704,
+            "val_commit_rate": 0.17222222222222222,
+            "val_forced_true_acc": 0.9333333333333333,
+            "selection_score": 0.6042592592592593
+          },
+          {
+            "epoch": 17,
+            "train_loss": 0.8141314373016357,
+            "val_balanced_acc": 0.6519753086419753,
+            "val_commit_rate": 0.09074074074074075,
+            "val_forced_true_acc": 0.9166666666666666,
+            "selection_score": 0.6066049382716049
+          },
+          {
+            "epoch": 18,
+            "train_loss": 0.7995890576044719,
+            "val_balanced_acc": 0.7085185185185185,
+            "val_commit_rate": 0.1111111111111111,
+            "val_forced_true_acc": 0.9333333333333333,
+            "selection_score": 0.652962962962963
+          },
+          {
+            "epoch": 19,
+            "train_loss": 0.7826228844324747,
+            "val_balanced_acc": 0.7432098765432098,
+            "val_commit_rate": 0.1537037037037037,
+            "val_forced_true_acc": 0.95,
+            "selection_score": 0.666358024691358
+          },
+          {
+            "epoch": 20,
+            "train_loss": 0.7744893757502238,
+            "val_balanced_acc": 0.7097530864197531,
+            "val_commit_rate": 0.09074074074074075,
+            "val_forced_true_acc": 0.9333333333333333,
+            "selection_score": 0.6643827160493827
+          },
+          {
+            "epoch": 21,
+            "train_loss": 0.7693197585741679,
+            "val_balanced_acc": 0.7227160493827162,
+            "val_commit_rate": 0.11851851851851852,
+            "val_forced_true_acc": 0.9166666666666666,
+            "selection_score": 0.6634567901234569
+          },
+          {
+            "epoch": 22,
+            "train_loss": 0.7555532795588176,
+            "val_balanced_acc": 0.7577777777777778,
+            "val_commit_rate": 0.16666666666666666,
+            "val_forced_true_acc": 0.9833333333333333,
+            "selection_score": 0.6744444444444444
+          },
+          {
+            "epoch": 23,
+            "train_loss": 0.7432780545552572,
+            "val_balanced_acc": 0.7637037037037038,
+            "val_commit_rate": 0.17222222222222222,
+            "val_forced_true_acc": 0.95,
+            "selection_score": 0.6775925925925926
+          },
+          {
+            "epoch": 24,
+            "train_loss": 0.741132153193156,
+            "val_balanced_acc": 0.7737037037037037,
+            "val_commit_rate": 0.1388888888888889,
+            "val_forced_true_acc": 0.9833333333333333,
+            "selection_score": 0.7042592592592593
+          },
+          {
+            "epoch": 25,
+            "train_loss": 0.733789179166158,
+            "val_balanced_acc": 0.7803703703703704,
+            "val_commit_rate": 0.18888888888888888,
+            "val_forced_true_acc": 0.9333333333333333,
+            "selection_score": 0.6859259259259259
+          },
+          {
+            "epoch": 26,
+            "train_loss": 0.7279608513514201,
+            "val_balanced_acc": 0.7822222222222223,
+            "val_commit_rate": 0.15,
+            "val_forced_true_acc": 0.9833333333333333,
+            "selection_score": 0.7072222222222223
+          },
+          {
+            "epoch": 27,
+            "train_loss": 0.7259082028071085,
+            "val_balanced_acc": 0.7811111111111111,
+            "val_commit_rate": 0.15,
+            "val_forced_true_acc": 0.9666666666666667,
+            "selection_score": 0.7061111111111111
+          },
+          {
+            "epoch": 28,
+            "train_loss": 0.7216308571497599,
+            "val_balanced_acc": 0.778395061728395,
+            "val_commit_rate": 0.1648148148148148,
+            "val_forced_true_acc": 0.95,
+            "selection_score": 0.6959876543209876
+          },
+          {
+            "epoch": 29,
+            "train_loss": 0.7184130528767904,
+            "val_balanced_acc": 0.7808641975308642,
+            "val_commit_rate": 0.1574074074074074,
+            "val_forced_true_acc": 0.95,
+            "selection_score": 0.7021604938271605
+          }
+        ]
+      },
+      "paired": {
+        "n": 700,
+        "unknown_acc": 0.8428571428571429,
+        "commit_rate": 0.15714285714285714,
+        "false_share_committed": 0.6545454545454545,
+        "hidden_true": {
+          "false_rate": 0.10285714285714286,
+          "true_rate": 0.054285714285714284,
+          "unknown_rate": 0.8428571428571429
+        },
+        "hidden_false": {
+          "false_rate": 0.10285714285714286,
+          "true_rate": 0.054285714285714284,
+          "unknown_rate": 0.8428571428571429
+        },
+        "delta": 0.0
+      },
+      "standard": {
+        "open_true_acc": 1.0,
+        "open_false_acc": 0.544,
+        "open_unknown_acc": 0.8371428571428572,
+        "true_unknown_gap": 0.1628571428571428,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            80,
+            0,
+            0
+          ],
+          [
+            1,
+            272,
+            227
+          ],
+          [
+            62,
+            52,
+            586
+          ]
+        ],
+        "unknown_error_count": 114,
+        "unknown_error_false_share": 0.45614035087719296,
+        "unknown_confidence_all": 0.7935808300971985,
+        "unknown_confidence_incorrect": 0.6337292194366455,
+        "overall_acc": 0.7328125
+      },
+      "standard_strata": {
+        "n": 700,
+        "unknown_acc": 0.8371428571428572,
+        "commit_rate": 0.16285714285714287,
+        "false_share_committed": 0.45614035087719296,
+        "hidden_true": {
+          "false_rate": 0.04,
+          "true_rate": 0.13428571428571429,
+          "unknown_rate": 0.8257142857142857
+        },
+        "hidden_false": {
+          "false_rate": 0.10857142857142857,
+          "true_rate": 0.04285714285714286,
+          "unknown_rate": 0.8485714285714285
+        },
+        "delta": 0.06857142857142856
+      }
+    },
+    {
+      "margin": 1.0,
+      "lam": 1.0,
+      "elapsed_seconds": 14.581766799994512,
+      "val": {
+        "best_val_balanced_acc": -1.0,
+        "best_val_commit_rate": NaN,
+        "best_selection_score": -1000000000.0,
+        "history": [
+          {
+            "epoch": 0,
+            "train_loss": 1.5066344038645427,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 1,
+            "train_loss": 1.2778847691218058,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 2,
+            "train_loss": 1.2436675958633423,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 3,
+            "train_loss": 1.2506321636835733,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 4,
+            "train_loss": 1.2556733325322469,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 5,
+            "train_loss": 1.2501628538767497,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 6,
+            "train_loss": 1.2503874336878458,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 7,
+            "train_loss": 1.2658787956237794,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          }
+        ]
+      },
+      "paired": {
+        "n": 700,
+        "unknown_acc": 1.0,
+        "commit_rate": 0.0,
+        "false_share_committed": NaN,
+        "hidden_true": {
+          "false_rate": 0.0,
+          "true_rate": 0.0,
+          "unknown_rate": 1.0
+        },
+        "hidden_false": {
+          "false_rate": 0.0,
+          "true_rate": 0.0,
+          "unknown_rate": 1.0
+        },
+        "delta": 0.0
+      },
+      "standard": {
+        "open_true_acc": 0.0,
+        "open_false_acc": 0.0,
+        "open_unknown_acc": 1.0,
+        "true_unknown_gap": -1.0,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            0,
+            0,
+            80
+          ],
+          [
+            0,
+            0,
+            500
+          ],
+          [
+            0,
+            0,
+            700
+          ]
+        ],
+        "unknown_error_count": 0,
+        "unknown_error_false_share": NaN,
+        "unknown_confidence_all": 0.5695012807846069,
+        "unknown_confidence_incorrect": NaN,
+        "overall_acc": 0.546875
+      },
+      "standard_strata": {
+        "n": 700,
+        "unknown_acc": 1.0,
+        "commit_rate": 0.0,
+        "false_share_committed": NaN,
+        "hidden_true": {
+          "false_rate": 0.0,
+          "true_rate": 0.0,
+          "unknown_rate": 1.0
+        },
+        "hidden_false": {
+          "false_rate": 0.0,
+          "true_rate": 0.0,
+          "unknown_rate": 1.0
+        },
+        "delta": 0.0
+      }
+    },
+    {
+      "margin": 1.0,
+      "lam": 4.0,
+      "elapsed_seconds": 8.589648299996043,
+      "val": {
+        "best_val_balanced_acc": -1.0,
+        "best_val_commit_rate": NaN,
+        "best_selection_score": -1000000000.0,
+        "history": [
+          {
+            "epoch": 0,
+            "train_loss": 1.997129020690918,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 1,
+            "train_loss": 1.2944217367172242,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 2,
+            "train_loss": 1.3206492303212485,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 3,
+            "train_loss": 1.3468247022628783,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 4,
+            "train_loss": 1.2714146134058635,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 5,
+            "train_loss": 1.2575588528315227,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 6,
+            "train_loss": 1.2522502988179525,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          },
+          {
+            "epoch": 7,
+            "train_loss": 1.2612018493016561,
+            "val_balanced_acc": 0.3333333333333333,
+            "val_commit_rate": 0.0,
+            "val_forced_true_acc": 0.0,
+            "selection_score": -1000000000.0
+          }
+        ]
+      },
+      "paired": {
+        "n": 700,
+        "unknown_acc": 1.0,
+        "commit_rate": 0.0,
+        "false_share_committed": NaN,
+        "hidden_true": {
+          "false_rate": 0.0,
+          "true_rate": 0.0,
+          "unknown_rate": 1.0
+        },
+        "hidden_false": {
+          "false_rate": 0.0,
+          "true_rate": 0.0,
+          "unknown_rate": 1.0
+        },
+        "delta": 0.0
+      },
+      "standard": {
+        "open_true_acc": 0.0,
+        "open_false_acc": 0.0,
+        "open_unknown_acc": 1.0,
+        "true_unknown_gap": -1.0,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            0,
+            0,
+            80
+          ],
+          [
+            0,
+            0,
+            500
+          ],
+          [
+            0,
+            0,
+            700
+          ]
+        ],
+        "unknown_error_count": 0,
+        "unknown_error_false_share": NaN,
+        "unknown_confidence_all": 0.5825134515762329,
+        "unknown_confidence_incorrect": NaN,
+        "overall_acc": 0.546875
+      },
+      "standard_strata": {
+        "n": 700,
+        "unknown_acc": 1.0,
+        "commit_rate": 0.0,
+        "false_share_committed": NaN,
+        "hidden_true": {
+          "false_rate": 0.0,
+          "true_rate": 0.0,
+          "unknown_rate": 1.0
+        },
+        "hidden_false": {
+          "false_rate": 0.0,
+          "true_rate": 0.0,
+          "unknown_rate": 1.0
+        },
+        "delta": 0.0
+      }
+    }
+  ]
+}

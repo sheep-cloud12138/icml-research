@@ -1,0 +1,694 @@
+
+============================== 01_intro.tex chars 7872
+\section{Introduction}
+\label{sec:intro}
+
+A relational prompt is a small theory. It states that some pairs are related,
+that others are not, and asks about a query. For example,
+\texttt{OPEN: 0->1, 1->2, 0!=3, 2!=3; QUERY: 0->2} forces the query to be
+\True{} by transitivity, while a query about an unrelated pair may remain
+\Unk{}. The theory is about roles, not the strings used to name them. Renaming
+every entity, or reordering the facts, leaves every answer unchanged. A sequence
+model trained on a finite sample can nevertheless fit the training prompts with
+a token-indexed lookup or a positional shortcut
+\citep{geirhos2020shortcut}. The failure becomes visible when the surface form
+changes at test time.
+
+In-context learning has been studied extensively on function classes and
+algorithmic tasks \citep{garg2022what,akyurek2023what}. Relational prompts add
+transitivity, antisymmetry, and genuine incomparability: a query can be forced
+true, forced false, or left undetermined. Work on partial orders reports
+saturation as prompt complexity grows \citep{dutta2025assessing}, and the exact
+open-world trichotomy characterizes what a finite prompt identifies
+\citep{ansari2026identifiability}. Neither result tells us which surface
+variable a trained model actually uses, or whether an \Unk{} answer is
+represented separately from \False{}.
+
+\paragraph{Two accounts of the \Unk{} collapse.}
+The obvious failure mode is a closed-world commitment: the model answers
+\False{} whenever it cannot prove the query. This could happen for two very
+different reasons. Under a \emph{decision-threshold} account, the model has an
+internal \Unk{}-versus-\False{} signal but the output layer or prior suppresses
+it; a calibrated probe or a threshold change should recover \Unk{}. Under a
+\emph{representation} account, the training interface never forces the model to
+encode the distinction, so no readout can recover it. The two accounts make
+different predictions about intermediate states, not only about final accuracy.
+
+The distinction matters because the standard remedy is surface randomization.
+Sample a new symbol permutation and a new fact order for every training prompt.
+This is cheap symmetry-based augmentation, closely related to lexical
+symmetrization \citep{akyurek2023lexsym}. But augmentation and invariance are not
+the same thing. If a function is trained on examples $(g x, y)$ for $g$ in a
+group $G$, the objective never contains the constraint $f(gx)=f(x)$; an
+expressive model can still use $g$ as a feature. The failure is invisible on an
+IID test set with the same nuisance distribution. The right question is
+therefore not only whether to randomize, but where in the pipeline a symmetry
+belongs.
+
+\paragraph{This paper.}
+We study an exact open-world partial-order task. For $n=4$, all $219$ labeled
+partial orders are enumerable, and every prompt has an exact
+$\True/\False/\Unk$ label computed from its version space. We group prompts by
+their canonical orbit and hold out whole orbits, so no test canonical key
+appears in training under a different name. We compare fixed randomization,
+online randomization, and canonicalization of each coordinate, and evaluate
+every checkpoint on all four symbol/fact interfaces. Each new experiment freezes
+a prediction before execution; post-hoc and exploratory runs are labeled as
+such.
+
+Our first result is a representation failure, not just a threshold failure.
+With random fact order, the fixed-random model reaches $0.732$ balanced
+accuracy but only $0.446$ \Unk{} recall. Across five folds and five retrained
+seeds, a layerwise logistic probe trained on the model's own training
+representation separates \Unk{} from \False{} at $0.728$ AUROC after three
+blocks; query-span states reach $0.730$, mean-pooled states $0.728$, and a
+nonlinear MLP $0.733$. Canonical fact order during training raises \Unk{} recall
+to $0.909$, the linear probe to $0.960$, and the MLP to $0.963$. The paired
+CR$-$RR difference is positive in $24/25$ runs. The model does not ``know but
+not say'' under random order; the three-way distinction is not reliably
+available to the readouts we test.
+
+The second result is a stage decomposition. Canonical fact order during
+training, random symbol names during training, and canonicalization of both at
+inference reach $0.908$ balanced accuracy. That is $0.176$ above fixed
+random/random and $0.109$ above full canonicalization. Online randomization of
+both nuisances does not help: it changes raw-unseen accuracy by $0.009$, far
+below the pre-registered $0.05$. A single fixed random name draw reaches
+$0.915$, statistically indistinguishable from online redrawing. The active
+ingredient is exposure to symbol variation, not epoch-wise augmentation. A
+fact-order dose experiment reinforces the mechanism: increasing the random
+fact-order probability from $0$ to $1$ lowers \Unk{} recall from $0.924$ to
+$0.465$ and the layer-3 probe from $0.961$ to $0.744$.
+
+A four-interface evaluation explains the asymmetry. The \CR{} checkpoint is
+stable under same-vocabulary symbol permutation when facts remain canonical,
+but falls to roughly $0.4$--$0.5$ when facts are randomized at test time.
+Canonical-symbol training does the reverse: it is strong on its native
+canonical interface and weak under a symbol permutation. Fact order is a
+training representation; names are an interface. A full Latin-square factorial
+reverses the ordering, showing that the rule is conditional on which coordinate
+carries structure rather than on canonicalization in general.
+
+Finally, we test whether the diagnosis transfers outside the synthetic task.
+On ProofWriter, canonical premise order has a $+0.039$ overall accuracy effect in
+a small balanced subset, but it does not repair \Unk{}; increasing the training
+set to $2{,}676$ examples makes the overall effect zero and drives \Unk{} recall
+from $0.122$ to $0.006$. The external result is a boundary: a natural-language
+theory can introduce a separate closed-world prior that premise order alone does
+not remove. We report it rather than selecting a favorable external sample.
+
+\paragraph{Contributions.}
+\begin{itemize}[leftmargin=*,topsep=2pt,itemsep=2pt]
+\item \textbf{A representation diagnostic.} We show that the \Unk{}-versus-\False{}
+distinction is weak on average at every readout we test under random fact order,
+while canonical fact order produces a strong, linearly accessible
+representation. The evidence is a five-fold, five-seed probe replication, not a
+single checkpoint.
+\item \textbf{A stage decomposition.} Canonical fact order is the training
+intervention; symbol names are best handled at inference. The asymmetric \CR{}
+condition beats random/random by $0.176$ and full canonicalization by $0.109$ in
+the clean factorial. Online augmentation is not a certificate of invariance.
+\item \textbf{A four-interface explanation.} The checkpoint that looks
+symbol-invariant on canonical facts is not invariant to fact order; the
+checkpoint trained on canonical symbols learns a name-indexed shortcut. The
+interface matrix makes both failures visible.
+\item \textbf{A scope map.} The effect survives five- and six-element poset
+shifts, but Latin squares select full canonicalization, multi-token names reverse
+the advantage, and ProofWriter does not reproduce the \Unk{} repair. These are
+conditions on the diagnostic, not hidden failures.
+\end{itemize}
+
+The practical message is conditional and testable. If reordering facts destroys
+the address at which a role can be bound, do not assume that randomizing facts
+teaches the model to ignore order: fix the order during training and expose names
+to random variation. At inference, canonicalize names, not facts. Before applying
+the rule, test whether the canonical coordinate itself carries structure and
+whether the model is a pretrained language model with a strong closed-world
+prior.
+
+
+============================== 02_task.tex chars 3475
+\section{Task and Invariance Group}
+\label{sec:task}
+
+\paragraph{Open-world partial orders.}
+Let $U=\{0,\ldots,n-1\}$. A prompt consists of positive facts
+$D^+\subseteq U\times U$, negative facts $D^-\subseteq U\times U$, and a query
+$q=(a,b)$. A completion is a partial order $P$ on $U$ that contains every
+positive fact and no negative fact. The open-world label is
+\begin{equation}
+y(D,q)=\!
+\begin{cases}
+  \True & \text{if all completions have } a\preceq_P b,\\
+\False & \text{if no completion has } a\preceq_P b,\\
+\Unk & \text{otherwise}.
+\end{cases}
+\end{equation}
+Thus \Unk{} means that the prompt leaves the query genuinely undetermined; it is
+not a missing label or a synonym for \False{}. We use the exact version-space
+trichotomy \citep{ansari2026identifiability} as a label oracle, not as a new
+theoretical contribution. For $n=4$, all $219$ labeled partial orders are
+enumerable. Templates contain three positive facts, two negative facts, and a
+query that is not itself a direct fact; the exact label is computed from the
+version space. The three classes are balanced during training.
+
+\paragraph{The two label-preserving symmetries.}
+Two transformations leave every label unchanged. A symbol permutation
+$\sigma\in S_n$ relabels all entities, and a fact permutation
+$\tau\in S_m$ reorders the $m=5$ facts:
+\begin{equation}
+\begin{aligned}
+g&=(\sigma,\tau),\\
+g(D^+,D^-,q)&=(\sigma D^+,\sigma D^-,\sigma q,\tau(D^+,D^-)).
+\end{aligned}
+\end{equation}
+The group is $G=S_n\times S_m$, with $y(gx)=y(x)$ for every $g\in G$. A prompt
+is serialized as
+\texttt{BOS OPEN [FACT $s_i$ $\to$ $s_j$] ... QUERY $s_a$ $\to$ $s_b$ EOS},
+with a separate token for a negative fact. In the four-element experiments the
+seen vocabulary is $\{0,1,2,3\}$. We distinguish this vocabulary from the new
+token IDs $\{4,5,6,7\}$ used only in the raw-unseen column.
+
+\paragraph{Canonicalization.}
+For a prompt $x$, let $\pi(x)$ be the lexicographically smallest serialization
+over all $g\in G$. The map is a complete invariant of the prompt orbit: two
+prompts have the same canonical key exactly when they differ by a symbol
+permutation and a fact reorder. On the four-element task the group has
+$4!\cdot5!=2{,}880$ elements and $\pi$ is computed exactly by enumeration. A
+model that receives $\pi(x)$ is invariant by construction. We apply the two
+coordinates of $\pi$ independently, which gives four interfaces:
+\begin{center}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & canonical symbols & random symbols \\
+\midrule
+canonical facts & CC & CR \\
+random facts & RC & RR \\
+\bottomrule
+\end{tabular}
+\end{center}
+The first letter denotes symbols and the second denotes facts. The table is an
+evaluation interface, not a training condition. This distinction is central:
+the same four labels also name the four corners of the training factorial.
+
+\paragraph{Splits.}
+A random IID split would leave the same canonical structure in training and test
+under another name. We therefore group all templates by the canonical prompt key
+$\pi(t)$ and assign whole groups to five folds. For every fold, two groups are
+held out for validation and test and the remaining groups form training. We
+resample a balanced pool of $6{,}000$ training, $900$ validation, and $1{,}020$
+test templates. The canonical-key overlap between train, validation, and test is
+zero in every fold. All main numbers in this paper use this clean prompt-orbit
+split. The earlier fact-group split is not pooled with it.
+
+
+
+============================== 03_protocol.tex chars 5911
+\section{Protocol}
+\label{sec:protocol}
+
+\paragraph{Model and optimization.}
+The main model is a six-layer encoder-only Transformer with width $128$, four
+attention heads, feed-forward width $512$, dropout $0.05$, learned token and
+positional embeddings, and a three-way linear classifier on the final-token
+representation. It is trained with AdamW (learning rate $10^{-3}$, weight decay
+$0.01$, batch size $128$), a cosine schedule, at most $15$ epochs, and early
+stopping with patience $3$ on a disjoint validation group fold. Each run takes
+seconds on a laptop GPU. Unless stated otherwise, every condition uses five
+folds and five seeds.
+
+\paragraph{Training representations.}
+We compare six conditions. $\RR$ fixed draws one random symbol permutation and
+one random fact order per training template and holds them fixed. $\RR$ online
+redraws both nuisances every epoch. $\CR$ online uses canonical facts and
+redraws symbols every epoch; $\CR$ fixed assigns one random symbol draw per
+template and holds it fixed. $\RC$ online uses canonical symbols and random
+facts. $\CC$ fixed uses both coordinates canonical. The notation is ordered as
+(symbols, facts). The comparison between the two $\RR$ conditions separates a
+fixed nuisance draw from genuine online augmentation. The $\CR$ fixed cell
+separates random symbol exposure from epoch-wise redrawing. All conditions share
+the same architecture, splits, and optimizer; seed sets are matched within each
+comparison.
+
+\paragraph{Four interfaces on every checkpoint.}
+We evaluate every checkpoint on four symbol/fact interfaces: $\CC$, $\CR$,
+$\RC$, and $\RR$. The facts and query are identical; only the surface
+representation changes. For a random interface we average the class
+probabilities of four independent nuisance draws; the canonical interface is
+deterministic. We report four named columns:
+\begin{itemize}[leftmargin=*,topsep=2pt,itemsep=1pt]
+\item \emph{native}: the representation used for that checkpoint during training;
+\item \emph{canonical}: symbols and facts are both canonicalized;
+\item \emph{raw seen}: random symbols and random facts using names $0$--$3$;
+\item \emph{raw unseen}: random symbols and random facts using names $4$--$7$.
+\end{itemize}
+The last column changes token IDs as well as the nuisance draw. It is a
+vocabulary boundary test, not a fair symbol-permutation test. The fair symbol
+test is the same-vocabulary comparison between $\CC$ and $\CR$ interfaces.
+
+\paragraph{Epistemic-status probes.}
+E57 uses the saved seed-4 checkpoint from each clean fold. For every layer we
+train a class-balanced logistic regression on the checkpoint's own training
+representation to separate \Unk{} from \False{}, select $C$ on the validation
+fold, and evaluate AUROC on the held-out fold. The primary readout is the
+final-token state after three blocks; we also report the pre-classifier state and
+the model's own \Unk{}-versus-\False{} softmax AUROC. A gate converts a predicted
+\False{} to \Unk{} when the probe score crosses a validation-selected threshold,
+with a maximum FALSE-recall drop of $0.05$.
+
+E61 removes the single-checkpoint limitation: it retrains $\RR$ fixed and $\CR$
+online from scratch for five folds and five seeds and repeats the probe. It
+reads three positions: the final token, the query span (the two query symbols
+and the arrow), and the mean of all non-padding tokens. It compares the linear
+probe with a one-hidden-layer MLP on the final token. The same training pools,
+surface controls, and held-out folds as E49 are used.
+
+E62 attaches the probe to the five fact-order doses of E50. With random symbols,
+we vary the probability of a random fact order
+$p_{\mathrm{fact}}\in\{0,0.25,0.5,0.75,1\}$. A probe and a behavior evaluation
+are run for each condition. The test uses four random draws with the same
+fact-order distribution. All probe predictions were frozen before execution.
+
+\paragraph{External premise-order test.}
+ProofWriter is a natural-language deductive-reasoning benchmark with
+True/False/Uncertain labels \citep{tafjord2021proofwriter}. E58 uses a balanced
+OWA subset with $360$ train and $360$ test examples, evenly covering depths
+$0$--$5$ and the three labels. Train and test theories are disjoint; entity
+names are unchanged and only premise order is varied. E58 trains on $288$ and
+validates on $72$ examples. E60 repeats the test with a larger balanced sample:
+$186$ unique theories from every (label, depth) cell, for $3{,}348$ training
+candidates, split approximately $80/20$ into $2{,}676$ training and $672$
+validation examples; the $360$-example test set is unchanged. E63 is a
+single-seed smoke test that sorts only the facts and preserves the released rule
+order. It stops before a full run if validation balanced accuracy remains near
+chance, which is what happened. We report canonical and random premise order at
+test time for every checkpoint.
+
+Pythia-70M is fine-tuned end-to-end with a three-way head. We use batch size
+$16$, learning rate $2\times 10^{-5}$, weight decay $0.01$, at most five epochs,
+patience $2$, and three seeds. The model is trained on random or canonical
+premise order and tested on both interfaces. This is an external scope test, not
+a claim that the synthetic oracle canonicalizer transfers unchanged to natural
+language.
+
+\paragraph{Metrics and uncertainty.}
+The primary metric is macro balanced accuracy over \True{}, \False{}, and \Unk{},
+with per-class recall reported when it clarifies a failure. We also report
+\Unk{}-to-\False{} rate and \Unk{}-versus-\False{} AUROC. For paired condition
+differences we average seeds within a fold and cluster-bootstrap whole folds
+($5{,}000$ draws); intervals describe fold-level variation and keep conditions
+paired. We do not treat seeds or individual templates as independent test sets.
+The prediction ledger in Appendix~\ref{app:predictions} is a design audit, not a
+family-wise significance test.
+
+
+============================== 04_results.tex chars 8188
+\section{Results}
+\label{sec:results}
+
+\subsection{A clean factorial}
+
+Table~\ref{tab:main} reports the central five-fold, five-seed experiment. The
+columns separate four questions. \emph{Native} is ordinary in-distribution
+evaluation with the training representation. \emph{Canonical} applies both
+canonicalizations and is comparable across training conditions. \emph{Raw seen}
+uses a fresh random symbol/fact draw with names $0$--$3$; \emph{raw unseen}
+additionally replaces the names with token IDs $4$--$7$. The last column is a
+vocabulary boundary, not the main symbol test.
+
+\input{sections/tab_main}
+
+The \RR{} fixed model reaches $0.732$ natively but only $0.335$ on raw unseen
+names. Its native per-class recalls are $0.898/0.853/0.446$ for
+\True/\False/\Unk{}: the weakest class is \Unk{}, not uniformly noisy. On raw
+unseen names \True{} falls to $0.168$ while \False{} remains $0.695$. The pattern
+is consistent with a closed-world substitution of \False{} for \Unk{}, not with a
+name-invariant relation algorithm. Test-time canonicalization does not repair it:
+the same checkpoint reaches $0.712$ on the canonical interface, not above its
+native $0.732$.
+
+Genuine online augmentation also fails to repair the name boundary. $\RR$ online
+changes native accuracy from $0.732$ to $0.717$ and raw-unseen accuracy from
+$0.335$ to $0.344$. The raw-unseen gain is $0.009$ with a paired fold-cluster
+interval of $[0.001,0.017]$, far below the pre-registered $0.05$. Redrawing both
+nuisances every epoch is not a certificate of invariance.
+
+The best training representation is the asymmetric $\CR$ condition: canonical
+fact order, random symbol names, and canonicalization at inference. It reaches
+$0.919$ natively and $0.908$ on the canonical interface. The latter is $0.176$
+above $\RR$ fixed (paired interval $[0.113,0.229]$) and $0.109$ above full
+canonicalization (paired interval $[0.044,0.209]$). The comparison with $\RC$ is
+also large: canonical symbols with random facts reach only $0.703$. Fact order,
+not symbol identity, is the dominant training coordinate. The gain is not a
+uniform shift: \Unk{} recall rises from $0.446$ to $0.897$ while \False{} recall
+changes only from $0.853$ to $0.858$ (Appendix Table~\ref{tab:perclass}).
+
+The E54 control asks whether this result needs online symbol resampling. With one
+fixed random name draw per training template, canonical fact order reaches
+$0.915$ on the canonical interface. The paired difference from online \CR{} is
+$0.007$ with a $95\%$ interval of $[-0.027,0.034]$, so the two are
+indistinguishable. The fixed condition is $0.203$ above $\RR$ fixed
+$[0.174,0.232]$ and $0.116$ above $\CC$ fixed $[0.057,0.188]$, and its
+fact-preserving interfaces exceed its fact-randomizing interfaces by $0.496$.
+The active ingredient is therefore random symbol exposure, not epoch-wise
+augmentation.
+
+The canonical-feature GBM reaches $0.868$ balanced accuracy across the five folds
+(fold range $0.792$--$0.960$), so the canonical representation contains enough
+signal for a non-neural learner. The raw-unseen column remains near chance in
+every condition because the model must also transfer to new token IDs; we do not
+use that column as evidence for symbol invariance.
+
+\subsection{The stage decomposition}
+
+Table~\ref{tab:interfaces} evaluates each checkpoint on all four symbol/fact
+interfaces with the same test facts. This is the cleanest view of what each
+training representation actually learns.
+
+\input{sections/tab_interfaces}
+
+The $\CR$ checkpoint is strong on both fact-preserving interfaces and weak on both
+fact-randomizing interfaces. The difference is a fact-order effect, not a symbol
+effect: $\CC$ and $\CR$ test interfaces are both above $0.9$, while $\RC$ and
+$\RR$ fall to roughly $0.4$--$0.5$. The $\CC$ checkpoint shows the complementary
+failure. It is strong on its native $\CC$ interface, but a same-vocabulary symbol
+permutation ($\CR$ interface) drops it to $0.399$. Training with canonical
+symbols therefore learns a name-indexed shortcut that a random-symbol training
+condition does not.
+
+The $\RR$ checkpoint is comparatively flat across interfaces but sits below the
+asymmetric condition. Randomizing both nuisances gives the model many surface
+views without giving it a stable fact-order representation. This is why more
+augmentation is not automatically better: it can increase coverage of a nuisance
+without teaching the model which variable should be ignored.
+
+\subsection{Fact order is a graded training coordinate}
+
+E50 varies the probability of random fact order while keeping random symbols.
+With canonical facts, increasing the random-fact probability lowers canonical
+accuracy from $0.891$ to $0.710$ (paired endpoint difference $0.181$ with a $95\%$
+interval $[0.119,0.244]$, Spearman $\rho=-0.90$). The curve is not a linear dial,
+but the direction is stable. The symbol panel has the opposite profile: with
+canonical facts, adding random symbol names raises canonical-interface accuracy
+and leaves the two fact-preserving interfaces within $0.036$ of each other.
+Every checkpoint is evaluated on all four interfaces; Appendix
+Table~\ref{tab:e50-full} reports the full grid.
+
+E62 attaches the same layer-3 probe to the fact-order dose. Table~\ref{tab:dose-probe}
+shows a clean graded relationship. At $p_{\mathrm{fact}}=0$, \Unk{} recall is
+$0.924$ and the probe is $0.961$. At $p_{\mathrm{fact}}=1$, they fall to $0.465$
+and $0.744$. The paired endpoint differences are $0.459$ $[0.404,0.506]$ for
+\Unk{} recall and $0.218$ $[0.165,0.270]$ for probe AUROC. Across the ten
+fold--seed cells, probe AUROC and \Unk{} recall correlate at $0.864$. The
+\Unk{} curve is monotone (Spearman $-1.0$); the probe curve is not strictly
+monotone (Spearman $-0.90$), because $p_{\mathrm{fact}}=0.75$ and $1.0$ form a
+plateau. We report the plateau rather than fitting a linear dial.
+
+\input{sections/tab_dose_probe}
+
+The scale check repeats the four training corners at three capacities. At width
+$128$ and width $256$, \CR{} beats \CC{} by $0.066$ and $0.044$ and beats \RR{}
+by $0.181$ and $0.208$. A two-layer width-$64$ model preserves the ordering but
+reduces the \CR-minus-\CC{} gap to $0.021$, below the pre-registered $0.03$.
+The direction is not tied to one capacity, but the magnitude is.
+
+\subsection{The mechanism is representation, not output suppression}
+
+The accuracy result says that \CR{} answers \Unk{} more often. It does not say
+whether the model has an internal \Unk{}-versus-\False{} distinction that the
+random-order model lacks. We test that directly by probing the final-token state
+at every layer on held-out orbit folds.
+
+Table~\ref{tab:probe} reports the main probe result. In the E57 seed-4
+checkpoints, the \RR{} layer-3 probe reaches $0.730$ AUROC and the model's own
+\Unk{}-versus-\False{} softmax AUROC is $0.625$; the corresponding \CR{} values
+are $0.961$ and $0.978$. A validation-selected gate raises \RR{} \Unk{} recall
+from $0.376$ to $0.435$ but drops \False{} recall from $0.892$ to $0.837$; it
+does not repair the decision.
+
+E61 removes the single-checkpoint limitation by retraining both conditions for
+five folds and five seeds. The \RR{} mean is $0.446$ \Unk{} recall, $0.443$
+\Unk{}-to-\False{}, $0.728$ final-token layer-3 AUROC, $0.730$ query-span,
+$0.728$ mean-pooled, and $0.733$ nonlinear MLP. The \CR{} means are $0.909$,
+$0.089$, $0.960$, $0.954$, $0.960$, and $0.963$. The paired CR$-$RR gap is
+$+0.232$ $[0.191,0.270]$ for the final-token probe and is positive in $24/25$
+runs. Each readout therefore preserves the same direction; the failure is not a
+final-token or linear-probe artifact.
+
+\input{sections/tab_probe}
+
+The gate result rules out a simple output-threshold account on average. In E61,
+the \RR{} gate raises \Unk{} recall from $0.446$ to $0.495$ but lowers \False{}
+recall from $0.853$ to $0.781$; the \CR{} gate raises \Unk{} recall from $0.909$
+to $0.927$ and lowers \False{} recall from $0.881$ to $0.837$. The random-order
+model is not merely conservative about emitting \Unk{}: its representation does
+not make \Unk{} and \False{} reliably separable. The canonical-order model does
+make them separable, and its behavior follows.
+
+
+============================== 05_analysis.tex chars 8445
+\section{Analysis}
+\label{sec:analysis}
+
+\paragraph{What the probe rules out.}
+The behavioral difference between \RR{} and \CR{} could be a decision threshold:
+the random-order model might encode \Unk{} but assign it a lower logit. E57 and
+E61 test that account directly. In the E61 random-order model, the mean
+final-token layer-3 probe is $0.728$, the query-span probe $0.730$, the
+mean-pooled probe $0.728$, and a one-hidden-layer MLP $0.733$. The corresponding
+\CR{} means are $0.960$, $0.954$, $0.960$, and $0.963$. The paired CR$-$RR gap
+is positive in $24/25$ runs. A validation-selected gate raises \RR{} \Unk{}
+recall from $0.446$ to $0.495$ but lowers \False{} recall from $0.853$ to
+$0.781$; it does not produce a usable three-way decision. In the canonical-order
+model, the same probe is strong and the output already tracks it. The
+dissociation is therefore at the representation/readout level, not at the level
+of a missing output prior.
+
+This is a deliberately limited mechanistic claim. A probe establishes that a
+distinction is available to a particular readout, not that the model uses a
+specific circuit. We test the final token, the query span, and the mean of all
+non-padding tokens, and we compare linear and nonlinear probes. The claim is
+that no readout closes the average gap between random and canonical fact order;
+individual random-order folds can still produce a strong probe, which is why we
+report the paired distribution rather than a single checkpoint. The E57 seed-4
+analysis and the E61 retraining are reported separately so that one checkpoint
+cannot carry the conclusion.
+
+\paragraph{Why fact order belongs to training.}
+A fact is serialized at a position. If the order is random, the same relational
+role can appear in many slots, and the model must learn a content-based lookup
+that is stable across those slots. If the order is canonical, the slot is a
+consistent address for the polarity and endpoint structure of the fact. The
+asymmetry between $\CR$ and $\RC$ is consistent with this account: with random
+symbols, canonical facts reach $0.908$, while with canonical symbols, random facts
+reach $0.703$. The position ablation sharpens the point. Learned positions are
+necessary for the $0.370$ fact-order gap; removing them sends both conditions to
+chance. The ablation is a necessity test, not a circuit-level explanation.
+
+The fact-order dose response makes the same point without relying on the endpoint
+contrast. As the probability of a random fact order rises from $0$ to $1$, E62's
+\Unk{} recall falls from $0.924$ to $0.465$ and the layer-3 probe from $0.961$ to
+$0.744$; across the ten fold--seed cells the two quantities correlate at
+$0.864$. The \Unk{} curve is monotone, while the probe has a small plateau
+between $0.75$ and $1$. The behavior and the representation move together. This
+is stronger than a comparison of two checkpoints: an intervention that changes
+only the fact-order distribution changes both the readout and the answer
+distribution.
+
+\paragraph{Why names belong to inference.}
+A symbol permutation changes the vocabulary, but it does not change the prompt
+orbit or the answer. A canonicalizer can map arbitrary names to canonical IDs
+using the prompt graph, so the model does not need to learn a new name semantics.
+The four-interface table shows the conditional nature of this interface. The
+$\CR$ checkpoint is stable under symbol permutation when facts are canonical, but
+it loses most of its accuracy when facts are randomized at test time. The $\CC$
+checkpoint is the reverse: it is strong on its native canonical interface and
+weak under a same-vocabulary symbol permutation. This is evidence that
+canonical-symbol training can learn a name-indexed shortcut rather than a
+symbol-invariant relation. Random symbols during training prevent that shortcut
+from becoming the dominant solution.
+
+\paragraph{Augmentation is not invariance.}
+The fixed-versus-online comparison is a direct test of the usual recipe. If
+redrawing both nuisances every epoch were teaching invariance, the $\RR$ online
+condition should improve on the fixed draw, especially on raw unseen names. It
+does not: the change is $0.009$, while the pre-registered threshold was $0.05$.
+The reason is visible in the interface table. More random draws increase coverage
+of a nuisance, but they do not force the model to ignore it. Training on a
+mixture can even teach the model to hedge between two positional regimes. The
+training objective never contains the constraint $f(gx)=f(x)$.
+
+The E54 control separates coverage from redrawing. A single fixed random name
+draw reaches $0.915$ on the canonical interface, indistinguishable from $0.908$
+for online redrawing (paired difference $0.007$, interval $[-0.027,0.034]$). What
+matters is that the training names are random with respect to the relational
+roles, not that a new draw is generated each epoch. This rules out a simple
+``more augmentation is better'' account and narrows the mechanism to preventing
+a name-indexed shortcut.
+
+\paragraph{Alternative explanations.}
+The clean split rules out canonical-key memorization: train, validation, and test
+have zero overlap in canonical prompt keys. Fact count and token length are
+constant across labels. The canonical-feature GBM reaches $0.868$, so the task is
+not a Transformer-only puzzle; the neural result is about which representation
+the model recovers. Averaging four random test variants does not create the main
+gap, and single variants show the same direction. These controls do not prove a
+mechanism, but they remove the most obvious alternatives.
+
+\paragraph{External boundaries.}
+The stage profile does not transfer automatically. On a full $3\times3$ Latin
+square, full canonicalization is best ($0.582$ versus $0.405$ for \CR{}). The
+canonical coordinate carries structure there, so the poset stage assignment
+reverses. With multi-token Pythia names, the \CR{} advantage also reverses
+($0.738$ versus $0.789$ for \RR{}): the name string itself becomes a useful
+training coordinate, violating the stable-token condition.
+
+Table~\ref{tab:external} reports the external tests. ProofWriter is a harder
+boundary. In the small balanced subset, E58
+finds a CR-minus-RR matched-random difference of $0.039$ but no \Unk{} repair:
+\Unk{} recall is $0.108$ for RR and $0.047$ for CR, and CR's \Unk{}-to-\False{}
+rate is $0.408$ versus $0.358$ for RR. E60 expands training to $2{,}676$
+examples and does not recover a stable advantage: the matched-random CR$-$RR
+difference is $0.000$, and \Unk{} recall falls from $0.122$ for RR to $0.006$
+for CR. A facts-only canonicalization smoke test (E63) did not train reliably:
+validation balanced accuracy was $0.403$ and \Unk{} recall stayed at $0.000$ on
+the canonical interface. The natural-language rules and the pretrained Pythia
+prior introduce a separate closed-world commitment that premise order alone does
+not remove. This is a scope boundary, not a failed replication of the synthetic
+factorial: the external task changes the model, the vocabulary, and the rule
+semantics at once.
+
+\input{sections/tab_external}
+
+\paragraph{When does the stage assignment apply?}
+The positive result requires four conditions. First, fact order must be a
+binding coordinate: changing it must change the address at which the model stores
+or retrieves a role. Second, names must be exchangeable: a symbol permutation
+should not alter the relation. Third, the model must face the name-indexed
+shortcut. Fourth, names must be bindable as stable identifiers. The Latin
+boundary violates the second condition; E56 violates the fourth; ProofWriter
+violates the first or introduces a stronger prior. These are conditions on the
+diagnostic, not a claim that every relational task has the same stage profile.
+
+\paragraph{What would falsify the account.}
+The account predicts the interface ordering in Table~\ref{tab:interfaces} and
+the probe-behavior association in E62. A task in which fact order is semantically
+meaningful would be a boundary, not a counterexample. A model that represents
+\Unk{} in a readout we did not test would weaken the mechanism claim; we
+therefore report the three readouts separately rather than treating one probe as
+the model's entire internal state. A natural-language intervention that repairs
+\Unk{} without changing the output prior would show that the ProofWriter boundary
+is specific to our prompt format rather than to the task family.
+
+
+============================== 06_related.tex chars 3613
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Relational in-context reasoning.}
+Most ICL theory studies function classes or algorithmic tasks
+\citep{garg2022what,akyurek2023what,olsson2022incontext}. Relational prompts add
+transitivity, antisymmetry, and genuine incomparability, so a finite prompt may
+not identify a unique completion. \citet{dutta2025assessing} report saturation as
+prompt complexity grows; \citet{ansari2026identifiability} give an exact
+open-world trichotomy and an order-dimension account. We use their trichotomy as a
+label oracle, not as a new theorem, and ask which surface variables a trained
+model uses and when an invariance intervention works.
+
+\paragraph{Invariance, order, and positional binding.}
+\citet{fang2025rethinking} identify ordering sensitivity in ICL and propose an
+architecture-level invariant method; \citet{chen2023positional} show that
+positional information matters in simple function classes. \citet{zhou2026geometry}
+find that language models address facts by order of mention rather than only by
+their names, which is compatible with our fact-order result while leaving the
+canonicalization question open. Our intervention is representation-level rather
+than architectural: we ask where in the training/inference pipeline a symmetry
+should be removed.
+
+\paragraph{Canonicalization and symmetry breaking.}
+\citet{lawrence2026augment} show that canonicalization can remove label-relevant
+information. Our Latin-square block is a relational instance, but we vary the
+stage of canonicalization rather than the data distribution.
+
+\paragraph{Lexical symmetry and symbol binding.}
+\citet{akyurek2023lexsym} formalize compositionality as lexical symmetry and use
+renaming augmentation. We add a boundary: random renaming does not by itself
+produce invariance to new token IDs, and a canonical interface recovers
+same-vocabulary symbol permutation only when training exposes the relational
+structure. Variable-binding and task-schema work
+\citep{wu2025variable,kim2025taskschema} offers compatible mechanisms, but we do
+not identify the underlying circuit. Our position ablation is a necessity test,
+not a circuit-level explanation.
+
+\paragraph{Shortcut learning and distribution shift.}
+The failure is a shortcut in the sense of \citet{geirhos2020shortcut}: a feature is
+predictive in training but not part of the target relation, and the group-held-out
+split makes it useless at test time. An oracle canonicalizer can make a model
+appear name-invariant while it still requires canonical tokens, so we report raw
+and canonicalized interfaces separately. This is why the main symbol test stays
+within the seen vocabulary: names $4$--$7$ are new token IDs, not a clean test of
+relational invariance.
+
+\paragraph{Open-world and three-valued reasoning.}
+ProofWriter and related deductive-reasoning benchmarks evaluate natural-language
+theories with explicit proofs and uncertain answers
+\citep{tafjord2021proofwriter}. Work on abstention asks when a model should
+withhold an answer \citep{wen2025know}; a parallel line finds that
+answerability or truthfulness can be decodable from hidden states even when
+verbalized behavior is poor \citep{slobodkin2023answerability,li2023inference}.
+Our probe result is deliberately narrower than ``the model knows'': we test
+whether the \Unk{}-versus-\False{} distinction is available at the readout the
+classifier actually uses, and we treat decodability and control as separate
+claims. Probing classifiers are useful diagnostics but do not by themselves
+establish a mechanism \citep{belinkov2022probing,hewitt2019structural}.
+
+
+============================== 07_conclusion.tex chars 2959
+\section{Conclusion}
+\label{sec:conclusion}
+
+Open-world relational reasoning has a failure mode that is easy to miss:
+\Unk{} is answered as \False{}. We asked whether that failure is a conservative
+decision threshold or a missing representation. In a controlled partial-order
+task, the answer is representation. With random fact order, the model has high
+\False{} recall and low \Unk{} recall. Across five folds and five retrained
+seeds, final-token, query-span, mean-pooled, linear, and nonlinear probes all
+remain near $0.73$ AUROC; canonical fact order raises them to $0.95$--$0.96$.
+A fact-order dose experiment traces the same change: \Unk{} recall falls from
+$0.924$ to $0.465$ and probe AUROC from $0.961$ to $0.744$. The model does not
+``know but not say'' under random order.
+
+The intervention is asymmetric. Canonical facts during training, random names
+during training, and canonical names at inference reach $0.908$ balanced
+accuracy, $0.176$ above random/random and $0.109$ above full canonicalization.
+Online augmentation is not the active ingredient: one fixed random name draw is
+statistically indistinguishable from redrawing names every epoch, and
+test-time canonicalization does not rescue a model trained on random fact order.
+A four-interface evaluation and a fact-order dose response localize the effect:
+fact order is a training representation; names are an inference interface.
+
+The scope is part of the result. A full Latin-square factorial selects full
+canonicalization because the canonical coordinate carries structure. With
+multi-token names, the \CR{} advantage reverses because the name string itself
+becomes a bindable training coordinate. On ProofWriter, premise order changes
+overall accuracy in a small balanced subset but does not repair \Unk{}; with a
+larger training set the overall effect is zero and \Unk{} collapses to $0.006$.
+A facts-only variant did not train reliably. A natural-language theory and a
+pretrained model introduce a closed-world prior that order alone does not
+remove. These are boundaries on the diagnostic, not evidence for a universal
+canonicalization recipe.
+
+\paragraph{Limitations.}
+The positive evidence is synthetic: four- to six-element posets and a small
+Transformer. The Latin square is a negative boundary, not a second positive
+domain. The canonicalizer is an exact oracle, not a learned component, and its
+cost grows with the number of symbols and facts. The probes establish
+readout-level availability, not a circuit. The external evidence is deliberately
+reported as a boundary: a negative result on ProofWriter cannot show that no
+natural-language intervention will work, but it does rule out the simple claim
+that premise-order canonicalization is a general repair for \Unk{} collapse.
+The practical recommendation is therefore diagnostic and conditional: measure
+\Unk{} separately, test whether fact order is a binding coordinate, and do not
+confuse randomization with invariance.
+

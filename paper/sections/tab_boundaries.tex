@@ -1,0 +1,32 @@
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\caption{Boundary tests on the same four-interface evaluation. Top: full
+$3\times3$ Latin-square factorial (E52; five folds, five seeds). Middle:
+Pythia-70M with single-letter names on five clean poset folds (E55/E55b; three
+seeds per fold); fold $0$ was pre-registered and folds $1$--$4$ are post-hoc.
+Bottom: exploratory Pythia-70M check with multi-token names (E56; five folds,
+three seeds). Per-fold Pythia results are in Appendix Tables~\ref{tab:pythia_folds}
+and~\ref{tab:pythia_names}. Cells are macro balanced accuracy. Chance is $1/3$.
+The Latin coordinate carries structure, so $\CC$ is best. With one-token Pythia
+names the \CR{} advantage over \RR{} survives on average, but \CC{} is numerically
+best; with multi-token names the \CR{} advantage reverses. No block is pooled
+with the five-fold tiny-model estimate.}
+\label{tab:boundaries}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Task & Train & $\CC$ test & $\CR$ test & $\RC$ test & $\RR$ test \\
+\midrule
+Latin & $\RR$ & $0.357$ & $0.364$ & $0.357$ & $0.363$ \\
+      & $\CR$ & $0.405$ & $0.409$ & $0.354$ & $0.354$ \\
+      & $\RC$ & $0.448$ & $0.344$ & $0.451$ & $0.350$ \\
+      & $\CC$ & $\mathbf{0.582}$ & $0.375$ & $0.433$ & $0.367$ \\
+\midrule
+Pythia-70M & $\RR$ & $0.697$ & $0.755$ & $0.734$ & $0.761$ \\
+           & $\CR$ & $0.788$ & $0.784$ & $0.729$ & $0.694$ \\
+           & $\CC$ & $\mathbf{0.829}$ & $0.433$ & $0.720$ & $0.412$ \\
+\midrule
+Pythia-70M & $\RR$ & $0.789$ & $0.798$ & $0.800$ & $0.808$ \\
+(multi-token) & $\CR$ & $0.738$ & $0.781$ & $0.653$ & $0.683$ \\
+           & $\CC$ & $\mathbf{0.831}$ & $0.473$ & $0.746$ & $0.436$ \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,28 @@
+{
+  "out": "research\\results\\e1b_pilot",
+  "seeds": [
+    0
+  ],
+  "epochs": 10,
+  "patience": 3,
+  "batch_size": 128,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "width": 128,
+  "layers": 6,
+  "heads": 4,
+  "ff_width": 512,
+  "dropout": 0.05,
+  "n5_train": 2500,
+  "n6_train": 4000,
+  "n5_val": 400,
+  "n6_val": 600,
+  "n7_test": 1500,
+  "smoke": false,
+  "device": "cuda",
+  "train_size": 24000,
+  "val_size": 2000,
+  "train_bank_templates": 113440,
+  "val_bank_templates": 17166,
+  "data_seconds": 3.8805858000123408
+}

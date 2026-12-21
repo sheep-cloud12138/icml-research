@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "created": "2026-11-02",
+    "timezone": "Asia/Hong_Kong",
+    "rule": "Engineering tuning only on a held-out seed; not a confirmatory result.",
+    "candidates": {
+      "layers": 15,
+      "d_model": 768,
+      "d_ff": 3072,
+      "batch_size": 64,
+      "steps": 1000,
+      "learning_rates": [0.0005, 0.001]
+    }
+  },
+  "TUNE124": {
+    "hypothesis": "A larger batch and a learning rate above 3e-4 will reach a clean task solution within 64K examples.",
+    "quantitative_prediction": {
+      "selection_rule": "Choose the lower learning rate reaching either local-move or paired-goal accuracy >= 0.80; otherwise keep tuning."
+    },
+    "failure_meaning": "If no candidate converges, scale remains blocked rather than being interpreted as a mechanism result."
+  },
+  "LM124S": {
+    "hypothesis": "A shallower, wider 113M model is more trainable on the two-hop task than the 15-layer model at the same local compute budget.",
+    "quantitative_prediction": {
+      "layers": 9,
+      "d_model": 1024,
+      "d_ff": 4096,
+      "batch_size": 32,
+      "steps": 1200,
+      "either_local_move_or_paired_goal": ">= 0.80"
+    },
+    "failure_meaning": "If this model also fails to enter either solution regime, the scale gate remains open."
+  },
+  "LM124S2": {
+    "hypothesis": "With the GPU uncontended and a learning rate of 1e-3, the shallow-wide 113M model will enter a learned solution regime.",
+    "quantitative_prediction": {
+      "layers": 9,
+      "d_model": 1024,
+      "d_ff": 4096,
+      "batch_size": 64,
+      "steps": 1200,
+      "either_local_move_or_paired_goal": ">= 0.80"
+    },
+    "failure_meaning": "A clean-GPU failure keeps the scale gate open and would require a larger token budget."
+  },
+  "LM124S4": {
+    "hypothesis": "The stable 5e-4 learning rate with twice the batch size will use the uncontended GPU efficiently enough to enter a solution regime.",
+    "quantitative_prediction": {
+      "layers": 9,
+      "d_model": 1024,
+      "d_ff": 4096,
+      "batch_size": 64,
+      "steps": 1200,
+      "either_local_move_or_paired_goal": ">= 0.80"
+    },
+    "failure_meaning": "Failure at 76.8K examples means this synthetic scale setup needs more tokens; it does not establish a 100M+ mechanism result."
+  },
+  "LM124LONG": {
+    "hypothesis": "Warmup plus 192K examples will move the 113.8M model from underfit behavior into a reportable local-action or route regime.",
+    "quantitative_prediction": {
+      "layers": 9,
+      "d_model": 1024,
+      "d_ff": 4096,
+      "batch_size": 64,
+      "warmup_steps": 200,
+      "steps": 3000,
+      "either_local_move_or_paired_goal": ">= 0.80"
+    },
+    "failure_meaning": "A final underfit result keeps scale unresolved; it must not be used as evidence against routing at 100M+."
+  }
+}

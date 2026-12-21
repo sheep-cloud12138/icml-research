@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "created": "2026-11-01",
+    "timezone": "Asia/Hong_Kong",
+    "rule": "Frozen before the final MTP-removal run on the fixed 2-layer, width-128, 4-hop task."
+  },
+  "F1_removal": {
+    "hypothesis": "The final-layer local-action state remains decodable after MTP removal, while no goal-conditioned route state emerges.",
+    "quantitative_prediction": {
+      "drop_step": 1500,
+      "total_steps": 2000,
+      "pre_drop_local_move_accuracy": ">= 0.90",
+      "pre_drop_last_layer_step1_probe": ">= 0.40",
+      "post_drop_frozen_last_layer_step1_retention": ">= 0.75",
+      "post_drop_paired_goal_accuracy": "<= 0.20"
+    },
+    "failure_meaning": "A large frozen-probe drop indicates erasure or coordinate rotation. Persistent local-move accuracy without goal accuracy supports the local-action-state account."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "created": "2026-11-01",
+    "timezone": "Asia/Hong_Kong",
+    "rule": "Frozen before token-restricted activation patching."
+  },
+  "C4_orbit_token_patch": {
+    "hypothesis": "Patching only the permutation entries changed by the counterfactual rule edits isolates the causal x2 update.",
+    "quantitative_prediction": {
+      "valid_minus_random_patch_change_layer1": ">= 0.20",
+      "valid_minus_random_patch_change_layer2": ">= 0.20",
+      "patched_valid_x2_accuracy_layer2": ">= 0.40"
+    },
+    "failure_meaning": "A null token-patch effect means the future representation is carried through other prompt features or is not used by the MTP head."
+  },
+  "C5_path_token_patch": {
+    "hypothesis": "Patching only the queried endpoint token will expose whether Path-Star uses endpoint information causally.",
+    "quantitative_prediction": {
+      "valid_minus_random_patch_change_layer2": "<= 0.05"
+    },
+    "failure_meaning": "A goal-specific patch effect would show that route information exists internally despite the poor spontaneous counterfactual accuracy."
+  }
+}

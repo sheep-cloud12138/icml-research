@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-02T15:46:56.786342+00:00",
+  "reviewer_count": 3,
+  "reviewer_sources": [
+    "paper\\reviewer_inputs\\e78_round\\methods.json",
+    "paper\\reviewer_inputs\\e78_round\\domain.json",
+    "paper\\reviewer_inputs\\e78_round\\editor.json"
+  ],
+  "manuscripts": [
+    {
+      "anonymous_id": "D",
+      "reviewer_count": 3,
+      "mean_total_score": 89.0,
+      "min_total_score": 85.0,
+      "max_total_score": 92.0,
+      "dimension_means": {
+        "novelty": 20.67,
+        "rigor": 23.33,
+        "evidence": 17.67,
+        "clarity": 13.33,
+        "fit": 14.0
+      },
+      "median_rank": 1,
+      "best_rank": 1,
+      "worst_rank": 1,
+      "recommendation_counts": {
+        "minor_revision": 3
+      },
+      "blocking_issue_counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 6,
+        "P3": 1
+      },
+      "mean_score_rank": 1
+    },
+    {
+      "anonymous_id": "B",
+      "reviewer_count": 3,
+      "mean_total_score": 78.0,
+      "min_total_score": 75.0,
+      "max_total_score": 83.0,
+      "dimension_means": {
+        "novelty": 19.33,
+        "rigor": 18.67,
+        "evidence": 14.0,
+        "clarity": 12.67,
+        "fit": 13.33
+      },
+      "median_rank": 3,
+      "best_rank": 2,
+      "worst_rank": 3,
+      "recommendation_counts": {
+        "major_revision": 2,
+        "minor_revision": 1
+      },
+      "blocking_issue_counts": {
+        "P0": 0,
+        "P1": 3,
+        "P2": 4,
+        "P3": 1
+      },
+      "mean_score_rank": 2
+    },
+    {
+      "anonymous_id": "A",
+      "reviewer_count": 3,
+      "mean_total_score": 77.33,
+      "min_total_score": 74.0,
+      "max_total_score": 84.0,
+      "dimension_means": {
+        "novelty": 17.67,
+        "rigor": 18.33,
+        "evidence": 15.33,
+        "clarity": 12.0,
+        "fit": 14.0
+      },
+      "median_rank": 3,
+      "best_rank": 2,
+      "worst_rank": 4,
+      "recommendation_counts": {
+        "major_revision": 1,
+        "minor_revision": 2
+      },
+      "blocking_issue_counts": {
+        "P0": 0,
+        "P1": 1,
+        "P2": 8,
+        "P3": 1
+      },
+      "mean_score_rank": 3
+    },
+    {
+      "anonymous_id": "C",
+      "reviewer_count": 3,
+      "mean_total_score": 76.0,
+      "min_total_score": 69.0,
+      "max_total_score": 82.0,
+      "dimension_means": {
+        "novelty": 20.0,
+        "rigor": 15.67,
+        "evidence": 13.33,
+        "clarity": 13.33,
+        "fit": 13.67
+      },
+      "median_rank": 4,
+      "best_rank": 2,
+      "worst_rank": 4,
+      "recommendation_counts": {
+        "major_revision": 3
+      },
+      "blocking_issue_counts": {
+        "P0": 0,
+        "P1": 5,
+        "P2": 4,
+        "P3": 0
+      },
+      "mean_score_rank": 4
+    },
+    {
+      "anonymous_id": "E",
+      "reviewer_count": 3,
+      "mean_total_score": 71.33,
+      "min_total_score": 66.0,
+      "max_total_score": 78.0,
+      "dimension_means": {
+        "novelty": 17.33,
+        "rigor": 15.33,
+        "evidence": 14.0,
+        "clarity": 11.67,
+        "fit": 13.0
+      },
+      "median_rank": 5,
+      "best_rank": 5,
+      "worst_rank": 5,
+      "recommendation_counts": {
+        "major_revision": 3
+      },
+      "blocking_issue_counts": {
+        "P0": 0,
+        "P1": 4,
+        "P2": 5,
+        "P3": 0
+      },
+      "mean_score_rank": 5
+    }
+  ],
+  "target": {
+    "anonymous_id": "D",
+    "mean_score_rank": 1,
+    "best_rank": 1,
+    "worst_rank": 1,
+    "recommendation_counts": {
+      "minor_revision": 3
+    },
+    "dimension_comparison": {
+      "novelty": {
+        "target_mean": 20.67,
+        "published_median": 18.5,
+        "difference": 2.17
+      },
+      "rigor": {
+        "target_mean": 23.33,
+        "published_median": 17.0,
+        "difference": 6.33
+      },
+      "evidence": {
+        "target_mean": 17.67,
+        "published_median": 14.0,
+        "difference": 3.67
+      },
+      "clarity": {
+        "target_mean": 13.33,
+        "published_median": 12.34,
+        "difference": 0.99
+      },
+      "fit": {
+        "target_mean": 14.0,
+        "published_median": 13.5,
+        "difference": 0.5
+      }
+    },
+    "blinding_limited": false
+  }
+}

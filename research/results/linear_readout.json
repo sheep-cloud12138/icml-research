@@ -1,0 +1,426 @@
+{
+  "standard": [
+    {
+      "seed": 0,
+      "C": 0.001,
+      "linear": {
+        "true": 1.0,
+        "false": 0.97,
+        "unknown": 0.9528571428571428,
+        "balanced": 0.9742857142857142,
+        "overall": 0.9625,
+        "unknown_error_false_share": 1.0
+      },
+      "original": {
+        "open_true_acc": 1.0,
+        "open_false_acc": 0.968,
+        "open_unknown_acc": 0.9485714285714286,
+        "true_unknown_gap": 0.05142857142857138,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            80,
+            0,
+            0
+          ],
+          [
+            0,
+            484,
+            16
+          ],
+          [
+            2,
+            34,
+            664
+          ]
+        ],
+        "unknown_error_count": 36,
+        "unknown_error_false_share": 0.9444444444444444,
+        "unknown_confidence_all": 0.9659082293510437,
+        "unknown_confidence_incorrect": 0.7618721723556519,
+        "overall_acc": 0.959375
+      }
+    },
+    {
+      "seed": 1,
+      "C": 1.0,
+      "linear": {
+        "true": 0.925,
+        "false": 0.816,
+        "unknown": 0.59,
+        "balanced": 0.777,
+        "overall": 0.69921875,
+        "unknown_error_false_share": 0.735191637630662
+      },
+      "original": {
+        "open_true_acc": 0.95,
+        "open_false_acc": 0.844,
+        "open_unknown_acc": 0.5585714285714286,
+        "true_unknown_gap": 0.39142857142857135,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            76,
+            0,
+            4
+          ],
+          [
+            5,
+            422,
+            73
+          ],
+          [
+            90,
+            219,
+            391
+          ]
+        ],
+        "unknown_error_count": 309,
+        "unknown_error_false_share": 0.7087378640776699,
+        "unknown_confidence_all": 0.8171097040176392,
+        "unknown_confidence_incorrect": 0.7949899435043335,
+        "overall_acc": 0.69453125
+      }
+    },
+    {
+      "seed": 2,
+      "C": 1.0,
+      "linear": {
+        "true": 0.9125,
+        "false": 0.826,
+        "unknown": 0.54,
+        "balanced": 0.7595000000000001,
+        "overall": 0.675,
+        "unknown_error_false_share": 0.782608695652174
+      },
+      "original": {
+        "open_true_acc": 0.95,
+        "open_false_acc": 0.856,
+        "open_unknown_acc": 0.5028571428571429,
+        "true_unknown_gap": 0.44714285714285706,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            76,
+            0,
+            4
+          ],
+          [
+            3,
+            428,
+            69
+          ],
+          [
+            79,
+            269,
+            352
+          ]
+        ],
+        "unknown_error_count": 348,
+        "unknown_error_false_share": 0.7729885057471264,
+        "unknown_confidence_all": 0.7830601334571838,
+        "unknown_confidence_incorrect": 0.7461612820625305,
+        "overall_acc": 0.66875
+      }
+    },
+    {
+      "seed": 3,
+      "C": 1.0,
+      "linear": {
+        "true": 0.9625,
+        "false": 0.846,
+        "unknown": 0.6671428571428571,
+        "balanced": 0.8252142857142858,
+        "overall": 0.75546875,
+        "unknown_error_false_share": 0.7854077253218884
+      },
+      "original": {
+        "open_true_acc": 0.975,
+        "open_false_acc": 0.872,
+        "open_unknown_acc": 0.6414285714285715,
+        "true_unknown_gap": 0.3335714285714285,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            78,
+            0,
+            2
+          ],
+          [
+            0,
+            436,
+            64
+          ],
+          [
+            53,
+            198,
+            449
+          ]
+        ],
+        "unknown_error_count": 251,
+        "unknown_error_false_share": 0.7888446215139442,
+        "unknown_confidence_all": 0.8204216361045837,
+        "unknown_confidence_incorrect": 0.7760757803916931,
+        "overall_acc": 0.75234375
+      }
+    },
+    {
+      "seed": 4,
+      "C": 0.001,
+      "linear": {
+        "true": 0.9625,
+        "false": 0.804,
+        "unknown": 0.5528571428571428,
+        "balanced": 0.7731190476190477,
+        "overall": 0.6765625,
+        "unknown_error_false_share": 0.7667731629392971
+      },
+      "original": {
+        "open_true_acc": 0.9875,
+        "open_false_acc": 0.782,
+        "open_unknown_acc": 0.5385714285714286,
+        "true_unknown_gap": 0.44892857142857145,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            79,
+            0,
+            1
+          ],
+          [
+            0,
+            391,
+            109
+          ],
+          [
+            87,
+            236,
+            377
+          ]
+        ],
+        "unknown_error_count": 323,
+        "unknown_error_false_share": 0.7306501547987616,
+        "unknown_confidence_all": 0.773296594619751,
+        "unknown_confidence_incorrect": 0.7150812745094299,
+        "overall_acc": 0.66171875
+      }
+    }
+  ],
+  "balanced": [
+    {
+      "seed": 0,
+      "C": 0.1,
+      "linear": {
+        "true": 0.9875,
+        "false": 0.864,
+        "unknown": 0.72,
+        "balanced": 0.8571666666666667,
+        "overall": 0.79296875,
+        "unknown_error_false_share": 0.7346938775510204
+      },
+      "original": {
+        "open_true_acc": 1.0,
+        "open_false_acc": 0.848,
+        "open_unknown_acc": 0.6971428571428572,
+        "true_unknown_gap": 0.3028571428571428,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            80,
+            0,
+            0
+          ],
+          [
+            0,
+            424,
+            76
+          ],
+          [
+            84,
+            128,
+            488
+          ]
+        ],
+        "unknown_error_count": 212,
+        "unknown_error_false_share": 0.6037735849056604,
+        "unknown_confidence_all": 0.8208062052726746,
+        "unknown_confidence_incorrect": 0.7807118892669678,
+        "overall_acc": 0.775
+      }
+    },
+    {
+      "seed": 1,
+      "C": 0.1,
+      "linear": {
+        "true": 1.0,
+        "false": 0.946,
+        "unknown": 0.9657142857142857,
+        "balanced": 0.9705714285714286,
+        "overall": 0.96015625,
+        "unknown_error_false_share": 0.9166666666666666
+      },
+      "original": {
+        "open_true_acc": 1.0,
+        "open_false_acc": 0.956,
+        "open_unknown_acc": 0.9428571428571428,
+        "true_unknown_gap": 0.05714285714285716,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            80,
+            0,
+            0
+          ],
+          [
+            0,
+            478,
+            22
+          ],
+          [
+            5,
+            35,
+            660
+          ]
+        ],
+        "unknown_error_count": 40,
+        "unknown_error_false_share": 0.875,
+        "unknown_confidence_all": 0.9442629814147949,
+        "unknown_confidence_incorrect": 0.7550390958786011,
+        "overall_acc": 0.9515625
+      }
+    },
+    {
+      "seed": 2,
+      "C": 0.1,
+      "linear": {
+        "true": 0.9875,
+        "false": 0.842,
+        "unknown": 0.6842857142857143,
+        "balanced": 0.8379285714285714,
+        "overall": 0.76484375,
+        "unknown_error_false_share": 0.7375565610859729
+      },
+      "original": {
+        "open_true_acc": 1.0,
+        "open_false_acc": 0.806,
+        "open_unknown_acc": 0.67,
+        "true_unknown_gap": 0.32999999999999996,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            80,
+            0,
+            0
+          ],
+          [
+            0,
+            403,
+            97
+          ],
+          [
+            70,
+            161,
+            469
+          ]
+        ],
+        "unknown_error_count": 231,
+        "unknown_error_false_share": 0.696969696969697,
+        "unknown_confidence_all": 0.8064011931419373,
+        "unknown_confidence_incorrect": 0.7550941705703735,
+        "overall_acc": 0.74375
+      }
+    },
+    {
+      "seed": 3,
+      "C": 0.001,
+      "linear": {
+        "true": 0.925,
+        "false": 0.88,
+        "unknown": 0.42142857142857143,
+        "balanced": 0.7421428571428571,
+        "overall": 0.63203125,
+        "unknown_error_false_share": 0.7777777777777778
+      },
+      "original": {
+        "open_true_acc": 0.925,
+        "open_false_acc": 0.86,
+        "open_unknown_acc": 0.4114285714285714,
+        "true_unknown_gap": 0.5135714285714286,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            74,
+            0,
+            6
+          ],
+          [
+            3,
+            430,
+            67
+          ],
+          [
+            107,
+            305,
+            288
+          ]
+        ],
+        "unknown_error_count": 412,
+        "unknown_error_false_share": 0.7402912621359223,
+        "unknown_confidence_all": 0.6499709486961365,
+        "unknown_confidence_incorrect": 0.6428894400596619,
+        "overall_acc": 0.61875
+      }
+    },
+    {
+      "seed": 4,
+      "C": 0.01,
+      "linear": {
+        "true": 0.9375,
+        "false": 0.874,
+        "unknown": 0.42,
+        "balanced": 0.7438333333333333,
+        "overall": 0.6296875,
+        "unknown_error_false_share": 0.7586206896551724
+      },
+      "original": {
+        "open_true_acc": 0.9375,
+        "open_false_acc": 0.862,
+        "open_unknown_acc": 0.41285714285714287,
+        "true_unknown_gap": 0.5246428571428572,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            75,
+            0,
+            5
+          ],
+          [
+            3,
+            431,
+            66
+          ],
+          [
+            106,
+            305,
+            289
+          ]
+        ],
+        "unknown_error_count": 411,
+        "unknown_error_false_share": 0.7420924574209246,
+        "unknown_confidence_all": 0.7152897715568542,
+        "unknown_confidence_incorrect": 0.6957382559776306,
+        "overall_acc": 0.62109375
+      }
+    }
+  ]
+}

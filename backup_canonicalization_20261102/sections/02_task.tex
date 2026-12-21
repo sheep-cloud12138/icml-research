@@ -1,0 +1,84 @@
+\section{Task and Invariance Group}
+\label{sec:task}
+
+\paragraph{Open-world partial orders.}
+Let $U=\{0,\ldots,n-1\}$ and let a prompt contain a positive fact set
+$D^+\subseteq U\times U$, a negative fact set $D^-\subseteq U\times U$, and a
+query $q=(a,b)$. A completion is a partial order $P$ on $U$ that contains every
+positive fact and no negative fact, where $P$ ranges over all completions. The
+exact open-world label is
+\begin{equation}
+y(D,q)=
+\begin{cases}
+\True & \text{if } a\preceq_P b\ \forall P,\\
+\False & \text{if } a\not\preceq_P b\ \forall P,\\
+\Unk & \text{otherwise}.
+\end{cases}
+\end{equation}
+This is the completion trichotomy characterized by \citet{ansari2026identifiability}
+for finite open-world prompts. We use it as a label oracle, not as a contribution.
+For $n=4$, all $219$ labeled partial orders are enumerable. Templates contain
+three positive facts, two negative facts, and a query that is not itself a direct
+fact; the exact label is computed from the version space. The three labels are
+balanced by construction in each training split. The task is
+\emph{prompt-conditioned relational inference}: the model receives one theory in
+its context and answers one query, with no weight updates at test time. It is not a
+few-shot function-induction benchmark: there are no labeled demonstrations, and the
+query is about the same finite structure described by the facts.
+
+\paragraph{The nuisance group.}
+Two transformations preserve every label. A symbol permutation
+$\sigma\in S_n$ relabels every element, and a fact permutation
+$\tau\in S_m$ reorders the $m=5$ facts:
+\begin{equation}
+\begin{aligned}
+g&=(\sigma,\tau),\\
+g(D^+,D^-,q)&=(\sigma D^+,\sigma D^-,\sigma q,\tau(D^+,D^-)).
+\end{aligned}
+\end{equation}
+The label is invariant: $y(gx)=y(x)$ for every $g\in G=S_n\times S_m$.
+A prompt is rendered as a token sequence
+\texttt{BOS OPEN [FACT $s_i$ $\to$ $s_j$] ... QUERY $s_a$ $\to$ $s_b$ EOS},
+with a separate token for negative facts. In the four-element experiments the
+seen-name vocabulary is $\{0,1,2,3\}$ and the raw unseen-name vocabulary is
+$\{4,5,6,7\}$.
+
+\paragraph{Canonicalization.}
+For a prompt $x$, define $\pi(x)$ to be the lexicographically smallest
+serialization over all $g\in G$. It is a complete invariant of the orbit: two
+prompts have the same canonical key exactly when they differ by a symbol
+permutation and a fact reorder. On the four-element task the group has
+$4!\cdot5!=2880$ elements; we compute $\pi$ exactly by enumeration. A model that
+receives $\pi(x)$ is invariant by construction. We use three evaluation
+interfaces:
+\begin{itemize}[leftmargin=*,topsep=2pt,itemsep=1pt]
+\item \emph{native seen}: the representation used during training, with names
+$0$--$3$;
+\item \emph{raw unseen}: names $4$--$7$ and a fresh nuisance draw, with no
+remapping into the training vocabulary;
+\item \emph{canonicalized test}: $\pi$ maps arbitrary names, including $4$--$7$,
+to canonical symbols and sorts the facts. This asks whether a model can use a
+canonical interface; it is not a test of raw name transfer.
+\end{itemize}
+The distinction between the last two columns is essential. A model evaluated
+with canonicalization never sees the raw name tokens. Reporting only the
+canonicalized number would overstate name generalization. Operationally,
+\emph{canonical symbols} applies the lexicographically smallest symbol
+permutation, while \emph{canonical facts} sorts the five facts by
+(polarity, source, target) after the current symbol assignment. The factorial
+applies the two operations independently; full canonicalization applies both.
+
+\paragraph{Group-held-out splits.}
+Random IID splits are insufficient here. A test prompt can have the same
+canonical structure as a training prompt after another symbol permutation, which
+turns a structural generalization test into a name-memorization test. We therefore
+group the $9{,}984$ templates by canonical fact set (for the main split) or by
+canonical fact set plus query (for a stricter prompt split), and assign whole
+groups to folds. The fact-group split has $52$ groups; the prompt split has $192$.
+Each five-fold run holds out all templates of the test groups, samples
+$900$ balanced training templates per label from the remaining groups, and uses
+a disjoint validation group fold for early stopping. Test templates are sampled
+without replacement, with a target of $120$ per label; group sizes can make the
+actual count smaller. We verified zero canonical-key overlap between train,
+validation, and test for both splits.
+

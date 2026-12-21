@@ -1,0 +1,773 @@
+1. Introduction
+Humanity has condensed its most ingenious undertakings,
+surprising findings and beautiful productions into text.
+Large Language Models (LLMs) trained on all of these
+corpora are able to extract impressive amounts of world
+knowledge, as well as basic reasoning capabilities by im-
+plementing a simple—yet powerful—unsupervised learning
+[AFFILIATION REMOVED] 2
+ParisTech 3
+[EMAIL REMOVED]>.
+
+task: next-token prediction. Despite the recent wave of
+impressive achievements [CITATION], next-token pre-
+diction remains an inefficient way of acquiring language,
+world knowledge and reasoning capabilities. More precisely,
+teacher forcing with next-token prediction latches on local
+patterns and overlooks “hard” decisions. Consequently, it
+remains a fact that state-of-the-art next-token predictors call
+for orders of magnitude more data than human children to
+arrive at the same level of fluency [CITATION].
+In this study, we argue that training LLMs to predict multiple
+tokens at once will drive these models toward better sample
+efficiency. As anticipated in Figure 1, multi-token prediction
+instructs the LLM to predict the n future tokens from each
+position in the training corpora, all at once and in parallel (Qi
+et al., 2020).
+Contributions While multi-token prediction has been
+studied in previous literature [CITATION], the present
+work offers the following contributions:
+1. We propose a simple multi-token prediction architec-
+ture with no train time or memory overhead (Section 2).
+2. We provide experimental evidence that this training
+paradigm is beneficial at scale, with models up to 13B
+parameters solving around 15% more code problems
+on average (Section 3).
+3. Multi-token prediction enables self-speculative decod-
+ing, making models up to 3 times faster at inference
+time across a wide range of batch-sizes (Section 3.2).
+While cost-free and simple, multi-token prediction is an ef-
+fective modification to train stronger and faster transformer
+models. We hope that our work spurs interest in novel aux-
+iliary losses for LLMs well beyond next-token prediction,
+as to improve the performance, coherence, and reasoning
+abilities of these fascinating models.
+2. Method
+Standard language modeling learns about a large text corpus
+x1, . . . xT by implementing a next-token prediction task.
+Formally, the learning objective is to minimize the cross-
+
+Figure 1: Overview of multi-token prediction. (Top) Dur-
+ing training, the model predicts 4 future tokens at once, by
+means of a shared trunk and 4 dedicated output heads. Dur-
+ing inference, we employ only the next-token output head.
+Optionally, the other three heads may be used to speed-up
+inference time. (Bottom) Multi-token prediction improves
+pass@1 on the MBPP code task, significantly so as model
+size increases. Error bars are confidence intervals of 90%
+computed with bootstrapping over dataset samples.
+entropy loss
+L1 = −
+t
+log Pθ(xt+1 | xt:1), (1)
+where Pθ is our large language model under training, as to
+maximize the probability of xt+1 as the next future token,
+given the history of past tokens xt:1 = xt, . . . , x1.
+In this work, we generalize the above by implementing a
+multi-token prediction task, where at each position of the
+training corpus, the model is instructed to predict n future
+tokens at once. This translates into the cross-entropy loss
+Ln = −
+t
+log Pθ(xt+n:t+1 | xt:1). (2)
+To make matters tractable, we assume that our large lan-
+guage model Pθ employs a shared trunk to produce a latent
+representation zt:1 of the observed context xt:1, then fed
+into n independent heads to predict in parallel each of the
+n future tokens (see Figure 1). This leads to the follow-
+ing factorization of the multi-token prediction cross-entropy
+loss:
+Ln = −
+t
+log Pθ(xt+n:t+1 | zt:1) · Pθ(zt:1 | xt:1)
+= −
+t
+n
+i=1
+log Pθ(xt+i | zt:1) · Pθ(zt:1 | xt:1).
+In practice, our architecture consists of a shared transformer
+trunk fs producing the hidden representation zt:1 from the
+observed context xt:1, n independent output heads imple-
+mented in terms of transformer layers fhi
+, and a shared
+unembedding matrix fu. Therefore, to predict n future
+tokens, we compute:
+Pθ(xt+i | xt:1) = softmax(fu(fhi
+(fs(xt:1)))),
+for i = 1, . . . n, where, in particular, Pθ(xt+1 | xt:1) is
+our next-token prediction head. See Appendix B for other
+variations of multi-token prediction architectures.
+Memory-efficient implementation One big challenge in
+training multi-token predictors is reducing their GPU mem-
+ory utilization. To see why this is the case, recall that in
+current LLMs the vocabulary size V is much larger than the
+dimension d of the latent representation—therefore, logit
+vectors become the GPU memory usage bottleneck. Naive
+implementations of multi-token predictors that materialize
+all logits and their gradients, both of shape (n, V ), severely
+limit the allowable batch-size and average GPU memory
+utilization. Because of these reasons, in our architecture
+we propose to carefully adapt the sequence of forward and
+backward operations, as illustrated in Figure 2. In particular,
+after the forward pass through the shared trunk fs, we se-
+quentially compute the forward and backward pass of each
+independent output head fi, accumulating gradients at the
+trunk. While this creates logits (and their gradients) for the
+output head fi, these are freed before continuing to the next
+output head fi+1, requiring the long-term storage only of the
+d-dimensional trunk gradient ∂Ln/∂fs. In sum, we have
+reduced the peak GPU memory utilization from O(nV + d)
+to O(V + d), at no expense in runtime (Table S5).
+Inference During inference time, the most basic use of the
+proposed architecture is vanilla next-token autoregressive
+prediction using the next-token prediction head Pθ(xt+1 |
+xt:1), while discarding all others. However, the additional
+output heads can be leveraged to speed up decoding from the
+next-token prediction head with self-speculative decoding
+methods such as blockwise parallel decoding (Stern et al.,
+2018)—a variant of speculative decoding (Leviathan et al.,
+
+Figure 2: Order of the forward/backward in an n-token
+prediction model with n = 2 heads. By performing the
+forward/backward on the heads in sequential order, we avoid
+materializing all unembedding layer gradients in memory
+simultaneously and reduce peak GPU memory usage.
+2023) without the need for an additional draft model—and
+speculative decoding with Medusa-like tree attention (Cai
+et al., 2024).
+3. Experiments on real data
+We demonstrate the efficacy of multi-token prediction losses
+by seven large-scale experiments. Section 3.1 shows how
+multi-token prediction is increasingly useful when grow-
+ing the model size. Section 3.2 shows how the additional
+prediction heads can speed up inference by a factor of 3×
+using speculative decoding. Section 3.3 demonstrates how
+multi-token prediction promotes learning longer-term pat-
+terns, a fact most apparent in the extreme case of byte-level
+tokenization. Section 3.4 shows that 4-token predictor leads
+to strong gains with a tokenizer of size 32k. Section il-
+lustrates that the benefits of multi-token prediction remain
+for training runs with multiple epochs. Section 3.6 show-
+cases the rich representations promoted by pretraining with
+multi-token prediction losses by finetuning on the Code-
+Contests dataset [CITATION]. Section 3.7 shows that
+the benefits of multi-token prediction carry to natural lan-
+guage models, improving generative evaluations such as
+summarization, while not regressing significantly on stan-
+dard benchmarks based on multiple choice questions and
+negative log-likelihoods.
+To allow fair comparisons between next-token predictors
+and n-token predictors, the experiments that follow always
+compare models with an equal amount of parameters. That
+is, when we add n − 1 layers in future prediction heads, we
+remove n − 1 layers from the shared model trunk. Please
+refer to Table S14 for the model architectures and to Ta-
+ble S13 for an overview of the hyperparameters we use in
+our experiments.
++4.5
+-1.7
+2 5
+7 11 24 26
+MBPP
++1.7
+-0.6
+Pass@1
+2 3
+13 14
+Human Eval
++3.9
+-5.4
+10 21
+27 36 54 57
++5.0
+-1.0
+Pass@10
+5 9 13
+17 29 34
+0.3B
+0.6B
+1.3B
+3B
+6.7B
+13B
++2.2
+-9.8
+30 45 51
+60 75 77
+0.3B
+0.6B
+1.3B
+3B
+6.7B
+13B
++7.5
+-2.3
+Pass@100
+11 17 24
+30 52 56
+Figure 3: Results of n-token prediction models on MBPP
+by model size. We train models of six sizes in the range
+or 300M to 13B total parameters on code, and evaluate
+pass@1,10,100 on the MBPP [CITATION] and Hu-
+manEval [CITATION] benchmark with 1000 samples.
+Multi-token prediction models are worse than the baseline
+for small model sizes, but outperform the baseline at scale.
+Error bars are confidence intervals of 90% computed with
+bootstrapping over dataset samples.
+3.1. Benefits scale with model size
+To study this phenomenon, we train models of six sizes
+in the range 300M to 13B parameters from scratch on at
+least 91B tokens of code. The evaluation results in Fig-
+ure 3 for MBPP [CITATION] and HumanEval (Chen
+et al., 2021) show that it is possible, with the exact same
+computational budget, to squeeze much more performance
+out of large language models given a fixed dataset using
+multi-token prediction.
+We believe this usefulness only at scale to be a likely reason
+why multi-token prediction has so far been largely over-
+looked as a promising training loss for large language model
+training.
+3.2. Faster inference
+We implement greedy self-speculative decoding Stern et al.
+[CITATION] with heterogeneous batch sizes using xFormers
+[CITATION] and measure decoding speeds of our
+
+Table 1: Multi-token prediction improves performance and unlocks efficient byte level training. We compare models
+with 7B parameters trained from scratch on 200B and on 314B bytes of code on the MBPP [CITATION], HumanEval
+[CITATION] and APPS [CITATION] benchmarks. Multi-token prediction largely outperforms next token
+prediction on these settings. All numbers were calculated using the estimator from Chen et al. [CITATION] based on 200 samples
+per problem. The temperatures were chosen optimally (based on test scores; i.e. these are oracle temperatures) for each
+model, dataset and pass@k and are reported in Table S12.
+Training data Vocabulary n
+MBPP HumanEval APPS/Intro
+@1 @10 @100 @1 @10 @100 @1 @10 @100
+313B bytes
+(0.5 epochs)
+bytes
+1 19.3 42.4 64.7 18.1 28.2 47.8 0.1 0.5 2.4
+8 32.3 50.0 69.6 21.8 34.1 57.9 1.2 5.7 14.0
+16 28.6 47.1 68.0 20.4 32.7 54.3 1.0 5.0 12.9
+32 23.0 40.7 60.3 17.2 30.2 49.7 0.6 2.8 8.8
+200B tokens
+(0.8 epochs) 32k tokens
+1 30.0 53.8 73.7 22.8 36.4 62.0 2.8 7.8 17.4
+2 30.3 55.1 76.2 22.2 38.5 62.6 2.1 9.0 21.7
+4 33.8 55.9 76.9 24.0 40.1 66.1 1.6 7.1 19.9
+6 31.9 53.9 73.1 20.6 38.4 63.9 3.5 10.8 22.7
+8 30.7 52.2 73.4 20.0 36.6 59.6 3.5 10.4 22.1
+1T tokens
+(4 epochs) 32k tokens
+1 40.7 65.4 83.4 31.7 57.6 83.0 5.4 17.8 34.1
+4 43.1 65.9 83.7 31.6 57.3 86.2 4.3 15.6 33.7
+best 4-token prediction model with 7B parameters on com-
+pleting prompts taken from a test dataset of code and natural
+language (Table S2) not seen during training. We observe a
+speedup of 3.0× on code with an average of 2.5 accepted
+tokens out of 3 suggestions on code, and of 2.7× on text.
+On an 8-byte prediction model, the inference speedup is
+6.4× (Table S3). Pretraining with multi-token prediction
+allows the additional heads to be much more accurate than
+a simple finetuning of a next-token prediction model, thus
+allowing our models to unlock self-speculative decoding’s
+full potential.
+3.3. Learning global patterns with multi-byte prediction
+To show that the next-token prediction task latches to local
+patterns, we went to the extreme case of byte-level tokeniza-
+tion by training a 7B parameter byte-level transformer on
+314B bytes, which is equivalent to around 116B tokens.
+The 8-byte prediction model achieves astounding improve-
+ments compared to next-byte prediction, solving 67% more
+problems on MBPP pass@1 and 20% more problems on
+HumanEval pass@1. Al-Rfou et al. [CITATION] also show that
+muti target prediction has a positive effect on character level
+language modeling.
+Multi-byte prediction is therefore a very promising avenue
+to unlock efficient training of byte-level models. Self-
+speculative decoding can achieve speedups of 6 times for
+the 8-byte prediction model, which would allow to fully
+compensate the cost of longer byte-level sequences at infer-
+ence time and even be faster than a next-token prediction
+model by nearly two times. The 8-byte prediction model
+is a strong byte-based model, approaching the performance
+of token-based models despite having been trained on 1.7×
+less data.
+3.4. Searching for the optimal n
+To better understand the effect of the number of predicted
+tokens, we did comprehensive ablations on models of scale
+7B trained on 200B tokens of code. We try n = 1, 2, 4, 6
+and 8 in this setting. Results in table 1 show that training
+with 4-future tokens outperforms all the other models con-
+sistently throughout HumanEval and MBPP for pass at 1,
+10 and 100 metrics: +3.8%, +2.1% and +3.2% for MBPP
+and +1.2%, +3.7% and +4.1% for HumanEval. Interestingly,
+for APPS/Intro, n = 6 takes the lead with +0.7%, +3.0%
+and +5.3%. It is very likely that the optimal window size
+depends on input data distribution. As for the byte level
+models the optimal window size is more consistent (8 bytes)
+across these benchmarks.
+3.5. Training for multiple epochs
+Multi-token training still maintains an edge on next-token
+prediction when trained on multiple epochs of the same
+data. The improvements diminish but we still have a
++2.4% increase on pass@1 on MBPP and +3.2% increase
+on pass@100 on HumanEval, while having similar perfor-
+mance for the rest. As for APPS/Intro, a window size of 4
+was already not optimal with 200B tokens of training.
+
+3.6. Finetuning multi-token predictors
+Pretrained models with multi-token prediction loss also out-
+perform next-token models for use in finetunings. We evalu-
+ate this by finetuning 7B parameter models from Section 3.3
+on the CodeContests dataset [CITATION]. We compare
+the 4-token prediction model with the next-token prediction
+baseline, and include a setting where the 4-token prediction
+model is stripped off its additional prediction heads and
+finetuned using the classical next-token prediction target.
+According to the results in Figure 4, both ways of finetuning
+the 4-token prediction model outperform the next-token pre-
+diction model on pass@k across k. This means the models
+are both better at understanding and solving the task and
+at generating diverse answers. Note that CodeContests is
+the most challenging coding benchmark we evaluate in this
+study. Next-token prediction finetuning on top of 4-token
+prediction pretraining appears to be the best method overall,
+in line with the classical paradigm of pretraining with auxil-
+iary tasks followed by task-specific finetuning. Please refer
+to Appendix F for details.
+1 10 100 1000
+k
+0.2
+0.5
+1.0
+2.0
+5.0
+10.0
+pass@k
+(%)
+n=1, n'=1
+n=4, n'=1
+n=4, n'=4
+Figure 4: Comparison of finetuning performance on
+CodeContests. We finetune a 4-token prediction model
+on CodeContests [CITATION] (train split) using n′
+-
+token prediction as training loss with n′
+= 4 or n′
+= 1,
+and compare to a finetuning of the next-token prediction
+baseline model (n = n′
+= 1). For evaluation, we gen-
+erate 1000 samples per test problem for each temperature
+T ∈ {0.5, 0.6, 0.7, 0.8, 0.9}, and compute pass@k for each
+value of k and T. Shown is k 7→ maxT pass_at(k, T), i.e.
+we grant access to a temperature oracle. We observe that
+both ways of finetuning the 4-token prediction model out-
+perform the next-token prediction baseline. Intriguingly,
+using next-token prediction finetuning on top of the 4-token
+prediction model appears to be the best method overall.
+3.7. Multi-token prediction on natural language
+To evaluate multi-token prediction training on natural lan-
+guage, we train models of size 7B parameters on 200B
+tokens of natural language with a 4-token, 2-token and next-
+5000 10000 15000 20000 25000
+Training step
+35.0
+37.5
+40.0
+42.5
+45.0
+47.5
+50.0
+52.5
+Average
+accuracy
+n
+Figure 5: Multi-token training with 7B models doesn’t
+improve performance on choice tasks. This figure shows
+the evolution of average accuracy of 6 standard NLP bench-
+marks. Detailed results in Appendix G for 7B models
+trained on 200B tokens of language data. The 2 future
+token model has the same performance as the baseline and
+the 4 future token model regresses a bit. Larger model sizes
+might be necessary to see improvements on these tasks.
+token prediction loss, respectively. In Figure S12, we evalu-
+ate the resulting checkpoints on 6 standard NLP benchmarks.
+On these benchmarks, the 2-future token prediction model
+performs on par with the next-token prediction baseline
+throughout training. The 4-future token prediction model
+suffers a performance degradation. Detailed numbers are
+reported in Appendix G.
+However, we do not believe that multiple-choice and
+likelihood-based benchmarks are suited to effectively dis-
+cern generative capabilities of language models. In order
+to avoid the need for human annotations of generation qual-
+ity or language model judges—which comes with its own
+pitfalls, as pointed out by Koo et al. [CITATION]—we conduct
+evaluations on summarization and natural language math-
+ematics benchmarks and compare pretrained models with
+training sets sizes of 200B and 500B tokens and with next-
+token and multi-token prediction losses, respectively.
+For summarization, we use eight benchmarks where
+ROUGE metrics [CITATION] with respect to a ground-truth
+summary allow automatic evaluation of generated texts. We
+finetune each pretrained model on each benchmark’s train-
+ing dataset for three epochs and select the checkpoint with
+the highest ROUGE-L F1 score on the validation dataset.
+Figure 6 shows that multi-token prediction models with both
+n = 2 and n = 4 improve over the next-token baseline in
+ROUGE-L F1 scores for both training dataset sizes, with
+the performance gap shrinking with larger dataset size. All
+metrics can be found in Appendix H.
+For natural language mathematics, we evaluate the pre-
+trained models in 8-shot mode on the GSM8K benchmark
+
+200 500
+Training tokens (B)
+25.0
+25.5
+26.0
+26.5
+27.0
+27.5
+Avg.
+ROUGE-L
+F1 n=1
+n=2
+n=4
+Figure 6: Performance on abstractive text summariza-
+tion. Average ROUGE-L (longest common subsequence
+overlap) F1 score for 7B models trained on 200B and 500B
+tokens of natural language on eight summarization bench-
+marks. We finetune the respective models on each task’s
+training data separately for three epochs and select the check-
+points with highest ROUGE-L F1 validation score. Both
+n = 2 and n = 4 multi-token prediction models have an
+advantage over next-token prediction models. Individual
+scores per dataset and more details can be found in Ap-
+pendix H.
+[CITATION] and measure accuracy of the final an-
+swer produced after a chain-of-thought elicited by the few-
+shot examples. We evaluate pass@k metrics to quantify
+diversity and correctness of answers like in code evaluations
+and use sampling temperatures between 0.2 and 1.4. The
+results are depicted in Figure S13 in Appendix I. For 200B
+training tokens, the n = 2 model clearly outperforms the
+next-token prediction baseline, while the pattern reverses
+after 500B tokens and n = 4 is worse throughout.
+4. Ablations on synthetic data
+What drives the improvements in downstream performance
+of multi-token prediction models on all of the tasks we have
+considered? By conducting toy experiments on controlled
+training datasets and evaluation tasks, we demonstrate that
+multi-token prediction leads to qualitative changes in model
+capabilities and generalization behaviors. In particular,
+Section 4.1 shows that for small model sizes, induction
+capability—as discussed by Olsson et al. [CITATION]—either
+only forms when using multi-token prediction as training
+loss, or it is vastly improved by it. Moreover, Section 4.2
+shows that multi-token prediction improves generalization
+on an arithmetic task, even more so than tripling model size.
+1 3 10 30 100 300 1000
+Parameters (M)
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+Induction
+success
+n=1 (baseline)
+n=2 (ours)
+Figure 7: Induction capability of n-token prediction mod-
+els. Shown is accuracy on the second token of two token
+names that have already been mentioned previously. Shown
+are numbers for models trained with a next-token and a
+2-token prediction loss, respectively, with two independent
+runs each. The lines denote per-loss averages. For small
+model sizes, next-token prediction models learn practically
+no or significantly worse induction capability than 2-token
+prediction models, with their disadvantage disappearing at
+the size of 100M nonembedding parameters.
+4.1. Induction capability
+Induction describes a simple pattern of reasoning that com-
+pletes partial patterns by their most recent continuation (Ols-
+son et al., 2022). In other words, if a sentence contains “AB”
+and later mentions “A”, induction is the prediction that the
+continuation is “B”. We design a setup to measure induction
+capability in a controlled way. Training small models of
+sizes 1M to 1B nonembedding parameters on a dataset of
+children stories, we measure induction capability by means
+of an adapted test set: in 100 stories from the original test
+split, we replace the character names by randomly generated
+names that consist of two tokens with the tokenizer we em-
+ploy. Predicting the first of these two tokens is linked to the
+semantics of the preceding text, while predicting the second
+token of each name’s occurrence after it has been mentioned
+at least once can be seen as a pure induction task. In our
+experiments, we train for up to 90 epochs and perform early
+stopping with respect to the test metric (i.e. we allow an
+epoch oracle). Figure 7 reports induction capability as mea-
+sured by accuracy on the names’ second tokens in relation
+to model size for two runs with different seeds.
+We find that 2-token prediction loss leads to a vastly im-
+proved formation of induction capability for models of size
+30M nonembedding parameters and below, with their advan-
+tage disappearing for sizes of 100M nonembedding parame-
+ters and above.1
+We interpret this finding as follows: multi-
+Note that a perfect score is not reachable in this benchmark
+as some of the tokens in the names in the evaluation dataset never
+
+1 2
+2 3
+3 4
+4 5
+5 6
+6 7
+7 8
+8 9
+9 10
+# operations
+Accuracy
+(%)
+in-domain out-of-domain
+n=1
+n=2
+n=4
+Figure 8: Accuracy on a polynomial arithmetic task with
+varying number of operations per expression. Training
+with multi-token prediction losses increases accuracy across
+task difficulties. In particular, it also significantly improves
+out-of-domain generalization performance, albeit at a low
+absolute level. Tripling the model size, on the other hand,
+has a considerably smaller effect than replacing next-token
+prediction with multi-token prediction loss (Figure S16).
+Shown are two independent runs per configuration with
+100M parameter models.
+token prediction losses help models to learn transferring
+information across sequence positions, which lends itself
+to the formation of induction heads and other in-context
+learning mechanisms. However, once induction capability
+has been formed, these learned features transform induction
+into a task that can be solved locally at the current token and
+learned with next-token prediction alone. From this point
+on, multi-token prediction actually hurts on this restricted
+benchmark—but we surmise that there are higher forms
+of in-context reasoning to which it further contributes, as
+evidenced by the results in Section 3.1. In Figure S14, we
+provide evidence for this explanation: replacing the chil-
+dren stories dataset by a higher-quality 9:1 mix of a books
+dataset with the children stories, we enforce the formation
+of induction capability early in training by means of the
+dataset alone. By consequence, except for the two smallest
+model sizes, the advantage of multi-token prediction on the
+task disappears: feature learning of induction features has
+converted the task into a pure next-token prediction task.
+4.2. Algorithmic reasoning
+Algorithmic reasoning tasks allow to measure more involved
+forms of in-context reasoning than induction alone. We train
+appear in the training data, and in our architecture, embedding and
+unembedding parameters are not linked.
+and evaluate models on a task on polynomial arithmetic in
+the ring F7[X]/(X5
+) with unary negation, addition, mul-
+tiplication and composition of polynomials as operations.
+The coefficients of the operands and the operators are sam-
+pled uniformly. The task is to return the coefficients of the
+polynomials corresponding to the resulting expressions. The
+number m of operations contained in the expressions is se-
+lected uniformly from the range from 1 to 5 at training time,
+and can be used to adjust the difficulty of both in-domain
+(m ≤ 5) and out-of-domain (m > 5) generalization evalua-
+tions. The evaluations are conducted with greedy sampling
+on a fixed test set of 2000 samples per number of operations.
+We train models of two small sizes with 30M and 100M
+nonembedding parameters, respectively. This simulates the
+conditions of large language models trained on massive text
+corpora which are likewise under-parameterized and unable
+to memorize their entire training datasets.
+Multi-token prediction improves algorithmic reasoning ca-
+pabilities as measured by this task across task difficulties
+(Figure 8). In particular, it leads to impressive gains in
+out-of-distribution generalization, despite the low absolute
+numbers. Increasing the model size from 30M to 100M
+parameters, on the other hand, does not improve evalua-
+tion accuracy as much as replacing next-token prediction by
+multi-token prediction does (Figure S16). In Appendix K,
+we furthermore show that multi-token prediction models
+retain their advantage over next-token prediction models
+on this task when trained and evaluated with pause tokens
+[CITATION].
+5. Why does it work? Some speculation
+Why does multi-token prediction afford superior perfor-
+mance on coding evaluation benchmarks, and on small al-
+gorithmic reasoning tasks? Our intuition, developed in this
+section, is that multi-token prediction mitigates the distri-
+butional discrepancy between training-time teacher forc-
+ing and inference-time autoregressive generation. We sup-
+port this view with an illustrative argument on the implicit
+weights multi-token prediction assigns to tokens depending
+on their relevance for the continuation of the text, as well as
+with an information-theoretic decomposition of multi-token
+prediction loss.
+5.1. Lookahead reinforces choice points
+Not all token decisions are equally important for gener-
+ating useful texts from language models ([AUTHOR] and
+[AUTHOR], 2024; Lin et al., 2024). While some tokens allow
+stylistic variations that do not constrain the remainder of
+the text, others represent choice points that are linked with
+higher-level semantic properties of the text and may decide
+whether an answer is perceived as useful or derailing.
+
+Figure 9: Multi-token prediction loss assigns higher im-
+plicit weights to consequential tokens. Shown is a se-
+quence in which all transitions except “5 → A” are easy to
+predict, alongside the corresponding prediction targets in
+3-token prediction. Since the consequences of the difficult
+transition “5 → A” are likewise hard to predict, this transi-
+tion receives a higher implicit weight in the overall loss via
+its correlates “3 → A”, ..., “5 → C”.
+Multi-token prediction implicitly assigns weights to training
+tokens depending on how closely they are correlated with
+their successors. As an illustrative example, consider the
+sequence depicted in Figure 9 where one transition is a
+hard-to-predict choice point while the other transitions are
+considered “inconsequential”. Inconsequential transitions
+following a choice point are likewise hard to predict in
+advance. By marking and counting loss terms, we find that
+n-token prediction associates a weight of n(n+1)
+2 to choice
+points via their correlates, and a smaller weight of n to
+inconsequential points. Please refer to Appendix L.3 for
+more details. Generally, we believe that the quality of text
+generations depends on picking the right decisions at choice
+points, and that n-token prediction losses promote those.
+5.2. Information-theoretic argument
+Language models are typically trained by teacher-forcing,
+where the model receives the ground truth for each future
+token during training. However, during test time generation
+is unguided and autoregressive, whereby errors accumulate.
+Teacher-forcing, we argue, encourages models to focus on
+predicting well in the very short term, at the potential ex-
+pense of ignoring longer-term dependencies in the overall
+structure of the generated sequence.
+To illustrate the impact of multi-token prediction, consider
+the following information-theoretic argument. Here, X
+denotes the next future token, and Y the second-next future
+token. The production of both of these tokens is conditioned
+on some observed, input context C, that we omit from our
+equations for simplicity. When placed before token X,
+vanilla next-token prediction concerns the quantity H(X),
+while multi-token prediction with n = 2 aims at H(X) +
+H(Y ). We decompose these two quantities as:
+H(X) = H(X | Y ) + I(X; Y ),
+H(X) + H(Y ) = H(X | Y ) + 2I(X; Y ) + H(Y | X).
+By discarding the term H(Y | X)—which appears again
+when predicting at the following position—we observe that
+2-token prediction increases the importance of I(X; Y ) by
+a factor of 2. So, multi-token predictors are more accurate at
+predicting tokens X that are of relevance for the remainder
+of the text to come. In Appendix L.2, we give a relative ver-
+sion of the above equations that shows the increased weight
+of relative mutual information in a loss decomposition of
+2-token prediction loss.
+6. Related work
+Language modeling losses Dong et al. [CITATION] and Tay
+et al. [CITATION] train on a mixture of denoising tasks with dif-
+ferent attention masks (full, causal and prefix attention) to
+bridge the performance gap with next token pretraining on
+generative tasks. Tay et al. [CITATION] uses the span corrup-
+tion objective, which replaces spans of tokens with special
+tokens for the encoder and the decoder then predicts the con-
+tents of those spans. Unlike UniLM, this allows full causal
+training with teacher forcing. Similarly, Yang et al. [CITATION]
+train on permuted sequences, while conserving the original
+positional embeddings, effectively training the model to pre-
+dict various parts of the sequence given a mix of past and
+future information. This permuted language modeling is
+the closest task to ours since it allows predicting beyond the
+next token. However all of these language modeling tasks
+train on a small percentage of the input text: on average
+only 15% of the tokens are backwarded through. For Dong
+et al. [CITATION], where the masking is done in BERT style, it
+is hard to mask more than 15% since it destroys too much
+information. For Tay et al. [CITATION], it is technically possible
+to have a larger proportion but in practice, the settings used
+have between 15% and 25% of masked tokens. (Yang et al.,
+2019) also makes it possible to train on the whole sequence
+since it is only permuted, and no information is lost. Yet,
+in practice, since the completely random permutation is
+very hard to reconstruct, only 15% are predicted for training
+stability reasons.
+Multi-token prediction in language modelling Qi et al.
+[CITATION] argue that multi-token prediction encourages plan-
+ning, improves representations and prevents the overfitting
+on local patterns that can result from teacher-forced training.
+However, their technical approach replicates the residual
+stream n-fold while ours allows for compute-matched com-
+parisons and makes the residual representations participate
+more directly in the auxiliary loss terms. Stern et al. [CITATION]
+and Cai et al. [CITATION] propose model finetunings with multi-
+token prediction for faster inference but do not study the
+
+effects of such a loss during pretraining. Pal et al. [CITATION] use
+probing methods to show that next-token prediction models
+are able to predict additional consecutive tokens to a certain
+extent, but less so than our models which are specifically
+trained for this task. Jianyu Zhang [CITATION] observe improve-
+ments in language modelling tasks with multi-label binary
+classification over the occurrence of vocabulary words in
+the future as an auxiliary learning task.
+Self-speculative decoding Stern et al. [CITATION] are, to the
+best of our knowledge, the first to suggest a speculative
+decoding scheme for faster inference. Our architecture re-
+places their linear prediction heads by transformer layers,
+but is otherwise similar. By reorganizing the order of the for-
+ward/backward, we can use all loss terms instead of stochas-
+tically picking one head for loss computation. Cai et al.
+[CITATION] present a more elaborate self-speculative decoding
+scheme that uses the top-k predictions of each head instead
+of the best one only. It can be used with the multi-token
+prediction models we train. Santilli et al. [CITATION] Propose an
+alternative parallel decoding algorithm for encoder/decoder
+architectures where the decoded block is refined iteratively.
+Multi-target prediction Multi-task learning is the
+paradigm of training neural networks jointly on several tasks
+to improve performance on the tasks of interest (Caruana,
+1997). Learning with such auxiliary tasks allows models to
+exploit dependencies between target variables and can even
+be preferable in the case of independent targets (Waegeman
+et al., 2019). While more specifically tailored architectures
+for multi-target prediction are conceivable (Spyromitros-
+Xioufis et al., 2016; Read et al., 2021), modern deep learn-
+ing approaches usually rely on large shared model trunks
+with separate prediction heads for the respective tasks (Caru-
+ana, 1997; Silver et al., 2016; Lample et al., 2022) like we
+do. Multi-target prediction has been shown to be a suc-
+cessful strategy in various domains, e.g. for learning time
+series prediction with more distant time steps in the future
+as auxiliary targets [CITATION] or for learn-
+ing from videos with several future frames (Mathieu et al.,
+2016; Srivastava et al., 2016) or representations of future
+frames [CITATION] as auxiliary targets.
+7. Conclusion
+We have proposed multi-token prediction as an improvement
+over next-token prediction in training language models for
+generative or reasoning tasks. Our experiments (up to 7B pa-
+rameters and 1T tokens) show that this is increasingly useful
+for larger models and in particular show strong improve-
+ments for code tasks. We posit that our method reduces
+distribution mismatch between teacher-forced training and
+autoregressive generation. When used with speculative de-
+coding, exact inference gets 3 times faster.
+In future work we would like to better understand how to au-
+tomatically choose n in multi-token prediction losses. One
+possibility to do so is to use loss scales and loss balanc-
+ing [CITATION]. Also, optimal vocabulary sizes
+for multi-token prediction are likely different from those for
+next-token prediction, and tuning them could lead to better
+results, as well as improved trade-offs between compressed
+sequence length and compute-per-byte expenses. Finally,
+we would like to develop improved auxiliary prediction
+losses that operate in embedding spaces [CITATION].

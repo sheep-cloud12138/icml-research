@@ -1,0 +1,516 @@
+{
+  "scope": "clean prompt-orbit folds; online augmentation audit",
+  "folds": {
+    "0": {
+      "sizes": {
+        "train": 6000,
+        "val": 900,
+        "test": 1020
+      },
+      "overlap": {
+        "train_test": 0,
+        "train_val": 0,
+        "val_test": 0
+      },
+      "conditions": {
+        "RR_fixed": [
+          {
+            "fold": 0,
+            "seed": 4,
+            "val_balanced_acc": 0.6831111111111111,
+            "native": {
+              "balanced_acc": 0.7355555555555555,
+              "true_acc": 1.0,
+              "false_acc": 0.8733333333333333,
+              "unknown_acc": 0.3333333333333333
+            },
+            "raw_seen": {
+              "balanced_acc": 0.7416666666666667,
+              "true_acc": 1.0,
+              "false_acc": 0.9,
+              "unknown_acc": 0.325
+            },
+            "raw_unseen": {
+              "balanced_acc": 0.3333333333333333,
+              "true_acc": 0.0,
+              "false_acc": 1.0,
+              "unknown_acc": 0.0
+            },
+            "canonical": {
+              "balanced_acc": 0.6655555555555556,
+              "true_acc": 1.0,
+              "false_acc": 0.6466666666666666,
+              "unknown_acc": 0.35
+            },
+            "elapsed_seconds": 9.538854799990077
+          }
+        ],
+        "RR_online": [
+          {
+            "fold": 0,
+            "seed": 4,
+            "val_balanced_acc": 0.6595555555555556,
+            "native": {
+              "balanced_acc": 0.73,
+              "true_acc": 1.0,
+              "false_acc": 0.8033333333333333,
+              "unknown_acc": 0.38666666666666666
+            },
+            "raw_seen": {
+              "balanced_acc": 0.7327777777777778,
+              "true_acc": 1.0,
+              "false_acc": 0.82,
+              "unknown_acc": 0.37833333333333335
+            },
+            "raw_unseen": {
+              "balanced_acc": 0.3333333333333333,
+              "true_acc": 0.0,
+              "false_acc": 1.0,
+              "unknown_acc": 0.0
+            },
+            "canonical": {
+              "balanced_acc": 0.7805555555555556,
+              "true_acc": 1.0,
+              "false_acc": 0.9233333333333333,
+              "unknown_acc": 0.41833333333333333
+            },
+            "elapsed_seconds": 12.577608099963982
+          }
+        ],
+        "CR_online": [
+          {
+            "fold": 0,
+            "seed": 4,
+            "val_balanced_acc": 0.9744444444444444,
+            "native": {
+              "balanced_acc": 0.9244444444444445,
+              "true_acc": 0.9166666666666666,
+              "false_acc": 0.92,
+              "unknown_acc": 0.9366666666666666
+            },
+            "raw_seen": {
+              "balanced_acc": 0.3938888888888889,
+              "true_acc": 0.13333333333333333,
+              "false_acc": 0.44666666666666666,
+              "unknown_acc": 0.6016666666666667
+            },
+            "raw_unseen": {
+              "balanced_acc": 0.335,
+              "true_acc": 0.008333333333333333,
+              "false_acc": 0.03333333333333333,
+              "unknown_acc": 0.9633333333333334
+            },
+            "canonical": {
+              "balanced_acc": 0.9,
+              "true_acc": 0.8,
+              "false_acc": 0.96,
+              "unknown_acc": 0.94
+            },
+            "elapsed_seconds": 12.361080300004687
+          }
+        ],
+        "RC_online": [
+          {
+            "fold": 0,
+            "seed": 4,
+            "val_balanced_acc": 0.7622222222222222,
+            "native": {
+              "balanced_acc": 0.7155555555555556,
+              "true_acc": 0.8,
+              "false_acc": 0.8233333333333334,
+              "unknown_acc": 0.5233333333333333
+            },
+            "raw_seen": {
+              "balanced_acc": 0.3461111111111111,
+              "true_acc": 0.13333333333333333,
+              "false_acc": 0.31333333333333335,
+              "unknown_acc": 0.5916666666666667
+            },
+            "raw_unseen": {
+              "balanced_acc": 0.3444444444444444,
+              "true_acc": 0.0,
+              "false_acc": 0.6433333333333333,
+              "unknown_acc": 0.39
+            },
+            "canonical": {
+              "balanced_acc": 0.7127777777777778,
+              "true_acc": 0.8,
+              "false_acc": 0.8233333333333334,
+              "unknown_acc": 0.515
+            },
+            "elapsed_seconds": 6.983173999993596
+          }
+        ],
+        "CC_fixed": [
+          {
+            "fold": 0,
+            "seed": 4,
+            "val_balanced_acc": 0.9455555555555556,
+            "native": {
+              "balanced_acc": 0.876111111111111,
+              "true_acc": 0.8,
+              "false_acc": 0.9066666666666666,
+              "unknown_acc": 0.9216666666666666
+            },
+            "raw_seen": {
+              "balanced_acc": 0.34500000000000003,
+              "true_acc": 0.058333333333333334,
+              "false_acc": 0.52,
+              "unknown_acc": 0.45666666666666667
+            },
+            "raw_unseen": {
+              "balanced_acc": 0.325,
+              "true_acc": 0.0,
+              "false_acc": 0.20333333333333334,
+              "unknown_acc": 0.7716666666666666
+            },
+            "canonical": {
+              "balanced_acc": 0.876111111111111,
+              "true_acc": 0.8,
+              "false_acc": 0.9066666666666666,
+              "unknown_acc": 0.9216666666666666
+            },
+            "elapsed_seconds": 5.283958400017582
+          }
+        ]
+      }
+    }
+  },
+  "gbm": {
+    "0": {
+      "balanced_acc": 0.7916666666666666,
+      "true_acc": 0.8,
+      "false_acc": 0.5866666666666667,
+      "unknown_acc": 0.9883333333333333
+    }
+  },
+  "summary": {
+    "RR_fixed": {
+      "native": {
+        "mean": 0.7355555555555555,
+        "lo": 0.7355555555555555,
+        "hi": 0.7355555555555555,
+        "folds": [
+          0.7355555555555555
+        ]
+      },
+      "raw_seen": {
+        "mean": 0.7416666666666667,
+        "lo": 0.7416666666666667,
+        "hi": 0.7416666666666667,
+        "folds": [
+          0.7416666666666667
+        ]
+      },
+      "raw_unseen": {
+        "mean": 0.3333333333333333,
+        "lo": 0.3333333333333333,
+        "hi": 0.3333333333333333,
+        "folds": [
+          0.3333333333333333
+        ]
+      },
+      "canonical": {
+        "mean": 0.6655555555555556,
+        "lo": 0.6655555555555556,
+        "hi": 0.6655555555555556,
+        "folds": [
+          0.6655555555555556
+        ]
+      }
+    },
+    "RR_online": {
+      "native": {
+        "mean": 0.73,
+        "lo": 0.73,
+        "hi": 0.73,
+        "folds": [
+          0.73
+        ]
+      },
+      "raw_seen": {
+        "mean": 0.7327777777777778,
+        "lo": 0.7327777777777778,
+        "hi": 0.7327777777777778,
+        "folds": [
+          0.7327777777777778
+        ]
+      },
+      "raw_unseen": {
+        "mean": 0.3333333333333333,
+        "lo": 0.3333333333333333,
+        "hi": 0.3333333333333333,
+        "folds": [
+          0.3333333333333333
+        ]
+      },
+      "canonical": {
+        "mean": 0.7805555555555556,
+        "lo": 0.7805555555555556,
+        "hi": 0.7805555555555556,
+        "folds": [
+          0.7805555555555556
+        ]
+      }
+    },
+    "CR_online": {
+      "native": {
+        "mean": 0.9244444444444445,
+        "lo": 0.9244444444444445,
+        "hi": 0.9244444444444445,
+        "folds": [
+          0.9244444444444445
+        ]
+      },
+      "raw_seen": {
+        "mean": 0.3938888888888889,
+        "lo": 0.3938888888888889,
+        "hi": 0.3938888888888889,
+        "folds": [
+          0.3938888888888889
+        ]
+      },
+      "raw_unseen": {
+        "mean": 0.335,
+        "lo": 0.335,
+        "hi": 0.335,
+        "folds": [
+          0.335
+        ]
+      },
+      "canonical": {
+        "mean": 0.9,
+        "lo": 0.9,
+        "hi": 0.9,
+        "folds": [
+          0.9
+        ]
+      }
+    },
+    "RC_online": {
+      "native": {
+        "mean": 0.7155555555555556,
+        "lo": 0.7155555555555556,
+        "hi": 0.7155555555555556,
+        "folds": [
+          0.7155555555555556
+        ]
+      },
+      "raw_seen": {
+        "mean": 0.3461111111111111,
+        "lo": 0.3461111111111111,
+        "hi": 0.3461111111111111,
+        "folds": [
+          0.3461111111111111
+        ]
+      },
+      "raw_unseen": {
+        "mean": 0.3444444444444444,
+        "lo": 0.3444444444444444,
+        "hi": 0.3444444444444444,
+        "folds": [
+          0.3444444444444444
+        ]
+      },
+      "canonical": {
+        "mean": 0.7127777777777778,
+        "lo": 0.7127777777777778,
+        "hi": 0.7127777777777778,
+        "folds": [
+          0.7127777777777778
+        ]
+      }
+    },
+    "CC_fixed": {
+      "native": {
+        "mean": 0.876111111111111,
+        "lo": 0.876111111111111,
+        "hi": 0.876111111111111,
+        "folds": [
+          0.876111111111111
+        ]
+      },
+      "raw_seen": {
+        "mean": 0.34500000000000003,
+        "lo": 0.34500000000000003,
+        "hi": 0.34500000000000003,
+        "folds": [
+          0.34500000000000003
+        ]
+      },
+      "raw_unseen": {
+        "mean": 0.325,
+        "lo": 0.325,
+        "hi": 0.325,
+        "folds": [
+          0.325
+        ]
+      },
+      "canonical": {
+        "mean": 0.876111111111111,
+        "lo": 0.876111111111111,
+        "hi": 0.876111111111111,
+        "folds": [
+          0.876111111111111
+        ]
+      }
+    }
+  },
+  "rows": [
+    {
+      "condition": "RR_fixed",
+      "fold": 0,
+      "seed": 4,
+      "val_balanced_acc": 0.6831111111111111,
+      "native": {
+        "balanced_acc": 0.7355555555555555,
+        "true_acc": 1.0,
+        "false_acc": 0.8733333333333333,
+        "unknown_acc": 0.3333333333333333
+      },
+      "raw_seen": {
+        "balanced_acc": 0.7416666666666667,
+        "true_acc": 1.0,
+        "false_acc": 0.9,
+        "unknown_acc": 0.325
+      },
+      "raw_unseen": {
+        "balanced_acc": 0.3333333333333333,
+        "true_acc": 0.0,
+        "false_acc": 1.0,
+        "unknown_acc": 0.0
+      },
+      "canonical": {
+        "balanced_acc": 0.6655555555555556,
+        "true_acc": 1.0,
+        "false_acc": 0.6466666666666666,
+        "unknown_acc": 0.35
+      },
+      "elapsed_seconds": 9.538854799990077
+    },
+    {
+      "condition": "RR_online",
+      "fold": 0,
+      "seed": 4,
+      "val_balanced_acc": 0.6595555555555556,
+      "native": {
+        "balanced_acc": 0.73,
+        "true_acc": 1.0,
+        "false_acc": 0.8033333333333333,
+        "unknown_acc": 0.38666666666666666
+      },
+      "raw_seen": {
+        "balanced_acc": 0.7327777777777778,
+        "true_acc": 1.0,
+        "false_acc": 0.82,
+        "unknown_acc": 0.37833333333333335
+      },
+      "raw_unseen": {
+        "balanced_acc": 0.3333333333333333,
+        "true_acc": 0.0,
+        "false_acc": 1.0,
+        "unknown_acc": 0.0
+      },
+      "canonical": {
+        "balanced_acc": 0.7805555555555556,
+        "true_acc": 1.0,
+        "false_acc": 0.9233333333333333,
+        "unknown_acc": 0.41833333333333333
+      },
+      "elapsed_seconds": 12.577608099963982
+    },
+    {
+      "condition": "CR_online",
+      "fold": 0,
+      "seed": 4,
+      "val_balanced_acc": 0.9744444444444444,
+      "native": {
+        "balanced_acc": 0.9244444444444445,
+        "true_acc": 0.9166666666666666,
+        "false_acc": 0.92,
+        "unknown_acc": 0.9366666666666666
+      },
+      "raw_seen": {
+        "balanced_acc": 0.3938888888888889,
+        "true_acc": 0.13333333333333333,
+        "false_acc": 0.44666666666666666,
+        "unknown_acc": 0.6016666666666667
+      },
+      "raw_unseen": {
+        "balanced_acc": 0.335,
+        "true_acc": 0.008333333333333333,
+        "false_acc": 0.03333333333333333,
+        "unknown_acc": 0.9633333333333334
+      },
+      "canonical": {
+        "balanced_acc": 0.9,
+        "true_acc": 0.8,
+        "false_acc": 0.96,
+        "unknown_acc": 0.94
+      },
+      "elapsed_seconds": 12.361080300004687
+    },
+    {
+      "condition": "RC_online",
+      "fold": 0,
+      "seed": 4,
+      "val_balanced_acc": 0.7622222222222222,
+      "native": {
+        "balanced_acc": 0.7155555555555556,
+        "true_acc": 0.8,
+        "false_acc": 0.8233333333333334,
+        "unknown_acc": 0.5233333333333333
+      },
+      "raw_seen": {
+        "balanced_acc": 0.3461111111111111,
+        "true_acc": 0.13333333333333333,
+        "false_acc": 0.31333333333333335,
+        "unknown_acc": 0.5916666666666667
+      },
+      "raw_unseen": {
+        "balanced_acc": 0.3444444444444444,
+        "true_acc": 0.0,
+        "false_acc": 0.6433333333333333,
+        "unknown_acc": 0.39
+      },
+      "canonical": {
+        "balanced_acc": 0.7127777777777778,
+        "true_acc": 0.8,
+        "false_acc": 0.8233333333333334,
+        "unknown_acc": 0.515
+      },
+      "elapsed_seconds": 6.983173999993596
+    },
+    {
+      "condition": "CC_fixed",
+      "fold": 0,
+      "seed": 4,
+      "val_balanced_acc": 0.9455555555555556,
+      "native": {
+        "balanced_acc": 0.876111111111111,
+        "true_acc": 0.8,
+        "false_acc": 0.9066666666666666,
+        "unknown_acc": 0.9216666666666666
+      },
+      "raw_seen": {
+        "balanced_acc": 0.34500000000000003,
+        "true_acc": 0.058333333333333334,
+        "false_acc": 0.52,
+        "unknown_acc": 0.45666666666666667
+      },
+      "raw_unseen": {
+        "balanced_acc": 0.325,
+        "true_acc": 0.0,
+        "false_acc": 0.20333333333333334,
+        "unknown_acc": 0.7716666666666666
+      },
+      "canonical": {
+        "balanced_acc": 0.876111111111111,
+        "true_acc": 0.8,
+        "false_acc": 0.9066666666666666,
+        "unknown_acc": 0.9216666666666666
+      },
+      "elapsed_seconds": 5.283958400017582
+    }
+  ]
+}

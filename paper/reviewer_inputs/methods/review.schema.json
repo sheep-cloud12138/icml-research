@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.skills/paper-blind-review/review.schema.json",
+  "title": "Auto Research Paper Review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "reviewer_id",
+    "reviewer_role",
+    "review_mode",
+    "blind_context",
+    "manuscripts",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "reviewer_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewer_role": {
+      "type": "string",
+      "enum": [
+        "methods",
+        "domain",
+        "editor",
+        "general"
+      ]
+    },
+    "review_mode": {
+      "type": "string",
+      "enum": [
+        "single",
+        "comparative"
+      ]
+    },
+    "blind_context": {
+      "type": "boolean"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "manuscripts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/manuscript"
+      }
+    }
+  },
+  "$defs": {
+    "manuscript": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "anonymous_id",
+        "central_claim",
+        "evidence_status",
+        "scores",
+        "total_score",
+        "rank",
+        "recommendation",
+        "confidence",
+        "summary",
+        "strengths",
+        "blocking_issues",
+        "minor_issues",
+        "decision_rationale"
+      ],
+      "properties": {
+        "anonymous_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "central_claim": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_status": {
+          "type": "string",
+          "enum": [
+            "supported",
+            "partially_supported",
+            "insufficient",
+            "contradicted"
+          ]
+        },
+        "scores": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "novelty",
+            "rigor",
+            "evidence",
+            "clarity",
+            "fit"
+          ],
+          "properties": {
+            "novelty": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 25
+            },
+            "rigor": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 25
+            },
+            "evidence": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 20
+            },
+            "clarity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 15
+            },
+            "fit": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 15
+            }
+          }
+        },
+        "total_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "rank": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "recommendation": {
+          "type": "string",
+          "enum": [
+            "accept",
+            "minor_revision",
+            "major_revision",
+            "reject"
+          ]
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 20
+        },
+        "strengths": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 5
+          }
+        },
+        "blocking_issues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/blocking_issue"
+          }
+        },
+        "minor_issues": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "decision_rationale": {
+          "type": "string",
+          "minLength": 20
+        }
+      }
+    },
+    "blocking_issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "priority",
+        "issue",
+        "evidence",
+        "required_action",
+        "acceptance_criteria"
+      ],
+      "properties": {
+        "priority": {
+          "type": "string",
+          "enum": [
+            "P0",
+            "P1",
+            "P2",
+            "P3"
+          ]
+        },
+        "issue": {
+          "type": "string",
+          "minLength": 5
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 3
+        },
+        "required_action": {
+          "type": "string",
+          "minLength": 5
+        },
+        "acceptance_criteria": {
+          "type": "string",
+          "minLength": 5
+        }
+      }
+    }
+  }
+}

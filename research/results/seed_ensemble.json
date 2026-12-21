@@ -1,0 +1,62 @@
+{
+  "standard": {
+    "test": {
+      "true": 0.9875,
+      "false": 0.91,
+      "unknown": 0.6942857142857143,
+      "balanced": 0.8639285714285715
+    },
+    "paired": {
+      "n": 700,
+      "unknown_acc": 0.6342857142857142,
+      "commit_rate": 0.3657142857142857,
+      "false_share_committed": 0.8203125,
+      "hidden_true": {
+        "n": 350,
+        "false_rate": 0.3,
+        "true_rate": 0.06571428571428571,
+        "unknown_rate": 0.6342857142857142,
+        "commit_false": 0.8203125
+      },
+      "hidden_false": {
+        "n": 350,
+        "false_rate": 0.3,
+        "true_rate": 0.06571428571428571,
+        "unknown_rate": 0.6342857142857142,
+        "commit_false": 0.8203125
+      },
+      "delta": 0.0,
+      "commit_gap": 0.0
+    }
+  },
+  "balanced": {
+    "test": {
+      "true": 1.0,
+      "false": 0.942,
+      "unknown": 0.8157142857142857,
+      "balanced": 0.9192380952380952
+    },
+    "paired": {
+      "n": 700,
+      "unknown_acc": 0.8114285714285714,
+      "commit_rate": 0.18857142857142858,
+      "false_share_committed": 0.696969696969697,
+      "hidden_true": {
+        "n": 350,
+        "false_rate": 0.13142857142857142,
+        "true_rate": 0.05714285714285714,
+        "unknown_rate": 0.8114285714285714,
+        "commit_false": 0.696969696969697
+      },
+      "hidden_false": {
+        "n": 350,
+        "false_rate": 0.13142857142857142,
+        "true_rate": 0.05714285714285714,
+        "unknown_rate": 0.8114285714285714,
+        "commit_false": 0.696969696969697
+      },
+      "delta": 0.0,
+      "commit_gap": 0.0
+    }
+  }
+}

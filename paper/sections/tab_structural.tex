@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\caption{Structural out-of-distribution checks on independently generated
+posets. Cells are macro balanced accuracy on the canonical interface; four-,
+five-, and six-element banks are never pooled. Four-element values are the E49
+condition means (five folds, five seeds). Five-element values are E33/E39 and
+six-element values are E42 (25 runs each: five folds, five seeds). The \CR{}
+condition is the same random-symbol, canonical-fact training recipe; the
+absolute level drops with prompt size, but the ordering over training
+conditions remains.}
+\label{tab:structural}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Bank & $\RR$ & $\CR$ & $\CC$ \\
+\midrule
+Four elements (E49) & $0.712$ & $\mathbf{0.908}$ & $0.799$ \\
+Five elements (E33/E39) & $0.483$ & $\mathbf{0.710}$ & $0.652$ \\
+Six elements (E42) & $0.467$ & $\mathbf{0.658}$ & $0.578$ \\
+\bottomrule
+\end{tabular}
+\end{table}

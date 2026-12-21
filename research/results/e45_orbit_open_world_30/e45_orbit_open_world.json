@@ -1,0 +1,491 @@
+{
+  "scope": "post-hoc clean-split replacement for E17; canonical prompt orbit held out",
+  "overlap": {
+    "train_test": 0,
+    "train_val": 0,
+    "val_test": 0,
+    "n_groups": 192
+  },
+  "label_counts": {
+    "train": {
+      "0": 2000,
+      "1": 2000,
+      "2": 2000
+    },
+    "test": {
+      "0": 120,
+      "1": 300,
+      "2": 600
+    }
+  },
+  "conditions": {
+    "standard": {
+      "prompt_only_hidden_auc": 0.5778611111111112,
+      "aggregate": {
+        "balanced_acc": {
+          "mean": 0.8544444444444445,
+          "std": NaN,
+          "values": [
+            0.8544444444444445
+          ]
+        },
+        "open_true_acc": {
+          "mean": 1.0,
+          "std": NaN,
+          "values": [
+            1.0
+          ]
+        },
+        "open_false_acc": {
+          "mean": 0.9466666666666667,
+          "std": NaN,
+          "values": [
+            0.9466666666666667
+          ]
+        },
+        "open_unknown_acc": {
+          "mean": 0.6166666666666667,
+          "std": NaN,
+          "values": [
+            0.6166666666666667
+          ]
+        },
+        "true_unknown_gap": {
+          "mean": 0.3833333333333333,
+          "std": NaN,
+          "values": [
+            0.3833333333333333
+          ]
+        },
+        "unknown_acc": {
+          "mean": 0.6133333333333333,
+          "std": NaN,
+          "values": [
+            0.6133333333333333
+          ]
+        },
+        "commit_rate": {
+          "mean": 0.38666666666666666,
+          "std": NaN,
+          "values": [
+            0.38666666666666666
+          ]
+        },
+        "false_share_committed": {
+          "mean": 0.853448275862069,
+          "std": NaN,
+          "values": [
+            0.853448275862069
+          ]
+        },
+        "delta": {
+          "mean": 0.0,
+          "std": NaN,
+          "values": [
+            0.0
+          ]
+        },
+        "commit_gap": {
+          "mean": 0.0,
+          "std": NaN,
+          "values": [
+            0.0
+          ]
+        },
+        "probe_test_auc": {
+          "mean": 0.6576833333333334,
+          "std": NaN,
+          "values": [
+            0.6576833333333334
+          ]
+        },
+        "probe_within_class_auc": {
+          "mean": 0.5287530573490882,
+          "std": NaN,
+          "values": [
+            0.5287530573490882
+          ]
+        }
+      },
+      "seeds": [
+        {
+          "seed": 0,
+          "val_balanced_acc": 0.7271111111111112,
+          "open": {
+            "open_true_acc": 1.0,
+            "open_false_acc": 0.9466666666666667,
+            "open_unknown_acc": 0.6166666666666667,
+            "true_unknown_gap": 0.3833333333333333,
+            "closed_true_acc": NaN,
+            "closed_false_acc": NaN,
+            "open_confusion": [
+              [
+                120,
+                0,
+                0
+              ],
+              [
+                0,
+                284,
+                16
+              ],
+              [
+                31,
+                199,
+                370
+              ]
+            ],
+            "unknown_error_count": 230,
+            "unknown_error_false_share": 0.8652173913043478,
+            "unknown_confidence_all": 0.8871114253997803,
+            "unknown_confidence_incorrect": 0.8903787136077881,
+            "overall_acc": 0.7588235294117647,
+            "balanced_acc": 0.8544444444444445
+          },
+          "paired": {
+            "n": 600,
+            "unknown_acc": 0.6133333333333333,
+            "commit_rate": 0.38666666666666666,
+            "false_share_committed": 0.853448275862069,
+            "hidden_true": {
+              "n": 300,
+              "false_rate": 0.33,
+              "true_rate": 0.056666666666666664,
+              "unknown_rate": 0.6133333333333333,
+              "commit_false": 0.853448275862069
+            },
+            "hidden_false": {
+              "n": 300,
+              "false_rate": 0.33,
+              "true_rate": 0.056666666666666664,
+              "unknown_rate": 0.6133333333333333,
+              "commit_false": 0.853448275862069
+            },
+            "delta": 0.0,
+            "commit_gap": 0.0
+          },
+          "probe": {
+            "val_auc": 0.7634479999999999,
+            "test_auc": 0.6576833333333334,
+            "within_class_auc": 0.5287530573490882,
+            "n_shared_classes": 11
+          },
+          "posterior_auc": 0.4286277777777777,
+          "elapsed_seconds": 22.337146100006066
+        }
+      ]
+    },
+    "fact_canon": {
+      "prompt_only_hidden_auc": 0.5778611111111112,
+      "aggregate": {
+        "balanced_acc": {
+          "mean": 0.8883333333333333,
+          "std": NaN,
+          "values": [
+            0.8883333333333333
+          ]
+        },
+        "open_true_acc": {
+          "mean": 0.8,
+          "std": NaN,
+          "values": [
+            0.8
+          ]
+        },
+        "open_false_acc": {
+          "mean": 0.9233333333333333,
+          "std": NaN,
+          "values": [
+            0.9233333333333333
+          ]
+        },
+        "open_unknown_acc": {
+          "mean": 0.9416666666666667,
+          "std": NaN,
+          "values": [
+            0.9416666666666667
+          ]
+        },
+        "true_unknown_gap": {
+          "mean": -0.1416666666666666,
+          "std": NaN,
+          "values": [
+            -0.1416666666666666
+          ]
+        },
+        "unknown_acc": {
+          "mean": 0.9633333333333334,
+          "std": NaN,
+          "values": [
+            0.9633333333333334
+          ]
+        },
+        "commit_rate": {
+          "mean": 0.03666666666666667,
+          "std": NaN,
+          "values": [
+            0.03666666666666667
+          ]
+        },
+        "false_share_committed": {
+          "mean": 1.0,
+          "std": NaN,
+          "values": [
+            1.0
+          ]
+        },
+        "delta": {
+          "mean": 0.0,
+          "std": NaN,
+          "values": [
+            0.0
+          ]
+        },
+        "commit_gap": {
+          "mean": 0.0,
+          "std": NaN,
+          "values": [
+            0.0
+          ]
+        },
+        "probe_test_auc": {
+          "mean": 0.6356166666666667,
+          "std": NaN,
+          "values": [
+            0.6356166666666667
+          ]
+        },
+        "probe_within_class_auc": {
+          "mean": 0.5,
+          "std": NaN,
+          "values": [
+            0.5
+          ]
+        }
+      },
+      "seeds": [
+        {
+          "seed": 0,
+          "val_balanced_acc": 1.0,
+          "open": {
+            "open_true_acc": 0.8,
+            "open_false_acc": 0.9233333333333333,
+            "open_unknown_acc": 0.9416666666666667,
+            "true_unknown_gap": -0.1416666666666666,
+            "closed_true_acc": NaN,
+            "closed_false_acc": NaN,
+            "open_confusion": [
+              [
+                96,
+                0,
+                24
+              ],
+              [
+                0,
+                277,
+                23
+              ],
+              [
+                0,
+                35,
+                565
+              ]
+            ],
+            "unknown_error_count": 35,
+            "unknown_error_false_share": 1.0,
+            "unknown_confidence_all": 0.9986609816551208,
+            "unknown_confidence_incorrect": 0.9930931329727173,
+            "overall_acc": 0.9196078431372549,
+            "balanced_acc": 0.8883333333333333
+          },
+          "paired": {
+            "n": 600,
+            "unknown_acc": 0.9633333333333334,
+            "commit_rate": 0.03666666666666667,
+            "false_share_committed": 1.0,
+            "hidden_true": {
+              "n": 300,
+              "false_rate": 0.03666666666666667,
+              "true_rate": 0.0,
+              "unknown_rate": 0.9633333333333334,
+              "commit_false": 1.0
+            },
+            "hidden_false": {
+              "n": 300,
+              "false_rate": 0.03666666666666667,
+              "true_rate": 0.0,
+              "unknown_rate": 0.9633333333333334,
+              "commit_false": 1.0
+            },
+            "delta": 0.0,
+            "commit_gap": 0.0
+          },
+          "probe": {
+            "val_auc": 0.81216,
+            "test_auc": 0.6356166666666667,
+            "within_class_auc": 0.5,
+            "n_shared_classes": 11
+          },
+          "posterior_auc": 0.4286277777777777,
+          "elapsed_seconds": 18.83250760001829
+        }
+      ]
+    },
+    "full_canon": {
+      "prompt_only_hidden_auc": 0.5778611111111112,
+      "aggregate": {
+        "balanced_acc": {
+          "mean": 0.8916666666666666,
+          "std": NaN,
+          "values": [
+            0.8916666666666666
+          ]
+        },
+        "open_true_acc": {
+          "mean": 0.8,
+          "std": NaN,
+          "values": [
+            0.8
+          ]
+        },
+        "open_false_acc": {
+          "mean": 1.0,
+          "std": NaN,
+          "values": [
+            1.0
+          ]
+        },
+        "open_unknown_acc": {
+          "mean": 0.875,
+          "std": NaN,
+          "values": [
+            0.875
+          ]
+        },
+        "true_unknown_gap": {
+          "mean": -0.07499999999999996,
+          "std": NaN,
+          "values": [
+            -0.07499999999999996
+          ]
+        },
+        "unknown_acc": {
+          "mean": 0.85,
+          "std": NaN,
+          "values": [
+            0.85
+          ]
+        },
+        "commit_rate": {
+          "mean": 0.15,
+          "std": NaN,
+          "values": [
+            0.15
+          ]
+        },
+        "false_share_committed": {
+          "mean": 1.0,
+          "std": NaN,
+          "values": [
+            1.0
+          ]
+        },
+        "delta": {
+          "mean": 0.0,
+          "std": NaN,
+          "values": [
+            0.0
+          ]
+        },
+        "commit_gap": {
+          "mean": 0.0,
+          "std": NaN,
+          "values": [
+            0.0
+          ]
+        },
+        "probe_test_auc": {
+          "mean": 0.6136277777777777,
+          "std": NaN,
+          "values": [
+            0.6136277777777777
+          ]
+        },
+        "probe_within_class_auc": {
+          "mean": 0.5,
+          "std": NaN,
+          "values": [
+            0.5
+          ]
+        }
+      },
+      "seeds": [
+        {
+          "seed": 0,
+          "val_balanced_acc": 0.9786666666666667,
+          "open": {
+            "open_true_acc": 0.8,
+            "open_false_acc": 1.0,
+            "open_unknown_acc": 0.875,
+            "true_unknown_gap": -0.07499999999999996,
+            "closed_true_acc": NaN,
+            "closed_false_acc": NaN,
+            "open_confusion": [
+              [
+                96,
+                0,
+                24
+              ],
+              [
+                0,
+                300,
+                0
+              ],
+              [
+                0,
+                75,
+                525
+              ]
+            ],
+            "unknown_error_count": 75,
+            "unknown_error_false_share": 1.0,
+            "unknown_confidence_all": 0.9805108904838562,
+            "unknown_confidence_incorrect": 0.9705135822296143,
+            "overall_acc": 0.9029411764705882,
+            "balanced_acc": 0.8916666666666666
+          },
+          "paired": {
+            "n": 600,
+            "unknown_acc": 0.85,
+            "commit_rate": 0.15,
+            "false_share_committed": 1.0,
+            "hidden_true": {
+              "n": 300,
+              "false_rate": 0.15,
+              "true_rate": 0.0,
+              "unknown_rate": 0.85,
+              "commit_false": 1.0
+            },
+            "hidden_false": {
+              "n": 300,
+              "false_rate": 0.15,
+              "true_rate": 0.0,
+              "unknown_rate": 0.85,
+              "commit_false": 1.0
+            },
+            "delta": 0.0,
+            "commit_gap": 0.0
+          },
+          "probe": {
+            "val_auc": 0.7597280000000001,
+            "test_auc": 0.6136277777777777,
+            "within_class_auc": 0.5,
+            "n_shared_classes": 11
+          },
+          "posterior_auc": 0.4286277777777777,
+          "elapsed_seconds": 11.598185499984538
+        }
+      ]
+    }
+  }
+}

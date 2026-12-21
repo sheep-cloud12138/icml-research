@@ -1,0 +1,107 @@
+\section{Introduction}
+\label{sec:intro}
+
+A relational prompt is a small theory. It states that some pairs are related, that
+others are not, and then asks about a queried pair. The theory is about
+\emph{roles}, not about the particular strings used to name them: renaming every
+symbol, or reordering the facts, does not change the answer. Human reasoners
+exploit this fact routinely. Transformers, however, are sequence models trained on
+finite samples, and they can solve such prompts by learning a token-indexed lookup
+rather than a relation algorithm. The distinction matters whenever the model is
+deployed with new names, a new fact order, or a new relational structure.
+
+In-context learning (ICL) has been studied extensively on function classes and
+simple algorithmic tasks \citep{garg2022what,akyurek2023what}. Relational prompts
+are different: a query can be forced true, forced false, or genuinely
+undetermined, and the same relational structure can appear under many surface
+forms. Recent work has begun to map this territory. \citet{dutta2025assessing}
+evaluate ICL on partial orders and report performance saturation as prompt
+complexity grows. \citet{ansari2026identifiability} give an exact open-world
+trichotomy and an order-dimension account of what a finite prompt identifies.
+Neither result isolates the representation variable that a trained model actually
+uses.
+
+The standard recipe for encouraging invariance is nuisance randomization:
+sample a new symbol permutation and a new fact order for every training prompt.
+This is a form of symmetry-based data augmentation, closely related to lexical
+symmetrization \citep{akyurek2023lexsym}. It is natural, cheap, and often
+effective. But augmentation and invariance are not the same thing. If a function
+$f$ is trained on examples $(g x, y)$ for $g$ in a group $G$, the objective never
+contains the constraint $f(gx)=f(x)$; a sufficiently expressive model can still
+use $g$ as a feature. The failure is invisible on an IID test set that contains the
+same nuisance distribution, and it becomes visible only when the nuisance is
+shifted.
+
+We make this distinction concrete with a controlled relational task. The universe
+has four elements. A prompt contains three positive comparisons, two negative
+comparisons, and a query. The label is the exact open-world trichotomy
+$\True/\False/\Unk$: true if every consistent partial order forces the query,
+false if none does, and unknown otherwise. The nuisance group is the product of
+symbol permutations and fact permutations. We build canonical orbits under this
+group, hold out entire orbits in a five-fold split, and evaluate both seen symbol
+names and a disjoint set of unseen names. The group-held-out split prevents a test
+structure from leaking into training under another name.
+
+Our first result is a large and reproducible gap. With random symbols and random
+fact order, a six-layer tiny Transformer reaches 0.528 balanced accuracy on seen
+names but only 0.335 on unseen names. With canonical symbols and canonical fact
+order, the same architecture reaches 0.823 on both. A canonical-feature gradient
+boosting baseline reaches 0.840, so the task is learnable from the canonical
+representation without a Transformer; the neural result is not evidence of a
+uniquely neural algorithm. A paired group bootstrap puts the canonical-minus-random
+gap at 0.318 with a 95\% interval of [0.256, 0.385].
+
+The second result is more surprising and changes the prescription. A $2\times2$
+factorial over symbol canonicalization and fact-order canonicalization does not
+show two interchangeable repairs. Fact-order canonicalization is the dominant
+training intervention: random symbols with canonical facts reach 0.907 seen-name
+accuracy, whereas canonical symbols with random facts reach 0.649. Symbol
+canonicalization is not free either: adding it to canonical facts lowers seen-name
+accuracy from 0.907 to 0.826. Yet symbol canonicalization is essential for name
+transfer. Random-symbol/canonical-fact training falls to 0.349 when evaluated on
+unseen names without test-time normalization. Applying symbol canonicalization at
+test raises that same checkpoint to 0.871. The asymmetry is the core finding:
+fact order is a training-time representation, while symbol names are an inference
+interface.
+
+This asymmetry yields a simple recipe: train with canonical fact order and random
+symbol names, then canonicalize both at inference. On independently generated
+five-element structures, which are never seen during training, this recipe reaches
+0.706 balanced accuracy. Full canonicalization reaches 0.659 and random/random
+training reaches 0.463. The recipe is also the best seen-name condition on the
+four-element task (0.871 with test canonicalization, versus 0.826 for full
+canonicalization), so the gain is not purchased by sacrificing in-distribution
+accuracy.
+
+We then ask how far the conclusion travels. A stricter split that holds out
+canonical prompt orbits, rather than only fact-set orbits, preserves the main gap
+(0.736 versus 0.541 on seen names, and 0.338 for random training on unseen names).
+A second exact task, $3\times3$ Latin-square completion with two positive and two
+negative facts, shows the same direction (0.567 versus 0.357), although its
+absolute accuracy is lower and one pre-registered threshold fails. Pythia-70M
+provides a useful boundary case: random training reaches 0.771 seen and 0.674
+unseen, and canonicalization reaches 0.826 on both. The pretrained model is much
+less name-bound than the tiny encoder, and the asymmetric recipe reaches 0.789.
+The phenomenon is therefore real but model-dependent; we report it as such.
+
+\paragraph{Contributions.}
+\begin{itemize}[leftmargin=*,topsep=2pt,itemsep=1pt]
+\item We give a leakage-controlled protocol for relational ICL: exact
+open-world labels, whole-orbit group splits, disjoint-name evaluation, and a
+train/test representation matrix.
+\item We show that standard nuisance randomization is not enough to produce
+symbol invariance, and that this failure is invisible under the usual IID
+evaluation.
+\item We identify an asymmetry between two symmetries of the same prompt:
+fact-order canonicalization belongs to training, while symbol canonicalization is
+effective as an inference-time interface. A $2\times2$ factorial and a
+cross-representation matrix separate the two.
+\item We validate the resulting recipe on five-element structural OOD and a second
+exact task, and we map its limits with Pythia-70M. All predictions and failed
+predictions are recorded in Appendix~\ref{app:predictions}.
+\end{itemize}
+
+The practical message is not ``always canonicalize.'' It is: identify which
+symmetry is part of the representation and which is part of the interface, then
+make the intervention at the right stage. Random augmentation is a distributional
+heuristic; canonicalization is a projection. The two should not be conflated.

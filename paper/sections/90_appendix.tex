@@ -1,0 +1,238 @@
+\section{Task, Data, and Protocol Details}
+\label{app:details}
+
+\subsection{Label oracle and data generation}
+
+For a fixed finite universe $U$, a prompt is a pair $(D^+,D^-)$ of positive and
+negative comparisons and a query $q=(a,b)$. A completion is a partial order on
+$U$ that contains $D^+$ and is disjoint from $D^-$. We enumerate all $219$ labeled
+partial orders on four elements and compute the version space for each prompt.
+The label is \True{} if every completion contains $a\preceq b$, \False{} if no
+completion does, and \Unk{} otherwise. We use the exact enumeration as a label
+oracle. The generator filters out prompts whose query is itself a direct fact or
+whose reverse is a direct positive fact. Every retained template has three
+positive and two negative facts, so token length is constant across classes.
+
+The four-element bank contains $9{,}984$ templates. The five-element bank is
+generated independently with the same recipe and a different seed. The six-element
+bank is generated fresh with seed 20261104 and $120$ examples per label. Neither
+structural bank is used for training or model selection. The Latin-square bank
+contains the twelve $3\times3$ Latin squares; a prompt has two positive and two
+negative cell-value facts and a query on a distinct cell. All labels are computed
+by exact enumeration of consistent Latin squares.
+
+\subsection{Clean prompt-orbit split}
+
+We group templates by the canonical prompt key $\pi(t)$ and assign whole groups to
+five folds. For fold $f$, the test group is fold $f$, the validation group is fold
+$(f+1)\bmod 5$, and the remaining groups form training. We sample balanced pools
+of $6{,}000$ training, $900$ validation, and $1{,}020$ test templates. The
+canonical-key overlap between train/validation, train/test, and validation/test is
+zero in every fold. The same split is used for every condition and every seed.
+
+The earlier E36/E41/E42 experiments use a fact-group split or a single OOD bank.
+Those results are reported only as secondary structural checks; they are not
+pooled with the clean split or used to compute the main intervals.
+
+\subsection{Model and optimization}
+
+The tiny model is a six-layer encoder-only Transformer. Each token is embedded
+with a learned token embedding and a learned positional embedding; the final-token
+representation is passed through a three-way linear classifier. The model has
+width $128$, four attention heads, feed-forward width $512$, and dropout $0.05$.
+We use AdamW with learning rate $10^{-3}$, weight decay $0.01$, batch size $128$,
+a cosine schedule, at most $15$ epochs, and early stopping with patience $3$ on
+the validation group fold. Random test interfaces average four independent nuisance
+draws; the canonical interface is deterministic.
+
+The canonical-feature baseline uses histogram gradient boosting with $300$
+iterations, learning rate $0.05$, $15$ leaves, and L2 regularization $1.0$. Its
+features are the canonical positive and negative adjacency matrices, the query
+indicator, the transitive closure of the positive facts, and positive/negative
+fact counts. It is trained and tested on the same fold as the Transformer.
+
+\subsection{E50 dose-response details}
+
+For a condition with probabilities $(p_{\mathrm{symbol}},p_{\mathrm{fact}})$, a
+training template independently draws a random symbol permutation with probability
+$p_{\mathrm{symbol}}$ and a random fact order with probability
+$p_{\mathrm{fact}}$ every epoch. The canonical branch first applies the
+lexicographically smallest symbol assignment and then sorts facts by (polarity,
+source, target) in that coordinate. The validation set uses the same mixture as
+training. Every checkpoint is evaluated on
+all four symbol/fact interfaces on identical test facts; random interfaces average
+four draws. E50 uses five folds, seeds $0$--$2$, and nine unique conditions: five
+fact-dose points at $p_{\mathrm{symbol}}=1$, and four additional symbol-dose points
+at $p_{\mathrm{fact}}=0$. The shared endpoint is not run twice.
+
+\subsection{Epistemic-probe details}
+
+For each checkpoint we collect hidden states at layer 3 from training prompts
+rendered with that condition's nuisance distribution. We select the binary
+subset whose labels are \Unk{} or \False{}, standardize the features, and fit a
+class-balanced logistic regression over $C\in\{10^{-3},\ldots,10^{2}\}$ on a
+validation fold. The selected classifier is evaluated on held-out orbit folds.
+``Final'' is the non-padding final token, ``query'' is the mean of the two query
+symbols and the arrow, and ``mean'' is the mean of all non-padding tokens. The
+MLP uses one hidden layer of width 64 with early stopping. The gate converts a
+predicted \False{} to \Unk{} above a validation-selected threshold, subject to a
+maximum \False{}-recall drop of $0.05$. E57 applies this procedure to the saved
+seed-4 checkpoints. E61 retrains $\RR$ fixed and $\CR$ online for five folds and
+five seeds and repeats it at all three positions. E62 applies the same layer-3
+final-token probe to five fact-order doses, with two seeds per fold; random
+symbols are used throughout and the test draw has the same fact-order
+distribution as training.
+
+\subsection{ProofWriter details}
+
+We use the OWA release with True/False/Uncertain labels. Each example is
+rendered as a bulleted premise list followed by a question; entity names are not
+renamed. The small subset contains $360$ training candidates, split $288/72$
+into train and validation, and a fixed $360$-example test set balanced over
+depth $0$--$5$ and the three labels. The large subset contains $186$ unique
+theories from every (label, depth) cell, $3{,}348$ candidates after balancing;
+the split is $2{,}676/672$ and the test set is unchanged. Train and test
+theories are disjoint. For canonical order, facts are sorted lexicographically;
+rules are sorted for E58/E60. E63 is the facts-only variant: facts are sorted
+and rules keep their released order. The model is Pythia-70M with a three-way
+head, batch size $16$, learning rate $2\times10^{-5}$, weight decay $0.01$, at
+most five epochs, patience $2$, and three seeds. E63 stopped after one seed
+because validation balanced accuracy was $0.403$. E64 repeats E60 with an
+explicit three-way instruction. E65 randomizes entity names during training
+with a consistent injective mapping per theory, drawn from disjoint animal and
+person pools; rules' placeholder words are unchanged. It evaluates original and
+renamed names crossed with canonical and random premise order. Entity names in
+E58/E60/E63/E64 are fixed. E66 loads the E65 checkpoints without retraining and
+uses a deterministic injective mapping from each theory's source names to the
+same animal and person pools. The mapping is shared by theory and question;
+rule placeholders are unchanged. E66 evaluates canonical and random premise
+order with that fixed name map, so its only difference from E65 is whether the
+renaming is freshly sampled or canonical. E67 trains a class-balanced logistic
+probe on the final non-padding token at layer 3 of the E65 checkpoints, selects
+$C$ on the validation split, and applies a validation-selected UNKNOWN gate
+with a maximum FALSE-recall drop of $0.05$. E69 repeats the E66 interface with
+first-occurrence names after canonical fact sorting, rather than sorted source
+names; it therefore checks whether the E66 mapping itself caused the failure.
+
+E70 asks whether the symbolic result survives a language surface before moving
+to a naturalistic benchmark. It uses the same four-element bank and answer
+definitions, but a fact-set split rather than whole-prompt-orbit folds, and
+renders each theory as English
+sentences: four
+objects obey a transitive ordering, positive and negative constraints are
+written as ``must come before'' and ``must not come before,'' and the answer is
+TRUE, FALSE, or UNKNOWN according to whether the query is forced true, forced
+false, or jointly possible. The split is $700/50/80$ per label. We fine-tune
+Pythia-70M under the same four conditions, three seeds per fold, four epochs,
+batch size $32$, and learning rate $2\times10^{-5}$, and evaluate all four
+interfaces. Fold~0 was the frozen prediction test; folds~1--4 were run after
+that verdict and are reported as a post-hoc extension. E70 is a bridge test,
+not a naturalistic benchmark.
+
+E74 is a test-time robustness control on the saved E49 seed-4 checkpoints. For
+each fold it draws $k\in\{1,4,16,32\}$ independent symbol/fact permutations for
+the $\RR$ fixed checkpoint, averages the class probabilities, and evaluates the
+same test templates. The matched $\CR$ online checkpoint is evaluated on the
+deterministic canonical interface. E74 asks whether the missing \Unk{} signal is
+an inference-time variance artifact; it does not retrain either condition.
+
+E75 freezes Qwen2.5-0.5B-Instruct and trains only a standardized multinomial
+logistic readout on its final-token hidden state. The confirmatory run uses
+$300/50/80$ pools on whole-prompt-orbit folds; the readout is fit on features
+from each of the four training interfaces (CC, CR, RC, RR) and always evaluated
+on the common CC interface. No Qwen parameters are updated. A post-hoc
+$700$/label run on a fact-set split is reported separately and is not used as
+confirmation. E75 is a second-model-family probe, not a natural-language
+training result.
+
+The E75 protocol audit is explicit: the design line was edited from $300$ to
+$700$ after the fact-set run, and the script grouped by facts while the design
+text called the folds prompt-orbit. The confirmatory result is the reconstructed
+$300$/prompt-orbit run in Appendix~\ref{app:repro}; it fails P1--P3 even though
+the CR$-$RR fact-order contrast remains positive.
+
+E77 tests whether an explicit invariance objective can replace canonical fact
+order. It trains the E49 model with two independent random symbol/fact views
+and a symmetric KL consistency term ($\lambda=0.5$), matched against two-view
+cross-entropy and the one-view reference. Consistency does not repair the
+canonical interface: balanced accuracy is $0.715$ versus $0.722$ for two-view
+and $0.716$ for one-view; UNKNOWN recall is $0.452$ versus $0.437$ and $0.413$.
+The paired consistency-minus-two interval is $[-0.037,0.016]$ for balanced
+accuracy and $[-0.045,0.065]$ for UNKNOWN recall. The result is a negative method
+test: output consistency alone does not create the stable serialization address
+that canonical facts provide.
+
+E71 tests the missing training-time cell suggested by E70: it trains
+ProofWriter with graph-order canonical entity names, rather than randomizing
+names during training and canonicalizing only at inference. It uses the same
+$2{,}676/672/360$ split, Pythia recipe, and three seeds as E65. Conditions are
+canonical names with canonical premise order (CC) and canonical names with
+random premise order (CR); both are evaluated on the graph-name canonical and
+random interfaces, and on the original-name interface.
+
+\subsection{External-model details}
+
+Pythia-70M is fine-tuned end-to-end with a three-way head on the final non-padding
+token. The prompt format is \texttt{OPEN | a -> b | ... | QUERY a -> b}; negative
+facts use \texttt{!=}. Names are \texttt{a}--\texttt{d}. We use batch size $32$,
+learning rate $2\times10^{-5}$, weight decay $0.01$, at most four epochs,
+patience $2$, and three seeds per fold on the clean prompt-orbit split. Fold $0$
+was frozen before the boundary run; folds $1$--$4$ were run afterwards as a
+post-hoc extension. The four interfaces use the same evaluation code as the tiny
+model. The extension is reported as a boundary and is never pooled with E49.
+Earlier Qwen and fact-group runs are not used in the main claims.
+
+\subsection{Multi-token-name details}
+
+E56 keeps the Pythia architecture, split, conditions, and evaluation interfaces
+but replaces the one-token names with the four multi-token nonsense strings
+\texttt{zuma}, \texttt{kilo}, \texttt{vora}, and \texttt{nemi}. The same
+canonical order and random symbol permutations are used. Five folds and three
+seeds are run. The predictions were frozen before execution, but the experiment
+was motivated by the one-token result; it is reported as an exploratory scope
+test rather than a confirmatory replication. Random test interfaces average four
+draws, and the canonical interface is deterministic.
+
+\subsection{Fixed-symbol control details}
+
+E54 assigns one random symbol permutation to each training template and keeps it
+fixed over all epochs. Canonical fact order is used throughout. The comparison to
+E49 is paired by fold and seed, with the same five folds and seeds $0$--$4$. We
+report the canonical interface and all four symbol/fact interfaces. The purpose
+is to separate random symbol exposure from epoch-wise resampling.
+
+\subsection{Latin factorial details}
+
+E52 uses the same four training corners and four evaluation interfaces as the
+poset factorial, with five folds and five seeds. The canonical key is computed
+over the Latin-square symmetry group, and whole canonical orbits are held out.
+This is a full factorial, not the earlier two-condition Latin run. It is reported
+as a negative boundary because full canonicalization is the strongest condition.
+
+\subsection{Architecture-scale details}
+
+E53 repeats the four corners at a two-layer width-$64$ model, the main six-layer
+width-$128$ model, and a six-layer width-$256$ model. Every scale uses the same
+five clean folds, seeds $0$--$2$, and four interfaces. The analysis reports the
+canonical-interface differences and the fact-preserving minus fact-randomizing
+gap at each scale.
+
+\subsection{Position ablation}
+
+E41 removes the learned positional embedding while keeping token embeddings,
+depth, width, optimization, folds, and seeds unchanged. It compares
+random/random and random/canonical facts on the original fact-group split. The
+no-position arm is a necessity test: without a slot identity, the model cannot
+learn either fact-order condition. It does not identify a specific circuit.
+
+\subsection{Bootstrap protocol}
+
+For main paired differences we first average seeds within each fold, then
+cluster-bootstrap the five fold-level differences with $20{,}000$ draws. This keeps
+the two conditions paired and treats folds, not seeds or templates, as the
+independent unit. The structural OOD banks share one test set across conditions;
+their intervals therefore describe optimization stability on that bank, not
+independent task sampling. The Latin-square interval is paired by fold and seed.
+For the five-fold Pythia extension we apply the same fold-cluster procedure; fold
+$0$ remains the only pre-registered fold, so the extension intervals are
+descriptive rather than confirmatory.

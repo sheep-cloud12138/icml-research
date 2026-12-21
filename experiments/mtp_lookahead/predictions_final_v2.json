@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "created": "2026-11-01",
+    "timezone": "Asia/Hong_Kong",
+    "rule": "Frozen after observing the early removal checkpoint had not yet converged, before the corrected late-removal run."
+  },
+  "F2_removal": {
+    "hypothesis": "Removing MTP after the local-action solution has formed preserves that state and does not create a goal-conditioned plan.",
+    "quantitative_prediction": {
+      "drop_step": 1750,
+      "total_steps": 2250,
+      "pre_drop_local_move_accuracy": ">= 0.90",
+      "post_drop_frozen_last_layer_step1_retention": ">= 0.75",
+      "post_drop_paired_goal_accuracy": "<= 0.20",
+      "post_drop_goal_minus_random_sensitivity": "<= 0.10"
+    },
+    "failure_meaning": "A rapid drop in frozen-probe accuracy indicates active erasure or coordinate rotation. A surviving local probe with no goal information confirms goal-agnostic inertia."
+  }
+}

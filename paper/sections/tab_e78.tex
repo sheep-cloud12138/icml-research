@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\small
+\caption{E78 causal steering on the saved seed-4 RR checkpoints (five folds).
+The direction is fitted on the training representation; the injection strength
+is selected on validation data with a FALSE-recall guard. Values are means over
+folds. The fitted direction does not improve the three-way decision.}
+\label{tab:e78}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Condition & Balanced & TRUE & FALSE & UNKNOWN \\
+\midrule
+Base & 0.723 & 0.897 & 0.898 & 0.373 \\
+Fitted & 0.715 & 0.897 & 0.851 & 0.398 \\
+Random & 0.712 & 0.885 & 0.927 & 0.324 \\
+Permuted & 0.729 & 0.897 & 0.879 & 0.412 \\
+\bottomrule
+\end{tabular}
+\end{table}

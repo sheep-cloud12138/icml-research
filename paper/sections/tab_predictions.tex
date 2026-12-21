@@ -1,0 +1,78 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Selected pre-registered predictions. E55 rows are the frozen fold-$0$
+test; the post-hoc five-fold extension is reported separately in
+Appendix Table~\ref{tab:pythia_folds} and is not used to rewrite these verdicts.
+The full ledger is in the repository. A failed prediction is retained as
+evidence rather than edited after the run.}
+\label{tab:predictions}
+\begin{tabular}{@{}l p{0.26\textwidth} p{0.42\textwidth} l@{}}
+\toprule
+ID & Prediction (abridged) & Observation & Status \\
+\midrule
+E49-P1 & CR canonical exceeds RR fixed native by $\ge 0.08$. &
+$0.908$ vs $0.732$: $+0.176$ [0.113, 0.231]. & pass \\
+E49-P2 & RR online improves raw unseen by $\ge 0.05$. &
+$0.344$ vs $0.335$: $+0.009$ [0.001, 0.017]. & fail \\
+E49-P3 & Canonical-feature GBM reaches $\ge 0.85$. & $0.868$. & pass \\
+E49-P4 & RR fixed FALSE recall exceeds UNKNOWN by $\ge 0.15$. &
+$0.853$ vs $0.446$: $+0.407$. & pass \\
+E49-P5 & CR and CC differ by at most $0.03$. &
+$0.908$ vs $0.799$: $+0.109$ [0.044, 0.209]. & fail \\
+\midrule
+E50-P1 & Fact randomization lowers CC by $\ge 0.12$, Spearman $\le -0.80$. &
+$-0.181$ [0.119, 0.244], $\rho=-0.90$. & pass \\
+E50-P2 & Symbol randomization improves CC by $\ge 0.05$ and is non-decreasing. &
+$+0.066$ [0.014, 0.123], but $\rho=0.30$; E50-P2 fails the trend clause. & fail \\
+E50-P3 & CR preserves facts above $0.85$, randomizes facts below $0.75$, gap $\ge 0.15$. &
+$0.891/0.927$ vs $0.439/0.463$: gap $0.428$. & pass \\
+E50-P4 & CR's two symbol interfaces differ by at most $0.04$. &
+$0.891$ vs $0.927$: $0.036$. & pass \\
+\midrule
+E52-P1 & Latin: CR canonical exceeds CC canonical by $\ge 0.05$. &
+$0.405$ vs $0.582$: $-0.177$ $[-0.205,-0.148]$. & fail \\
+E52-P2 & Latin: CR fact-preserving minus randomizing $\ge 0.15$. &
+$0.053$. & fail \\
+E54-P1 & CR-fixed canonical is within $0.03$ of CR-online. &
+$0.915$ vs $0.908$: $+0.007$ $[-0.027,0.034]$. & pass \\
+E53-P1 & At every scale, CR canonical exceeds CC by $\ge 0.03$. &
+$0.021/0.066/0.044$ for small/base/large. & fail \\
+E55-P1 & Pythia clean: CR canonical exceeds RR by $\ge 0.03$. &
+$0.865$ vs $0.856$: $+0.010$. & fail \\
+E55-P2 & Pythia clean: CR fact-preserving gap $\ge 0.10$. &
+$0.045$. & fail \\
+\bottomrule
+\end{tabular}
+\vspace{-0.4em}
+\parbox{0.96\linewidth}{\footnotesize E49-P1 is the frozen native-interface
+comparison. On the common canonical interface, CR exceeds RR by $+0.196$
+$[0.142,0.251]$; the main text reports this matched comparison.}
+\vspace{0.6em}
+
+\begin{minipage}[t]{0.48\textwidth}
+\footnotesize\raggedright
+\textbf{Reading the ledger.} The ledger is a design audit, not a
+multiple-comparison test. Every row was frozen before its run; statuses use the
+stated threshold, and a failed row remains visible. The distinction between a
+mechanism failure and a magnitude miss matters. E49-P2 failed because online
+augmentation changed unseen-name accuracy by $0.009$, not $0.05$. E49-P5 failed
+because $\CR$ beat $\CC$ by $0.109$ rather than staying within $0.03$; that
+failure is evidence for asymmetry, not evidence against the main effect.
+E50-P2 failed only its monotonicity clause. E53-P1 failed only at the smallest
+width. We do not relabel these as passes post hoc.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\footnotesize\raggedright
+\textbf{What the failures constrain.} E52 shows that on Latin squares full
+canonicalization is $0.177$ better than $\CR$, so the symbolic stage assignment
+is not universal. E55 fails the external Pythia stage predictions: $\CR$
+canonical is $0.865$ versus $\RR$ $0.856$, and the fact gap is $0.045$, both
+below the pre-registered margins. These are not noise-level refutations; they
+are why the paper reports a conditional diagnostic rather than a recipe.
+E49-P1 uses the frozen native comparison; on the matched canonical interface
+the same contrast is $+0.196$. Both numbers are kept so that the choice of
+comparison is explicit.
+\end{minipage}
+\end{table*}

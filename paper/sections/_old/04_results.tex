@@ -1,0 +1,185 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Randomization is not invariance}
+
+Table~\ref{tab:main} and Figure~\ref{fig:overview}(a) report the main
+four-element result. The random-symbol/random-fact model reaches $0.528$ balanced
+accuracy on seen names and $0.335$ on unseen names. It is not a constant
+predictor: its TRUE and FALSE recalls are $0.627$ and $0.654$, while UNKNOWN recall
+is only $0.302$. The canonical model reaches $0.823$ on both name sets, with
+per-class recalls $0.860$, $0.729$, and $0.880$. The canonical-fold means are
+$0.829, 0.823, 0.881, 0.748, 0.835$; every fold is above $0.70$, while the random
+fold means are $0.517, 0.478, 0.523, 0.551, 0.569$.
+
+A paired group bootstrap over whole canonical fact groups gives a
+canonical-minus-random gap of $0.318$ with a $95\%$ interval of
+$[0.256, 0.385]$. The unseen-name gap is $0.488$. The canonical-feature GBM
+baseline reaches $0.840$ balanced accuracy, slightly above the canonical
+Transformer. This is an important calibration: the canonical representation
+contains enough signal for a non-neural learner, so the Transformer result should
+be read as representation recovery, not as evidence for a special neural
+algorithm.
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Main four-element result (five folds, five seeds, $25$ runs per
+condition). ``Seen'' and ``Unseen'' are macro balanced accuracies. The GBM is
+trained on canonical features and therefore only has a seen-name evaluation.
+The random model is not a constant predictor; its failure is concentrated in
+UNKNOWN and in unseen names.}
+\label{tab:main}
+\begin{tabular}{lcccccc}
+\toprule
+Representation & Seen & Unseen & TRUE & FALSE & UNKNOWN & UNK.\ rate \\
+\midrule
+Random symbols + random facts & 0.528 & 0.335 & 0.627 & 0.654 & 0.302 & 0.255 \\
+Canonical symbols + canonical facts & \textbf{0.823} & \textbf{0.823} & 0.860 & 0.729 & 0.880 & 0.464 \\
+Canonical features + GBM & 0.840 & -- & 0.900 & 0.712 & 0.908 & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{The two nuisances are asymmetric}
+
+The original hypothesis was that symbol canonicalization would be the main
+repair. The $2\times2$ factorial reversed it (Figure~\ref{fig:factorial}(a)).
+With random symbols, switching facts from random to canonical raises balanced
+accuracy from $0.512$ to $0.907$. With canonical symbols, the same switch raises
+it from $0.649$ to $0.826$. Symbol canonicalization alone is therefore much
+weaker than fact-order canonicalization, and adding it to canonical facts costs
+$0.081$ seen-name accuracy.
+
+The cross-representation matrix in Figure~\ref{fig:factorial}(b) explains the
+cost. A model trained on $\R\C$ and tested natively reaches $0.905$ seen-name
+accuracy, but only $0.349$ on unseen names. The same checkpoint tested with
+canonical symbols and facts reaches $0.871$: test-time canonicalization recovers
+the name interface without retraining. In contrast, a model trained on $\C\C$ and
+tested with random names and random facts falls to $0.330$; it has never seen the
+nuisance distribution and cannot process it. A model trained on $\R\R$ is not
+rescued by test-time canonicalization either: it changes from $0.512$ to $0.489$.
+Thus test-time canonicalization is not a universal patch. It works when the
+training representation already exposes the relational structure; it cannot
+manufacture that structure from a model trained on both nuisance factors.
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Factorial and transfer results (five folds, three seeds). ``Native''
+means the test representation matches training; ``canonical test'' uses canonical
+symbols and canonical facts. The $\R\C$ row is the asymmetric recipe: random names
+and canonical order during training, canonical names and order at inference.}
+\label{tab:factorial}
+\begin{tabular}{lcccc}
+\toprule
+Training representation & Native seen & Native unseen & Canonical test & $\Delta$ (canonical $-$ native seen) \\
+\midrule
+$\R\R$ (random symbols, random facts) & 0.512 & 0.335 & 0.489 & $-0.023$ \\
+$\C\R$ (canonical symbols, random facts) & 0.648 & 0.648 & 0.647 & $-0.001$ \\
+$\R\C$ (random symbols, canonical facts) & \textbf{0.905} & 0.349 & \textbf{0.871} & $-0.034$ \\
+$\C\C$ (canonical symbols, canonical facts) & 0.826 & 0.826 & 0.826 & $0.000$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_overview.pdf}
+\caption{(a) Poset name transfer. Random training loses $0.193$ balanced accuracy
+when names $0$--$3$ are replaced by $4$--$7$; canonicalization loses nothing.
+(b) Distribution shifts. Prompt-group split, five-element structural OOD, Latin
+square, and Pythia-70M. The asymmetric recipe is shown in green where it was run.
+The absolute difficulty differs across tasks; the direction of the
+random-to-canonical contrast is consistent, while Pythia is much less name-bound.}
+\label{fig:overview}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_factorial.pdf}
+\caption{(a) $2\times2$ factorial on seen names. Fact-order canonicalization is
+the dominant training intervention; symbol canonicalization alone is weaker and
+can reduce the best seen-name accuracy. (b) Train/test representation matrix on
+seen names. The $\R\C$ model is strong in its native representation and after
+test-time canonicalization, but fails on unseen random names ($0.349$). The
+$\C\C$ model fails when the test representation is randomized.}
+\label{fig:factorial}
+\end{figure*}
+
+\subsection{The asymmetric recipe transfers structurally}
+
+We test the $\R\C$ training recipe with canonical test rendering on five-element
+partial orders generated independently of the four-element training bank. The
+results are in Table~\ref{tab:shifts}. Random/random training reaches $0.463$;
+full canonicalization reaches $0.659$; the asymmetric recipe reaches $0.706$.
+The asymmetric recipe is $0.047$ above full canonicalization and $0.243$ above
+random training, and its per-class recalls are $0.770$ (TRUE), $0.703$ (FALSE),
+and $0.645$ (UNKNOWN). The five-element test has $120$ examples per class and is
+never seen during training.
+
+The stricter prompt-group split, which holds out canonical facts plus query and
+has $192$ groups, preserves the direction: canonical training reaches $0.736$
+seen and $0.736$ unseen, whereas random training reaches $0.541$ seen and $0.338$
+unseen. The canonical fold means remain above chance but are lower than in the
+fact-group split, which is expected because the query is also held out.
+
+The Latin-square task is a second exact relational family. Canonical training
+reaches $0.567$ balanced accuracy versus $0.357$ for random training, a $0.210$
+gap; UNKNOWN recall is $0.768$ versus $0.477$. The direction is consistent, but
+the absolute accuracy is lower and the pre-registered $0.65$ threshold fails.
+We report the task as a directional replication, not as a strong-accuracy result.
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Distribution shifts. All numbers are macro balanced accuracy. The
+five-element bank is generated independently; prompt groups hold out the
+canonical prompt orbit. The Latin task is a different exact constraint family.
+Pythia is fine-tuned on fold $0$ for three seeds.}
+\label{tab:shifts}
+\begin{tabular}{lccc}
+\toprule
+Evaluation & Random & Canonical & Asymmetric \\
+\midrule
+Four-element, fact split, seen names & 0.528 & 0.823 & -- \\
+Four-element, fact split, unseen names & 0.335 & 0.823 & -- \\
+Four-element, prompt split, seen names & 0.541 & 0.736 & -- \\
+Five-element structural OOD & 0.463 & 0.659 & \textbf{0.706} \\
+Latin square, group-held-out & 0.357 & 0.567 & -- \\
+Pythia-70M, seen names & 0.771 & \textbf{0.826} & 0.789 \\
+Pythia-70M, unseen names & 0.674 & \textbf{0.826} & 0.789 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{External validity is heterogeneous}
+
+Pythia-70M reproduces the direction but not the magnitude. Random training reaches
+$0.771$ seen and $0.674$ unseen; canonical training reaches $0.826$ on both. The
+random model loses $0.097$ under name replacement, not the $0.193$ observed in
+the tiny encoder, and its seen-name gap to canonical training is only $0.056$.
+The asymmetric recipe reaches $0.789$, within $0.037$ of canonicalization, but
+only $0.018$ above random training. In other words, a pretrained 70M model is
+already substantially name-invariant on this task, and the tiny encoder's failure
+is not universal.
+
+This heterogeneity is a result, not a nuisance. It says that the shortcut is a
+property of the optimization problem and the model's prior, not of the task's
+mathematical structure alone. A paper that reported only the tiny model would
+overstate the phenomenon; a paper that reported only Pythia would miss it. The
+group-held-out protocol exposes the difference, and the asymmetric recipe is
+useful in both regimes even when its gain is larger in one.
+
+\paragraph{Does eight-variant averaging drive the result?}
+No. Averaging eight random test variants improves the native random model by
+$0.015$ balanced accuracy; the largest gain in the transfer matrix is $0.036$.
+The conclusions hold for single variants as well. The eight-variant average is
+used for stability, not to manufacture the gap.
+
+\paragraph{Does the canonical model merely memorize canonical keys?}
+It may memorize canonical training keys, but the group-held-out split ensures
+that no test canonical key occurs in training. The GBM baseline and the five-element
+shift provide two additional checks: the former shows that the canonical features
+are sufficient for a simple learner, and the latter shows that the learned
+behavior is not tied to the four-element key vocabulary.

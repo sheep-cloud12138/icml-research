@@ -1,0 +1,200 @@
+\section{Additional Results and Prediction Ledger}
+\label{app:extra}
+
+\subsection{E49 per-class recalls}
+
+Table~\ref{tab:perclass} gives the class-level recalls behind the main table.
+The \Unk{} column is the relevant failure mode: the fixed random model has high
+\False{} recall but low \Unk{} recall, so it is biased rather than constant.
+The asymmetric $\CR$ model raises all three recalls on the canonical interface.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\caption{E49 per-class recalls (five folds, five seeds). ``n/c'' means native /
+canonical interface. \True{}, \False{}, and \Unk{} are recalls, not prediction
+rates.}
+\label{tab:perclass}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Train & T (n) & F (n) & U (n) & T (c) & F (c) & U (c) \\
+\midrule
+$\RR$ fixed  & $0.898$ & $0.853$ & $0.446$ & $0.892$ & $0.846$ & $0.396$ \\
+$\RR$ online & $0.909$ & $0.819$ & $0.423$ & $0.908$ & $0.828$ & $0.413$ \\
+$\CR$ online & $0.967$ & $0.881$ & $0.909$ & $0.968$ & $0.858$ & $0.897$ \\
+$\RC$ online & $0.754$ & $0.714$ & $0.657$ & $0.756$ & $0.715$ & $0.638$ \\
+$\CC$ fixed  & $0.771$ & $0.747$ & $0.878$ & $0.771$ & $0.747$ & $0.878$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{sections/tab_e50_full}
+\input{sections/tab_scale}
+\input{sections/tab_structural}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{fig_dose.pdf}
+\caption{Dose response on clean prompt-orbit folds (E50; five folds, three seeds,
+shaded bands are fold-cluster $95\%$ intervals). (a) With random symbols,
+increasing the fraction of randomly ordered training facts lowers accuracy when
+facts are tested in canonical order; the curve is not a linear dial. (b) With
+canonical facts, increasing the fraction of random symbol names improves the
+canonical interface and preserves the fact-preserving symbol comparison. Fact
+order is the training coordinate; symbol names are the interface coordinate.}
+\label{fig:dose}
+\end{figure*}
+
+\subsection{Pythia-70M fold heterogeneity}
+
+Table~\ref{tab:pythia_folds} reports the five Pythia folds behind the aggregate
+boundary in the main text. The frozen fold-$0$ test fails P1, P2, and P4. The
+post-hoc folds show that the \CR-minus-\RR{} sign is not purely a fold artifact,
+but its magnitude ranges from $-0.003$ to $0.243$; \CR{} beats \CC{} in only two
+of five folds. We therefore report the extension as descriptive evidence about
+heterogeneity, not as a replacement for the pre-registered verdict.
+
+\input{sections/tab_pythia_folds}
+
+\subsection{Multi-token name boundary}
+
+Table~\ref{tab:pythia_names} reports the exploratory multi-token-name check.
+The aggregate \CR{} score is $0.738$, below both \RR{} ($0.789$) and \CC{}
+($0.831$). The paired \CR-minus-\RR{} difference is $-0.051$
+$[-0.089,-0.015]$ and \CR-minus-\CC{} is $-0.093$ $[-0.181,-0.015]$; the fact
+gap is $0.092$. The fixed E56 thresholds pass in $0/5$, $1/5$, $2/5$, and $1/5$
+folds, so we do not treat the one-token external result as generic. The
+multi-token block is a scope test: stable name binding is part of the condition.
+
+\input{sections/tab_pythia_names}
+
+\subsection{External name-coordinate results}
+
+Table~\ref{tab:external} reports the full ProofWriter premise-order grid. The
+small-subset E58 effect does not survive the larger E60 sample, and neither the
+explicit instruction nor canonical-name inference repairs \Unk{}.
+Table~\ref{tab:name-training} adds the two later boundaries. In the five-fold
+E70 extension, the controlled-English $\CR$ condition reaches only $0.406$
+balanced and $0.373$ \Unk{} recall, while $\RC$ and $\CC$ reach
+$0.694$/$0.504$ and $0.701$/$0.661$. The RC$-$CR balanced gap is $0.288$
+$[0.181,0.391]$; the \Unk{} gain is not uniform across folds, so we treat the
+balanced-accuracy switch to names as the stable result. In E71, canonical names
+during training raise graph-name \Unk{} recall from $0.011$ to $0.058$ and
+balanced accuracy from $0.612$ to $0.616$, while \False{} recall remains
+$0.922$. The stop condition is met. Canonical names are therefore not a
+sufficient external repair on ProofWriter, even when the name mapping is stable
+throughout training.
+
+\input{sections/tab_external}
+\input{sections/tab_name_boundary}
+
+\subsection{Reproducibility}
+\label{app:repro}
+
+The repository contains the data generator, model, evaluation scripts, and all
+per-run JSON files. The root \texttt{README.md}, \texttt{requirements.txt}, and
+\texttt{reproduce\_core.ps1} provide a verified smoke/full wrapper; the smoke
+path was run end to end on a laptop GPU. The main entry points are:
+\begin{itemize}[leftmargin=*,topsep=2pt,itemsep=1pt]\scriptsize
+\item \texttt{python -m research.e49\_online\_augmentation --out research/results/e49\_full --folds 0 1 2 3 4 --seeds 0 1 2 3 4}
+\item \texttt{python -m research.e50\_dose\_response}\\
+\hspace*{0.35em}\texttt{--out research/results/e50\_full}\\
+\hspace*{0.35em}\texttt{--folds 0 1 2 3 4 --seeds 0 1 2}
+\item \texttt{python -m research.e52\_latin\_factorial}
+\item \texttt{python -m research.e54\_cr\_fixed\_symbols}
+\item \texttt{python -m research.e55\_pythia\_clean\_orbit --fold F} for $F=0,\ldots,4$
+\item \texttt{python -m research.e56\_pythia\_lexical\_names --fold F} for $F=0,\ldots,4$
+\item \texttt{python -m research.analyze\_e55\_folds}
+\item \texttt{python -m research.analyze\_e56\_folds}
+\item \texttt{python -m research.analyze\_e50}
+\item \texttt{python -m research.e57\_epistemic\_probe --folds 0 1 2 3 4 --seed 4}
+\item \texttt{python -m research.e61\_probe\_across\_seeds}
+\item \texttt{python -m research.e62\_fact\_order\_dose\_probe}
+\item \texttt{python -m research.e58\_proofwriter\_order --seeds 0 1 2}
+\item \texttt{python -m research.e58\_proofwriter\_order}\\
+\hspace*{0.35em}\texttt{--train research/results/proofwriter\_train\_large.jsonl}\\
+\hspace*{1em}\texttt{--seeds 0 1 2 --out}\\
+\hspace*{1em}\texttt{research/results/e60\_proofwriter\_scale.json}
+\item \texttt{python -m research.e64\_proofwriter\_interface}
+\item \texttt{python -m research.e65\_proofwriter\_names}
+\item \texttt{python -m research.e66\_proofwriter\_canonical\_names --seeds 0 1 2}
+\item \texttt{python -m research.e67\_proofwriter\_probe --seeds 0 1 2}
+\item \texttt{python -m research.e69\_proofwriter\_graph\_names --seeds 0 1 2}
+\item \texttt{python -m research.e70\_controlled\_nl --fold F --seeds 0 1 2} for $F=0,\ldots,4$
+\item \texttt{python -m research.e71\_proofwriter\_name\_training --seeds 0 1 2}
+\item \texttt{python -m research.e74\_fact\_ensemble\_main}
+\item \texttt{python -m research.e75\_qwen\_frozen\_probe}\\
+\hspace*{0.35em}\texttt{--train-per-label 300 --group-kind prompt}\\
+\hspace*{0.35em}\texttt{--out research/results/}\\
+\hspace*{1em}\texttt{e75\_qwen\_frozen\_probe\_prereg300\_prompt.json}
+\item \texttt{python -m research.e77\_explicit\_invariance\_consistency}
+\item \texttt{python -m research.e78\_readout\_steering --checkpoints research/results/e49\_full --folds 0 1 2 3 4 --seed 4}
+\item \texttt{python -m research.verify\_main\_results --results-root research/results}
+\item \texttt{python -m research.analyze\_e70\_folds}
+\item \texttt{python -m research.analyze\_e60}
+\item \texttt{python -m research.make\_figures\_v2}
+\item \texttt{python -m research.fold\_cluster\_bootstrap}
+\item \texttt{python -m research.group\_bootstrap}
+\end{itemize}
+The four-element bank, the canonicalizer, and the exact label oracle are
+deterministic given their seeds. All reported runs use a single laptop GPU or CPU.
+The Pythia checkpoint is loaded locally. Fold $0$ is the pre-registered external
+test; folds $1$--$4$ form the post-hoc extension.
+
+\subsection{Causal readout steering}
+\label{app:e78}
+
+Table~\ref{tab:e78} reports the exploratory E78 check. The fitted direction
+raises UNKNOWN recall by only $0.025$, lowers FALSE recall by $0.047$, and does
+not beat the component-permuted control. This is a negative causal result for
+the tested final-state readout, not evidence that no other internal code
+exists. The experiment is included to separate decodability from a usable
+repair.
+
+\input{sections/tab_e78}
+
+\clearpage
+\subsection{Prediction ledger}
+\label{app:predictions}
+
+\input{sections/tab_predictions}
+
+Table~\ref{tab:late-predictions} records the representation and external
+predictions added after the first factorial. The most important failure is
+E57-P1: we expected the random-order probe to be strong ($\ge 0.85$) and it was
+not. That failure is the empirical basis for the representation account, not a
+result to be rescued by changing the threshold. E61 then replicated the weak
+random-order probe across seeds and readouts. E62 passed the endpoint and
+correlation predictions; its only failure is the strict monotonicity of the
+probe curve at the high end, where $p_{\mathrm{fact}}=0.75$ and $1.0$ are
+statistically close. E60 and E63 are reported as external boundaries, not as
+successful transfers.
+
+\input{sections/tab_late_predictions}
+
+The E49 failures are informative. E49-P2 expected online augmentation to close
+the raw-unseen gap by at least $0.05$; it closed it by $0.009$. E49-P5 expected
+$\CR$ and $\CC$ to be within $0.03$; the asymmetric condition was $0.109$ better.
+The latter is a positive finding, not a failed experiment. E50-P1 passes, while
+E50-P2 fails only because the symbol curve is not monotone: the endpoint improves,
+but $p_{\mathrm{symbol}}=0.75$ is slightly better than $1.0$. We report this
+instead of selecting the endpoint.
+
+The later predictions sharpen the scope. E54-P1 through P4 all pass: a single
+fixed random symbol draw is sufficient, so the result is not an online-augmentation
+effect. The Latin failures are substantive. E52-P1 and P2 expected the poset
+stage ordering to transfer to Latin squares; instead full canonicalization is
+$0.177$ better than \CR{} and the fact gap is only $0.053$. E52-P3 and P4 still
+pass, showing that the Latin task is not degenerate. The pre-registered Pythia
+fold-$0$ check fails P1, P2, and P4. The post-hoc five-fold extension is kept in a
+separate ledger entry (E55b) and is not used to rewrite the frozen verdict. The
+exploratory E56 multi-token-name check is also separate and fails all four stage
+predictions; it is reported as a boundary rather than pooled with E55.
+
+E53 passes the direction and large-gap predictions (P2--P4) at all three
+capacities. It fails P1 only because the two-layer width-$64$ model gives a
+\CR-minus-\CC{} margin of $0.021$, below the pre-registered $0.03$. The base and
+large scales give $0.066$ and $0.044$, so the sign is stable; the magnitude is a
+capacity boundary.
+

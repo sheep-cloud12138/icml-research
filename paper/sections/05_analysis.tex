@@ -1,0 +1,140 @@
+\section{Analysis}
+\label{sec:analysis}
+
+\paragraph{What the probe rules out.}
+The behavioral difference between \RR{} and \CR{} could be a decision
+threshold. E61 tests that account: the \RR{} final-token, query-span,
+mean-pooled, and MLP probes reach $0.728$, $0.730$, $0.728$, and $0.733$ AUROC,
+while the corresponding \CR{} values are $0.960$, $0.954$, $0.960$, and $0.963$.
+The paired CR$-$RR gap is positive in $24/25$ runs. A validation-selected gate
+raises \RR{} \Unk{} recall from $0.446$ to $0.495$ but lowers \False{} recall
+from $0.853$ to $0.781$, so it does not produce a usable three-way decision.
+This is a readout-level claim, not a circuit explanation: we test three
+positions and two probe families, and report the paired distribution rather
+than one checkpoint.
+
+\paragraph{A causal test of the tested readout.}
+E78 asks whether a linearly decodable direction is a usable causal handle. We
+fit an \RR{} UNKNOWN-versus-FALSE direction on the training representation,
+select its injection strength on validation data, and add it to the final
+pooled state before the classifier (Appendix Table~\ref{tab:e78}). Across five
+folds, UNKNOWN recall rises from $0.373$ to $0.398$, but FALSE recall falls from
+$0.898$ to $0.851$ and balanced accuracy moves from $0.723$ to $0.715$. A
+component-permuted direction reaches $0.412$ UNKNOWN recall and $0.729$ balanced,
+so the fitted direction does not beat its control. The negative causal result
+rules out a simple ``the signal is present but the output threshold suppresses
+it'' account, but it does not establish that no other representation exists.
+We therefore keep the claim at the level of the tested readouts.
+
+\paragraph{Why fact order belongs to training.}
+If the order is random, the same relational role appears in many slots, so the
+model must learn a content-based lookup; if the order is canonical, the slot is
+a consistent address for polarity and endpoint structure. The asymmetry between
+$\CR$ and $\RC$ is consistent with this account ($0.908$ versus $0.703$). The
+position ablation sharpens it: learned positions are necessary for the $0.370$
+fact-order gap, while removing them sends both conditions to chance. This
+pattern is consistent with an address-binding account, but it does not isolate
+one.
+
+The dose response makes the same point without an endpoint contrast. As
+$p_{\mathrm{fact}}$ rises from $0$ to $1$, \Unk{} recall falls from $0.924$ to
+$0.465$ and the layer-3 probe from $0.961$ to $0.744$; across the ten
+fold--seed cells the two quantities correlate at $0.864$. The \Unk{} curve is
+monotone, while the probe has a small plateau between $0.75$ and $1$. Behavior
+and representation move together under an intervention that changes only the
+fact-order distribution.
+
+\paragraph{Why names belong to inference.}
+A symbol permutation changes the vocabulary but not the prompt orbit or the
+answer. A canonicalizer can map arbitrary names to canonical IDs from the prompt
+graph, so the model does not need to learn a new name semantics. The
+four-interface table shows the condition: the $\CR$ checkpoint is stable under
+symbol permutation when facts are canonical, but loses most of its accuracy when
+facts are randomized; the $\CC$ checkpoint is strong on its native canonical
+interface and weak under a symbol permutation. Canonical-symbol training can
+therefore learn a name-indexed shortcut, while random symbols prevent that
+shortcut from becoming dominant.
+
+\paragraph{Augmentation is not invariance.}
+If redrawing both nuisances every epoch taught invariance, $\RR$ online should
+improve on the fixed draw, especially on raw unseen names. It changes accuracy
+by $0.009$ while the pre-registered threshold was $0.05$. More draws increase
+coverage of a nuisance but do not force the model to ignore it; the objective
+never contains $f(gx)=f(x)$. E54 separates coverage from redrawing: one fixed
+random-name draw reaches $0.915$ on the canonical interface, indistinguishable
+from $0.908$ for online \CR{} (paired difference $0.007$, interval
+$[-0.027,0.034]$). What matters is that training names are random with respect
+to relational roles, not that a new draw is generated each epoch.
+Adding the missing objective directly also fails: an explicit two-view KL
+consistency term reaches $0.715$ canonical balanced, versus $0.722$ for two-view
+cross-entropy and $0.908$ for canonical facts (Appendix~\ref{app:extra}).
+
+\paragraph{Alternative explanations.}
+The main gap is not an artifact of averaging four test variants; single variants
+show the same direction. It is not a Transformer-only puzzle either: the
+canonical-feature GBM reaches $0.868$ balanced accuracy across folds, so the
+canonical representation contains enough signal for a non-neural learner. Our
+surface controls and position ablation rule out the most obvious alternatives,
+but they do not establish a circuit.
+
+\paragraph{External boundaries.}
+The stage profile does not transfer automatically. With single-token Pythia
+names, \CR{} exceeds \RR{} ($0.788$ vs $0.697$), though \CC{} is higher
+($0.829$); multi-token names reverse it ($0.738$ vs $0.789$). On a full Latin
+square, full canonicalization is best ($0.582$ vs $0.405$). ProofWriter is a
+harder boundary. E58 finds a $+0.035$
+matched-random order effect but no \Unk{} repair; E60 increases training to
+$2{,}676$ examples, makes the overall effect zero, and drives \Unk{} recall from
+$0.122$ to $0.006$. E64's explicit three-way instruction shifts the prior
+slightly; E65--E69 restore random names, then canonicalize them at inference,
+but \Unk{} recall remains below $0.04$. E71 trains with canonical names and
+reaches only $0.058$ \Unk{} recall. E67 does find a weak layer-3 signal
+($0.784$ versus $0.728$ for the model softmax), but a validation-selected gate
+raises \Unk{} recall only from $0.011$ to $0.044$ and does not improve balanced
+accuracy. The external pattern is partial signal plus output suppression, not
+the synthetic readout failure.
+
+E70 makes the conditional nature explicit. In a five-fold controlled-English
+extension (fold~0 frozen; folds~1--4 post-hoc), canonical facts with random
+names reach $0.406$ balanced and $0.373$ \Unk{} recall, while canonical names
+reach $0.69$--$0.70$ and $0.50$--$0.66$. The RC$-$CR balanced gap is $0.288$
+$[0.181,0.391]$; the \Unk{} difference is not uniform across folds. Changing the
+surface language moves the stable advantage to names, so the recommendation is
+diagnostic rather than a universal canonicalization recipe.
+
+\paragraph{A second model family.}
+E75 freezes Qwen2.5-0.5B-Instruct and fits a class-balanced linear readout on
+its final-token state. In the preregistered $300$/label prompt-orbit run, the
+fact-order contrast survives: CR/RR are $0.814/0.588$ balanced and
+$0.740/0.350$ \Unk{} recall (CR$-$RR balanced $0.227$ $[0.102,0.345]$). But CC
+reaches only $0.748$, below the $0.80$ threshold, and CR exceeds CC; P1--P3
+fail. A $700$/label fact-set run is post-hoc and stronger (CC $0.838$, CR
+$0.853$), but is not confirmatory. The second model family supports only the
+fact-order gradient, not the absolute or name-order claims.
+
+\paragraph{When does the stage assignment apply?}
+The positive result needs four conditions: fact order binds, names are
+exchangeable, the model faces the name shortcut, and names are stable
+identifiers. Latin violates the second, multi-token names the fourth, and
+ProofWriter the first or its prior. These bound the diagnostic rather than
+claiming one profile for every relational task.
+
+\paragraph{What would falsify the account.}
+The account predicts the interface ordering in Table~\ref{tab:interfaces} and
+the E62 probe--behavior association. Meaningful fact order is a boundary, not a
+counterexample. A model representing \Unk{} in an untested readout would weaken
+the mechanism claim; we report final-token, query-span, and mean-pooled probes.
+A natural-language intervention that repairs \Unk{} without changing the prior
+would show that the ProofWriter boundary is prompt-specific.
+
+\paragraph{Scope and limitations.}
+The positive evidence comes from a four-element partial-order task with exact
+labels, balanced classes, and an oracle canonicalizer; the main model is a tiny
+Transformer. The probes cover three positions and two probe families, not every
+internal state, and E78 rules out only a simple linear steering handle. The
+external tests are mixed: ProofWriter does not repair \Unk{}, controlled English
+moves the stable advantage to names, and Latin squares and multi-token names
+change the stage assignment. We therefore treat the rule as a controlled
+diagnostic, not a deployment recipe. Estimating real costs would require a
+task-specific calibration of \Unk{} and \False{} errors and an approximate
+canonicalizer.

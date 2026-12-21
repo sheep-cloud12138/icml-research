@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "created": "2026-11-02",
+    "timezone": "Asia/Hong_Kong",
+    "rule": "Frozen before a 1.25M-parameter orbit replication."
+  },
+  "O3": {
+    "hypothesis": "The output-local future state persists when the orbit model grows from 308K to roughly 1.25M parameters.",
+    "quantitative_prediction": {
+      "parameters": "1.0M-1.5M",
+      "layers": 4,
+      "d_model": 192,
+      "steps": 2000,
+      "seed_count": 2,
+      "exact_autoregressive_accuracy": ">= 0.95",
+      "block1_x2_probe": "<= 0.20",
+      "final_block_x2_probe": ">= 0.80"
+    },
+    "failure_meaning": "A strong block-1 probe at this size would invalidate the output-local generalization on the second task."
+  }
+}

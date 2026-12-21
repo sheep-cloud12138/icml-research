@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "created": "2026-11-02",
+    "timezone": "Asia/Hong_Kong",
+    "rule": "Frozen before rerunning RITF after fixing the architecture: second-last hidden state and a separate ranking projection.",
+    "source": "Frydenlund et al. 2026, Appendix H and Figure 14."
+  },
+  "RITF-X": {
+    "hypothesis": "A faithful second-last-layer ranking head avoids semantic-head interference and learns more route-relevant supervision than the earlier misimplemented ranking baseline.",
+    "quantitative_prediction": {
+      "steps": 2000,
+      "layers": 4,
+      "d_model": 128,
+      "arms": 2,
+      "first_step_accuracy": ">= 0.80",
+      "exact_accuracy": ">= 0.70",
+      "paired_goal_accuracy": ">= 0.50",
+      "block1_arm_choice_probe": "<= 0.60"
+    },
+    "failure_meaning": "Failure after the architecture correction means either the reduced scale/data protocol differs materially from the original RITF setup or the objective still permits a local-action solution."
+  }
+}

@@ -1,0 +1,210 @@
+\section{Prompt Audit and Protocol Details}
+\label{app:audit}
+
+The original query-level split assigned a query unit to a split but allowed
+the same fact set to occur in training under another query or negative variant.
+The audit reports \LeakPrompts/\LeakPromptsTotal{} test prompts and
+\LeakTemplates/\LeakTemplatesTotal{} test templates already present in
+training (\LeakPromptPct\% and \LeakPct\%). The strict prompt split groups by
+the unordered pair $(F^+,F^-)$ and has zero overlap. Test pools for the strict
+split contain 85 forced-true, 572 forced-false, 356 hidden-true unknown, and
+1187 hidden-false unknown templates; the frozen test set samples
+\NUnknownStratum{} from each unknown stratum and 80/500 from the forced strata.
+
+\paragraph{Posterior adjustment.}
+The raw hidden strata can differ in their exact posterior under a uniform
+completion prior. We bin test queries by posterior edges
+$0,0.25,0.375,0.5,0.625,0.75,1$; use bins with at least 10 examples per hidden
+label; and weight each bin by the smaller stratum count. The resulting
+standard-generator adjusted gap is \StdPostAdjGap{} points
+([\StdPostAdjGapLo,\StdPostAdjGapHi]). It is a post-hoc standardization, not a
+new experiment.
+
+\paragraph{Prompt-balanced scope.}
+For a prompt with version space $\mathcal V$, the prompt-balanced generator
+adds a label $t$ whenever some $Q\in\mathcal V$ has $a<_Q b=t$. It samples a
+compatible $Q$ for each label. It therefore makes the observed label
+independent of the prompt across the two generated copies, but it does not
+sample uniformly from all of $\mathcal V$. More importantly, hidden truth is
+not a training target: both copies receive the same \Unk{} target. The
+intervention changes prompt weights and test composition, not supervision.
+It is the right control for the composition contrast in
+Proposition~\ref{prop:composition}, not a claim that the model has been
+trained to know the hidden label.
+
+\paragraph{Canonical overlap.}
+The two standard-test strata are not disjoint at the level of prompt
+structure. We canonicalize each prompt by taking the lexicographically
+smallest representation of its positive-fact, negative-fact, and query
+matrices over all $4!$ permutations of the four symbols. Of \CanonRows{} test
+rows, \CanonExact{} have unique exact token sequences, but they collapse to
+\CanonClasses{} canonical classes. \CanonShared{} classes occur in both
+strata, \CanonTrueOnly{} are hidden-true only, and \CanonFalseOnly{} are
+hidden-false only. The standard gap is therefore a conditional-frequency
+contrast over overlapping prompt structure, not a comparison of disjoint
+prompt languages. This is why the propensity audit in
+Section~\ref{sec:results} is necessary rather than redundant.
+
+\paragraph{Within-class decomposition.}
+The prompt-only classifier is a function of canonical features, so it assigns
+the same score to every prompt in a canonical class. Its within-class AUC is
+therefore exactly \WithinPrompt{}. To ask whether the model probes do better,
+we restrict them to the \WithinClasses{} canonical classes that contain both
+hidden labels (\WithinRows{} rows; \WithinTrue{} hidden-true and
+\WithinFalse{} hidden-false) and compute a macro-average AUC over classes.
+Table~\ref{tab:within} reports the result. Both the final-state probe and the
+model's own $P(\True)$ lose almost all of their apparent signal; their overall
+AUC is a between-class composition effect. The same pattern appears in the
+five Pythia-70M checkpoints: the standard model's probe falls from
+\PytWithinStdProbe{} to \PytWithinStdProbeWithin{}, and its $P(\True)$ from
+\PytWithinStdPTrue{} to \PytWithinStdPTrueWithin. The prompt-balanced Pythia
+model shows the same pattern (probe \PytWithinBalProbe{} to
+\PytWithinBalProbeWithin; $P(\True)$ \PytWithinBalPTrue{} to
+\PytWithinBalPTrueWithin). The Pythia bank is constructed separately, so its
+shared-class count need not equal the tiny bank's count.
+
+\begin{table*}[!htbp]
+\centering
+\small
+\caption{Overall versus within-class hidden-truth AUC. Within-class values are
+macro averages over the canonical classes containing both hidden labels for
+each model, with 95\% intervals across five seeds. The number of shared
+classes is shown explicitly because the Pythia test bank is sampled
+separately. The Qwen row is a one-seed, one-epoch pilot on a reduced training
+bank and is reported as a direction check, not a five-seed replication. The
+nonlinear prompt-only classifier is class-constant, so its within-class AUC is
+\WithinPrompt{} by construction.}
+\label{tab:within}
+\begin{tabular}{lccccc}
+\toprule
+Model & shared classes & probe overall & probe within-class & $P(\True)$ overall & $P(\True)$ within-class\\
+\midrule
+Tiny standard & \WithinClasses & \WithinStdProbe & \WithinStdProbeWithin{} [\WithinStdProbeWithinLo,\WithinStdProbeWithinHi] & \WithinStdPTrue & \WithinStdPTrueWithin{} [\WithinStdPTrueWithinLo,\WithinStdPTrueWithinHi]\\
+Tiny prompt-balanced & \WithinClasses & \WithinBalProbe & \WithinBalProbeWithin{} [\WithinBalProbeWithinLo,\WithinBalProbeWithinHi] & \WithinBalPTrue & \WithinBalPTrueWithin{} [\WithinBalPTrueWithinLo,\WithinBalPTrueWithinHi]\\
+Pythia standard & \PytWithinStdClasses & \PytWithinStdProbe & \PytWithinStdProbeWithin{} [\PytWithinStdProbeWithinLo,\PytWithinStdProbeWithinHi] & \PytWithinStdPTrue & \PytWithinStdPTrueWithin{} [\PytWithinStdPTrueWithinLo,\PytWithinStdPTrueWithinHi]\\
+Pythia prompt-balanced & \PytWithinBalClasses & \PytWithinBalProbe & \PytWithinBalProbeWithin{} [\PytWithinBalProbeWithinLo,\PytWithinBalProbeWithinHi] & \PytWithinBalPTrue & \PytWithinBalPTrueWithin{} [\PytWithinBalPTrueWithinLo,\PytWithinBalPTrueWithinHi]\\
+Qwen pilot (1 seed) & \QwenClasses & \QwenProbe & \QwenProbeWithin & \QwenPTrue & \QwenPTrueWithin\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Why the paired gap is zero.}
+The paired test renders one token sequence per prompt and evaluates two copies
+with different hidden metadata. The network is deterministic at evaluation
+time and does not receive the metadata. Its prediction is therefore identical
+on the two copies. The zero gap is a sanity check on the evaluation, not a
+surprising empirical result; the informative quantity is the common
+false-commitment level and the comparison with the standard stratified test.
+
+\section{Negative Repairs}
+\label{app:negative}
+
+Output-prior changes also fail once forced-label accuracy is audited. The
+global transform in E23 selects \CalDelta/\CalTheta{} on a held-out
+validation model and lowers the paired false share from
+\CalBasePairedCommit\% to \CalPairedCommit\%, but paired \Unk{} accuracy falls
+from \CalBasePairedUnknown\% to \CalPairedUnknown\%. Per-checkpoint calibration
+appears much better on the paired test (\CalBPairedCommit\% false share and
+\CalBPairedUnknown\% \Unk{} accuracy), but it commits on only \CalBCommit\% of
+ambiguous prompts and four of five checkpoints lose between
+\CalBForcedFalseLossMin{} and \CalBForcedFalseLossMax{} points of forced-false
+accuracy. The fixed correction in E25, tested on fresh seeds, lowers the
+paired false share from \FixBasePairedCommit\% to \FixPairedCommit\% and
+raises \Unk{} accuracy from \FixBaseUnknown\% to \FixUnknown\%, but
+forced-false accuracy falls from \FixForcedFalseBase\% to
+\FixForcedFalse\% (a \FixForcedFalseLoss-point loss). All five E25 seeds
+trigger the pre-registered forced-label stop condition. Table~\ref{tab:prior}
+summarizes the trade-off.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Output-prior repairs. Each cell reports baseline $\to$ repaired.
+The repairs reduce the apparent paired false share, but either lose
+abstention (global), drive commit rate below 10\% (per-checkpoint), or lose
+forced-label accuracy (fixed direction).}
+\label{tab:prior}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Method & paired false share & paired \Unk{} acc. & commit rate & forced-label result\\
+\midrule
+Global prior & \CalBasePairedCommit$\to$\CalPairedCommit & \CalBasePairedUnknown$\to$\CalPairedUnknown & \CalCommit & --\\
+Per-checkpoint & \CalBBasePairedCommit$\to$\CalBPairedCommit & \CalBBasePairedUnknown$\to$\CalBPairedUnknown & \CalBCommit & 4/5 lose \CalBForcedFalseLossMin--\CalBForcedFalseLossMax\\
+Fixed direction & \FixBasePairedCommit$\to$\FixPairedCommit & \FixBaseUnknown$\to$\FixUnknown & \FixCommit & \FixForcedFalseBase$\to$\FixForcedFalse\\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Negative repair results on the prompt-balanced generator. The
+abstention probe is trained on the same split; thresholds are selected on
+validation. The posterior auxiliary model is trained with an extra
+exact-posterior head.}
+\label{tab:negative}
+\begin{tabular}{lcc}
+\toprule
+Metric & Baseline & Repaired\\
+\midrule
+Abstention probe AUC & -- & \ProbeAUC\\
+\Unk{} recall & \ProbeUnknownBase & \ProbeUnknownChosen\\
+Balanced accuracy & \ProbeBalancedBase & \ProbeBalancedChosen\\
+\midrule
+Posterior auxiliary: \Unk{} & \UniUnknown & \AuxUnknown\\
+Posterior auxiliary: gap & \UniHidGap & \AuxGap\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The abstention probe is highly decodable, but the best validation threshold
+changes \Unk{} recall by only \ProbeDeltaUnknown{} points and balanced
+accuracy by \ProbeDeltaBalanced{} points. The posterior auxiliary objective
+lowers \Unk{} recall to \AuxUnknown\% while leaving a \AuxGap-point gap. Both
+repairs leave the false-commitment boundary essentially unchanged.
+
+\section{Reproducibility}
+\label{app:repro}
+
+The code is in \texttt{experiments/open\_world\_poset/}. The final runs use
+seed set $\{0,1,2,3,4\}$, the strict prompt split, the default six-layer
+architecture, 30 epochs, and patience 8. Table~\ref{tab:commands} lists the
+stage scripts and outputs. The cross-evaluation is produced by
+\texttt{research/paired\_eval.py} and reads the frozen checkpoints from the
+standard and prompt-balanced runs. The result JSON files contain seed-level
+histories, exact evaluation summaries, probes, and audit counts. The figures
+and number macros are generated from
+\texttt{research/results/final\_metrics.json}.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Reproduction entry points. All scripts are modules under
+\texttt{experiments/open\_world\_poset}; the Pythia runs use
+\texttt{e10\_pythia} with the local 70M checkpoint.}
+\label{tab:commands}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{ll}
+\toprule
+Stage & Script / output\\
+\midrule
+Tiny standard & \texttt{e8} $\rightarrow$ \texttt{e17\_standard5\_pat8}\\
+Tiny balanced & \texttt{e14\_uniform\_generator} $\rightarrow$ \texttt{e17\_uniform5\_pat8}\\
+Standard analysis & \texttt{e8\_analysis}, \texttt{e8\_controls}\\
+Abstention probe & \texttt{e16\_abstention\_probe}\\
+Pythia standard & \texttt{e10\_pythia} $\rightarrow$ \texttt{e17\_pythia\_standard5}\\
+Pythia balanced & \texttt{e10\_pythia --e8-generator uniform}\\
+Cross-evaluation & \texttt{research/paired\_eval.py}\\
+Structural OOD & \texttt{e20\_structural\_ood}\\
+Propensity audit & \texttt{e24\_propensity\_audit}\\
+Negative repairs & \texttt{e23}, \texttt{e23b}, \texttt{e25}\\
+Canonical overlap & \texttt{research/audit\_canonical\_overlap.py}\\
+Within-class audit & \texttt{research/audit\_within\_class.py}\\
+Qwen pilot audit & \texttt{research/eval\_qwen\_smoke.py}\\
+Numbers / figures & \texttt{paper/make\_numbers.py}, \texttt{paper/make\_figures.py}\\
+\bottomrule
+\end{tabular}
+}
+\end{table}

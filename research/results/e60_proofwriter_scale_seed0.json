@@ -1,0 +1,128 @@
+{
+  "scope": "balanced ProofWriter OWA subset; premise order only; entity names fixed",
+  "config": {
+    "seeds": [
+      0
+    ],
+    "epochs": 5,
+    "patience": 2,
+    "batch_size": 16,
+    "lr": 2e-05,
+    "weight_decay": 0.01,
+    "max_length": 384,
+    "variants": 4,
+    "eval_seed": 8100,
+    "unknown_margin_weight": 0.0,
+    "margin": 1.0,
+    "conditions": [
+      "RR",
+      "CR"
+    ]
+  },
+  "sizes": {
+    "train": 2676,
+    "val": 672,
+    "test": 360
+  },
+  "seed_counts": {
+    "True": 892,
+    "False": 892,
+    "Uncertain": 892
+  },
+  "summary": {
+    "RR": {
+      "canonical": {
+        "balanced": 0.6222222222222222,
+        "unknown_to_false": 0.4083333333333333,
+        "recalls": {
+          "TRUE": 0.675,
+          "FALSE": 0.925,
+          "UNKNOWN": 0.26666666666666666
+        }
+      },
+      "random": {
+        "balanced": 0.6,
+        "unknown_to_false": 0.4083333333333333,
+        "recalls": {
+          "TRUE": 0.6916666666666667,
+          "FALSE": 0.925,
+          "UNKNOWN": 0.18333333333333332
+        }
+      }
+    },
+    "CR": {
+      "canonical": {
+        "balanced": 0.6166666666666667,
+        "unknown_to_false": 0.4083333333333333,
+        "recalls": {
+          "TRUE": 0.925,
+          "FALSE": 0.925,
+          "UNKNOWN": 0.0
+        }
+      },
+      "random": {
+        "balanced": 0.6222222222222222,
+        "unknown_to_false": 0.4083333333333333,
+        "recalls": {
+          "TRUE": 0.9333333333333333,
+          "FALSE": 0.925,
+          "UNKNOWN": 0.008333333333333333
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "condition": "RR",
+      "seed": 0,
+      "train_mode": "random",
+      "val_balanced": 0.6026785714285714,
+      "test": {
+        "canonical": {
+          "balanced": 0.6222222222222222,
+          "recalls": {
+            "TRUE": 0.675,
+            "FALSE": 0.925,
+            "UNKNOWN": 0.26666666666666666
+          },
+          "unknown_to_false": 0.4083333333333333
+        },
+        "random": {
+          "balanced": 0.6,
+          "recalls": {
+            "TRUE": 0.6916666666666667,
+            "FALSE": 0.925,
+            "UNKNOWN": 0.18333333333333332
+          },
+          "unknown_to_false": 0.4083333333333333
+        }
+      }
+    },
+    {
+      "condition": "CR",
+      "seed": 0,
+      "train_mode": "canonical",
+      "val_balanced": 0.619047619047619,
+      "test": {
+        "canonical": {
+          "balanced": 0.6166666666666667,
+          "recalls": {
+            "TRUE": 0.925,
+            "FALSE": 0.925,
+            "UNKNOWN": 0.0
+          },
+          "unknown_to_false": 0.4083333333333333
+        },
+        "random": {
+          "balanced": 0.6222222222222222,
+          "recalls": {
+            "TRUE": 0.9333333333333333,
+            "FALSE": 0.925,
+            "UNKNOWN": 0.008333333333333333
+          },
+          "unknown_to_false": 0.4083333333333333
+        }
+      }
+    }
+  ]
+}

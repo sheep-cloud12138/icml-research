@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "created": "2026-11-01",
+    "timezone": "Asia/Hong_Kong",
+    "rule": "Frozen before the 3-hop Path-Star replication.",
+    "purpose": "A shorter primary task reduces metastability found in the 4-hop pilot. The 4-hop task remains a robustness check."
+  },
+  "S1": {
+    "hypothesis": "MTP converges to the goal-agnostic local-action solution on the 3-hop, two-arm task.",
+    "quantitative_prediction": {
+      "steps": 1000,
+      "arms": 2,
+      "local_move_accuracy": ">= 0.90",
+      "exact_accuracy": "within 0.08 of 0.50",
+      "token_accuracy": "within 0.04 of 0.8333",
+      "paired_goal_accuracy": "<= 0.10",
+      "goal_minus_random_sensitivity": "<= 0.05",
+      "block1_first_step_probe": "<= 0.20",
+      "block2_first_step_probe": ">= 0.40"
+    },
+    "failure_meaning": "Below-formula local-move accuracy means the optimization has not reached the predicted basin; above-formula path accuracy means some goal information is being used."
+  },
+  "S2": {
+    "hypothesis": "Across A=2,3,4 arms, exact accuracy converges to 1/A and token accuracy to (1/A+2)/3.",
+    "quantitative_prediction": {
+      "arms": [2, 3, 4],
+      "exact_absolute_error_from_1_over_A": "<= 0.08",
+      "token_absolute_error_from_(1_over_A_plus_2)_over_3": "<= 0.04"
+    },
+    "failure_meaning": "A systematic above-formula curve indicates genuine goal-conditioned planning; a systematic below-formula curve indicates non-convergence."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "created": "2026-11-02",
+    "timezone": "Asia/Hong_Kong",
+    "rule": "Frozen before removing MTP from the 4-layer seed-0 checkpoint that had escaped the local-action basin."
+  },
+  "RR1": {
+    "hypothesis": "A behaviorally established goal route has inertia under continuing NTP, unlike the never-established route in 2-layer runs.",
+    "quantitative_prediction": {
+      "pre_drop_paired_goal_accuracy": ">= 0.50",
+      "post_drop_paired_goal_accuracy": ">= 0.45",
+      "post_drop_goal_minus_random_sensitivity": ">= 0.20",
+      "post_drop_first_step_accuracy": ">= 0.80"
+    },
+    "failure_meaning": "Rapid loss of route behavior after MTP removal indicates that the route depends on auxiliary gradients rather than a stable task solution."
+  }
+}

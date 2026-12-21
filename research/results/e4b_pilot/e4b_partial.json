@@ -1,0 +1,377 @@
+[
+  {
+    "seed": 0,
+    "per_size": {
+      "5": {
+        "blocker": {
+          "count": 500,
+          "base_accuracy": 0.724,
+          "flip_accuracy": 0.104,
+          "control_accuracy": 0.722,
+          "flip_change_rate": 0.218,
+          "control_change_rate": 0.032,
+          "critical_minus_control_change": 0.186,
+          "flip_error_preserves_base": 0.8883928571428571,
+          "base_false_rate": 0.724,
+          "flip_false_rate": 0.796,
+          "control_false_rate": 0.722,
+          "base_true_rate": 0.118,
+          "flip_true_rate": 0.1,
+          "control_true_rate": 0.12,
+          "flip_error_opposite_share": 0.11160714285714286
+        },
+        "unknown": {
+          "count": 500,
+          "base_accuracy": 0.198,
+          "flip_accuracy": 0.562,
+          "control_accuracy": 0.212,
+          "flip_change_rate": 0.286,
+          "control_change_rate": 0.348,
+          "critical_minus_control_change": -0.062,
+          "flip_error_preserves_base": 0.7214611872146118,
+          "base_false_rate": 0.662,
+          "flip_false_rate": 0.562,
+          "control_false_rate": 0.622,
+          "base_true_rate": 0.14,
+          "flip_true_rate": 0.122,
+          "control_true_rate": 0.166,
+          "flip_error_opposite_share": 0.2785388127853881,
+          "flip_false_share": 0.562,
+          "flip_true_share": 0.122
+        }
+      },
+      "6": {
+        "blocker": {
+          "count": 500,
+          "base_accuracy": 0.62,
+          "flip_accuracy": 0.254,
+          "control_accuracy": 0.626,
+          "flip_change_rate": 0.238,
+          "control_change_rate": 0.05,
+          "critical_minus_control_change": 0.188,
+          "flip_error_preserves_base": 0.9410187667560321,
+          "base_false_rate": 0.62,
+          "flip_false_rate": 0.702,
+          "control_false_rate": 0.626,
+          "base_true_rate": 0.12,
+          "flip_true_rate": 0.044,
+          "control_true_rate": 0.126,
+          "flip_error_opposite_share": 0.058981233243967826
+        },
+        "unknown": {
+          "count": 500,
+          "base_accuracy": 0.304,
+          "flip_accuracy": 0.476,
+          "control_accuracy": 0.378,
+          "flip_change_rate": 0.318,
+          "control_change_rate": 0.336,
+          "critical_minus_control_change": -0.018000000000000016,
+          "flip_error_preserves_base": 0.7442748091603053,
+          "base_false_rate": 0.588,
+          "flip_false_rate": 0.476,
+          "control_false_rate": 0.536,
+          "base_true_rate": 0.108,
+          "flip_true_rate": 0.134,
+          "control_true_rate": 0.086,
+          "flip_error_opposite_share": 0.25572519083969464,
+          "flip_false_share": 0.476,
+          "flip_true_share": 0.134
+        }
+      }
+    },
+    "pooled": {
+      "blocker": {
+        "count": 1000,
+        "base_accuracy": 0.672,
+        "flip_accuracy": 0.179,
+        "control_accuracy": 0.674,
+        "flip_change_rate": 0.228,
+        "control_change_rate": 0.041,
+        "critical_minus_control_change": 0.187,
+        "flip_error_preserves_base": 0.9123020706455542,
+        "base_false_rate": 0.672,
+        "flip_false_rate": 0.749,
+        "control_false_rate": 0.674,
+        "base_true_rate": 0.119,
+        "flip_true_rate": 0.072,
+        "control_true_rate": 0.123,
+        "flip_error_opposite_share": 0.0876979293544458
+      },
+      "unknown": {
+        "count": 1000,
+        "base_accuracy": 0.251,
+        "flip_accuracy": 0.519,
+        "control_accuracy": 0.295,
+        "flip_change_rate": 0.302,
+        "control_change_rate": 0.342,
+        "critical_minus_control_change": -0.040000000000000036,
+        "flip_error_preserves_base": 0.7338877338877339,
+        "base_false_rate": 0.625,
+        "flip_false_rate": 0.519,
+        "control_false_rate": 0.579,
+        "base_true_rate": 0.124,
+        "flip_true_rate": 0.128,
+        "control_true_rate": 0.126,
+        "flip_error_opposite_share": 0.2661122661122661,
+        "flip_false_share": 0.519,
+        "flip_true_share": 0.128
+      }
+    },
+    "prediction_checks": {
+      "E4b-P2_blocker_flip_loss_ge_0.10": true,
+      "E4b-P3_unknown_flip_loss_ge_0.10": false,
+      "E4b-P4_change_gap_ge_0.10": true,
+      "E4b-P5_flip_errors_preserve_base": true
+    }
+  },
+  {
+    "seed": 1,
+    "per_size": {
+      "5": {
+        "blocker": {
+          "count": 500,
+          "base_accuracy": 0.732,
+          "flip_accuracy": 0.256,
+          "control_accuracy": 0.734,
+          "flip_change_rate": 0.212,
+          "control_change_rate": 0.03,
+          "critical_minus_control_change": 0.182,
+          "flip_error_preserves_base": 0.9220430107526881,
+          "base_false_rate": 0.732,
+          "flip_false_rate": 0.686,
+          "control_false_rate": 0.734,
+          "base_true_rate": 0.068,
+          "flip_true_rate": 0.058,
+          "control_true_rate": 0.06,
+          "flip_error_opposite_share": 0.07795698924731183
+        },
+        "unknown": {
+          "count": 500,
+          "base_accuracy": 0.362,
+          "flip_accuracy": 0.59,
+          "control_accuracy": 0.386,
+          "flip_change_rate": 0.242,
+          "control_change_rate": 0.22,
+          "critical_minus_control_change": 0.021999999999999992,
+          "flip_error_preserves_base": 0.8926829268292683,
+          "base_false_rate": 0.572,
+          "flip_false_rate": 0.59,
+          "control_false_rate": 0.558,
+          "base_true_rate": 0.066,
+          "flip_true_rate": 0.044,
+          "control_true_rate": 0.056,
+          "flip_error_opposite_share": 0.1073170731707317,
+          "flip_false_share": 0.59,
+          "flip_true_share": 0.044
+        }
+      },
+      "6": {
+        "blocker": {
+          "count": 500,
+          "base_accuracy": 0.724,
+          "flip_accuracy": 0.334,
+          "control_accuracy": 0.712,
+          "flip_change_rate": 0.216,
+          "control_change_rate": 0.052,
+          "critical_minus_control_change": 0.164,
+          "flip_error_preserves_base": 0.963963963963964,
+          "base_false_rate": 0.724,
+          "flip_false_rate": 0.642,
+          "control_false_rate": 0.712,
+          "base_true_rate": 0.068,
+          "flip_true_rate": 0.024,
+          "control_true_rate": 0.07,
+          "flip_error_opposite_share": 0.036036036036036036
+        },
+        "unknown": {
+          "count": 500,
+          "base_accuracy": 0.436,
+          "flip_accuracy": 0.664,
+          "control_accuracy": 0.454,
+          "flip_change_rate": 0.27,
+          "control_change_rate": 0.21,
+          "critical_minus_control_change": 0.060000000000000026,
+          "flip_error_preserves_base": 0.9047619047619048,
+          "base_false_rate": 0.54,
+          "flip_false_rate": 0.664,
+          "control_false_rate": 0.52,
+          "base_true_rate": 0.024,
+          "flip_true_rate": 0.032,
+          "control_true_rate": 0.026,
+          "flip_error_opposite_share": 0.09523809523809523,
+          "flip_false_share": 0.664,
+          "flip_true_share": 0.032
+        }
+      }
+    },
+    "pooled": {
+      "blocker": {
+        "count": 1000,
+        "base_accuracy": 0.728,
+        "flip_accuracy": 0.295,
+        "control_accuracy": 0.723,
+        "flip_change_rate": 0.214,
+        "control_change_rate": 0.041,
+        "critical_minus_control_change": 0.173,
+        "flip_error_preserves_base": 0.9418439716312057,
+        "base_false_rate": 0.728,
+        "flip_false_rate": 0.664,
+        "control_false_rate": 0.723,
+        "base_true_rate": 0.068,
+        "flip_true_rate": 0.041,
+        "control_true_rate": 0.065,
+        "flip_error_opposite_share": 0.05815602836879433
+      },
+      "unknown": {
+        "count": 1000,
+        "base_accuracy": 0.399,
+        "flip_accuracy": 0.627,
+        "control_accuracy": 0.42,
+        "flip_change_rate": 0.256,
+        "control_change_rate": 0.215,
+        "critical_minus_control_change": 0.04100000000000001,
+        "flip_error_preserves_base": 0.8981233243967829,
+        "base_false_rate": 0.556,
+        "flip_false_rate": 0.627,
+        "control_false_rate": 0.539,
+        "base_true_rate": 0.045,
+        "flip_true_rate": 0.038,
+        "control_true_rate": 0.041,
+        "flip_error_opposite_share": 0.10187667560321716,
+        "flip_false_share": 0.627,
+        "flip_true_share": 0.038
+      }
+    },
+    "prediction_checks": {
+      "E4b-P2_blocker_flip_loss_ge_0.10": true,
+      "E4b-P3_unknown_flip_loss_ge_0.10": false,
+      "E4b-P4_change_gap_ge_0.10": true,
+      "E4b-P5_flip_errors_preserve_base": true
+    }
+  },
+  {
+    "seed": 2,
+    "per_size": {
+      "5": {
+        "blocker": {
+          "count": 500,
+          "base_accuracy": 0.68,
+          "flip_accuracy": 0.14,
+          "control_accuracy": 0.692,
+          "flip_change_rate": 0.242,
+          "control_change_rate": 0.032,
+          "critical_minus_control_change": 0.21,
+          "flip_error_preserves_base": 0.8674418604651163,
+          "base_false_rate": 0.68,
+          "flip_false_rate": 0.746,
+          "control_false_rate": 0.692,
+          "base_true_rate": 0.12,
+          "flip_true_rate": 0.114,
+          "control_true_rate": 0.11,
+          "flip_error_opposite_share": 0.1325581395348837
+        },
+        "unknown": {
+          "count": 500,
+          "base_accuracy": 0.258,
+          "flip_accuracy": 0.524,
+          "control_accuracy": 0.246,
+          "flip_change_rate": 0.302,
+          "control_change_rate": 0.346,
+          "critical_minus_control_change": -0.043999999999999984,
+          "flip_error_preserves_base": 0.7647058823529411,
+          "base_false_rate": 0.6,
+          "flip_false_rate": 0.524,
+          "control_false_rate": 0.594,
+          "base_true_rate": 0.142,
+          "flip_true_rate": 0.112,
+          "control_true_rate": 0.16,
+          "flip_error_opposite_share": 0.23529411764705882,
+          "flip_false_share": 0.524,
+          "flip_true_share": 0.112
+        }
+      },
+      "6": {
+        "blocker": {
+          "count": 500,
+          "base_accuracy": 0.648,
+          "flip_accuracy": 0.276,
+          "control_accuracy": 0.64,
+          "flip_change_rate": 0.216,
+          "control_change_rate": 0.074,
+          "critical_minus_control_change": 0.14200000000000002,
+          "flip_error_preserves_base": 0.93646408839779,
+          "base_false_rate": 0.648,
+          "flip_false_rate": 0.678,
+          "control_false_rate": 0.64,
+          "base_true_rate": 0.108,
+          "flip_true_rate": 0.046,
+          "control_true_rate": 0.124,
+          "flip_error_opposite_share": 0.06353591160220995
+        },
+        "unknown": {
+          "count": 500,
+          "base_accuracy": 0.336,
+          "flip_accuracy": 0.522,
+          "control_accuracy": 0.406,
+          "flip_change_rate": 0.316,
+          "control_change_rate": 0.318,
+          "critical_minus_control_change": -0.0020000000000000018,
+          "flip_error_preserves_base": 0.7405857740585774,
+          "base_false_rate": 0.558,
+          "flip_false_rate": 0.522,
+          "control_false_rate": 0.498,
+          "base_true_rate": 0.106,
+          "flip_true_rate": 0.124,
+          "control_true_rate": 0.096,
+          "flip_error_opposite_share": 0.2594142259414226,
+          "flip_false_share": 0.522,
+          "flip_true_share": 0.124
+        }
+      }
+    },
+    "pooled": {
+      "blocker": {
+        "count": 1000,
+        "base_accuracy": 0.664,
+        "flip_accuracy": 0.208,
+        "control_accuracy": 0.666,
+        "flip_change_rate": 0.229,
+        "control_change_rate": 0.053,
+        "critical_minus_control_change": 0.17600000000000002,
+        "flip_error_preserves_base": 0.898989898989899,
+        "base_false_rate": 0.664,
+        "flip_false_rate": 0.712,
+        "control_false_rate": 0.666,
+        "base_true_rate": 0.114,
+        "flip_true_rate": 0.08,
+        "control_true_rate": 0.117,
+        "flip_error_opposite_share": 0.10101010101010101
+      },
+      "unknown": {
+        "count": 1000,
+        "base_accuracy": 0.297,
+        "flip_accuracy": 0.523,
+        "control_accuracy": 0.326,
+        "flip_change_rate": 0.309,
+        "control_change_rate": 0.332,
+        "critical_minus_control_change": -0.02300000000000002,
+        "flip_error_preserves_base": 0.7526205450733753,
+        "base_false_rate": 0.579,
+        "flip_false_rate": 0.523,
+        "control_false_rate": 0.546,
+        "base_true_rate": 0.124,
+        "flip_true_rate": 0.118,
+        "control_true_rate": 0.128,
+        "flip_error_opposite_share": 0.24737945492662475,
+        "flip_false_share": 0.523,
+        "flip_true_share": 0.118
+      }
+    },
+    "prediction_checks": {
+      "E4b-P2_blocker_flip_loss_ge_0.10": true,
+      "E4b-P3_unknown_flip_loss_ge_0.10": false,
+      "E4b-P4_change_gap_ge_0.10": true,
+      "E4b-P5_flip_errors_preserve_base": true
+    }
+  }
+]

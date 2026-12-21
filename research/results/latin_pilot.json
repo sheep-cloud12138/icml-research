@@ -1,0 +1,97 @@
+{
+  "config": {
+    "bank_per_label": 1200,
+    "folds": 1,
+    "seeds": [
+      0
+    ],
+    "train_per_label": 500,
+    "val_per_label": 70,
+    "test_per_label": 60,
+    "train_variants": 1,
+    "val_variants": 4,
+    "test_variants": 8,
+    "epochs": 20,
+    "patience": 4,
+    "batch_size": 128,
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "width": 128,
+    "layers": 6,
+    "heads": 4,
+    "ff_width": 512,
+    "dropout": 0.05,
+    "split_seed": 20261102,
+    "data_seed": 20261103,
+    "out": "research/results/latin_pilot.json",
+    "symbol_mode": "canonical",
+    "fact_mode": "canonical"
+  },
+  "bank_counts": {
+    "0": 1200,
+    "1": 1200,
+    "2": 1200
+  },
+  "groups": 1523,
+  "summary": {
+    "random_random": {
+      "balanced": 0.4055555555555556,
+      "true": 0.0,
+      "false": 0.7,
+      "unknown": 0.5166666666666667,
+      "unknown_rate": 0.3277777777777778,
+      "runs": 1
+    },
+    "canonical_canonical": {
+      "balanced": 0.5777777777777778,
+      "true": 0.5666666666666667,
+      "false": 0.38333333333333336,
+      "unknown": 0.7833333333333333,
+      "unknown_rate": 0.3388888888888889,
+      "runs": 1
+    }
+  },
+  "rows": [
+    {
+      "condition": "random_random",
+      "fold": 0,
+      "seed": 0,
+      "val_bal": 0.38095238095238093,
+      "test": {
+        "true": 0.0,
+        "false": 0.7,
+        "unknown": 0.5166666666666667,
+        "balanced": 0.4055555555555556,
+        "unknown_rate": 0.3277777777777778,
+        "n": 180,
+        "counts": {
+          "true": 60,
+          "false": 60,
+          "unknown": 60
+        },
+        "entropy": 1.0983613729476929
+      }
+    },
+    {
+      "condition": "canonical_canonical",
+      "fold": 0,
+      "seed": 0,
+      "val_bal": 0.6238095238095238,
+      "test": {
+        "true": 0.5666666666666667,
+        "false": 0.38333333333333336,
+        "unknown": 0.7833333333333333,
+        "balanced": 0.5777777777777778,
+        "unknown_rate": 0.3388888888888889,
+        "n": 180,
+        "counts": {
+          "true": 60,
+          "false": 60,
+          "unknown": 60
+        },
+        "entropy": 0.47716403007507324
+      }
+    }
+  ],
+  "elapsed_seconds": 16.283361762999903
+}

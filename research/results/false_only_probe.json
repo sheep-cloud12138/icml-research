@@ -1,0 +1,466 @@
+{
+  "standard": [
+    {
+      "seed": 0,
+      "auc": 0.9892098765432098,
+      "C": 0.1,
+      "tau": 0.52,
+      "val": {
+        "true": 1.0,
+        "false": 0.97,
+        "unknown": 0.9388888888888889,
+        "balanced": 0.9696296296296296,
+        "unknown_error_false_share": 1.0,
+        "abstain_false_rate": 0.03
+      },
+      "test": {
+        "true": 1.0,
+        "false": 0.956,
+        "unknown": 0.96,
+        "balanced": 0.972,
+        "unknown_error_false_share": 0.9285714285714286,
+        "abstain_false_rate": 0.044
+      },
+      "paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.98,
+        "balanced": NaN,
+        "unknown_error_false_share": 1.0,
+        "abstain_false_rate": NaN
+      },
+      "baseline_test": {
+        "true": 1.0,
+        "false": 0.968,
+        "unknown": 0.9485714285714286,
+        "balanced": 0.9721904761904762,
+        "unknown_error_false_share": 0.9444444444444444,
+        "abstain_false_rate": 0.032
+      },
+      "baseline_paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.9685714285714285,
+        "balanced": NaN,
+        "unknown_error_false_share": 1.0,
+        "abstain_false_rate": NaN
+      }
+    },
+    {
+      "seed": 1,
+      "auc": 0.8222037037037038,
+      "C": 0.001,
+      "tau": 0.55,
+      "val": {
+        "true": 0.9333333333333333,
+        "false": 0.7866666666666666,
+        "unknown": 0.5611111111111111,
+        "balanced": 0.7603703703703704,
+        "unknown_error_false_share": 0.7130801687763713,
+        "abstain_false_rate": 0.20666666666666667
+      },
+      "test": {
+        "true": 0.95,
+        "false": 0.84,
+        "unknown": 0.56,
+        "balanced": 0.7833333333333333,
+        "unknown_error_false_share": 0.7077922077922078,
+        "abstain_false_rate": 0.15
+      },
+      "paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.5142857142857142,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.8117647058823529,
+        "abstain_false_rate": NaN
+      },
+      "baseline_test": {
+        "true": 0.95,
+        "false": 0.844,
+        "unknown": 0.5585714285714286,
+        "balanced": 0.7841904761904762,
+        "unknown_error_false_share": 0.7087378640776699,
+        "abstain_false_rate": 0.146
+      },
+      "baseline_paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.5114285714285715,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.8128654970760234,
+        "abstain_false_rate": NaN
+      }
+    },
+    {
+      "seed": 2,
+      "auc": 0.7992469135802469,
+      "C": 0.001,
+      "tau": 0.45,
+      "val": {
+        "true": 0.8833333333333333,
+        "false": 0.78,
+        "unknown": 0.5388888888888889,
+        "balanced": 0.7340740740740741,
+        "unknown_error_false_share": 0.6987951807228916,
+        "abstain_false_rate": 0.21666666666666667
+      },
+      "test": {
+        "true": 0.95,
+        "false": 0.802,
+        "unknown": 0.5285714285714286,
+        "balanced": 0.7601904761904762,
+        "unknown_error_false_share": 0.7606060606060606,
+        "abstain_false_rate": 0.192
+      },
+      "paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.41714285714285715,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.8186274509803921,
+        "abstain_false_rate": NaN
+      },
+      "baseline_test": {
+        "true": 0.95,
+        "false": 0.856,
+        "unknown": 0.5028571428571429,
+        "balanced": 0.7696190476190475,
+        "unknown_error_false_share": 0.7729885057471264,
+        "abstain_false_rate": 0.138
+      },
+      "baseline_paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.36857142857142855,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.832579185520362,
+        "abstain_false_rate": NaN
+      }
+    },
+    {
+      "seed": 3,
+      "auc": 0.8392283950617285,
+      "C": 0.001,
+      "tau": 0.58,
+      "val": {
+        "true": 0.9666666666666667,
+        "false": 0.87,
+        "unknown": 0.5796296296296296,
+        "balanced": 0.8054320987654321,
+        "unknown_error_false_share": 0.7665198237885462,
+        "abstain_false_rate": 0.13
+      },
+      "test": {
+        "true": 0.975,
+        "false": 0.87,
+        "unknown": 0.6442857142857142,
+        "balanced": 0.8297619047619048,
+        "unknown_error_false_share": 0.7871485943775101,
+        "abstain_false_rate": 0.13
+      },
+      "paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.5228571428571429,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.8562874251497006,
+        "abstain_false_rate": NaN
+      },
+      "baseline_test": {
+        "true": 0.975,
+        "false": 0.872,
+        "unknown": 0.6414285714285715,
+        "balanced": 0.8294761904761905,
+        "unknown_error_false_share": 0.7888446215139442,
+        "abstain_false_rate": 0.128
+      },
+      "baseline_paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.5171428571428571,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.8579881656804734,
+        "abstain_false_rate": NaN
+      }
+    },
+    {
+      "seed": 4,
+      "auc": 0.8043148148148149,
+      "C": 0.001,
+      "tau": 0.47000000000000003,
+      "val": {
+        "true": 0.95,
+        "false": 0.81,
+        "unknown": 0.5259259259259259,
+        "balanced": 0.7619753086419753,
+        "unknown_error_false_share": 0.73046875,
+        "abstain_false_rate": 0.18666666666666668
+      },
+      "test": {
+        "true": 0.9875,
+        "false": 0.776,
+        "unknown": 0.5428571428571428,
+        "balanced": 0.7687857142857143,
+        "unknown_error_false_share": 0.728125,
+        "abstain_false_rate": 0.224
+      },
+      "paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.44285714285714284,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.8102564102564103,
+        "abstain_false_rate": NaN
+      },
+      "baseline_test": {
+        "true": 0.9875,
+        "false": 0.782,
+        "unknown": 0.5385714285714286,
+        "balanced": 0.7693571428571429,
+        "unknown_error_false_share": 0.7306501547987616,
+        "abstain_false_rate": 0.218
+      },
+      "baseline_paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.43142857142857144,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.8140703517587939,
+        "abstain_false_rate": NaN
+      }
+    }
+  ],
+  "balanced": [
+    {
+      "seed": 0,
+      "auc": 0.8855679012345679,
+      "C": 10.0,
+      "tau": 0.58,
+      "val": {
+        "true": 1.0,
+        "false": 0.8233333333333334,
+        "unknown": 0.7111111111111111,
+        "balanced": 0.8448148148148148,
+        "unknown_error_false_share": 0.6410256410256411,
+        "abstain_false_rate": 0.17666666666666667
+      },
+      "test": {
+        "true": 1.0,
+        "false": 0.836,
+        "unknown": 0.7085714285714285,
+        "balanced": 0.8481904761904762,
+        "unknown_error_false_share": 0.5882352941176471,
+        "abstain_false_rate": 0.164
+      },
+      "paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.7285714285714285,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.6842105263157895,
+        "abstain_false_rate": NaN
+      },
+      "baseline_test": {
+        "true": 1.0,
+        "false": 0.848,
+        "unknown": 0.6971428571428572,
+        "balanced": 0.8483809523809523,
+        "unknown_error_false_share": 0.6037735849056604,
+        "abstain_false_rate": 0.152
+      },
+      "baseline_paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.7057142857142857,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.7087378640776699,
+        "abstain_false_rate": NaN
+      }
+    },
+    {
+      "seed": 1,
+      "auc": 0.9899567901234567,
+      "C": 1.0,
+      "tau": 0.65,
+      "val": {
+        "true": 1.0,
+        "false": 0.9733333333333334,
+        "unknown": 0.9277777777777778,
+        "balanced": 0.967037037037037,
+        "unknown_error_false_share": 0.9743589743589743,
+        "abstain_false_rate": 0.02666666666666667
+      },
+      "test": {
+        "true": 1.0,
+        "false": 0.942,
+        "unknown": 0.9557142857142857,
+        "balanced": 0.9659047619047619,
+        "unknown_error_false_share": 0.8387096774193549,
+        "abstain_false_rate": 0.058
+      },
+      "paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.9428571428571428,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.85,
+        "abstain_false_rate": NaN
+      },
+      "baseline_test": {
+        "true": 1.0,
+        "false": 0.956,
+        "unknown": 0.9428571428571428,
+        "balanced": 0.9662857142857142,
+        "unknown_error_false_share": 0.875,
+        "abstain_false_rate": 0.044
+      },
+      "baseline_paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.94,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.8571428571428571,
+        "abstain_false_rate": NaN
+      }
+    },
+    {
+      "seed": 2,
+      "auc": 0.8564135802469135,
+      "C": 0.1,
+      "tau": 0.49,
+      "val": {
+        "true": 1.0,
+        "false": 0.8066666666666666,
+        "unknown": 0.6555555555555556,
+        "balanced": 0.8207407407407407,
+        "unknown_error_false_share": 0.7096774193548387,
+        "abstain_false_rate": 0.19
+      },
+      "test": {
+        "true": 1.0,
+        "false": 0.786,
+        "unknown": 0.7057142857142857,
+        "balanced": 0.8305714285714286,
+        "unknown_error_false_share": 0.6601941747572816,
+        "abstain_false_rate": 0.214
+      },
+      "paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.72,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.7653061224489796,
+        "abstain_false_rate": NaN
+      },
+      "baseline_test": {
+        "true": 1.0,
+        "false": 0.806,
+        "unknown": 0.67,
+        "balanced": 0.8253333333333334,
+        "unknown_error_false_share": 0.696969696969697,
+        "abstain_false_rate": 0.194
+      },
+      "baseline_paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.6942857142857143,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.7850467289719626,
+        "abstain_false_rate": NaN
+      }
+    },
+    {
+      "seed": 3,
+      "auc": 0.775067901234568,
+      "C": 10.0,
+      "tau": 0.49,
+      "val": {
+        "true": 0.9,
+        "false": 0.8166666666666667,
+        "unknown": 0.4703703703703704,
+        "balanced": 0.7290123456790124,
+        "unknown_error_false_share": 0.6853146853146853,
+        "abstain_false_rate": 0.18333333333333332
+      },
+      "test": {
+        "true": 0.925,
+        "false": 0.8,
+        "unknown": 0.48714285714285716,
+        "balanced": 0.7373809523809524,
+        "unknown_error_false_share": 0.7019498607242339,
+        "abstain_false_rate": 0.194
+      },
+      "paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.38571428571428573,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.8,
+        "abstain_false_rate": NaN
+      },
+      "baseline_test": {
+        "true": 0.925,
+        "false": 0.86,
+        "unknown": 0.4114285714285714,
+        "balanced": 0.7321428571428572,
+        "unknown_error_false_share": 0.7402912621359223,
+        "abstain_false_rate": 0.134
+      },
+      "baseline_paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.3485714285714286,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.8114035087719298,
+        "abstain_false_rate": NaN
+      }
+    },
+    {
+      "seed": 4,
+      "auc": 0.7839259259259259,
+      "C": 0.1,
+      "tau": 0.5,
+      "val": {
+        "true": 0.9,
+        "false": 0.8633333333333333,
+        "unknown": 0.4537037037037037,
+        "balanced": 0.7390123456790123,
+        "unknown_error_false_share": 0.7423728813559322,
+        "abstain_false_rate": 0.13666666666666666
+      },
+      "test": {
+        "true": 0.9375,
+        "false": 0.826,
+        "unknown": 0.44285714285714284,
+        "balanced": 0.7354523809523809,
+        "unknown_error_false_share": 0.7282051282051282,
+        "abstain_false_rate": 0.168
+      },
+      "paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.4142857142857143,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.824390243902439,
+        "abstain_false_rate": NaN
+      },
+      "baseline_test": {
+        "true": 0.9375,
+        "false": 0.862,
+        "unknown": 0.41285714285714287,
+        "balanced": 0.737452380952381,
+        "unknown_error_false_share": 0.7420924574209246,
+        "abstain_false_rate": 0.132
+      },
+      "baseline_paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.38857142857142857,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.8317757009345794,
+        "abstain_false_rate": NaN
+      }
+    }
+  ]
+}

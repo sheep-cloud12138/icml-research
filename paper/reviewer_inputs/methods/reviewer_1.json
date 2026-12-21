@@ -1,0 +1,320 @@
+{
+  "schema_version": "1.0",
+  "reviewer_id": "methods_1",
+  "reviewer_role": "methods",
+  "review_mode": "comparative",
+  "blind_context": true,
+  "limitations": [
+    "Review scope: only REVIEW_TASK.md, reviewer_prompt.md, review.schema.json, and Manuscript_A.txt through Manuscript_E.txt were read; no network, source lookup, original PDF, repository history, prior review, or parent-directory material was used.",
+    "The supplied text does not include referenced appendices, full-resolution figures, code, or bibliographic details; claims whose support depends only on those unavailable materials were treated as not independently verified, not as established.",
+    "Ranking summary (novelty/rigor/evidence/clarity/fit -> total; recommendation): 1 Manuscript_D 23/23/17/12/14 -> 89, minor_revision; 2 Manuscript_C 23/20/17/13/14 -> 87, minor_revision; 3 Manuscript_A 22/20/16/11/14 -> 83, minor_revision; 4 Manuscript_B 21/17/14/11/13 -> 76, major_revision; 5 Manuscript_E 19/16/14/11/14 -> 74, major_revision.",
+    "Cross-comparison: Manuscript_D edges Manuscript_C because its orbit-disjoint, five-fold/five-seed design, paired bootstrap intervals, dose-response, and multiple probe families test the central claim more directly; Manuscript_C has the sharper conceptual contribution and broader architecture coverage, but relies on one hand-built task and lacks comparable seed-level uncertainty. At the bottom, Manuscript_B ranks above Manuscript_E because clamping causally isolates a mechanism and several readouts, even though it is narrow and under-replicated; Manuscript_E has broader task coverage but its central speed claim is unmeasured and planner/baseline matching is not controlled."
+  ],
+  "manuscripts": [
+    {
+      "anonymous_id": "Manuscript_A",
+      "central_claim": "Training language models with n parallel future-token heads that share a trunk and unembedding improves code and some language performance at scale and enables substantially faster self-speculative decoding without materially increasing training cost.",
+      "evidence_status": "partially_supported",
+      "scores": {
+        "novelty": 22,
+        "rigor": 20,
+        "evidence": 16,
+        "clarity": 11,
+        "fit": 14
+      },
+      "total_score": 83,
+      "rank": 3,
+      "recommendation": "minor_revision",
+      "confidence": 0.8,
+      "summary": "The paper presents a simple multi-token-prediction architecture, a memory-efficient head-wise backward schedule, and self-speculative decoding. Its scaling experiments are substantial and several gains are credible, but the supplied evidence is weaker on cost matching, test-time tuning, and training-run variability than the headline claims imply.",
+      "strengths": [
+        "The empirical program spans six model sizes from 0.3B to 13B parameters on at least 91B code tokens and reports multiple code benchmarks.",
+        "Parameter matching by trading trunk layers for prediction heads is a transparent design choice, and Figure 3 reports dataset-bootstrap uncertainty intervals.",
+        "The work goes beyond one benchmark family with byte-level modeling, multiple epochs, CodeContests fine-tuning, natural-language evaluation, and self-speculative decoding.",
+        "The method and memory schedule are simple enough to be adopted by other large-language-model training pipelines."
+      ],
+      "blocking_issues": [
+        {
+          "priority": "P2",
+          "issue": "The claimed absence of training time and memory overhead is not established by equal parameter counts or by the memory-order argument alone.",
+          "evidence": "Section 1 contribution 1 and Section 2 claim no train time or memory overhead and cite Table S5 for no runtime expense; Section 3 equalizes parameters by removing n-1 trunk layers, which does not by itself equalize FLOPs, activation memory, or wall-clock throughput.",
+          "required_action": "Report measured or analytically audited pre-training FLOPs, peak memory, throughput, and evaluation cost for every n and model size, including the sequential head backward schedule, at both equal parameters and equal compute.",
+          "acceptance_criteria": "The cost-neutral and same-computational-budget claims are supported by explicit compute and memory accounting, or the claims are retracted and all comparisons are relabeled."
+        },
+        {
+          "priority": "P2",
+          "issue": "The principal pass@k comparisons use temperatures selected from test scores, making the reported benchmark values oracle-tuned and potentially optimistic.",
+          "evidence": "Table 1 states that temperatures were chosen optimally based on test scores, and Figure 4 defines its displayed metric as max over test-temperature choices.",
+          "required_action": "Select temperatures on a validation split or use a fixed pre-specified temperature, report the full sensitivity surface, and keep model comparisons under the same selection budget.",
+          "acceptance_criteria": "No test labels are used for model or hyperparameter selection, and the main ranking and uncertainty intervals remain after validation-only selection."
+        },
+        {
+          "priority": "P2",
+          "issue": "The uncertainty analysis captures benchmark-sampling noise but not training-run variability, so stability across seeds is not established for the headline scale and data-regime differences.",
+          "evidence": "Figure 3 and its caption specify 90% intervals from bootstrapping dataset samples; the large-scale tables report no seed-level replication or training-run variance for the 13B and 1T-token comparisons.",
+          "required_action": "Add matched-seed replications for representative small and medium scales and report training-run variance separately from evaluation-resampling variance; temper claims that cannot be replicated at frontier scale.",
+          "acceptance_criteria": "Each qualitative scale trend is accompanied by seed-level uncertainty or an explicit single-run limitation, and the stated direction is stable across the replicated scales."
+        },
+        {
+          "priority": "P3",
+          "issue": "The supplied manuscript contains inconsistent scale statements and depends on unavailable appendices, tables, and references for several central details.",
+          "evidence": "The introduction claims models up to 13B parameters, whereas the conclusion says up to 7B parameters and 1T tokens; several methods, tables, and links are replaced by [REF], [LINK], or absent appendix material.",
+          "required_action": "Reconcile the model-scale statements, make the appendix tables available, and remove or explain placeholders that are needed to audit the claims.",
+          "acceptance_criteria": "A reader can resolve every model scale, cite each empirical result to a present table or figure, and verify the claimed implementation details from the submitted manuscript."
+        }
+      ],
+      "minor_issues": [
+        "The abstract's roughly 15% average code improvement is not accompanied by a precise definition of the average or a single interval for that aggregate.",
+        "The natural-language conclusion should separate ROUGE-based summarization gains from the multiple-choice regressions and the GSM8K reversal.",
+        "The mechanism discussion in Section 5 is an illustrative account, not a tested explanation of the observed scale effects.",
+        "The paper should clarify that self-speculative decoding speeds generation but does not accelerate training or improve general reasoning by itself."
+      ],
+      "decision_rationale": "Novelty 22/25 (-3): multi-token prediction is explicitly prior work, and the new contribution is the large-scale pretraining evidence, memory schedule, and self-speculative decoding rather than the objective itself. Rigor 20/25 (-5): the design is strong, but equal parameter counts are not equal compute, pass@k uses test-selected temperatures, and the central overhead claim lacks an auditable accounting. Evidence 16/20 (-4): the breadth and scale are persuasive, but 1T-token code results are mixed, natural-language gains are benchmark-dependent, and dataset-bootstrap intervals do not measure training variance. Clarity 11/15 (-4): the paper is organized, yet the 13B/7B inconsistency, dense tables, inaccessible appendices, and placeholders impede verification. Fit 14/15 (-1): the work is highly relevant and practical, with applicability reduced by its frontier compute requirements. The core empirical contribution is worth retaining, so the recommendation is minor revision rather than rejection."
+    },
+    {
+      "anonymous_id": "Manuscript_B",
+      "central_claim": "In a small attention-only transformer trained on a synthetic few-shot task, clamping circuit computations throughout training shows that induction-head formation is driven by three interacting subcircuits and that induction and previous-token heads are functionally redundant.",
+      "evidence_status": "partially_supported",
+      "scores": {
+        "novelty": 21,
+        "rigor": 17,
+        "evidence": 14,
+        "clarity": 11,
+        "fit": 13
+      },
+      "total_score": 76,
+      "rank": 4,
+      "recommendation": "major_revision",
+      "confidence": 0.75,
+      "summary": "The paper introduces activation clamping during training as an artificial-optogenetics framework and uses it to decompose induction-head formation into three interacting subcircuits. The within-setting interventions are informative, but the evidence is too narrow and insufficiently replicated to establish a general mechanism or a stable causal decomposition.",
+      "strengths": [
+        "Clamping activations during training with proper gradient routing is a genuinely useful methodological extension beyond post-hoc circuit ablations.",
+        "The synthetic task cleanly separates held-out classes from held-out relabelings, allowing separate checks of matching and copying behavior.",
+        "The ablation series reveals head redundancy, additive contributions, and many-to-many previous-token wiring that single-head knockout studies could miss.",
+        "The paper connects a toy model of interacting learned components to measured loss phase changes, making the proposed decomposition falsifiable."
+      ],
+      "blocking_issues": [
+        {
+          "priority": "P1",
+          "issue": "The three-subcircuit causal decomposition is demonstrated in one architecture, one task, and a single initialization, so the evidence cannot distinguish a general induction-circuit mechanism from that optimization trajectory.",
+          "evidence": "Section 2.1 fixes a two-layer attention-only transformer and one synthetic Omniglot-style task; Section 4.2 identifies the subcircuits from this setting, and the one-head training experiment in Figure 4b explicitly uses networks trained from the same random initialization.",
+          "required_action": "Repeat the main clamping decomposition across pre-specified random seeds and initializations, at least one other layer/head configuration, and a second task or data distribution; report the consistency of the three-subcircuit pattern before making a general claim.",
+          "acceptance_criteria": "The same qualitative decomposition and phase-change explanation recur across independent initializations and at least one held-out setting, or the contribution is explicitly limited to the single analyzed model."
+        },
+        {
+          "priority": "P2",
+          "issue": "Most central claims lack statistical replication or uncertainty reporting, and several head-level conclusions are drawn from single runs or shared-initialization comparisons.",
+          "evidence": "The main-text figures and ablations do not report seed counts, confidence intervals, or variability; Figure 4b compares heads trained from the same initialization, while Figure 3 and the loss curves do not establish run-to-run stability.",
+          "required_action": "Report the number of independent runs for each intervention, plot or tabulate variability, and avoid treating individual head rankings as stable mechanisms without matched-seed evidence.",
+          "acceptance_criteria": "Every load-bearing claim about head ordering, additivity, and phase-change timing has an explicit sample size and uncertainty estimate, and the qualitative ordering survives independent seeds."
+        },
+        {
+          "priority": "P2",
+          "issue": "The clamping analysis does not yet separate the proposed subcircuit decomposition from generic effects of forcing intermediate activations to final or artificial values.",
+          "evidence": "Section 4.2 iteratively clamps attention patterns, values, and copy operations at activation level, then classifies loss-curve shape as evidence for subcircuits; no random-activation, mismatched-timing, or irrelevant-component clamp controls are reported in the main text.",
+          "required_action": "Add negative controls that clamp equally complex but task-irrelevant activations, vary clamp timing and magnitude, and compare quantitative fits of the three-subcircuit account against simpler two- or one-component accounts.",
+          "acceptance_criteria": "Only the proposed circuit-specific interventions produce the claimed smoothing and phase-change decomposition, and the three-subcircuit model outperforms simpler alternatives under a pre-specified quantitative criterion."
+        },
+        {
+          "priority": "P3",
+          "issue": "The supplied manuscript relies on inaccessible appendices, placeholder references, and an unavailable code link for essential implementation and reproducibility details.",
+          "evidence": "Appendix sections are cited for the optimized setup, proof, ablations, and tooling; the data and framework links appear as [LINK], and many citations appear as [REF].",
+          "required_action": "Provide the referenced appendices and code documentation in the reviewed artifact and replace placeholders needed to reproduce the dataset, model, and clamp operations.",
+          "acceptance_criteria": "A reader can reconstruct the model, data, interventions, and reported analyses from the submitted materials without relying on absent text or links."
+        }
+      ],
+      "minor_issues": [
+        "The terms components, subcircuits, and computations are used interchangeably; define their operational meaning once and use it consistently.",
+        "The paper should state whether the reported phase-change timings are robust to optimizer, learning-rate, and early-stopping choices.",
+        "The claim that the clamped subcircuits evolve smoothly is based mainly on visual curve shape; a quantitative growth-rate or model-comparison statistic would make it stronger."
+      ],
+      "decision_rationale": "Novelty 21/25 (-4): induction circuits and post-hoc ablation are established topics, while causal clamping throughout training and the three-subcircuit decomposition are new and meaningful. Rigor 17/25 (-8): the intervention design is creative, but there is no independent-seed replication, the main decomposition uses one task and initialization, and the specificity of clamping is not controlled. Evidence 14/20 (-6): the toy experiments support redundancy and additive behavior, yet they cannot carry a general mechanistic claim without broader replication. Clarity 11/15 (-4): the narrative is readable, but the missing appendices, placeholders, and qualitative curve classification reduce auditability. Fit 13/15 (-2): the work is relevant to mechanistic interpretability but is specialized and small-scale. The central within-setting observation is valuable, so major revision is appropriate rather than rejection."
+    },
+    {
+      "anonymous_id": "Manuscript_C",
+      "central_claim": "Teacher-forced next-token training can learn a Clever Hans continuation shortcut on lookahead tasks, lose supervision for the first token, and fail in-distribution even when autoregressive inference is not the cause.",
+      "evidence_status": "supported",
+      "scores": {
+        "novelty": 23,
+        "rigor": 20,
+        "evidence": 17,
+        "clarity": 13,
+        "fit": 14
+      },
+      "total_score": 87,
+      "rank": 2,
+      "recommendation": "minor_revision",
+      "confidence": 0.8,
+      "summary": "The paper sharply separates training-time teacher forcing from inference-time autoregression and constructs a minimal path-star graph task that exposes a training-specific failure. Controlled metrics for cheating and first-token accuracy, together with teacherless and reversed-target interventions, make the main counterexample convincing, although the formal intractability claim and practical remedy are weaker than the surrounding rhetoric.",
+      "strengths": [
+        "The distinction between teacher forcing and autoregressive inference is conceptually precise and yields different, testable failure predictions.",
+        "The path-star task is simple, exactly checkable, and admits in-distribution tests after the model has fit the training data perfectly.",
+        "The failure is reproduced across Transformer and Mamba architectures, including a pretrained GPT-2 model, reducing the chance that it is an architecture-specific artifact.",
+        "The teacherless and reversed-target interventions provide meaningful evidence that the missing first-token supervision, rather than only inference-time error accumulation, drives the failure."
+      ],
+      "blocking_issues": [
+        {
+          "priority": "P2",
+          "issue": "Proposition 3 is presented as an exponential lower bound, but its assumptions are narrow and do not by themselves establish that gradient-based learning must brute-force the proposed subroutine space.",
+          "evidence": "Proposition 3 assumes a finite set of discrete-output candidate subroutines, all-or-nothing sensitivity of the first k tokens, and supervision from those k tokens; the surrounding text concludes that the learner must necessarily search an exponential space, which is stronger than the stated conditions prove.",
+          "required_action": "Either provide a complete formal proof with explicit optimization model and assumptions, or relabel the result as an informal conditional argument and remove the necessity and intractability language.",
+          "acceptance_criteria": "The theorem's assumptions, quantifiers, and conclusion are stated formally and proved, or the paper's claims are consistently limited to an empirical counterexample plus a heuristic search-space intuition."
+        },
+        {
+          "priority": "P2",
+          "issue": "The empirical failure is striking, but the main results are not accompanied by independent-seed variation or uncertainty intervals.",
+          "evidence": "Figures 3 and 4 and Tables 2 through 4 report model behavior across graph families but do not specify seed-level replication or confidence intervals for the claimed near-chance accuracies and successes.",
+          "required_action": "Run multiple independent seeds per architecture and graph family, report training-success rates and confidence intervals, and separate variation across seeds from variation across test graphs.",
+          "acceptance_criteria": "The main failure and each remedial intervention have uncertainty estimates across runs, and the claimed distinctions remain outside overlapping intervals or are explicitly qualified."
+        },
+        {
+          "priority": "P3",
+          "issue": "The practical alternatives are much more limited than the discussion sometimes suggests: teacherless training fails to fit most reported settings, and reversed training uses an oracle target transformation.",
+          "evidence": "Section 5 reports that teacherless training is too hard in most cases and succeeds only on easier graphs; the reversal experiment changes the prediction order rather than supplying a general training method.",
+          "required_action": "Reframe both interventions as diagnostic controls rather than deployable remedies, and state the conditions under which a practitioner could obtain equivalent supervision or a valid target ordering.",
+          "acceptance_criteria": "The conclusion treats the interventions as probes of the failure mechanism and does not imply that either is a general solution for natural-language pretraining."
+        },
+        {
+          "priority": "P3",
+          "issue": "Several derivations, notation transitions, references, and appendix-dependent results in the supplied manuscript are not audit-ready.",
+          "evidence": "The text contains indexing and symbol inconsistencies, multiple [REF] placeholders, and references to appendices for limitations and additional analyses that are absent from the supplied file.",
+          "required_action": "Clean the notation and provide the cited appendices and reference information needed to verify the task construction and experiments.",
+          "acceptance_criteria": "A reader can follow every equation and reproduce the data and training pipeline from the submitted text without unresolved placeholders."
+        }
+      ],
+      "minor_issues": [
+        "The story-writing analogy is insightful as a motivating conjecture but should not be read as evidence about natural-language pretraining.",
+        "The paper should clarify that the path-star construction is purposely designed to make the first response token carry the lookahead burden; this is a feature of the counterexample, not a generic property of all next-token tasks.",
+        "The relationship between the exact-match path metric and the claimed planning failure could be summarized in a small decision table."
+      ],
+      "decision_rationale": "Novelty 23/25 (-2): exposure bias and teacher forcing are known, but the Clever Hans/indecipherable-token decomposition and the controlled counterexample are a distinctive and valuable reframing. Rigor 20/25 (-5): the experimental logic is excellent, yet the exponential lower bound is overclaimed and the main results lack seed-level uncertainty. Evidence 17/20 (-3): multiple architectures and interventional controls strongly support the existence of the failure, but the evidence comes from one hand-built task and the positive alternatives are limited. Clarity 13/15 (-2): the argument is unusually clear, with some notation, placeholder, and appendix issues. Fit 14/15 (-1): the work speaks directly to foundational questions about language-model training and planning. The central empirical contribution holds, so the recommendation is minor revision."
+    },
+    {
+      "anonymous_id": "Manuscript_D",
+      "central_claim": "On an exactly labeled partial-order task, random fact order produces a readout-level representation failure in separating UNKNOWN from FALSE, while canonical fact order during training plus random names and inference-time name canonicalization creates a usable three-way decision.",
+      "evidence_status": "supported",
+      "scores": {
+        "novelty": 23,
+        "rigor": 23,
+        "evidence": 17,
+        "clarity": 12,
+        "fit": 14
+      },
+      "total_score": 89,
+      "rank": 1,
+      "recommendation": "minor_revision",
+      "confidence": 0.8,
+      "summary": "The paper combines an exactly labeled open-world partial-order task, orbit-disjoint splits, a five-fold/five-seed factorial, multiple probe readouts, and a fact-order dose response to distinguish representation failure from output suppression. The controlled evidence is the strongest among the five manuscripts, but the general stage assignment and the interpretation of probe failures require more careful scoping.",
+      "strengths": [
+        "Whole-orbit held-out splits prevent the same canonical prompt from appearing under another surface form in training and test.",
+        "The main comparison uses five folds and five seeds with paired fold-level cluster-bootstrap intervals rather than treating templates or seeds as independent samples.",
+        "The conclusion is tested through multiple readouts and interventions, including layerwise probes, query-span and mean-pooled states, nonlinear probes, gates, a fact-order dose response, and a non-neural learner.",
+        "The paper reports negative and boundary results on ProofWriter, controlled English, Latin squares, multi-token names, and a second model family instead of claiming universal transfer."
+      ],
+      "blocking_issues": [
+        {
+          "priority": "P2",
+          "issue": "The broad claim that fact order is a training representation while names are an inference interface is not supported outside the synthetic setting and is explicitly reversed or weakened by the external tests.",
+          "evidence": "Sections 5 and 7 report that ProofWriter UNKNOWN recall falls to roughly 0.006 to 0.058, controlled English shifts the advantage toward canonical names, Latin squares favor full canonicalization, and multi-token names reverse the CR advantage.",
+          "required_action": "State the stage assignment as a conditional diagnostic rather than a general rule, and either add a natural-language task in which the predicted coordinate assignment and UNKNOWN repair both transfer, or move the external failures into the central claim rather than the scope section.",
+          "acceptance_criteria": "The abstract and conclusion make the conditions and failure boundaries explicit, and no general recommendation is made beyond settings where the binding coordinate has been independently established."
+        },
+        {
+          "priority": "P2",
+          "issue": "The conclusion that the distinction is absent from the representation, rather than merely unavailable to the tested readouts, depends on a finite probe family and should be stated as a readout-level result.",
+          "evidence": "Section 4.4 reports five probe variants and a gate, but all probes are fit to checkpoint activations and the paper itself calls the finding a readout-level claim; a low probe AUROC cannot rule out a distributed or nonlinear code that these probes do not capture.",
+          "required_action": "Add a stronger causal readout test, such as activation steering or targeted interchange interventions, or explicitly rename the phenomenon as a failure of the tested readout rather than a failure of the representation.",
+          "acceptance_criteria": "The central wording matches the evidence: either a richer intervention recovers the distinction, or the paper consistently limits the claim to the tested probes and stated model classes."
+        },
+        {
+          "priority": "P2",
+          "issue": "The manuscript contains many experiments, folds, and comparisons without a clear family-wise confirmatory analysis, making some apparently decisive differences vulnerable to selective reporting or multiplicity.",
+          "evidence": "The design uses numerous E-numbered experiments, several post-hoc folds, scale checks, external tests, and a prediction ledger that is described as a design audit rather than a family-wise significance test.",
+          "required_action": "Identify the primary pre-registered contrast and primary outcome before the experiment set, report all attempted conditions, and apply a multiplicity adjustment or independent replication to secondary claims.",
+          "acceptance_criteria": "The central factorial, dose-response, and probe conclusions are supported by a clearly designated confirmatory analysis, while exploratory and post-hoc findings are labeled and not used as independent proof."
+        },
+        {
+          "priority": "P3",
+          "issue": "The manuscript's dense experiment identifiers and appendix dependencies make the evidence chain difficult to audit from the supplied text.",
+          "evidence": "The main body repeatedly refers to E49, E57, E61, E62, Appendix Table 5, Appendix Table 8, and Appendix B.6, while several references appear as [REF] and the appendices are not supplied.",
+          "required_action": "Add a compact experiment map that states each condition, split, seed count, primary metric, and whether it is confirmatory or exploratory; include the referenced tables and references in the reviewed artifact.",
+          "acceptance_criteria": "A reader can reconstruct the complete evidence chain and distinguish primary from post-hoc results without consulting absent material."
+        }
+      ],
+      "minor_issues": [
+        "The main model is a six-layer encoder on a four-element task; the paper should explain more directly why this setting is diagnostic rather than merely convenient.",
+        "The native, canonical, raw-seen, and raw-unseen columns are well defined but easy to confuse; a short worked prompt example would reduce interpretation errors.",
+        "The ProofWriter and controlled-English samples are small, so their negative results should be presented as boundary tests rather than tests of equivalence.",
+        "The paper should clarify that a perfect canonicalizer may not be available in realistic natural-language settings."
+      ],
+      "decision_rationale": "Novelty 23/25 (-2): symmetry randomization and canonicalization are established tools, but the stage decomposition and the representation-versus-threshold diagnosis are a substantial new framing. Rigor 23/25 (-2): the orbit split, matched seeds, paired fold bootstrap, multiple readouts, and dose response are excellent, with remaining issues in external validity, probe interpretation, and multiplicity. Evidence 17/20 (-3): the synthetic evidence is strong, but the natural-language repair fails and the second model family supports only part of the story. Clarity 12/15 (-3): the prose is precise yet crowded with experiment IDs and appendix dependencies. Fit 14/15 (-1): the diagnostic is highly relevant to reliable reasoning, with practical reach limited by its controlled setting. The core result is sufficiently supported for minor revision rather than major revision."
+    },
+    {
+      "anonymous_id": "Manuscript_E",
+      "central_claim": "A causal transformer with discrete bottlenecks can learn an action-conditioned latent transition graph that preserves next-observation prediction, yields near-optimal path planning when paired with an external solver, and supports in-context map learning in new partially observed environments.",
+      "evidence_status": "partially_supported",
+      "scores": {
+        "novelty": 19,
+        "rigor": 16,
+        "evidence": 14,
+        "clarity": 11,
+        "fit": 14
+      },
+      "total_score": 74,
+      "rank": 5,
+      "recommendation": "major_revision",
+      "confidence": 0.72,
+      "summary": "The paper introduces discrete bottlenecks into a causal sequence model and extracts a transition graph that is used by an external shortest-path solver. The empirical suite is broad and several map-recovery results are convincing, but the central efficiency claim is not measured and the planner, baseline, and graph-construction choices leave the source of the gains insufficiently isolated.",
+      "strengths": [
+        "The experimental suite covers aliased 2D rooms, a non-Euclidean aliased cube, visually rich simulated 3D environments, a text in-context-learning dataset, and new in-context rooms.",
+        "The paper demonstrates that a single bottleneck is insufficient in several settings and that the multi-step or next-encoding objectives substantially improve map recovery.",
+        "The learned maps are not only visualized but also paired with an external solver and evaluated against ground-truth shortest paths and graph edit distance.",
+        "The negative result that multiple bottlenecks are redundant rather than disentangled is reported openly and is useful for future architecture design."
+      ],
+      "blocking_issues": [
+        {
+          "priority": "P1",
+          "issue": "The headline claim that TDB solves planning exponentially faster is not supported by any measured runtime, operation count, or end-to-end cost comparison.",
+          "evidence": "The introduction and conclusion claim exponential speedup, but Tables 1 and 2 report only next-observation accuracy, ImpFallback, RatioSP, and NormGED; no wall-clock, FLOPs, graph-construction cost, quantizer cost, or solver latency is reported.",
+          "required_action": "Measure end-to-end planning time and compute, including sequence encoding, bottleneck quantization, graph construction, and external shortest-path search, and compare with forward-rollout baselines under matched hardware and problem budgets.",
+          "acceptance_criteria": "The speed claim is replaced or supported by measured latency and complexity curves across graph size, aliasing, and path distance, with all TDB overhead included."
+        },
+        {
+          "priority": "P2",
+          "issue": "The planning comparison changes both the learned representation and the planning algorithm, so superior performance cannot be attributed cleanly to the discrete-bottleneck map.",
+          "evidence": "Section 4.1 compares only a vanilla transformer, an LSTM, and TDB variants; TDB is paired with networkx shortest path on a learned graph, while vanilla models use stochastic forward rollouts. No matched-budget beam search, supervised world model, CSCG-style baseline, or other discrete-latent planner is evaluated in the main text.",
+          "required_action": "Add strong learned-world-model and discrete-latent baselines, and equalize the search or sample budget where possible; otherwise frame the contribution as a system that combines a map extractor with a solver rather than as an isolated architectural improvement.",
+          "acceptance_criteria": "The planning advantage remains against at least one competitive map-learning baseline and under a matched planning budget, or the causal attribution of the gain is explicitly narrowed."
+        },
+        {
+          "priority": "P2",
+          "issue": "The cognitive-map construction depends on hand-selected quantization, Hamming-distance, transition-count, and discarded-node mapping choices whose sensitivity is not established in the supplied manuscript.",
+          "evidence": "Section 3.6 introduces K=1000 codes, dHamming=0.25, tratio=0.1, thresholding of the transition count tensor, and a procedure that maps discarded nodes to retained nodes without a main-text sensitivity or selection analysis.",
+          "required_action": "Report validation-selected values and sensitivity curves for every map-construction hyperparameter, including held-out environments and seeds, and ablate the discarded-node mapping.",
+          "acceptance_criteria": "Planning quality and graph recovery are stable over a documented hyperparameter range or are selected without test data, and the map-extraction procedure is independently reproducible."
+        },
+        {
+          "priority": "P2",
+          "issue": "The text-graph interpretability claim is supported mainly by a visual embedding of five colored clusters rather than by a quantitative structure-recovery test.",
+          "evidence": "Section 4.4 reports GINC in-context accuracy and states that Figure 4 shows five clusters corresponding to concepts, but the main text gives no concept-recovery metric, uncertainty interval, or seed-level analysis; the numerical table is in an absent appendix.",
+          "required_action": "Quantify concept and transition recovery on GINC across seeds, including cluster purity, graph edit distance, and comparison with a null or randomized-label baseline.",
+          "acceptance_criteria": "The claim that TDB learns interpretable text structure is supported by a pre-specified metric with uncertainty across runs, not only by a visualization."
+        },
+        {
+          "priority": "P3",
+          "issue": "Reproducibility and scope information are incomplete in the supplied manuscript.",
+          "evidence": "Many references and data links are placeholders, the appendices containing training details and numerical tables are absent, and the method first accepts only categorical observations, with single-bottleneck failure in 3D reported but not resolved.",
+          "required_action": "Provide the code, data-generation scripts, appendix tables, and exact model/training configuration, and state the categorical-input limitation prominently in the abstract.",
+          "acceptance_criteria": "An independent reader can reproduce the main prediction, map-recovery, and planning tables from the submitted materials and can identify the supported input regime without inference."
+        }
+      ],
+      "minor_issues": [
+        "The claim that vanilla transformers cannot solve the task is stronger than the evidence: they fail under the chosen stochastic forward-rollout procedure, which is not the only possible inference method.",
+        "The 2D and 3D results show different optimal configurations, so the paper should give a selection rule rather than presenting M=4 and S=3 as generally preferable.",
+        "The relation between RatioSP, ImpFallback, and validity should be summarized in one equation or worked example; the current metric description is easy to misread.",
+        "The noise experiment varies observation corruption but does not vary action noise, graph-topology shift, or deployment-time quantization shift."
+      ],
+      "decision_rationale": "Novelty 19/25 (-6): vector quantization, cognitive maps, and sequence-model world models each have substantial prior art, and the contribution is the specific integration and transition-graph construction rather than a new planning principle. Rigor 16/25 (-9): the empirical suite is broad, but the speed claim is unmeasured, the planner comparison is confounded, the map thresholds are hand-tuned, and the text-structure evidence is mostly qualitative. Evidence 14/20 (-6): prediction and map-recovery results are repeatedly strong, yet the central efficiency claim and the attribution to the bottleneck are not established. Clarity 11/15 (-4): the architecture is explainable, but dense appendices, missing numerical tables, and several conceptual shortcuts obscure the evidence. Fit 14/15 (-1): the work is relevant to planning and representation learning, with practical value limited by the categorical-input and map-construction assumptions. The core system result is worth preserving, so the recommendation is major revision rather than rejection."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "created": "2026-11-01",
+    "timezone": "Asia/Hong_Kong",
+    "rule": "Frozen after marginal MTP reached only 48.6% first-step accuracy and a 50.1% arm probe, consistent with choosing an arbitrary center neighbor. Frozen before running Ranking-into-the-Future.",
+    "contrast": "Marginal MTP uses three independent future heads. Ranking MTP uses one shared output head and a Plackett-Luce ordering loss over the future suffix, with previously ranked nodes masked."
+  },
+  "H1R": {
+    "hypothesis": "A shared-bottleneck ranking MTP turns the arbitrary-neighbor shortcut into a source-to-endpoint route.",
+    "quantitative_prediction": {
+      "steps": 600,
+      "decoy_parents": 6,
+      "first_step_accuracy": ">= 0.75",
+      "exact_teacher_forced_accuracy": ">= 0.75",
+      "first_step_accuracy_each_arm": ">= 0.65",
+      "block1_step1_accuracy": ">= 0.40",
+      "block1_arm_choice_accuracy": ">= 0.70",
+      "ranking_minus_marginal_first_step": ">= 0.15"
+    },
+    "failure_meaning": "If both arms improve but the first-block probes do not, joint supervision changes computation later than the proposed layer-1 mechanism. If output remains near 0.50, the ranking objective did not overcome the valid-neighbor shortcut."
+  },
+  "H2R": {
+    "hypothesis": "If ranking MTP creates a route state, the route remains linearly decodable after removing ranking supervision.",
+    "quantitative_prediction": {
+      "mtp_steps_before_removal": 500,
+      "ntp_steps_after_removal": 500,
+      "refit_arm_probe_drop_points": "<= 0.10",
+      "frozen_arm_probe_retention": ">= 0.75"
+    },
+    "failure_meaning": "Refit decodability loss indicates erasure. Refit retention with frozen-probe loss indicates rotation of the readout basis."
+  }
+}

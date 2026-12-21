@@ -1,0 +1,15 @@
+templates 9984 6133 1702 2149
+train templates 6133 prompts 1122 queryunits 2805 iso 10
+val templates 1702 prompts 620 queryunits 816 iso 10
+test templates 2149 prompts 729 queryunits 987 iso 10
+test prompts seen train 706 / 729 seen val 327 seen trainval 728
+test templates exact prompt in train 2083 / 2149
+fact sets 1152 both hidden true/false 1056 single 96
+test query units seen train same pos/query 0 / 148
+true 491 overlap 0.9674134419551935
+false 1658 overlap 0.9698431845597105
+unique facts_pos 128 unique fact pairs 1152
+label ambiguity within prompt 1056
+train distinct prompt-label pairs 1850
+test distinct prompt-label pairs 1028
+shared prompt same label 201 opposite label 505

@@ -1,0 +1,172 @@
+\section{Task, Data, and Protocol Details}
+\label{app:details}
+
+\subsection{Open-world label calculation}
+
+For a fixed finite universe $U$ with $|U|=n$, a prompt is a pair
+$(D^+,D^-)$ of positive and negative comparisons and a query $q=(a,b)$.
+A completion is a partial order on $U$ that contains $D^+$ and is disjoint from
+$D^-$. We enumerate all $219$ labeled partial orders on four elements and compute
+the version space for each prompt. The label is \True{} if every completion
+contains $a\preceq b$, \False{} if no completion contains it, and \Unk{}
+otherwise. We use the exact enumeration as a label oracle. The generation code
+filters out prompts whose query is itself a direct fact or whose reverse is a
+direct positive fact. Every retained template has three positive and two negative
+facts, so the token length is constant across classes.
+
+The five-element bank is generated independently with the same recipe and a
+different random seed. It has $120$ examples per label. A second six-element bank
+is generated afresh with seed $20261104$ and $120$ examples per label; it has the
+same three-positive/two-negative template and is independent of the five-element
+bank. Neither structural bank is used for training or model selection.
+
+\subsection{Splits and leakage audit}
+
+Table~\ref{tab:splits} reports the five-fold split sizes. The fact-group split
+groups templates by the canonical fact set; the prompt-group split groups by the
+canonical fact set and query. The whole group is assigned to one fold, so no
+canonical structure can appear in both training and test under a different name.
+We verified zero canonical-key overlap between train, validation, and test in
+every fold. Test templates are sampled without replacement with a target of $120$
+per label; the actual count is smaller when a test group contains fewer templates
+of a class.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Split sizes for the main four-element experiments. ``Fact'' is the
+fact-group split; ``Prompt'' holds out facts plus query. Values are ranges over
+the five folds; ``/ label'' means templates per label. Test sets have
+$288$--$336$ templates per fold.}
+\label{tab:splits}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & Fact & Prompt \\
+\midrule
+Templates & $9{,}984$ & $9{,}984$ \\
+Canonical groups & $52$ & $192$ \\
+Train groups & $30$--$33$ & $114$--$117$ \\
+Val groups & $9$--$11$ & $37$--$39$ \\
+Test groups & $9$--$11$ & $37$--$39$ \\
+Train / label & $900$ & $900$ \\
+Val / label & $70$ & $70$ \\
+Test / label & $96$--$120$ & $96$--$120$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Model and optimization}
+
+The tiny model is a six-layer encoder-only Transformer. Each token is embedded
+with a learned token embedding and a learned positional embedding; the final-token
+representation is passed through a three-way linear classifier. The model has
+width $128$, four attention heads, feed-forward width $512$, and dropout $0.05$.
+We use AdamW with learning rate $10^{-3}$, weight decay $0.01$, batch size $128$,
+a cosine learning-rate schedule, at most $16$ epochs, and early stopping with
+patience $4$ on the validation group fold. Random symbol and fact permutations are
+drawn independently for each training prompt. The canonical condition uses the
+lexicographically smallest symbol assignment and sorts facts by
+(negative, source, target). E41 additionally supports a no-position variant that
+removes the learned positional embedding while keeping token embeddings, depth,
+width, optimization, folds, and seeds unchanged. The random test condition averages eight independent
+nuisance draws; the canonical test condition is deterministic.
+
+The GBM baseline uses histogram gradient boosting with $300$ iterations, learning
+rate $0.05$, $15$ leaves, and L2 regularization $1.0$. Its features are the
+canonical positive adjacency matrix, negative adjacency matrix, query indicator,
+transitive closure of the positive facts, and the positive/negative fact counts.
+It is trained on the same training templates as the Transformer and tested on the
+same fold.
+
+\subsection{Pythia details}
+
+Pythia-70M is fine-tuned end-to-end with a three-way head on the final non-padding
+token. The prompt format is
+\texttt{OPEN | a -> b | ... | QUERY a -> b}; negative facts use
+\texttt{!=}. Seen names are $a$--$d$, raw unseen names are $e$--$h$. We use
+batch size $32$, learning rate $2\times10^{-5}$, weight decay $0.01$, at most four
+epochs, patience $2$, and three seeds on fold $0$. The asymmetric Pythia condition
+trains with random symbols and canonical facts, then evaluates with the
+canonicalized interface. The Pythia result is a boundary test; it is not a
+five-fold estimate.
+
+\subsection{Position-ablation details}
+
+E41 uses the same fact-group split as E30/E36, with random symbols in both
+conditions. The learned-position arm reproduces the standard model; the
+no-position arm removes the positional embedding before the encoder. We run five
+folds and five seeds for each of random/random and random/canonical facts. The
+gap is computed on native seen names. The fold-cluster bootstrap resamples the
+five folds and keeps the two conditions paired within each fold-seed run.
+
+\subsection{Qwen details}
+
+Qwen2.5-0.5B-Instruct is fine-tuned end-to-end with a three-way head on the
+same fold-$0$ fact-group split. We use bf16, batch size $4$, learning rate
+$2\times10^{-5}$, weight decay $0.01$, two epochs, and $300$ training examples
+per label. Seen names are \texttt{a}--\texttt{d}; raw unseen names are
+\texttt{e}--\texttt{h}. The run uses three seeds on fold $0$ and is a boundary
+test, not a five-fold estimate.
+
+\subsection{Latin-square details}
+
+The Latin-square bank contains the twelve $3\times3$ Latin squares. A prompt
+contains two positive and two negative cell-value facts; the query is a cell-value
+claim on a distinct cell. The label is computed by enumerating the Latin squares
+consistent with the facts. A canonical group is the orbit under row, column, and
+value permutations together with fact reordering. The bank has $2{,}068$ groups
+and $3{,}000$ templates per label before splitting. We use five folds, five seeds,
+and the same tiny architecture; the only difference is that the bank is generated
+from Latin squares rather than posets.
+
+\subsection{Six-element details}
+
+E42 uses the same four-element fact-group training folds as E30/E36 and evaluates
+on the fresh six-element bank. The bank construction enumerates six-element
+posets, samples three positive and two negative facts per prompt, and computes the
+exact open-world label by version-space enumeration. All conditions share the
+same six-element test set. We use five folds and five seeds; the reported
+intervals are fold-cluster intervals for paired condition differences.
+
+\subsection{Bootstrap and paired intervals}
+
+The main canonical-minus-random interval resamples whole canonical fact groups
+within each fold, uses the same sampled groups for both models, and averages over
+seeds. It uses $4{,}000$ bootstrap draws. The five-element comparison uses a paired
+fold-seed analysis because the OOD bank is shared across conditions; we report the
+approximate $t$ interval over $25$ runs. Because those runs reuse one OOD bank, we
+also resample the five folds as clusters with $4{,}000$ draws. This treats
+fold-level variation as the independent unit and avoids treating the $25$ runs as
+$25$ independent datasets. The E41 and E42 intervals use the same fold-cluster bootstrap with $4{,}000$
+draws. E42 reuses one fresh six-element test bank across conditions, so its
+interval describes optimization stability on that bank rather than independent
+test-set sampling. The Latin-square interval is paired by fold and seed.
+We do not use a normal approximation for the main fact-group result; the cluster
+bootstrap respects the group structure.
+
+\subsection{Protocol deviations}
+
+Several deviations from an ideal clean run are recorded here. First, the E35
+name-invariance-by-factor analysis uses the E36 retrained models because the E31
+checkpoints were not saved. The E36 models use the same split, architecture,
+training conditions, and evaluation code, but they are independent retrainings;
+E35 is therefore a matched re-run, not a reload of E31 weights. Second, the
+pre-registered E33/E39 five-element results use fold $0$ only. A post-hoc five-fold
+extension is reported in Section~\ref{sec:results}: random/random reaches $0.483$,
+full canonicalization $0.652$, and the asymmetric recipe $0.710$. The five-element
+bank is shared across folds and seeds, so the extension increases model coverage
+but not dataset diversity; its paired interval treats fold-seed runs as units and
+does not re-score the original predictions. Third, E36 was originally run with
+three seeds; the five-seed transfer matrix and output agreement numbers are also a
+post-hoc stability extension. It was run after the original predictions were
+frozen and does not change their pass/fail status. It reproduces the ordering and
+leaves every qualitative conclusion in the three-seed run intact. Fourth, E41 was
+frozen before running and all three
+predictions pass. Its no-position arm is a necessity test: it removes positional
+information and thereby removes the task signal as well, so it cannot identify a
+specific circuit. Fifth, E42 was frozen before running and all three predictions
+pass; its six-element bank is independent of the five-element bank, but all
+conditions still share the same six-element test set. The E42 interval therefore
+measures stability across folds and seeds, not independent sampling of new
+structures.

@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "created": "2026-11-01",
+    "timezone": "Asia/Hong_Kong",
+    "rule": "Frozen after the v1 failed pilot and before any decoy-parent run.",
+    "reason_for_v2": "The v1 endpoint was reverse-reachable through a unique chain. Six decoy incoming edges make the endpoint and its predecessor ambiguous under backward local traversal while preserving a unique source-to-endpoint route."
+  },
+  "H1C": {
+    "hypothesis": "With reverse-search decoys, MTP must encode the source-to-endpoint arm before emitting the first path node.",
+    "quantitative_prediction": {
+      "steps": 600,
+      "mtp_first_step_accuracy": ">= 0.65",
+      "ntp_first_step_accuracy": "<= 0.35",
+      "block1_step1_accuracy": ">= 0.40",
+      "block1_arm_choice_accuracy": ">= 0.70",
+      "mtp_minus_ntp_arm_probe_gap": ">= 0.15"
+    },
+    "failure_meaning": "If the endpoint decoys erase the output advantage, standard marginal MTP is not a reliable planning-signal intervention on this topology. If output improves but the first-block arm probe does not, planning is computed later than claimed."
+  },
+  "H2C": {
+    "hypothesis": "A decoy-constrained MTP arm state, if learned, is retained after the auxiliary loss is removed.",
+    "quantitative_prediction": {
+      "mtp_steps_before_removal": 300,
+      "ntp_steps_after_removal": 300,
+      "refit_arm_probe_drop_points": "<= 0.10",
+      "frozen_arm_probe_retention": ">= 0.75"
+    },
+    "failure_meaning": "A low refitted probe means the information is erased. Good refitted but poor frozen probe means coordinate rotation rather than information loss."
+  }
+}

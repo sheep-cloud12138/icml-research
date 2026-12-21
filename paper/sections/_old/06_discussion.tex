@@ -1,0 +1,89 @@
+\section{Discussion and Recommendations}
+\label{sec:discussion}
+
+\paragraph{What should an open-world benchmark report?}
+At minimum, a small set of diagnostics. First, the standard hidden-stratified behavior on
+\Unk{} items, with the prompt distribution made explicit. Second, a
+prompt-only predictability control, ideally a nonlinear model trained on the
+raw prompt; the exact posterior is useful but is not an upper bound under a
+non-uniform generator. Third, a within-class or paired-prompt gap: an overall
+prompt-only AUC can be a between-class frequency contrast, so the audit must
+restrict to canonical classes that contain both labels. Fourth, a paired-prompt gap, where the same prompts are
+evaluated under both hidden labels; this is the composition control that
+separates a real hidden-label effect from a stratum difference. Fifth, the
+false-commitment share among non-\Unk{} answers. A model can have respectable
+\Unk{} accuracy while most of its committed answers are \False; aggregate
+accuracy hides this. Finally, report canonical prompt overlap. Exact token
+sequences can be almost unique while the same canonical structures appear in
+both strata; without this audit, ``different prompts'' can overstate the
+separation.
+
+\paragraph{How should the data be generated?}
+When possible, materialize both hidden labels for each ambiguous prompt and
+evaluate them as pairs. This is stronger than balancing label counts globally:
+it makes the prompt composition explicit and prevents a hidden-stratum
+contrast from being read as a mechanism. It does not turn hidden truth into an
+input and it does not by itself remove a false-response bias. If the task does
+not permit counterfactual completion, at least report the prompt-only
+predictability of the hidden label and treat the observational gap as
+unidentified. Complete-cover prompts should be flagged explicitly, because
+their \Unk{} queries are hidden-false by construction.
+
+\paragraph{What does the residual mean?}
+The paired false-commitment share is a response bias: conditional on
+committing, the model prefers \False{} to \True. It is not evidence that the
+model internally represents the hidden poset, and it is not repaired by a
+decodable ambiguity probe. This is consistent with the broader separation
+between latent knowledge and verbalized behavior, but the diagnostic here is
+specifically about the commitment boundary. A model may know that a query is
+ambiguous and still choose \False{} when forced to commit.
+
+\paragraph{Limitations.}
+\label{sec:limits}
+The controlled study trains on four-element posets and a small synthetic
+language. A five-element structural test preserves the composition/commitment
+split, but forced-true accuracy falls there, so the transfer claim is about the
+diagnostic rather than a complete task solution. The only pretrained family
+with a full five-seed protocol is Pythia-70M. A one-seed, one-epoch
+Qwen2.5-0.5B-Instruct pilot on a reduced bank is directionally consistent, but
+its reduced training budget makes it a robustness check rather than a
+comparable second replication. The paired test is a test-composition control,
+not a mechanistic
+intervention on internal representations. The prompt-balanced generator
+equalizes the two hidden labels for each ambiguous prompt, but it does not
+sample uniformly from every completion; a full completion-uniform generator
+would be a different intervention. The propensity model is a coarse summary:
+it leaves 72 matched pairs, so the audit bounds rather than eliminates the
+composition explanation. The standard strata are also not structurally
+disjoint: \CanonShared{} of \CanonClasses{} canonical classes appear in both,
+so the contrast is a reweighting of overlapping prompt structure rather than
+a comparison of disjoint prompt languages. The within-class audit is post hoc,
+uses \WithinClasses{} shared classes and \WithinRows{} rows, and treats
+canonical features as the unit of composition; it bounds, rather than fully
+eliminates, residual fine-grained token-order effects. The Pythia within-class
+replication uses five checkpoints but still covers only one pretrained family;
+the Qwen row is a one-seed pilot, and the probes are correlational. One standard seed
+nearly solves the task, so the gap is a heterogeneous failure mode rather than
+a universal property. The residual commitment skew is large in the tiny model
+but smaller in Pythia, and it may depend on architecture, tokenization, and the
+class decision boundary. These limits bound the external validity of the
+magnitudes, not the composition identity or the paired-test logic.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+A model that answers \False{} on an open-world query can look like it is
+tracking a hidden generating truth, especially when the benchmark balances
+hidden labels only marginally. In a controlled poset task, a nonlinear
+prompt-only classifier explains the apparent hidden-truth signal better than
+the model's own probe; a paired-prompt test makes the gap vanish, and a model
+trained on a prompt-balanced bank still shows the standard-test composition
+contrast. Within shared canonical classes, both the probe and the model's
+$P(\True)$ fall to chance, so the overall AUC is a between-class composition
+effect rather than fine-grained hidden-truth evidence; Pythia-70M reproduces
+this collapse. What remains is a
+separate false-commitment bias: even when the
+hidden label is held fixed across copies, most committed answers are \False.
+Open-world claims should be built on paired prompt composition,
+prompt-only predictability controls, and commitment-level reporting, not on
+the word ``unknown'' or a marginal label balance alone.

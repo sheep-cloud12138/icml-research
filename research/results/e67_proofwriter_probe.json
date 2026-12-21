@@ -1,0 +1,335 @@
+{
+  "scope": "E65 checkpoints; final-token layer-3 UNKNOWN-vs-FALSE probe",
+  "sizes": {
+    "train": 2676,
+    "val": 672,
+    "test": 360
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "summary": {
+    "RR_names": {
+      "canonical": {
+        "probe_auc": 0.7935879629629629,
+        "model_auc": 0.604537037037037,
+        "base_recalls": {
+          "TRUE": 0.9194444444444444,
+          "FALSE": 0.9027777777777778,
+          "UNKNOWN": 0.016666666666666666
+        },
+        "gate_balanced": 0.6074074074074075,
+        "gate_recalls": {
+          "TRUE": 0.9194444444444444,
+          "FALSE": 0.7888888888888889,
+          "UNKNOWN": 0.11388888888888889
+        }
+      },
+      "random": {
+        "probe_auc": 0.7847222222222223,
+        "model_auc": 0.603287037037037,
+        "base_recalls": {
+          "TRUE": 0.9194444444444444,
+          "FALSE": 0.9027777777777778,
+          "UNKNOWN": 0.024999999999999998
+        },
+        "gate_balanced": 0.6212962962962963,
+        "gate_recalls": {
+          "TRUE": 0.9194444444444444,
+          "FALSE": 0.8666666666666667,
+          "UNKNOWN": 0.07777777777777778
+        }
+      }
+    },
+    "CR_names": {
+      "canonical": {
+        "probe_auc": 0.7838657407407408,
+        "model_auc": 0.7281712962962964,
+        "base_recalls": {
+          "TRUE": 0.9222222222222222,
+          "FALSE": 0.9250000000000002,
+          "UNKNOWN": 0.011111111111111112
+        },
+        "gate_balanced": 0.612962962962963,
+        "gate_recalls": {
+          "TRUE": 0.9222222222222222,
+          "FALSE": 0.8722222222222222,
+          "UNKNOWN": 0.044444444444444446
+        }
+      },
+      "random": {
+        "probe_auc": 0.7868981481481482,
+        "model_auc": 0.7295138888888889,
+        "base_recalls": {
+          "TRUE": 0.9194444444444446,
+          "FALSE": 0.9250000000000002,
+          "UNKNOWN": 0.002777777777777778
+        },
+        "gate_balanced": 0.6166666666666667,
+        "gate_recalls": {
+          "TRUE": 0.9194444444444446,
+          "FALSE": 0.9222222222222222,
+          "UNKNOWN": 0.008333333333333333
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "condition": "RR_names",
+      "seed": 0,
+      "val_probe_auc": 0.8282445790816326,
+      "probe_C": 10.0,
+      "test": {
+        "canonical": {
+          "probe_auc": 0.7886805555555555,
+          "model_auc": 0.7884722222222222,
+          "base_recalls": {
+            "TRUE": 0.9333333333333333,
+            "FALSE": 0.925,
+            "UNKNOWN": 0.0
+          },
+          "gate_threshold": 0.7015768032374822,
+          "gate_recalls": {
+            "TRUE": 0.9333333333333333,
+            "FALSE": 0.85,
+            "UNKNOWN": 0.058333333333333334
+          },
+          "gate_balanced": 0.6138888888888888
+        },
+        "random": {
+          "probe_auc": 0.7747222222222223,
+          "model_auc": 0.7837500000000001,
+          "base_recalls": {
+            "TRUE": 0.9333333333333333,
+            "FALSE": 0.925,
+            "UNKNOWN": 0.0
+          },
+          "gate_threshold": 0.7015768032374822,
+          "gate_recalls": {
+            "TRUE": 0.9333333333333333,
+            "FALSE": 0.9,
+            "UNKNOWN": 0.058333333333333334
+          },
+          "gate_balanced": 0.6305555555555556
+        }
+      }
+    },
+    {
+      "condition": "RR_names",
+      "seed": 1,
+      "val_probe_auc": 0.8364955357142858,
+      "probe_C": 1.0,
+      "test": {
+        "canonical": {
+          "probe_auc": 0.8088888888888889,
+          "model_auc": 0.6159027777777778,
+          "base_recalls": {
+            "TRUE": 0.9333333333333333,
+            "FALSE": 0.925,
+            "UNKNOWN": 0.0
+          },
+          "gate_threshold": 0.5319198847224025,
+          "gate_recalls": {
+            "TRUE": 0.9333333333333333,
+            "FALSE": 0.8333333333333334,
+            "UNKNOWN": 0.11666666666666667
+          },
+          "gate_balanced": 0.6277777777777778
+        },
+        "random": {
+          "probe_auc": 0.7916666666666666,
+          "model_auc": 0.6182638888888888,
+          "base_recalls": {
+            "TRUE": 0.9333333333333333,
+            "FALSE": 0.925,
+            "UNKNOWN": 0.0
+          },
+          "gate_threshold": 0.5319198847224025,
+          "gate_recalls": {
+            "TRUE": 0.9333333333333333,
+            "FALSE": 0.8916666666666667,
+            "UNKNOWN": 0.06666666666666667
+          },
+          "gate_balanced": 0.6305555555555556
+        }
+      }
+    },
+    {
+      "condition": "RR_names",
+      "seed": 2,
+      "val_probe_auc": 0.8394052933673469,
+      "probe_C": 0.001,
+      "test": {
+        "canonical": {
+          "probe_auc": 0.7831944444444443,
+          "model_auc": 0.40923611111111113,
+          "base_recalls": {
+            "TRUE": 0.8916666666666667,
+            "FALSE": 0.8583333333333333,
+            "UNKNOWN": 0.05
+          },
+          "gate_threshold": 0.3454068371102706,
+          "gate_recalls": {
+            "TRUE": 0.8916666666666667,
+            "FALSE": 0.6833333333333333,
+            "UNKNOWN": 0.16666666666666666
+          },
+          "gate_balanced": 0.5805555555555556
+        },
+        "random": {
+          "probe_auc": 0.7877777777777778,
+          "model_auc": 0.40784722222222225,
+          "base_recalls": {
+            "TRUE": 0.8916666666666667,
+            "FALSE": 0.8583333333333333,
+            "UNKNOWN": 0.075
+          },
+          "gate_threshold": 0.3454068371102706,
+          "gate_recalls": {
+            "TRUE": 0.8916666666666667,
+            "FALSE": 0.8083333333333333,
+            "UNKNOWN": 0.10833333333333334
+          },
+          "gate_balanced": 0.6027777777777779
+        }
+      }
+    },
+    {
+      "condition": "CR_names",
+      "seed": 0,
+      "val_probe_auc": 0.8390066964285715,
+      "probe_C": 0.001,
+      "test": {
+        "canonical": {
+          "probe_auc": 0.7822916666666666,
+          "model_auc": 0.7848611111111111,
+          "base_recalls": {
+            "TRUE": 0.9,
+            "FALSE": 0.925,
+            "UNKNOWN": 0.03333333333333333
+          },
+          "gate_threshold": 0.36170209690201943,
+          "gate_recalls": {
+            "TRUE": 0.9,
+            "FALSE": 0.8416666666666667,
+            "UNKNOWN": 0.075
+          },
+          "gate_balanced": 0.6055555555555555
+        },
+        "random": {
+          "probe_auc": 0.7702083333333334,
+          "model_auc": 0.7752777777777778,
+          "base_recalls": {
+            "TRUE": 0.9,
+            "FALSE": 0.925,
+            "UNKNOWN": 0.008333333333333333
+          },
+          "gate_threshold": 0.36170209690201943,
+          "gate_recalls": {
+            "TRUE": 0.9,
+            "FALSE": 0.925,
+            "UNKNOWN": 0.008333333333333333
+          },
+          "gate_balanced": 0.6111111111111112
+        }
+      }
+    },
+    {
+      "condition": "CR_names",
+      "seed": 1,
+      "val_probe_auc": 0.8249561543367347,
+      "probe_C": 0.001,
+      "test": {
+        "canonical": {
+          "probe_auc": 0.7906944444444445,
+          "model_auc": 0.7632638888888889,
+          "base_recalls": {
+            "TRUE": 0.9333333333333333,
+            "FALSE": 0.925,
+            "UNKNOWN": 0.0
+          },
+          "gate_threshold": 0.3439784606486655,
+          "gate_recalls": {
+            "TRUE": 0.9333333333333333,
+            "FALSE": 0.8916666666666667,
+            "UNKNOWN": 0.041666666666666664
+          },
+          "gate_balanced": 0.6222222222222223
+        },
+        "random": {
+          "probe_auc": 0.8020833333333334,
+          "model_auc": 0.7799305555555556,
+          "base_recalls": {
+            "TRUE": 0.925,
+            "FALSE": 0.925,
+            "UNKNOWN": 0.0
+          },
+          "gate_threshold": 0.3439784606486655,
+          "gate_recalls": {
+            "TRUE": 0.925,
+            "FALSE": 0.9166666666666666,
+            "UNKNOWN": 0.016666666666666666
+          },
+          "gate_balanced": 0.6194444444444445
+        }
+      }
+    },
+    {
+      "condition": "CR_names",
+      "seed": 2,
+      "val_probe_auc": 0.8295200892857144,
+      "probe_C": 0.001,
+      "test": {
+        "canonical": {
+          "probe_auc": 0.7786111111111111,
+          "model_auc": 0.636388888888889,
+          "base_recalls": {
+            "TRUE": 0.9333333333333333,
+            "FALSE": 0.925,
+            "UNKNOWN": 0.0
+          },
+          "gate_threshold": 0.36093924696902946,
+          "gate_recalls": {
+            "TRUE": 0.9333333333333333,
+            "FALSE": 0.8833333333333333,
+            "UNKNOWN": 0.016666666666666666
+          },
+          "gate_balanced": 0.611111111111111
+        },
+        "random": {
+          "probe_auc": 0.7884027777777779,
+          "model_auc": 0.6333333333333333,
+          "base_recalls": {
+            "TRUE": 0.9333333333333333,
+            "FALSE": 0.925,
+            "UNKNOWN": 0.0
+          },
+          "gate_threshold": 0.36093924696902946,
+          "gate_recalls": {
+            "TRUE": 0.9333333333333333,
+            "FALSE": 0.925,
+            "UNKNOWN": 0.0
+          },
+          "gate_balanced": 0.6194444444444445
+        }
+      }
+    }
+  ],
+  "elapsed_seconds": 614.2452453000005,
+  "config": {
+    "train": "research\\results\\proofwriter_train_large.jsonl",
+    "test": "research\\results\\proofwriter_test.jsonl",
+    "checkpoint_dir": "research\\results\\e65_checkpoints",
+    "out": "research\\results\\e67_proofwriter_probe.json",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "max_length": 384,
+    "variants": 1
+  }
+}

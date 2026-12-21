@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\caption{Per-fold Pythia-70M results on the clean prompt-orbit split (E55/E55b;
+three seeds per fold). Deltas are balanced accuracy. ``Fact gap'' is the \CR{}
+checkpoint's two fact-preserving interfaces minus its two fact-randomizing
+interfaces. Y/N applies the frozen E55 thresholds to each fold. Fold $0$ is the
+pre-registered test; folds $1$--$4$ are descriptive post-hoc checks, not new
+confirmatory tests.}
+\label{tab:pythia_folds}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Fold & $\CR-\RR$ & $\CR-\CC$ & Fact gap & P1 & P2 & P3 & P4 \\
+\midrule
+$0$ & $+0.010$ & $+0.078$ & $0.045$ & N & N & Y & N \\
+$1$ & $+0.061$ & $-0.075$ & $0.037$ & Y & N & Y & Y \\
+$2$ & $+0.243$ & $+0.039$ & $0.122$ & Y & Y & N & Y \\
+$3$ & $+0.140$ & $-0.204$ & $0.071$ & Y & N & Y & Y \\
+$4$ & $-0.003$ & $-0.046$ & $0.097$ & N & N & Y & N \\
+\midrule
+Mean & $+0.090$ & $-0.042$ & $0.075$ & $3/5$ & $1/5$ & $4/5$ & $3/5$ \\
+\bottomrule
+\end{tabular}
+\end{table}

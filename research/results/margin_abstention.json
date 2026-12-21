@@ -1,0 +1,430 @@
+{
+  "standard_balanced_base": 0.8249666666666666,
+  "standard_balanced_repair": 0.8204285714285715,
+  "standard_balanced_paired_base": NaN,
+  "standard_balanced_paired_repair": NaN,
+  "standard_unknown_base": 0.638,
+  "standard_unknown_repair": 0.6422857142857143,
+  "standard_unknown_paired_base": 0.5594285714285714,
+  "standard_unknown_paired_repair": 0.562857142857143,
+  "standard_unknown_error_false_share_base": 0.7891331181163893,
+  "standard_unknown_error_false_share_repair": 0.7922067987903322,
+  "standard_unknown_error_false_share_paired_base": 0.8635006400071307,
+  "standard_unknown_error_false_share_paired_repair": 0.8679244236444091,
+  "standard": [
+    {
+      "seed": 0,
+      "mode": "entropy",
+      "threshold": 0.6855864274501801,
+      "val": {
+        "true": 1.0,
+        "false": 0.9733333333333334,
+        "unknown": 0.9314814814814815,
+        "balanced": 0.9682716049382716,
+        "unknown_error_false_share": 1.0
+      },
+      "test": {
+        "true": 1.0,
+        "false": 0.962,
+        "unknown": 0.9542857142857143,
+        "balanced": 0.9720952380952381,
+        "unknown_error_false_share": 0.9375
+      },
+      "paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.9714285714285714,
+        "balanced": NaN,
+        "unknown_error_false_share": 1.0
+      },
+      "baseline_test": {
+        "true": 1.0,
+        "false": 0.968,
+        "unknown": 0.9485714285714286,
+        "balanced": 0.9721904761904762,
+        "unknown_error_false_share": 0.9444444444444444
+      },
+      "baseline_paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.9685714285714285,
+        "balanced": NaN,
+        "unknown_error_false_share": 1.0
+      }
+    },
+    {
+      "seed": 1,
+      "mode": "entropy",
+      "threshold": 0.7025239962339401,
+      "val": {
+        "true": 0.9166666666666666,
+        "false": 0.7866666666666666,
+        "unknown": 0.5666666666666667,
+        "balanced": 0.7566666666666665,
+        "unknown_error_false_share": 0.7222222222222222
+      },
+      "test": {
+        "true": 0.925,
+        "false": 0.844,
+        "unknown": 0.5685714285714286,
+        "balanced": 0.7791904761904762,
+        "unknown_error_false_share": 0.7251655629139073
+      },
+      "paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.52,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.8273809523809523
+      },
+      "baseline_test": {
+        "true": 0.95,
+        "false": 0.844,
+        "unknown": 0.5585714285714286,
+        "balanced": 0.7841904761904762,
+        "unknown_error_false_share": 0.7087378640776699
+      },
+      "baseline_paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.5114285714285715,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.8128654970760234
+      }
+    },
+    {
+      "seed": 2,
+      "mode": "entropy",
+      "threshold": 0.7202367544174194,
+      "val": {
+        "true": 0.8833333333333333,
+        "false": 0.8266666666666667,
+        "unknown": 0.4962962962962963,
+        "balanced": 0.7354320987654321,
+        "unknown_error_false_share": 0.7352941176470589
+      },
+      "test": {
+        "true": 0.95,
+        "false": 0.856,
+        "unknown": 0.5071428571428571,
+        "balanced": 0.7710476190476191,
+        "unknown_error_false_share": 0.7797101449275362
+      },
+      "paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.3742857142857143,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.8401826484018264
+      },
+      "baseline_test": {
+        "true": 0.95,
+        "false": 0.856,
+        "unknown": 0.5028571428571429,
+        "balanced": 0.7696190476190475,
+        "unknown_error_false_share": 0.7729885057471264
+      },
+      "baseline_paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.36857142857142855,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.832579185520362
+      }
+    },
+    {
+      "seed": 3,
+      "mode": "entropy",
+      "threshold": 0.7105308139324188,
+      "val": {
+        "true": 0.9666666666666667,
+        "false": 0.87,
+        "unknown": 0.5833333333333334,
+        "balanced": 0.8066666666666666,
+        "unknown_error_false_share": 0.7777777777777778
+      },
+      "test": {
+        "true": 0.9625,
+        "false": 0.872,
+        "unknown": 0.6414285714285715,
+        "balanced": 0.8253095238095239,
+        "unknown_error_false_share": 0.7888446215139442
+      },
+      "paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.5171428571428571,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.8579881656804734
+      },
+      "baseline_test": {
+        "true": 0.975,
+        "false": 0.872,
+        "unknown": 0.6414285714285715,
+        "balanced": 0.8294761904761905,
+        "unknown_error_false_share": 0.7888446215139442
+      },
+      "baseline_paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.5171428571428571,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.8579881656804734
+      }
+    },
+    {
+      "seed": 4,
+      "mode": "false_minus_unknown",
+      "threshold": 0.8185377407073974,
+      "val": {
+        "true": 0.95,
+        "false": 0.79,
+        "unknown": 0.5166666666666667,
+        "balanced": 0.7522222222222222,
+        "unknown_error_false_share": 0.735632183908046
+      },
+      "test": {
+        "true": 0.9875,
+        "false": 0.736,
+        "unknown": 0.54,
+        "balanced": 0.7545000000000001,
+        "unknown_error_false_share": 0.7298136645962733
+      },
+      "paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.43142857142857144,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.8140703517587939
+      },
+      "baseline_test": {
+        "true": 0.9875,
+        "false": 0.782,
+        "unknown": 0.5385714285714286,
+        "balanced": 0.7693571428571429,
+        "unknown_error_false_share": 0.7306501547987616
+      },
+      "baseline_paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.43142857142857144,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.8140703517587939
+      }
+    }
+  ],
+  "balanced_balanced_base": 0.8219190476190477,
+  "balanced_balanced_repair": 0.8264523809523808,
+  "balanced_balanced_paired_base": NaN,
+  "balanced_balanced_paired_repair": NaN,
+  "balanced_unknown_base": 0.6268571428571429,
+  "balanced_unknown_repair": 0.6468571428571429,
+  "balanced_unknown_paired_base": 0.6154285714285714,
+  "balanced_unknown_paired_repair": 0.6291428571428572,
+  "balanced_unknown_error_false_share_base": 0.7316254002864409,
+  "balanced_unknown_error_false_share_repair": 0.7474369686439465,
+  "balanced_unknown_error_false_share_paired_base": 0.7988213319797998,
+  "balanced_unknown_error_false_share_paired_repair": 0.8214573935302661,
+  "balanced": [
+    {
+      "seed": 0,
+      "mode": "entropy",
+      "threshold": 0.6960199558734894,
+      "val": {
+        "true": 1.0,
+        "false": 0.8266666666666667,
+        "unknown": 0.7,
+        "balanced": 0.8422222222222221,
+        "unknown_error_false_share": 0.654320987654321
+      },
+      "test": {
+        "true": 1.0,
+        "false": 0.848,
+        "unknown": 0.7142857142857143,
+        "balanced": 0.8540952380952381,
+        "unknown_error_false_share": 0.63
+      },
+      "paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.7142857142857143,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.73
+      },
+      "baseline_test": {
+        "true": 1.0,
+        "false": 0.848,
+        "unknown": 0.6971428571428572,
+        "balanced": 0.8483809523809523,
+        "unknown_error_false_share": 0.6037735849056604
+      },
+      "baseline_paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.7057142857142857,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.7087378640776699
+      }
+    },
+    {
+      "seed": 1,
+      "mode": "entropy",
+      "threshold": 0.673779683113098,
+      "val": {
+        "true": 1.0,
+        "false": 0.9666666666666667,
+        "unknown": 0.924074074074074,
+        "balanced": 0.9635802469135802,
+        "unknown_error_false_share": 0.975609756097561
+      },
+      "test": {
+        "true": 1.0,
+        "false": 0.94,
+        "unknown": 0.9571428571428572,
+        "balanced": 0.9657142857142857,
+        "unknown_error_false_share": 0.9
+      },
+      "paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.9514285714285714,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.9411764705882353
+      },
+      "baseline_test": {
+        "true": 1.0,
+        "false": 0.956,
+        "unknown": 0.9428571428571428,
+        "balanced": 0.9662857142857142,
+        "unknown_error_false_share": 0.875
+      },
+      "baseline_paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.94,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.8571428571428571
+      }
+    },
+    {
+      "seed": 2,
+      "mode": "entropy",
+      "threshold": 0.6920017731189728,
+      "val": {
+        "true": 1.0,
+        "false": 0.79,
+        "unknown": 0.6574074074074074,
+        "balanced": 0.8158024691358025,
+        "unknown_error_false_share": 0.7513513513513513
+      },
+      "test": {
+        "true": 1.0,
+        "false": 0.79,
+        "unknown": 0.7128571428571429,
+        "balanced": 0.8342857142857142,
+        "unknown_error_false_share": 0.6915422885572139
+      },
+      "paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.7257142857142858,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.7708333333333334
+      },
+      "baseline_test": {
+        "true": 1.0,
+        "false": 0.806,
+        "unknown": 0.67,
+        "balanced": 0.8253333333333334,
+        "unknown_error_false_share": 0.696969696969697
+      },
+      "baseline_paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.6942857142857143,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.7850467289719626
+      }
+    },
+    {
+      "seed": 3,
+      "mode": "entropy",
+      "threshold": 0.7709277272224426,
+      "val": {
+        "true": 0.8833333333333333,
+        "false": 0.86,
+        "unknown": 0.4351851851851852,
+        "balanced": 0.7261728395061727,
+        "unknown_error_false_share": 0.7639344262295082
+      },
+      "test": {
+        "true": 0.925,
+        "false": 0.86,
+        "unknown": 0.43,
+        "balanced": 0.7383333333333334,
+        "unknown_error_false_share": 0.7644110275689223
+      },
+      "paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.3628571428571429,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.8295964125560538
+      },
+      "baseline_test": {
+        "true": 0.925,
+        "false": 0.86,
+        "unknown": 0.4114285714285714,
+        "balanced": 0.7321428571428572,
+        "unknown_error_false_share": 0.7402912621359223
+      },
+      "baseline_paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.3485714285714286,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.8114035087719298
+      }
+    },
+    {
+      "seed": 4,
+      "mode": "entropy",
+      "threshold": 0.7530387461185455,
+      "val": {
+        "true": 0.9,
+        "false": 0.8733333333333333,
+        "unknown": 0.42407407407407405,
+        "balanced": 0.7324691358024692,
+        "unknown_error_false_share": 0.7684887459807074
+      },
+      "test": {
+        "true": 0.9375,
+        "false": 0.862,
+        "unknown": 0.42,
+        "balanced": 0.7398333333333333,
+        "unknown_error_false_share": 0.7512315270935961
+      },
+      "paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.3914285714285714,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.8356807511737089
+      },
+      "baseline_test": {
+        "true": 0.9375,
+        "false": 0.862,
+        "unknown": 0.41285714285714287,
+        "balanced": 0.737452380952381,
+        "unknown_error_false_share": 0.7420924574209246
+      },
+      "baseline_paired": {
+        "true": NaN,
+        "false": NaN,
+        "unknown": 0.38857142857142857,
+        "balanced": NaN,
+        "unknown_error_false_share": 0.8317757009345794
+      }
+    }
+  ]
+}

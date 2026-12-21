@@ -1,0 +1,144 @@
+\begin{thebibliography}{19}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Aky{\"u}rek \& Andreas(2023)Aky{\"u}rek and
+  Andreas]{akyurek2023lexsym}
+Aky{\"u}rek, E. and Andreas, J.
+\newblock {LexSym}: Compositionality as lexical symmetry.
+\newblock In \emph{Proceedings of the 61st Annual Meeting of the Association
+  for Computational Linguistics}, 2023.
+
+\bibitem[Aky{\"u}rek et~al.(2023)Aky{\"u}rek, Schuurmans, Andreas, Ma, and
+  Zhou]{akyurek2023what}
+Aky{\"u}rek, E., Schuurmans, D., Andreas, J., Ma, T., and Zhou, D.
+\newblock What learning algorithm is in-context learning? investigations with
+  linear models.
+\newblock In \emph{International Conference on Learning Representations}, 2023.
+
+\bibitem[Ansari et~al.(2026)Ansari, Dutta, and Das]{ansari2026identifiability}
+Ansari, F., Dutta, D., and Das, S.
+\newblock Identifiability and order-dimension limits of in-context learning on
+  partial orders.
+\newblock arXiv:2608.14004, 2026.
+
+\bibitem[Belinkov(2022)]{belinkov2022probing}
+Belinkov, Y.
+\newblock Probing classifiers: Promises, shortcomings, and advances.
+\newblock \emph{Computational Linguistics}, 48\penalty0 (1):\penalty0 207--219,
+  2022.
+\newblock \doi{10.1162/coli_a_00422}.
+
+\bibitem[Chen et~al.(2023)Chen, Xie, Zhou, Han, Bian, and
+  Cheng]{chen2023positional}
+Chen, Y., Xie, B., Zhou, K., Han, B., Bian, Y., and Cheng, J.
+\newblock Positional information matters for invariant in-context learning: A
+  case study of simple function classes.
+\newblock arXiv:2311.18194, 2023.
+
+\bibitem[Dutta et~al.(2025)Dutta, Ansari, and Das]{dutta2025assessing}
+Dutta, D., Ansari, F., and Das, S.
+\newblock Assessing the limits of in-context learning beyond functions using
+  partially ordered relation.
+\newblock In \emph{Proceedings of the 14th International Joint Conference on
+  Natural Language Processing and the 4th Conference of the Asia-Pacific
+  Chapter of the Association for Computational Linguistics}, pp.\  900--918,
+  2025.
+\newblock \doi{10.18653/v1/2025.ijcnlp-long.50}.
+
+\bibitem[Fang et~al.(2025)Fang, Wang, Gatmiry, Fang, and
+  Wang]{fang2025rethinking}
+Fang, L., Wang, Y., Gatmiry, K., Fang, L., and Wang, Y.
+\newblock Rethinking invariance in in-context learning.
+\newblock In \emph{International Conference on Learning Representations}, 2025.
+
+\bibitem[Garg et~al.(2022)Garg, Tsipras, Liang, and Valiant]{garg2022what}
+Garg, S., Tsipras, D., Liang, P., and Valiant, G.
+\newblock What can transformers learn in-context? a case study of simple
+  function classes.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2022.
+
+\bibitem[Geirhos et~al.(2020)Geirhos, Jacobsen, Michaelis, Zemel, Brendel,
+  Bethge, and Wichmann]{geirhos2020shortcut}
+Geirhos, R., Jacobsen, J.-H., Michaelis, C., Zemel, R., Brendel, W., Bethge,
+  M., and Wichmann, F.~A.
+\newblock Shortcut learning in deep neural networks.
+\newblock \emph{Nature Machine Intelligence}, 2\penalty0 (11):\penalty0
+  665--673, 2020.
+
+\bibitem[Hewitt \& Manning(2019)Hewitt and Manning]{hewitt2019structural}
+Hewitt, J. and Manning, C.~D.
+\newblock A structural probe for finding syntax in word representations.
+\newblock In \emph{Proceedings of the 2019 Conference of the North American
+  Chapter of the Association for Computational Linguistics}, pp.\  4129--4138,
+  2019.
+\newblock \doi{10.18653/v1/N19-1419}.
+
+\bibitem[Kim(2025)]{kim2025taskschema}
+Kim, C.
+\newblock Task schema and binding: A double dissociation study of in-context
+  learning.
+\newblock arXiv:2512.17325, 2025.
+
+\bibitem[Lawrence et~al.(2026)Lawrence, Hofgard, Portilheiro, Chen, Smidt, and
+  Walters]{lawrence2026augment}
+Lawrence, H., Hofgard, E., Portilheiro, V., Chen, Y., Smidt, T., and Walters,
+  R.
+\newblock To augment or not to augment? diagnosing distributional symmetry
+  breaking.
+\newblock In \emph{International Conference on Learning Representations}, 2026.
+
+\bibitem[Li et~al.(2023)Li, Patel, Vi{\'e}gas, Pfister, and
+  Wattenberg]{li2023inference}
+Li, K., Patel, O., Vi{\'e}gas, F., Pfister, H., and Wattenberg, M.
+\newblock Inference-time intervention: Eliciting truthful answers from a
+  language model.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2023.
+\newblock \doi{10.52202/075280-1797}.
+
+\bibitem[Olsson et~al.(2022)Olsson, Elhage, Nanda, Joseph, DasSarma, Henighan,
+  et~al.]{olsson2022incontext}
+Olsson, C., Elhage, N., Nanda, N., Joseph, N., DasSarma, N., Henighan, T.,
+  et~al.
+\newblock In-context learning and induction heads, 2022.
+
+\bibitem[Slobodkin et~al.(2023)Slobodkin, Goldman, Caciularu, Dagan, and
+  Ravfogel]{slobodkin2023answerability}
+Slobodkin, A., Goldman, O., Caciularu, A., Dagan, I., and Ravfogel, S.
+\newblock The curious case of hallucinatory (un)answerability: Finding truths
+  in the hidden states of over-confident large language models.
+\newblock In \emph{Proceedings of the 2023 Conference on Empirical Methods in
+  Natural Language Processing}, pp.\  3607--3625, 2023.
+\newblock \doi{10.18653/v1/2023.emnlp-main.220}.
+
+\bibitem[Tafjord et~al.(2021)Tafjord, Dalvi, and Clark]{tafjord2021proofwriter}
+Tafjord, O., Dalvi, B., and Clark, P.
+\newblock {ProofWriter}: Generating implications, proofs, and abductive
+  statements over natural language.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  ACL-IJCNLP 2021}, pp.\  3621--3634, 2021.
+\newblock \doi{10.18653/v1/2021.findings-acl.317}.
+
+\bibitem[Wen et~al.(2025)Wen, Yao, Feng, Xu, Tsvetkov, Howe, and
+  Wang]{wen2025know}
+Wen, B., Yao, J., Feng, S., Xu, C., Tsvetkov, Y., Howe, B., and Wang, L.~L.
+\newblock Know your limits: A survey of abstention in large language models.
+\newblock \emph{Transactions of the Association for Computational Linguistics},
+  2025.
+\newblock \doi{10.1162/tacl_a_00754}.
+
+\bibitem[Wu et~al.(2025)Wu, Geiger, and Milli{\`e}re]{wu2025variable}
+Wu, Y., Geiger, A., and Milli{\`e}re, R.
+\newblock How do transformers learn variable binding in symbolic programs?
+\newblock arXiv:2505.20896, 2025.
+
+\bibitem[Zhou(2026)]{zhou2026geometry}
+Zhou, Y.
+\newblock The geometry of contextual relations: Language models address facts
+  by order of mention.
+\newblock arXiv:2610.00910, 2026.
+
+\end{thebibliography}

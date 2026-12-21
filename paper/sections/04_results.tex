@@ -1,0 +1,105 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{A clean factorial}
+
+Table~\ref{tab:main} reports the central five-fold, five-seed experiment.
+\emph{Native} is ordinary in-distribution evaluation; \emph{canonical} applies
+both canonicalizations; \emph{raw seen} uses a fresh same-vocabulary random
+draw; \emph{raw unseen} additionally changes token IDs to $4$--$7$. The last
+column is a vocabulary boundary, not the main symbol test.
+
+\input{sections/tab_main}
+
+The $\RR$ fixed model reaches $0.732$ natively but only $0.335$ on raw unseen
+names. Its native recalls are $0.898/0.853/0.446$ for \True/\False/\Unk{}: the
+weakest class is \Unk{}, and the pattern is a closed-world substitution of
+\False{} for \Unk{}, not uniform noise. Test-time canonicalization does not
+repair it: the same checkpoint reaches $0.712$ on the canonical interface, below
+its native $0.732$. Online augmentation also fails: $\RR$ online changes
+raw-unseen accuracy by only $0.009$ (interval $[0.001,0.017]$), below the
+pre-registered $0.05$.
+
+The best training representation is asymmetric $\CR$: canonical facts, random
+names, and canonicalization at inference. It reaches $0.919$ natively and
+$0.908$ on the canonical interface, $0.196$ above $\RR$ fixed
+$[0.142,0.251]$ and $0.109$ above full canonicalization $[0.044,0.209]$ on the
+matched interface. The pre-registered native comparison is the older $+0.176$
+$[0.113,0.231]$; we use the matched number as the scientific comparison. $\RC$
+reaches only $0.703$, so fact order, not symbol identity, is the dominant
+training coordinate. The gain is concentrated in \Unk{} recall, which rises
+from $0.446$ to $0.897$ while \False{} recall changes only from $0.853$ to
+$0.858$ (Appendix Table~\ref{tab:perclass}).
+
+E54 asks whether this needs online symbol resampling. With one fixed random-name
+draw, canonical facts reach $0.915$ on the canonical interface; the paired
+difference from online \CR{} is $0.007$ $[-0.027,0.034]$. The fixed condition is
+$0.203$ above $\RR$ fixed $[0.174,0.232]$ and $0.116$ above $\CC$ fixed
+$[0.057,0.188]$, and its fact-preserving interfaces exceed its fact-randomizing
+interfaces by $0.496$. The active ingredient is random symbol exposure, not
+epoch-wise augmentation. The canonical-feature GBM reaches $0.868$ balanced
+accuracy across folds, so the canonical representation is not a
+Transformer-only puzzle.
+
+\subsection{The stage decomposition}
+
+Table~\ref{tab:interfaces} evaluates each checkpoint on all four interfaces with
+the same test facts. The $\CR$ checkpoint is strong on both fact-preserving
+interfaces and weak on both fact-randomizing interfaces: $\CC$ and $\CR$ test
+scores are above $0.9$, while $\RC$ and $\RR$ fall to roughly $0.4$--$0.5$.
+The $\CC$ checkpoint shows the complementary failure: it is strong on its native
+$\CC$ interface but drops to $0.399$ under a same-vocabulary symbol permutation.
+Canonical-symbol training therefore learns a name-indexed shortcut that
+random-symbol training avoids. The $\RR$ checkpoint is comparatively flat but
+below the asymmetric condition. More augmentation is not automatically better:
+it increases coverage of a nuisance without teaching the model which variable
+should be ignored.
+
+\input{sections/tab_interfaces}
+
+\subsection{Fact order is a graded training coordinate}
+
+E50 varies the probability of random fact order while keeping random symbols.
+With canonical facts, increasing the random-fact probability lowers canonical
+accuracy from $0.891$ to $0.710$ (endpoint difference $0.181$ $[0.119,0.244]$,
+Spearman $\rho=-0.90$). The curve is not a linear dial, but the direction is
+stable. With canonical facts, adding random symbol names raises the canonical
+interface and leaves the two fact-preserving interfaces within $0.036$ of each
+other. E62 attaches the layer-3 probe to the fact-order dose: at
+$p_{\mathrm{fact}}=0$, \Unk{} recall is $0.924$ and the probe is $0.961$; at
+$p_{\mathrm{fact}}=1$, they fall to $0.465$ and $0.744$. The paired endpoint
+differences are $0.459$ $[0.419,0.506]$ for \Unk{} recall and $0.218$
+$[0.151,0.292]$ for probe AUROC, with cross-cell correlation $0.864$. The
+\Unk{} curve is monotone; the probe has a plateau at the high end, which we
+report rather than fitting a linear dial.
+
+\input{sections/tab_dose_probe}
+
+The scale check repeats the four corners at three capacities. At width $128$ and
+$256$, \CR{} beats \CC{} by $0.066$ and $0.044$ and beats \RR{} by $0.181$ and
+$0.208$. A two-layer width-$64$ model preserves the ordering but reduces the
+\CR-minus-\CC{} gap to $0.021$, below the pre-registered $0.03$. The direction
+is not tied to one capacity; the magnitude is.
+
+\subsection{The tested readouts fail, not only the threshold}
+
+Table~\ref{tab:probe} probes the final-token state at every layer on held-out
+orbit folds. In E57 seed-4 checkpoints, the $\RR$ layer-3 probe reaches $0.730$
+AUROC and the model's own \Unk{}-versus-\False{} softmax AUROC is $0.625$; the
+$\CR$ values are $0.961$ and $0.978$. A validation-selected gate raises $\RR$
+\Unk{} recall from $0.376$ to $0.435$ but drops \False{} recall from $0.892$ to
+$0.837$; it does not repair the decision.
+
+E61 retrains both conditions for five folds and five seeds. The $\RR$ means are
+$0.446$ \Unk{} recall, $0.443$ \Unk{}-to-\False{}, $0.728$ final-token AUROC,
+$0.730$ query-span, $0.728$ mean-pooled, and $0.733$ MLP. The $\CR$ means are
+$0.909$, $0.089$, $0.960$, $0.954$, $0.960$, and $0.963$. The paired CR$-$RR
+gap is $+0.232$ $[0.191,0.270]$ for the final-token probe and is positive in
+$24/25$ runs. Each readout preserves the same direction, so the failure is not a
+final-token or linear-probe artifact. The gate raises $\RR$ \Unk{} recall from
+$0.446$ to $0.495$ but lowers \False{} recall from $0.853$ to $0.781$. The
+random-order model is not merely a threshold effect: at the tested readouts,
+its representation does not make \Unk{} and \False{} reliably separable. The
+canonical-order model does, and its behavior follows.
+
+\input{sections/tab_probe}

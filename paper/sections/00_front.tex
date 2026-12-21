@@ -1,0 +1,51 @@
+\icmltitle{Unknown Is Not False: Fact Order and Epistemic Readouts in Relational Inference}
+
+\icmlauthor{Anonymous Author(s)}{anon}
+\icmlaffiliation{Anonymous Institution}{anonymous@example.com}
+\icmlcorrespondingauthor{Anonymous Author(s)}{anonymous@example.com}
+\icmlkeywords{open-world reasoning, epistemic status, relational inference,
+fact order, representation probing, shortcut learning}
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+Open-world relational reasoning has three outcomes: \True{}, \False{}, and
+\Unk{}. A model that answers \False{} when its prompt leaves the query
+undetermined makes a closed-world commitment. Is that commitment a
+decision-threshold effect on an available \Unk{} signal, or does the model fail to form
+the distinction at all? We separate these accounts on an exact partial-order
+task with whole-orbit held-out folds and a tiny Transformer that trains in
+seconds. With random fact order, \Unk{} recall is $0.446$ while \False{} recall
+is $0.853$; across five folds and five retrained seeds, the final-token layer-3
+probe reaches only $0.728$ AUROC, and query-span, mean-pooled, and nonlinear
+readouts do not recover the distinction. Canonical fact order during training
+changes what the tested readouts recover: \Unk{} recall rises to $0.909$, the same probe to
+$0.960$, and a nonlinear probe to $0.963$; the paired CR$-$RR gap is positive in
+$24/25$ runs. At the tested readouts, the failure is therefore not merely
+output-layer suppression.
+
+A five-fold factorial localizes the intervention. Canonical facts during
+training, random names during training, and canonicalization of both at
+inference reach $0.908$ balanced accuracy on the common canonical interface,
+$0.196$ above fixed random/random on that interface and $0.109$ above full
+canonicalization. Online redrawing of both nuisances adds only
+$0.009$ on unseen names, so augmentation is not invariance. A fact-order dose
+experiment closes the representation--behavior loop: as the probability of
+random fact order rises from $0$ to $1$, \Unk{} recall falls from $0.924$ to
+$0.465$ and the probe from $0.961$ to $0.744$ (cross-cell correlation $0.864$).
+The high end of the curve is not strictly monotone, which we report as a
+boundary.
+
+External tests on ProofWriter qualify the scope. A small subset shows a
+$+0.035$ matched-random order effect but no \Unk{} repair; with $2{,}676$ training
+examples the overall effect is zero and \Unk{} collapses further. Restoring
+random entity names and then evaluating a deterministic canonical-name
+interface still leaves \Unk{} recall below $0.04$. The controlled-English
+bridge instead follows the diagnostic: canonical names reach $0.69$--$0.70$
+balanced and $0.50$--$0.66$ \Unk{} recall, whereas the symbolic \CR{} recipe
+reaches $0.406$ balanced and $0.373$ \Unk{} recall.
+The practical rule is diagnostic rather than universal: identify which
+coordinate carries binding, canonicalize that coordinate, and report open-world
+\Unk{} separately from \False{}. A weak external probe ($0.784$
+AUROC) does not survive a validation-selected gate.
+\end{abstract}

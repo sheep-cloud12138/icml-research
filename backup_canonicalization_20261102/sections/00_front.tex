@@ -1,0 +1,39 @@
+\icmltitle{Order at Training, Names at Inference:\\A Stage Decomposition of Invariance in Relational Reasoning}
+
+\icmlauthor{Anonymous Author(s)}{anon}
+\icmlaffiliation{Anonymous Institution}{anonymous@example.com}
+\icmlcorrespondingauthor{Anonymous Author(s)}{anonymous@example.com}
+\icmlkeywords{relational reasoning, prompt-conditioned inference, invariance, canonicalization, shortcut learning, out-of-distribution generalization}
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+A relational prompt is a small theory: it lists facts and asks about a query. Its
+answer should not depend on the strings used for entities or on the order in which
+facts are written. We ask whether nuisance randomization teaches this invariance,
+and whether the two symmetries should be repaired at the same stage. Using exact
+open-world partial orders and whole-orbit held-out splits, we factor symbol
+renaming from fact reordering. In a five-seed four-element study, a tiny
+Transformer trained with both nuisances randomized reaches $0.526$ balanced
+accuracy on seen names but only $0.333$ under fresh random names and fact orders.
+Fact-order canonicalization during training is the dominant intervention, raising
+seen-name accuracy to $0.894$; symbol canonicalization alone reaches $0.654$. A
+train/test representation matrix explains the asymmetry: a random-name/
+canonical-fact model reaches $0.894$ natively but $0.344$ under the common
+raw-token shift, while applying the canonical symbol/fact interface recovers
+$0.868$; the same intervention leaves a random/random model at $0.526$. We
+therefore evaluate an asymmetric recipe: canonical fact order during training,
+then symbol and fact canonicalization at inference. It reaches $0.710$ on
+five-element structural out-of-distribution prompts, versus $0.652$ for full
+canonicalization and $0.483$ for random training. On an independently generated
+six-element bank it reaches $0.658$, versus $0.578$ and $0.417$. A no-position
+ablation collapses the fact-order gap from $0.370$ to $0.001$, locating the
+training effect in positional binding rather than a name-invariant circuit. The
+direction replicates on a stricter prompt split and on a Latin-square task, but
+pretrained models are substantially less name-bound. For the tiny Transformer,
+raw-token transfer remains near chance in every condition; pretrained models
+already transfer some name information. Our results separate
+representation-level from interface-level invariance: augmentation is not a
+certificate of invariance, and raw name transfer must be reported separately from
+canonicalized-interface accuracy.
+\end{abstract}

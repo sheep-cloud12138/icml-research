@@ -1,0 +1,25 @@
+{
+  "out": "research\\results\\e2_smoke",
+  "e1e_dir": "research\\results\\e1e_pilot",
+  "seeds": [
+    0
+  ],
+  "width": 128,
+  "layers": 6,
+  "heads": 4,
+  "ff_width": 512,
+  "dropout": 0.05,
+  "test_per_label": 80,
+  "probe_train_per_label": 150,
+  "probe_val_per_label": 80,
+  "paired_per_label": 30,
+  "n7_test": 1500,
+  "n7_per_label": 80,
+  "alpha": 2.0,
+  "device": "cuda",
+  "probe_train_size": 450,
+  "probe_val_size": 240,
+  "test_size": 400,
+  "pair_count": 90,
+  "test7_size": 240
+}

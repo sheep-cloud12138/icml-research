@@ -1,0 +1,1007 @@
+1. Introduction
+Long after its inception in the seminal work of Shannon
+(1948; 1951), next-token prediction has made its way into
+becoming a core part of the modern language model. But
+despite its long list of achievements, there is a small but
+growing belief that a next-token predicting model is merely
+an impressive improv artist that cannot truly model human
+thought. Humans, when navigating the world, meticulously
+*
+
+the author(s).
+
+1
+
+We summarize our contributions below.
+
+Drawing this distinction allows us to articulate a much more
+concerning possibility: is it safe to assume that next-token
+based learning (teacher-forcing) always learns an accurate
+next-token predictor? We identify this is not always the
+case. Consider a task where we expect the model to witness a problem statement p = (p1 , p2 . . . , ) and produce the
+ground truth response tokens (r1 , r2 , . . .). Teacher-forcing
+trains the model to produce each token ri by not only providing the problem statement p but also by revealing part of the
+ground truth r1 , . . . ri−1 . Depending on the task, we first
+argue that this can induce shortcuts that use the revealed
+prefix of the ground truth answer to spuriously fit future
+answer tokens. We call this the Clever Hans cheat. 1 Next,
+while the later tokens (ri for large i) become easy to fit
+by the Clever Hans cheat, in contrast, the earlier answer
+tokens (say, r0 , r1 etc.,) become harder to learn. This is
+because they no longer come with any supervision about the
+full answer — part of the supervision is lost to the Clever
+Hans cheat. We argue that these two flaws would together
+arise in “lookahead tasks”: tasks that require implicitly planning a later token in advance of an earlier token. In such
+tasks, teacher-forcing would result in a highly inaccurate
+next-token predictor that would fail to generalize to unseen
+problems p, even those sampled in-distribution.
+
+1. We consolidate existing critiques against next-token prediction and crystallize new core points of contention (§6
+and §3, §4).
+2. We identify that the next-token prediction debate must
+not conflate autoregressive inference with teacherforcing. Both lead to vastly different failures (§3,§B).
+3. We conceptually argue that in lookahead tasks, nexttoken prediction during training (i.e., teacher-forcing)
+can give rise to problematic learning mechanisms that
+are detrimental to even in-distribution performance (§4).
+4. We design a minimal lookahead task (§4.1). We empirically demonstrate the failure of teacher-forcing for the
+Transformer and Mamba architectures, despite the task
+being easy to learn (§5).
+5. We identify that a teacherless form of training that predicts multiple future tokens at once — proposed in
+Monea et al. (2023) for orthogonal inference-time efficiency goals — shows promise in circumventing these
+training-time failures in some settings (§5, Eq 4). This
+further demonstrates the limits of next-token prediction.
+
+2. The Two Modes of Next-Token Prediction
+
+Empirically, we demonstrate that the above mechanism
+leads to complete in-distribution failure in a path-finding
+setup on a graph, that we propose as a minimal lookahead
+task. We design our setup in a way that it is demonstrably straightforward to solve that the failure of any model
+is remarkable. Yet, we observe failure for both the Transformer [REF] and the Mamba architecture,
+a structured state space model (Gu & Dao, 2023). We also
+find that a form of teacherless training that predicts multiple future tokens [REF] is (in some settings)
+able to circumvent this failure. Thus, we pinpoint a precise and easy-to-learn scenario where, rather than properties
+that are criticized in existing literature — like convolution
+or recurrence or autoregressive inference (see §6), — it is
+next-token prediction during training that is at fault.
+
+Consider a set of tokens V. Let D be a ground truth distribution over sequences that consist of a prefix p and a response
+r, denoted as s = p, r where p = (p1 , p2 , . . . , ) ∈ V Lpref
+and r = (r1 , r2 , . . .) ∈ V Lresp . We assume sequences of
+fixed length merely for simplicity.
+For any sequence s, let s<i denote the first i − 1 tokens
+of s, and si< the tokens following the ith token. Note that
+s<1 is the empty prefix. With an abuse of notation, let
+PD (si |s<i ) denote the ground truth probability mass on si
+being the ith token given the prefix s<i . Consider a nexttoken-predicting language model LMθ (with parameters θ)
+such that LMθ (ŝi = si ; s<i ) is the probability that the model
+assigns to the ith output ŝi taking the value si , given as input
+the sequence s<i . Note that the next-token predictor only
+defines the probability for a single future token given an
+input, but not the joint probability of multiple future tokens.
+This joint probability is axiomatically defined analagous to
+the chain rule of probability:
+
+We hope that these findings inspire and set future debates
+around next-token prediction on solid ground. In particular, we believe that the failure of the next-token prediction
+objective on our straightforward task casts a shadow over
+its promise on more complex tasks (such as say, learning to
+write stories). We also hope that this minimal example of
+failure and the positive results on teacherless training can
+motivate alternative paradigms of training.
+
+Lresp
+
+LMθ (r̂ = r ; p) :=
+
+Y
+
+LMθ (r̂i = ri ; p, r<i )
+
+(1)
+
+i=1
+
+where r̂ = r denotes an exact token-by-token match.
+
+1
+
+Clever Hans (Pfungst & Rahn, 1911) was a famous show horse
+that could solve simple arithmetic tasks by repeatedly tapping with
+his hoof until he reached the correct count. It turns out however,
+Clever Hans did not really solve the problem, but merely stopped
+tapping upon detecting certain (involuntary) cues from his coach.
+Clever Hans’ answers were wrong when the coach was absent.
+
+To train the above model, two distinct types of next-token
+prediction are used. First, during inference, for a given
+prefix, we autoregressively sample from the model tokenby-token, providing as input the prefix and all previouslygenerated tokens. Formally,
+2
+
+Definition 1. (Inference-time next-token prediction via
+autoregression) Autoregressive inference is a form of
+inference-time next-token prediction in that to generate a
+response r̂, we iterate over i = 1, . . . , Lresp , to sample the
+next token r̂i with the distribution given by LMθ (r̂i ; p, r̂<i ).
+ag
+We denote this as r̂ ∼ LMθ (· ; p).
+
+The cleverness of this argument lies in the fact that it can
+apply to any imaginable distribution. Thus, as long as the
+next-token predictor is sufficiently expressive (by scaling
+up the context, memory and compute), it can model both
+natural language and problem-solving. Thus, it may seem
+that next-token predictors are not antithetical to planningbased tasks, after all.
+
+There is also a second phase of next-token prediction, one
+that is applied during the training process, called teacherforcing. Here, instead of feeding the model its own output
+back as input, the model is fed with prefixes of the ground
+truth response r<i . Meanwhile, the model is assigned as
+supervisory target, ri , the next ground truth token. Then,
+the model maximizes a sum of next-token log-probabilities:
+Definition 2. (Training-time next-token prediction via
+teacher-forcing) Teacher-forced training is a form of
+training-time next-token prediction in that we find parameters θ that maximize the next-token log-probability sum:
+
+The snowballing errors criticism: A skeptic would however raise the following concern. Regardless of the abundance of computational resources, realistic models may still
+predict the next token with a slight probability of error in
+each step; these error probabilities may then exponentially
+accumulate over time. This has been formalized in various
+contexts, from that of autoregressive models LeCun (2024),
+to that of the limits of Transformers in compositional tasks
+Dziri et al. (2024), and in a different form, in much earlier
+work in imitation learning and structured prediction Kääriäinen (2006); Ross & Bagnell (2010) (see §6). We present a
+minimal formalization of this below:
+
+Jnext-token (θ) = E(p,r)∼D [log LMθ (r̂ = r ; p)]
+= ED
+
+resp
+h LX
+
+log LMθ (r̂i = ri ; p, r<i )
+
+i
+
+Failure 1. (Snowballing error due to autoregressive inference) Consider a model LMθ , prefix p and a unique ground
+truth response r such that the next-token error obeys
+
+(2)
+
+i=1
+
+∀i ≤ Lresp , LMθ (r̂i ̸= ri ; p, r<i ) ≈ ϵ.
+
+The key property of the objective is that we extract the
+model’s output, allowing the model access to the ground
+truth response preceding the current token. This property
+will be crucial to the failure we describe in §4.
+
+(3)
+
+ag
+
+Then, for r̂ ∼ LMθ (· ; p) the probability that the generated
+response exactly matches the ground truth r obeys
+P(r̂ = r) ≈ (1 − ϵ)Lresp .
+
+3. Failure due to Auto-Regressive Inference
+
+We argue that the snowball failure mode only indicates how
+an autoregressive model can fail to execute a plan during
+inference-time. It does not preclude the possibility that the
+model may have learned a good plan that it simply fails to
+execute during inference. Concretely, it may still be possible
+that, at each step, the model has high accuracy of predicting
+a next token that is consistent with a good plan (as assumed
+in Eq 3). Depending on the setting, one can potentially
+exploit this accuracy to elicit a good plan during inference.
+For instance, one may be able to use a post-hoc wrapper that
+verifies whether an error has taken place, then backtracks
+and executes a different action. One may even simulate
+backtracking using more elaborate techniques such as treeof-thought (Wei et al., 2022; Yao et al., 2023a; Besta et al.,
+2024; Yao et al., 2023b), or using the model to give itself
+feedback (Madaan et al., 2024; Huang et al., 2022; Shinn
+et al., 2023) to elicit the plan that the model has learned.
+
+A broad criticism against next-token predictors is that intuitively these models are not explicitly designed to plan
+ahead, and during inference, they do not know how to recover from their own errors. This discourse has been fragmented in literature. Furthermore, the umbrella term “nexttoken prediction” is used interchangeably with “autoregressive architecture”. Our goal is to analyze these intuitions
+more systematically, and be careful about distinguishing
+between the two phases of next-token prediction: teacherforcing and autoregression. A key insight we will arrive at
+is that existing arguments capture only a part of the intuitive
+concern that next-token predictors may not be able to plan.
+The chain-rule-of-probability defense: We first outline
+what is arguably the most tempting defense for next-token
+prediction: the chain rule of probability always promises us
+a next-token predictor that can fit our distribution.
+Fact 1. (Every sequence distribution can be represented
+by a next-token predictor) By the chain rule of probability
+QLresp
+we have PD (r | p) = i=1
+PD (ri | p, r<i ). Therefore, define a next-token predictor LM such that for every
+valid value of i, p, and r, we have LM(r̂i = ri ; p, r<i ) :=
+PD (ri |p, r< i). Then, sampling r ∼ D|p, is equivalent to
+ag
+autoregressively sampling r ∼ LM(· ; p).
+
+Thus, the snowball failure mode captures what is primarily
+a shortcoming of an autoregressive architecture. Likewise,
+the chain-rule-of-probability defense captures only the expressive power of an autoregressive architecture. Neither of
+these arguments address the possibility that learning with
+next-token prediction may itself have shortcomings in learning how to plan. In this sense, we argue that existing ar3
+
+we sample a graph G which is represented as an adjacency
+list as adj(G) = e1 , e2 , . . . where each edge e = (v, v ′ )
+is represented such that v ′ farther away from vstart than
+v. We then set the prefix as p = (adj(G), vstart , vgoal ) so
+the model knows what the graph, and the desired start and
+goal states are. The ground truth response r corresponds to
+the sequence of vertices r = vstart , . . . vgoal on the start-togoal path. We visualize this construction in Fig. 1.
+
+9
+1
+4
+3
+5
+
+2
+7
+
+Figure 1. Illustration of a path-star graph. The prefix p represents
+the adjacency list and the (central) start and goal node. The target is
+represented by r. Under “standard” teacher-forcing, we condition
+the model on prefixes of r to predict r. But in §5 we explore
+alternatives where we train without a teacher (condition on r $ and
+predict r) or train with a reversal (condition on and predict r rev ).
+
+The straightforward lookahead solution. Ideally, we want
+the model to learn a mapping from the input p consisting
+only of (adj(G), vstart , vgoal ) to an output that is the full
+path r. Two such solutions are possible. One idea is to plan
+by examining all the paths emanating from vstart and choosing the one that ends at vgoal . But a second, straightforward
+solution exists: the model simply needs to look ahead at
+the sequence “right-to-left” and observe that it corresponds
+to the one unique path starting from vgoal and ending at
+vstart . After internally computing the path from vgoal and
+reversing it, the model can emit its response.
+
+guments capture only a part of the intuitive concern that
+next-token predictors fare poorly at planning.
+
+4. Failure due to Teacher-Forcing
+Can a model trained to predict the next token, fail to predict
+the next token with high accuracy during test-time? Mathematically, this would mean showing that a model trained
+with the teacher-forcing objective of Eq 2 has high nexttoken prediction error on the very distribution it was trained
+on (thus breaking the assumption in Eq 3 of the snowballing
+failure mode). Consequently, no post-hoc wrapper can salvage a plan out of the model. The goal of this section is to
+conceptually argue that this failure can happen for lookahead tasks: tasks that implicitly require computing a future
+token in advance before an earlier token.
+
+4.2. Outline of Failure Mechanism
+While we will use the path-star example as a running example, we make our claim more generally for problems that
+require lookahead (such as story-writing, as we will discuss later). In such problems, we claim that teacher-forcing
+prevents learning the true mechanisms, causing failure. Intuitively, in teacher-forcing, we decompose the learning of
+p → r into multiple problems, one for each token ri . Specifically, we make the model learn a mapping from the input
+(p, r<i ) — not just p — to the output ri . The additional
+information r<i in the input, we argue, is problematic and
+destroys the core challenge in what the model has to learn.
+Specifically, our argument puts forth two debilitating mechanisms that would together emerge under teacher-forcing
+(explained over the next two subsections). While, we will
+empirically verify these mechanisms for path-star graphs in
+§5, we also provide a discussion of how our ideas apply to
+a text-based scenario at the end of this section.
+
+As a running example for our argument, we design a pathfinding problem on a simple class of graphs. We view
+this example as a minimal setting that captures the core
+essence of what it means to solve problems with lookahead,
+without irrelevant confounding factors. This task is also
+demonstrably straightforward to solve, as we will see, thus
+making any observed failures remarkable. Thus we view this
+running example as a template for an intuitive argument that
+can be made about teacher-forced models on more general
+and harder problems that require lookahead.
+
+4.3. The Clever Hans Cheat
+First, and most importantly, by revealing parts of the answer
+to the model as input, we allow the model to fit the data
+by cheating i.e., by using trivial mechanisms that use the
+extra information in r<i to produce ri . Such cheats must
+especially be abundant for the later tokens (large i) for which
+a larger prefix is revealed.
+
+4.1. Path-Finding on Path-Star Graphs: A Minimal and
+Easy Lookahead Task
+Consider a path-finding problem on a directed graph G with
+a set of nodes {vstart , vgoal , v1 , v2 , . . .}. The graph is a
+“path-star” graph with vstart as the central node, with at
+least 2 paths (each of length l ≥ 2 edges) emanating from
+it, with a unique path ending in vgoal . The task is to find
+a path from vstart to vgoal . Correspondingly, we assume
+that the distribution D is over sequences where the prefix p
+represents a (randomly generated) graph, and the response
+represents the path from the start to the goal. In particular,
+
+To illustrate this in our path-star example, without loss of
+generality, consider a ground truth path that is of the form
+r = vstart , v1 , v2 , . . . , vgoal . With a slight abuse of the
+indexing notation, let r<i = vstart , v1 , . . . , vi−1 be the
+prefix of length i (so we index from 0 instead of 1). Observe that nodes from v2 onwards, until before vgoal , have
+4
+
+Start
+Path
+Goal
+
+33
+
+33
+
+17
+
+17
+
+20
+
+0
+7
+
+ke
+y To
+Eas
+
+1
+
+ns
+
+20
+10
+
+9
+
+5
+
+4
+2
+
+3
+
+10
+
+0
+7
+
+1
+
+14
+39
+37
+
+9
+
+5
+
+4
+
+2
+
+3
+
+31
+19
+
+31
+35
+
+For example, in the path-star task, the model still needs to
+learn to predict the first node v1 , where it is not possible
+to fit the training data by the Clever Hans cheat. If not
+memorize this token on the data, the most general way to fit
+this token is by actually solving the underlying task.
+
+19
+
+Difficult Token
+27
+
+14
+
+First Token
+Wrong
+
+35
+
+18
+
+However, we argue that it is significantly harder for the
+model to learn the correct solution now. Consider the moment in training when the Clever Hans cheat is perfected.
+At this point, the model is deprived of information about
+much of the full solution which was once present as supervisory targets. The model is simply left with the task of
+mapping the input p to an incomplete solution (e.g., the first
+vertex v1 in the path-star graph). Recovering the plan in
+this scenario must first of all be relatively harder from a
+statistical point of view due to the incomplete supervision.
+But more importantly, learning this task may become computationally harder, or simply, intractable. We provide an
+informal intuition of intractability for the path-star problem
+below. But this intuition should extend to more general
+problems as well — indeed, Wies et al. (2023) and other
+literature on chain-of-thought echo similar negative results
+about learning from limited supervision (see §H).
+
+27
+
+39
+
+15
+
+"Clever-Hans"
+37
+Prediction
+
+15
+18
+
+Figure 2. Illustration of the failure of teacher-forcing on a path-star
+graph. The left image marks the “easy tokens” which can be fit
+by the Clever Hans cheat (Failure 2a), while the “difficult token”
+cannot be learned (Failure 2b) due to lost supervision. The right
+image shows how the model would behave during autoregressive
+inference, under the absence of the “teacher”.
+
+precisely one edge going “away” from vstart . Thus, consider when the model is given as input, (p, r<i ) where
+p = (adj(G), vstart , vgoal ), to fit the target vi . The model
+first merely needs to scan the adjacency list adj(G) within
+p for the one edge containing vi−1 in the first position. Then,
+the model only has to predict the other node on that edge as
+vi . Note though, this cheat cannot work on fitting the target
+v1 given the input r<1 = vstart since vstart has many outward edges — we will address this node in the next section.
+We illustrate this difference between v1 and the remaining
+tokens as the “easy” vs. “difficult” tokens in Fig. 2.
+
+Intuitively, our learner has to find an end-to-end algorithm
+that composes multiple subroutines. For instance, the
+straightfoward solution consists of l steps: start from the
+current vertex as vgoal , and find the preceding vertex in the
+graph in each subsequent step. Each vertex in this path
+can be thought of as “intermediate supervision” to learn a
+corresponding “find-the-adjacent-vertex” subroutine from a
+space of candidate subroutines.2 Even if we conservatively
+assume that there is only a constant-sized space of candidate
+subroutines C, the end-to-end search space is an exponential
+space of |C|l algorithms composing l subroutines.
+
+Crucially, the above cheating mechanism for fitting the easy
+tokens does not require any lookahead. It is simple, and
+implementable by an induction head-like module [REF]. Owing to this simplicity, we hypothesize that
+these tokens will be quickly fit and ignored during training.
+This destroys useful signal for the model to efficiently learn
+the underlying “right-to-left” solution: the solution that
+requires looking at all tokens in r, and then learning that they
+are simply the unique path from vgoal spelled in reverse.
+
+Now, after the Clever Hans cheat is in effect, the
+only supervision for this search is the single-token loss,
+− log LMθ (r̂1 = r1 ; p). However, this loss is an “all-ornothing” loss. Crucially, by the discrete nature of the task,
+even if one subroutine is incorrect, the final answer r̂1 would
+likely be incorrect on all inputs. For instance, imagine that
+the first subroutine is incorrect and its output takes us to an
+arbitrary location on the graph. Then, even if all subsequent
+subroutines were correct (i.e., they are “find-the-adjacentvertex” subroutines), the final output would be arbitrary.
+Thus, we have r̂1 = r1 precisely for the algorithm where all
+l subroutines are correct, and r̂1 ̸= r1 for any other choice
+of the algorithm. For such an all-or-nothing loss surface, the
+
+We emphasize two key aspects of this cheating behavior.
+First, these shortcuts are unlike well-known shortcuts (see
+Remark 5) that map from the original input prefixes p to the
+ground truth r. What we identify is unique to the mapping
+from the teacher-forced prefix (p, r<i ) to ri . We name this
+Clever Hans cheating. Another notable point is that this
+does not come from a dearth of samples: even if we had
+infinite training data at our disposal, the model can still fit
+the easy tokens of all that data by Clever Hans cheating.
+4.4. The Indecipherable Token
+
+2
+As an illustration of what these candidate subroutines could be,
+imagine that the model can implement an induction head [REF] Indk (p, v) that finds v in the adjacency list of p,
+and outputs the token that precedes it by k positions. Then the
+candidate space could be parameterized by k as {Indk (p, v)|k =
+1, 2, . . . , }. For our specific tokenization, the correct subroutine at
+each of the l steps is the induction head for which k = 2.
+
+Perhaps, not all is lost. While the later tokens may be fit
+using the Clever Hans cheat, we may still have some of
+the earlier tokens (for small i), for which such cheats may
+be unavailable. The supervision from these tokens may
+eventually coerce the model into learning the true solution.
+5
+
+end-to-end learner must necessarily brute-force search the
+exponential space of algorithms. We encapsulate the overall
+claim more generally below:
+
+all else. We however conjecture that the teacher-forced
+model would suffer the Clever Hans cheat wherein it would
+first learn to fit vresolution using simple deductive skills.
+With this crucial part of the story lost as supervision, the
+model can no longer decipher how the remaining pieces
+relate i.e., how vbackstory must be planned in advance of
+vconflict . We conjecture that the resulting model would
+learn to generate uninteresting stories, interjecting arbitrary
+conflicts and backstories on a whim, subsequently forcing
+contrived resolutions upon them. While this hypothesis is
+not straightforward to empirically test for, we provide a
+more detailed conceptual illustration in §C.
+
+Proposition 3. Let C be a set of discrete-output candidate
+subroutines. Consider learning a task such that (i) it requires composing some l subroutines from C, (ii) the k
+leading response tokens are sensitive in that even if one
+subroutine is altered, the first k tokens are each completely
+altered. Then learning the task with only supervision from
+the first k ground truth tokens requires exponential time of
+Ω(|C|l ), barring the corner cases listed in Remark 1.
+In §5, we will verify experiments to demonstrate that our
+models indeed fail to learn the Indecipherable Token as a
+result of Clever Hans cheating, and that conversely, they
+succeed whenever the Clever Hans cheat is prevented.
+
+5. Experimental Verification
+In this section, we demonstrate our hypothesized failure
+modes on the graph path-finding task. We show this in both
+Transformers and Mamba to demonstrate that these failures
+are general to teacher-forced models. First, we establish that
+our teacher-forced models fit the training data but fail indistribution. Next, we design metrics to quantify the extent
+to which the two hypothesized mechanisms (Failures 2a, 2b)
+occur. Finally, we design alternative objectives to intervene
+and remove each of the two failure modes, to test whether
+the performance improves. We report additional experiments in §F.4 for an arithmetic task, and in §F.1 quantifying
+the Snowballing Failure 1. We describe our experimental
+setting more precisely below.
+
+4.5. Beyond the Path-Star Setting
+Framing our argument more generally, and informally, we
+argue that teacher-forcing can suffer the following failures
+in order, especially in tasks that require advance lookahead.
+Failure 2a. (Clever Hans cheating due to teacher-forcing)
+Although there is a true mechanism that recovers each ri
+from the original prefix p, there may be multiple other mechanisms that can recover each token ri from the teacherforced prefix (p, r<i ). These mechanisms may be simpler
+thus disincentivizing the model from learning the true mechanism.
+Failure 2b. (Indecipherable token due to lost supervision)
+After the Clever Hans cheat is perfected during training, the
+model is deprived of a part of the supervision (especially,
+ri for larger i). This makes it harder and potentially even
+intractable to learn the true mechanism from the remaining
+tokens alone.
+
+Dataset. We denote by Gd,l (N ) for d, l, N ∈ N, a pathstar graph consisting of a center node vstart with degree
+d ∈ N, meaning there are d different paths emerging from
+the center node, each consisting of l − 1 nodes (excluding
+the start node). Node values are uniformly sampled from
+({0, . . . , N − 1}) where N can be larger than the actual
+number of nodes in the path-star graph. In every graph, we
+use the center node as the starting node vstart and then pick
+as vgoal , the last node of one of the paths chosen uniformly
+at random. The order of the edges in the adjacency list is
+randomized. We describe the tokenization in §G.1.
+
+As we demonstrate in the next section, the above failures
+can cause the model to fail on the very distribution it was
+trained on. This breakdown of planning abilities emerges
+right from training, and is orthogonal to the Snowballing
+Failure that is primarily an inference-time issue (See §B).
+
+For each experiment, we generate the training and test
+graphs from the same distribution D, all with the same
+topology of Gd,l (N ) with fixed d, l and N . Thus, any failure we demonstrate is an in-distribution failure, and does
+not arise from the inability to generalize to different problem
+lengths [REF]. We note that while the graphs are
+all of the same topology, this is not a trivial memorization
+problem for the model, since the graphs are labeled differently, and the adjacency list randomized — the model has
+to learn a general algorithm. Throughout the experiments,
+we fix the number of samples to 200k and fix the number of
+node values to N = 100 across topologies to enable diverse
+instantiations of the topology for training and testing.
+
+While the path-star problem provides a concrete, verifiable
+setting of this failure, it can also help us speculate how
+such failures could occur in more complex and nebulous
+tasks. More generally, we expect this failure to occur when
+there are right-to-left dependencies i.e., a later-appearing
+token must be planned before an earlier-appearing token.
+We provide an example below.
+Story-writing. Imagine training on novels that take the
+form of a conflict, followed by a backstory, followed by a
+resolution of the conflict, utilizing the backstory. Although
+the story explicitly reads as vconflict , vbackstory , vresolution ,
+implicitly, one must learn to decide on vbackstory before
+6
+
+Models. We evaluate models from two architectural families to highlight that the failures are not tied to a particular
+architecture but stem from the next-token prediction objective. For Transformers, we use from-scratch GPT-Mini, and
+pretrained GPT-2 large [REF]. For recurrent
+models, we use from-scratch Mamba (Gu & Dao, 2023). We
+optimize using AdamW (Loshchilov & Hutter, 2019) until
+perfect training accuracy. To rule out grokking behaviour
+[REF], we trained the cheaper models for as
+long as 500 epochs. More details are in §G.2.
+
+model is deprived of all information about the subsequent
+targets. To quantify this behavior, we evaluate how well the
+model is able to predict the difficult first node, v1 . We measure this on the held-out set and denote this as Acc1st (LMθ )
+(see Eq 7). As shown in Fig. 4 the model achieves a low
+Acc1st (LMθ ), approximately 1/d. Thus, the model indeed
+fails to identify that v1 is the one on the path to vgoal and
+instead randomly emitting one of the d neighbors of vstart .
+Removing the Clever Hans cheat via teacherless training
+[REF]. We now consider a training setup
+where we prevent Clever Hans cheating (Failure 2a) and
+examine how learning differs. Concretely, consider modifying teacher-forcing by replacing the input r (which reveals
+the ground truth) with an uninformative input r $ , consisting
+of the same special (“lookahead”) token $ repeated l times.
+For supervision in the loss, we still use the original target
+r. Thus, the model cannot fit the targets by looking at the
+prefixes r<i and by predicting the next token vi via cheating.
+Instead, the model only has access to the graph description
+in p to lookahead and fit all the targets vi for i = 1, . . . , l.
+Formally, we maximize:
+
+5.1. Observations.
+Verifying in-distribution failure. For a given distribution, we evaluate all our teacher-forced models by autoregressively generating solutions, and comparing that solution
+with the true one for an exact-match. We denote this accuracy as Accag (LMθ ) (see Eq 5) and report it for path-star
+graphs of varying topologies in Fig. 3 and Table 2. As observed, all models (even when pre-trained) struggle to learn
+the task accurately. The accuracies are precisely limited to
+the value when uniformly guessing a path from vstart i.e.,
+≈ d1 , thus establishing complete in-distribution failure. This
+is so even when trained to fit sample sizes up to 200k to
+100% accuracy, and despite the fact that the training and
+test graphs have identical topology. Next, we quantitatively
+demonstrate how this stark failure arises from our two hypothesized mechanisms (Failure 2a, 2b).
+
+Jt-less (θ) = ED
+
+resp
+h LX
+
+
+i
+$
+log LMθ r̂i = ri ; p, r<i
+.
+
+(4)
+
+i=1
+
+We denote a model trained this way by LM$θ and perform
+inference simply by conditioning on $ tokens i.e., to extract
+$
+r̂i , we feed the uninformative prefix r<i
+as input, rather than
+autoregressively feeding the output r̂<i as input. We denote
+the resulting accuracy by Acc$ (LM$θ ) (see Eq 9). This training and inference setup was proposed in Monea et al. (2023)
+for the orthogonal goal of improving the computational efficiency of inference. Our goal however is to evaluate whether
+forcing the model to lookahead can dodge the Clever Hans
+cheat, thereby allowing the correct mechanism to be learned.
+
+Verifying Failure 2a (The Clever Hans cheat) We had
+hypothesized that the teacher-forced model would cheat
+to fit the training tokens (the ones that follow r1 in each
+instance). Specifically, to predict node vi in the true path, the
+model can exploit the ground truth node vi−1 that is revealed
+as input. Rather than learning to plan, the model would
+simply predict the node that is outwardly adjacent to vi−1 .
+To quantify whether this behavior emerges, we “teacherforce” the model with a uniform random neigbhor v1′ of
+vstart . We then test whether the model indiscriminately
+applies the learned Clever Hans cheat here: does the model
+religiously follow the path that emanates from the neigbhor
+v1′ , not necessarily ending in vgoal ? We measure the exact
+match of this path on a held-out set as Acccheat (LMθ ) ( Eq 6).
+
+We report the accuracy of these teacherless models in Fig. 3
+and Table 3. Unfortunately, in most cases, the teacherless
+objective is too hard for the models to even fit the training
+data, likely because there is no simple cheat to employ
+here. However, surprisingly, on some of the easier graphs,
+the models not only fit the training data, but generalize
+well to test data. This positive result (even if in limited
+settings) verifies two hypotheses. First, the Clever Hans
+cheat is indeed caused failure in the original teacher-forced
+model. Secondly, and remarkably, with the cheat gone,
+these models are able to fit the first node which had once
+been indecipherable under teacher-forcing. This verifies
+our hypothesis that the Clever Hans cheat absorbs away
+supervision that is critical to learn the first token. At the
+end of this section, we provide more intuition for how the
+absence of Clever Hans cheat, allows the teacherless models
+to solve this task.
+
+Empirically, in §F.1, Table 1, we find Acccheat (LMθ ) ≈
+100% almost across the board (except for high-degree
+graphs where training is challenging). This establishes that
+to fit the training data, the teacher-forced model has exploited the Clever Hans cheat.
+Verifying Failure 2b (The Indecipherable Token) Recall that the Clever Hans cheat only applies to all but the first
+node v1 after vstart lying on the path. After the Clever Hans
+cheat fits the rest of the path during training, we hypothesized that node v1 may become impossible to learn since the
+7
+
+Standard
+
+Teacherless
+
+Accuracy [%]
+
+Mamba (from scratch)
+100
+80
+60
+40
+20
+0
+
+G2,5
+
+G2,20
+
+G5,5
+
+Reverse
+GPT2-Large
+
+GPT-Mini (from scratch)
+
+G10,5
+
+G20,5
+
+G2,5
+
+G2,20
+
+G5,5
+
+G10,5
+
+G20,5
+
+G2,5
+
+G2,20
+
+G5,5
+
+G10,5
+
+G20,5
+
+Figure 3. For different architectures, we report the accuracy of the standard teacher-forced model (Accag , Eq 5), teacherless-trained
+model’s accuracy (Acc$ , Eq 9) and accuracy of the model trained with reversed targets (Accrev , Eq 10) evaluated on path-finding a range
+of graphs (with degree in the first subscript, and path length in the second).
+1st
+
+1
+d
+
+Mamba
+
+2nd
+
+3rd
+
+and selecting the right one — but when viewed right-to-left,
+the problem is straightforward; the experiments on the reversed formulation confirm that the right-to-left solution is
+not only expressible by our architectures, but also learnable
+via gradient descent. Evidently, the left-to-right teacherforced model is unable to view the problem any differently
+and falls into the traps outlined in §4.
+
+1.0
+
+Accuracy [%]
+
+First Token Acc. [%]
+
+GPT-Mini
+50
+40
+30
+20
+10
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+Degree d
+
+8
+
+9
+
+10
+
+0.8
+0.6
+0.4
+0.2
+0.0
+
+0
+
+2
+
+4
+
+6
+
+8
+
+10
+
+12
+
+Number of Steps [1k]
+
+14
+
+Intuition for teacherless training. We hypothesize that
+even teacherless training allows the model to implicitly learn
+the right-to-left view. Concretely, the teacherless model cannot use the trivial Clever Hans cheat to fit the data, since the
+ground truth prefixes are not available during training. Nor
+is it explicitly prescribed to fit the target right-to-left. Instead
+the model is tasked with using only the graph description in
+p to fit all the target nodes r (implicitly requiring a lookahead beyond just the next token). Our key intuition is that, in
+this paradigm, the model would first fit the target token that
+is simplest to deduce using only information available in
+the prefix p: this is the penultimate vertex rl−1 which is the
+unique token that precedes the goal (and can be discovered
+using a simple scan of the prefix). Once the model figures
+this out, the model can similarly work backwards to fit each
+node ri−1 using the previously-fit ri . (Also see Remark 2)
+
+Figure 4. Acc1st (LMθ ) (in percent %, Eq 7) for path-star graphs
+of various degrees d ∈ {2, 3, 5, 10} for fixed path length l = 5
+(left). Individual token accuracies (for v1 , v2 , v3 ) for the graph
+G5,5 under teacherless training (Eq 4) with GPT2-large (right).
+
+Removing the Indecipherable Token failure via path
+reversal. Back in the teacher-forcing setup, we make a
+slight change: we train the model to predict the reversal
+of the true path r. Indeed, prior works (Lee et al., 2023;
+Shen et al., 2023) have proposed reversal in the context of
+addition tasks as a way of explicitly guiding the next-token
+predictor to learn a simpler algorithm. Likewise, in our
+“reversed” path-finding task, the model now needs to predict
+vgoal first and make its way to vstart ; the hope is that since
+there is only one unique path emanating from vgoal , there
+is no planning required. Thus we should never run into an
+Indecipherable Token. Every next node can be learned as
+the node that is inwardly adjacent to the previous node.
+
+Our hypothesis is borne out in Fig. 4 where we see that
+the later tokens achieve higher accuracy earlier, implying
+that the teacherless model voluntarily learns right-to-left.
+Thus, the teacherless objective provides an alternative training paradigm that forces models to look ahead, without
+falling into the various short-sighted pitfalls of next-token
+prediction, discussed in §4.
+
+We display the results in Fig. 3 and Table 4. As expected, we
+observe that reversing significantly boosts learning, allowing
+even models trained from scratch to solve the task. This
+verifies that for the standard model, indecipherability of the
+first token was indeed a roadblock to successful learning.
+
+6. Related Work
+We consolidate the arguments surrounding next-token prediction that has been fragmented over various lines of works.
+Part of our elaborate survey is deferred to §H.
+
+5.2. Why the Failure of Teacher-Forcing is Remarkable.
+The success of the reversed training (and of teacherless
+training) make the in-distribution failure of teacher-forcing
+particularly surprising. When viewed left-to-right, our problem requires complex planning — evaluating multiple paths
+
+Arguments in support of next-token prediction. Shannon (1948; 1951); Alabdulmohsin et al. (2024) demonstrate
+
+8
+
+that language has enough redundancy to be conducive for
+next-token prediction. Empirically, Shlegeris et al. (2022)
+find that modern language models are surprisingly better
+than humans at next-token prediction on the text dataset,
+OpenWebText (Gokaslan & Cohen, 2019). But this does
+not preclude the possibility that next-token predictors may
+still be poor at planning. Furthermore, the above result may
+be confounded by the ability of language models to store
+more general knowledge than humans.
+
+forcing and autoregressive inference) as they lead to distinct
+planning-related failures and require distinct solutions.
+Going beyond next-token prediction. Various works have
+explored architectures and objectives that train the backbone to go beyond next-token prediction. This includes
+non-autoregressive models [REF], energy-based
+models (Dawid & LeCun, 2023), diffusion models [REF], and variants of Transformers learning to predict multiple tokens at the same go (Qi et al., 2020; Monea
+et al., 2023) or injecting “lookahead” data (Du et al., 2023a).
+Teacherless training — proposed as “parallel speculative
+sampling (PaSS)” in Monea et al. (2023) — provides an
+arguably simple such approach that involves a trivial modification to teacher-forcing. Note that while research in
+parallel decoding too is concerned with predicting multiple future tokens [REF], the goal is purely
+inference-time efficiency — which is also the setting under
+which Monea et al. (2023) propose teacherless training.
+
+On the theoretical side, Merrill & Sabharwal (2024); Feng
+et al. (2023) show that autoregressive Transformers that generate chains of thought have a larger expressive power. Most
+relevant to us is the positive learnability results of Malach
+(2023); Wies et al. (2023) which argue that complex multihop tasks that are otherwise unlearnable, become learnable
+via next-token prediction when there is a preceding chainof-thought supervision for each hop. Our negative result
+does not contradict this. In our problem, learning the first
+token requires an implicit chain of thought (the reversed
+path) that we do not provide before the first token.
+
+7. Conclusion
+
+Arguments against next-token prediction. The most wellformulated criticism is the snowballing failure mode, which
+appears scattered in various forms in literature Dziri et al.
+(2024); LeCun (2024); Kääriäinen (2006); Ross & Bagnell
+(2010). As explained earlier, this is orthogonal to our failure;
+indeed, in our setting the error happens “instantaneously” at
+the beginning, rather than snowball over time.
+
+Next-token prediction lies at the heart of modern language
+models which have demonstrated tremendous empirical success in a range of general tasks. Theoretically too, we know
+by the chain rule of probability that, next-token predictors
+can express any imaginable distribution over tokens. It is
+tempting then to view next-token prediction as a formidable
+approach to modeling language and intelligence. Our work
+crystallizes the core arguments around why this optimism
+may be misplaced.
+
+Our main counterexample can be seen as formalizing an
+emerging, informal intuition, often worded as “autoregressive next-token predictors are ill-suited for planning
+tasks”. Indeed, Momennejad et al. (2023); Valmeekam et al.
+(2023a;b;c) report failures on several planning tasks framed
+as word problems (including path-finding in Momennejad
+et al. (2023)) and Bubeck et al. (2023) on various arithmetic,
+summarization and poem/story generation tasks. McCoy
+et al. (2023) argue that, for such tasks, the performance
+of the model must greatly depend on its frequency during
+pretraining. However, we show that even when trained on
+many samples from a distribution, the next-token predictor
+can fail on the very distribution.
+
+We emphasize not to conflate the two modes of next-token
+prediction: autoregressive inference and teacher-forced
+training. While existing criticisms primarily challenge autoregressive inference, they assume that teacher-forcing
+learns a good next-token predictor. We challenge this very
+assumption, finding that even in a straightforward task, there
+is failure due to teacher-forcing — not due to autoregressive
+inference or the architecture. This casts a shadow over more
+complex tasks. For instance, as we speculate in §C, can
+a model trained to predict the next token of thousands of
+fiction novels, learn to generate plot twists?
+
+Our work extends and clarifies this discourse by introducing the Clever Hans cheat and the Indecipherable Token
+failure. Next, we empirically report our failure modes in
+both the Transformer [REF] and the Mamba
+structured state space model (Gu & Dao, 2023). Thus, what
+we witness is indeed a failure of next-token prediction (and
+not of the Transformer architecture as some existing criticisms are framed). Importantly, existing literature pins these
+failures broadly on the next-token prediction paradigm and
+interchangeably, on the inability of the autoregressive architecture to backtrack. We emphasize the need to differentiate
+between the two types of next-token prediction (teacher-
+
+An immediate way to circumvent this, as our reversal experiments suggest, is to train with chain-of-thought supervision,
+echoing Malach (2023); Wies et al. (2023). However, it
+is unclear how that is possible in more unstructured tasks
+like story-writing. To that end, our minimal counterexample
+and the idea of teacherless training [REF]
+may inspire alternative paradigms to next-token prediction
+in practice. Overall, we hope our analyses provide a solid
+ground to pursue future debates on next-token prediction.
+We point the reader to §A for a discussion of the limitations
+of our study.
+9

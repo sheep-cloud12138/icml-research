@@ -1,0 +1,134 @@
+\section{Introduction}
+\label{sec:intro}
+
+A relational prompt is a small theory. It states that some pairs are related, that
+some others are not, and asks about a query. For example,
+\texttt{OPEN: 0->1, 1->2, 0!=3, 2!=3; QUERY: 0->2} forces the query to be
+\True{} by transitivity, while a query about an unrelated pair may remain
+\Unk{}. The theory is about \emph{roles}, not the strings used to name them:
+renaming every symbol, or reordering the facts, leaves every answer unchanged. A
+sequence model trained on a finite sample can nevertheless fit the training
+prompts with a token-indexed lookup or a positional shortcut
+\citep{geirhos2020shortcut}. The distinction becomes observable under new names,
+a new fact order, or a new relational structure.
+
+In-context learning (ICL) has been studied extensively on function classes and
+algorithmic tasks \citep{garg2022what,akyurek2023what}. Relational prompts add
+transitivity, antisymmetry, and genuine incomparability: a query can be forced
+true, forced false, or undetermined. Work on partial orders reports saturation as
+prompt complexity grows \citep{dutta2025assessing}, and the exact open-world
+trichotomy characterizes what a finite prompt identifies
+\citep{ansari2026identifiability}. Neither result isolates which surface variable a
+trained model actually uses. Work on invariant ICL has studied demonstration order
+\citep{fang2025rethinking,chen2023positional}, and lexical symmetry has motivated
+renaming augmentation \citep{akyurek2023lexsym}. These are important precedents,
+but they do not answer a practical question: if a prompt is invariant to two
+transformations, should both be handled by the same intervention at the same
+stage?
+
+The standard recipe is nuisance randomization: sample a new symbol permutation
+and a new fact order for every training prompt. This is symmetry-based data
+augmentation, closely related to lexical symmetrization
+\citep{akyurek2023lexsym}. It is cheap and often effective, but augmentation and
+invariance are not the same thing. If a function $f$ is trained on examples
+$(g x, y)$ for $g$ in a group $G$, the objective never contains the constraint
+$f(gx)=f(x)$; an expressive model can still use $g$ as a feature. The failure is
+invisible on an IID test set with the same nuisance distribution and appears only
+when that distribution shifts. A canonical representative instead quotients the
+orbit before the model sees it. Augmentation changes the training distribution;
+canonicalization changes the input representation.
+
+We make this distinction concrete with a controlled relational task. The universe
+has four elements; a prompt contains three positive facts, two negative facts, and
+a query. The label is the exact open-world trichotomy
+$\True/\False/\Unk$: true if every consistent partial order forces the query,
+false if none does, and unknown otherwise. The nuisance group is the product of
+symbol permutations and fact permutations. We build canonical orbits under this
+group, hold out entire groups in a five-fold split, and evaluate native seen names,
+raw unseen names, and a canonicalized test that maps arbitrary names to canonical
+symbols and sorts facts. The last is deliberately an interface test, not evidence
+of raw name transfer.
+
+Our first result is a large and reproducible gap. In an independent E30 five-seed
+replication, random symbols and random fact order give $0.528$ balanced accuracy
+on seen names but only $0.335$ on raw unseen names; canonical training reaches
+$0.823$ with the canonicalized interface. A canonical-feature gradient-boosting
+baseline reaches $0.840$, so the task is learnable without a Transformer; the
+neural result is about representation recovery, not a special reasoning circuit. A
+paired group bootstrap puts the gap at $0.318$ (raw mean difference $0.295$)
+with a $95\%$ interval of $[0.256, 0.385]$.
+
+The second result changes the prescription. In the five-seed E36 stability run, the
+$2\times2$ factorial does not show two interchangeable repairs. With random
+symbols, switching facts from random to canonical raises seen-name accuracy from
+$0.526$ to $0.894$; with canonical symbols, from $0.654$ to $0.840$. Fact-order
+canonicalization is the dominant training intervention. Symbol canonicalization
+is not free: adding it to canonical facts lowers $0.894$ to $0.840$. Yet it is
+essential for the name interface. Random-symbol/canonical-fact training reaches
+$0.894$ seen but only $0.344$ under a common fresh random-token draw (and $0.368$
+under its native canonical-fact representation); applying symbol and fact
+canonicalization at test raises the same checkpoint to $0.868$. The same
+intervention cannot rescue a model trained with both nuisances randomized: it
+changes $0.526$ to $0.526$. Fact order is a training-time representation problem,
+while symbol names are primarily an inference interface.
+
+This asymmetry yields a simple recipe: train with canonical fact order and random
+symbol names, then canonicalize symbols and facts at inference. In a post-hoc
+five-fold extension on five-element structures, it reaches $0.710$ balanced
+accuracy, versus $0.652$ for full canonicalization and $0.483$ for random
+training. The $0.058$ advantage over full canonicalization has a paired
+fold-cluster $95\%$ interval of $[0.038,0.076]$ and is positive in all five fold
+means; the original fold-$0$ result was not resolved.
+
+Two further checks make the pattern less brittle. First, removing learned
+positional embeddings collapses the fact-order gap: with learned positions,
+canonical facts improve from $0.525$ to $0.895$ (gap $0.370$, cluster interval
+$[0.324,0.423]$); without positional embeddings both conditions fall to chance
+($0.332$ and $0.333$; gap $0.001$, interval $[-0.001,0.003]$). The
+difference-in-differences is $0.369$ with a cluster interval of $[0.322,0.422]$.
+This is a necessity test, not a circuit identification: removing position also
+removes the task signal. Second, on a freshly generated six-element bank, the
+asymmetric recipe reaches $0.658$, versus $0.578$ for full canonicalization and
+$0.417$ for random training. The asymmetric-minus-canonical gap is $0.080$
+(cluster interval $[0.064,0.094]$) and is positive in all $25$ fold-seed runs.
+The six-element bank is independent of the five-element bank and is never used
+for training; conditions still share the same six-element test set.
+
+External validity is heterogeneous. Pythia-70M reaches $0.771$ seen and $0.674$
+raw unseen with random training; the asymmetric recipe reaches $0.789$, only
+$0.018$ above random and $0.037$ below full canonicalization. Qwen2.5-0.5B is
+further along this boundary: random training reaches $0.879$ seen and $0.883$ raw
+unseen, full canonicalization $0.928$, and the asymmetric interface $0.871$. A
+pretrained model can therefore be substantially name-invariant before any
+intervention; the stage decomposition is a property of the optimization problem
+and the model's prior, not of the task's mathematical structure alone.
+
+\paragraph{Contributions.}
+\begin{itemize}[leftmargin=*,topsep=2pt,itemsep=1pt]
+\item A leakage-controlled protocol for prompt-conditioned relational reasoning:
+exact open-world labels, whole-orbit splits, disjoint-name evaluation, and a
+train/test representation matrix. We report native seen, raw unseen, and
+canonicalized-interface accuracy separately.
+\item Evidence that nuisance randomization is not a certificate of invariance. At
+the output level, random/random predictions agree on only $65.5\%$ of test prompts
+across eight label-preserving re-renderings, despite training on random
+re-renderings; canonicalization is exact by construction.
+\item A stage decomposition of two symmetries of the same prompt. Fact-order
+canonicalization belongs to training; symbol canonicalization is effective as an
+inference interface. A $2\times2$ factorial and a cross-representation matrix
+separate them, and neither intervention is a universal patch.
+\item A tested asymmetric recipe, a positional ablation, an independent
+six-element structural bank, a stricter prompt split, a Latin-square task, and
+pretrained-model boundary tests. The pre-registered ledger contains $46$
+predictions including $11$ failures. The original hypothesis was that symbol
+canonicalization would dominate; the data reversed it.
+\end{itemize}
+
+\paragraph{Scope.}
+We use ``in-context'' in the broad sense of inference from a prompt without
+parameter updates, not few-shot function induction. Each prompt contains a single
+relational theory and no labeled demonstrations. The tasks are synthetic, the main
+model is small, and canonicalization is an available input transformation. We do
+not claim universality across models, natural language, or arbitrary deployment
+settings. The contribution is a controlled decomposition of when two
+label-preserving symmetries require different interventions.

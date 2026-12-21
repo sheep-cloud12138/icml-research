@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "created": "2026-11-01",
+    "timezone": "Asia/Hong_Kong",
+    "rule": "Frozen before the rule-table counterfactual patch experiment."
+  },
+  "C3_orbit_rule_patch": {
+    "hypothesis": "A one-entry permutation change that keeps x1 fixed and changes x2 will causally alter the MTP x2 head when the source hidden state is transplanted.",
+    "quantitative_prediction": {
+      "valid_minus_random_patch_change_layer1": ">= 0.15",
+      "valid_minus_random_patch_change_layer2": ">= 0.30",
+      "patched_valid_x2_accuracy_layer2": ">= 0.50"
+    },
+    "failure_meaning": "If the patch behaves like an irrelevant rule edit, the decodable step2 state is not used by the predictive circuit. This distinguishes state presence from causal use."
+  }
+}

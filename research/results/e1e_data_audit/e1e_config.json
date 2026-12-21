@@ -1,0 +1,186 @@
+{
+  "out": "research\\results\\e1e_data_audit",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 12,
+  "patience": 3,
+  "batch_size": 128,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "width": 128,
+  "layers": 6,
+  "heads": 4,
+  "ff_width": 512,
+  "dropout": 0.05,
+  "n5_posets": 3000,
+  "n6_posets": 4000,
+  "n7_test": 1500,
+  "train_open": 5000,
+  "train_closed": 4500,
+  "val_open": 400,
+  "val_closed": 400,
+  "test_per_label": 700,
+  "probe_train_per_label": 1500,
+  "probe_val_per_label": 600,
+  "paired_per_label": 400,
+  "n7_per_label": 500,
+  "data_only": true,
+  "smoke": false,
+  "device": "cuda",
+  "train_size": 23994,
+  "val_size": 1995,
+  "test_size": 3500,
+  "probe_train_size": 4500,
+  "probe_val_size": 1800,
+  "pair_count": 1200,
+  "test7_size": 1500,
+  "data_seconds": 37.092040499992436,
+  "split_rule": "4 elements: hash(n, covers, query) mod 5 -> 0 test, 1 val, 2/3/4 train; 5/6 elements: 0 val, 1/2/3/4 train",
+  "audit": {
+    "bank4_train": {
+      "name": "bank4_train",
+      "templates": 2106,
+      "query_units": 351,
+      "query_units_spanning_splits": 0,
+      "iso_classes": 7,
+      "labels": {
+        "unknown": 931,
+        "false": 851,
+        "true": 324
+      },
+      "false_kinds": {
+        "blocker": 497,
+        "reverse_path": 354
+      }
+    },
+    "bank4_val": {
+      "name": "bank4_val",
+      "templates": 648,
+      "query_units": 108,
+      "query_units_spanning_splits": 0,
+      "iso_classes": 7,
+      "labels": {
+        "unknown": 223,
+        "false": 311,
+        "true": 114
+      },
+      "false_kinds": {
+        "blocker": 185,
+        "reverse_path": 126
+      }
+    },
+    "bank4_test": {
+      "name": "bank4_test",
+      "templates": 702,
+      "query_units": 117,
+      "query_units_spanning_splits": 0,
+      "iso_classes": 7,
+      "labels": {
+        "unknown": 309,
+        "false": 255,
+        "true": 138
+      },
+      "false_kinds": {
+        "blocker": 159,
+        "reverse_path": 96
+      }
+    },
+    "bank5_train": {
+      "name": "bank5_train",
+      "templates": 29562,
+      "query_units": 9854,
+      "query_units_spanning_splits": 0,
+      "iso_classes": 1,
+      "labels": {
+        "unknown": 19673,
+        "false": 7537,
+        "true": 2352
+      },
+      "false_kinds": {
+        "blocker": 5239,
+        "reverse_path": 2298
+      }
+    },
+    "bank5_val": {
+      "name": "bank5_val",
+      "templates": 7398,
+      "query_units": 2466,
+      "query_units_spanning_splits": 0,
+      "iso_classes": 1,
+      "labels": {
+        "unknown": 4997,
+        "false": 1873,
+        "true": 528
+      },
+      "false_kinds": {
+        "blocker": 1291,
+        "reverse_path": 582
+      }
+    },
+    "bank6_train": {
+      "name": "bank6_train",
+      "templates": 200565,
+      "query_units": 66855,
+      "query_units_spanning_splits": 0,
+      "iso_classes": 1,
+      "labels": {
+        "unknown": 166575,
+        "false": 26313,
+        "true": 7677
+      },
+      "false_kinds": {
+        "blocker": 18549,
+        "reverse_path": 7764
+      }
+    },
+    "bank6_val": {
+      "name": "bank6_val",
+      "templates": 49995,
+      "query_units": 16665,
+      "query_units_spanning_splits": 0,
+      "iso_classes": 1,
+      "labels": {
+        "false": 6476,
+        "unknown": 41476,
+        "true": 2043
+      },
+      "false_kinds": {
+        "blocker": 4520,
+        "reverse_path": 1956
+      }
+    },
+    "bank4_groups": {
+      "train": [
+        2,
+        3,
+        4
+      ],
+      "val": [
+        1
+      ],
+      "test": [
+        0
+      ]
+    },
+    "test_iso_classes": [
+      3,
+      7,
+      8,
+      10,
+      11,
+      12,
+      14
+    ],
+    "test_token_lengths": {
+      "27": 3500
+    },
+    "test_fact_counts": {
+      "5": 3500
+    },
+    "pair_count": 1200,
+    "pair_unique_templates": 553
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "created": "2026-11-01",
+    "timezone": "Asia/Hong_Kong",
+    "rule": "Frozen before measuring the random-endpoint negative control.",
+    "intervention": "The control replaces only the queried endpoint with a node absent from the graph. It therefore changes token identity and prompt surface without naming a valid alternative route."
+  },
+  "H3G": {
+    "hypothesis": "Continued marginal MTP reacts more to a valid alternative goal than to an out-of-graph token; removing MTP attenuates this goal-specific component while preserving local-move decodability.",
+    "quantitative_prediction": {
+      "continued_mtp_goal_minus_control_sensitivity": ">= 0.20",
+      "post_removal_goal_minus_control_sensitivity": "<= 0.10",
+      "post_removal_frozen_layer2_step1_retention": ">= 0.70",
+      "post_removal_paired_goal_accuracy": "<= 0.20"
+    },
+    "failure_meaning": "If valid-goal and random-token changes are equally large, endpoint sensitivity is generic prompt fragility. If both are erased while the local-move probe remains, the surviving state is goal-agnostic."
+  }
+}

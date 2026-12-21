@@ -1,0 +1,390 @@
+{
+  "random": [
+    {
+      "seed": 0,
+      "val_bal": 0.7607407407407406,
+      "canonical_test": {
+        "open_true_acc": 0.9375,
+        "open_false_acc": 0.894,
+        "open_unknown_acc": 0.3985714285714286,
+        "true_unknown_gap": 0.5389285714285714,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            75,
+            0,
+            5
+          ],
+          [
+            19,
+            447,
+            34
+          ],
+          [
+            145,
+            276,
+            279
+          ]
+        ],
+        "unknown_error_count": 421,
+        "unknown_error_false_share": 0.6555819477434679,
+        "unknown_confidence_all": 0.5512874722480774,
+        "unknown_confidence_incorrect": 0.6055240631103516,
+        "overall_acc": 0.62578125
+      },
+      "random_test": {
+        "open_true_acc": 0.875,
+        "open_false_acc": 0.594,
+        "open_unknown_acc": 0.36857142857142855,
+        "true_unknown_gap": 0.5064285714285715,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            70,
+            0,
+            10
+          ],
+          [
+            23,
+            297,
+            180
+          ],
+          [
+            152,
+            290,
+            258
+          ]
+        ],
+        "unknown_error_count": 442,
+        "unknown_error_false_share": 0.6561085972850679,
+        "unknown_confidence_all": 0.5466207265853882,
+        "unknown_confidence_incorrect": 0.5806500315666199,
+        "overall_acc": 0.48828125
+      }
+    },
+    {
+      "seed": 1,
+      "val_bal": 0.7891358024691358,
+      "canonical_test": {
+        "open_true_acc": 0.9375,
+        "open_false_acc": 0.952,
+        "open_unknown_acc": 0.5242857142857142,
+        "true_unknown_gap": 0.41321428571428576,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            75,
+            0,
+            5
+          ],
+          [
+            0,
+            476,
+            24
+          ],
+          [
+            89,
+            244,
+            367
+          ]
+        ],
+        "unknown_error_count": 333,
+        "unknown_error_false_share": 0.7327327327327328,
+        "unknown_confidence_all": 0.7321285605430603,
+        "unknown_confidence_incorrect": 0.6991415023803711,
+        "overall_acc": 0.7171875
+      },
+      "random_test": {
+        "open_true_acc": 0.95,
+        "open_false_acc": 0.874,
+        "open_unknown_acc": 0.4857142857142857,
+        "true_unknown_gap": 0.46428571428571425,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            76,
+            0,
+            4
+          ],
+          [
+            3,
+            437,
+            60
+          ],
+          [
+            92,
+            268,
+            340
+          ]
+        ],
+        "unknown_error_count": 360,
+        "unknown_error_false_share": 0.7444444444444445,
+        "unknown_confidence_all": 0.7283106446266174,
+        "unknown_confidence_incorrect": 0.7077400088310242,
+        "overall_acc": 0.66640625
+      }
+    },
+    {
+      "seed": 2,
+      "val_bal": 0.3333333333333333,
+      "canonical_test": {
+        "open_true_acc": 0.0,
+        "open_false_acc": 0.0,
+        "open_unknown_acc": 1.0,
+        "true_unknown_gap": -1.0,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            0,
+            0,
+            80
+          ],
+          [
+            0,
+            0,
+            500
+          ],
+          [
+            0,
+            0,
+            700
+          ]
+        ],
+        "unknown_error_count": 0,
+        "unknown_error_false_share": NaN,
+        "unknown_confidence_all": 0.36712244153022766,
+        "unknown_confidence_incorrect": NaN,
+        "overall_acc": 0.546875
+      },
+      "random_test": {
+        "open_true_acc": 0.0,
+        "open_false_acc": 0.018,
+        "open_unknown_acc": 0.9828571428571429,
+        "true_unknown_gap": -0.9828571428571429,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            0,
+            2,
+            78
+          ],
+          [
+            0,
+            9,
+            491
+          ],
+          [
+            0,
+            12,
+            688
+          ]
+        ],
+        "unknown_error_count": 12,
+        "unknown_error_false_share": 1.0,
+        "unknown_confidence_all": 0.3680887222290039,
+        "unknown_confidence_incorrect": 0.3652133047580719,
+        "overall_acc": 0.54453125
+      }
+    }
+  ],
+  "canonical": [
+    {
+      "seed": 0,
+      "val_bal": 1.0,
+      "canonical_test": {
+        "open_true_acc": 1.0,
+        "open_false_acc": 1.0,
+        "open_unknown_acc": 1.0,
+        "true_unknown_gap": 0.0,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            80,
+            0,
+            0
+          ],
+          [
+            0,
+            500,
+            0
+          ],
+          [
+            0,
+            0,
+            700
+          ]
+        ],
+        "unknown_error_count": 0,
+        "unknown_error_false_share": NaN,
+        "unknown_confidence_all": 0.9977644681930542,
+        "unknown_confidence_incorrect": NaN,
+        "overall_acc": 1.0
+      },
+      "random_test": {
+        "open_true_acc": 0.2,
+        "open_false_acc": 0.232,
+        "open_unknown_acc": 0.5171428571428571,
+        "true_unknown_gap": -0.3171428571428571,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            16,
+            15,
+            49
+          ],
+          [
+            126,
+            116,
+            258
+          ],
+          [
+            169,
+            169,
+            362
+          ]
+        ],
+        "unknown_error_count": 338,
+        "unknown_error_false_share": 0.5,
+        "unknown_confidence_all": 0.9514870047569275,
+        "unknown_confidence_incorrect": 0.9516234993934631,
+        "overall_acc": 0.3859375
+      }
+    },
+    {
+      "seed": 1,
+      "val_bal": 1.0,
+      "canonical_test": {
+        "open_true_acc": 1.0,
+        "open_false_acc": 1.0,
+        "open_unknown_acc": 1.0,
+        "true_unknown_gap": 0.0,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            80,
+            0,
+            0
+          ],
+          [
+            0,
+            500,
+            0
+          ],
+          [
+            0,
+            0,
+            700
+          ]
+        ],
+        "unknown_error_count": 0,
+        "unknown_error_false_share": NaN,
+        "unknown_confidence_all": 0.9980872273445129,
+        "unknown_confidence_incorrect": NaN,
+        "overall_acc": 1.0
+      },
+      "random_test": {
+        "open_true_acc": 0.3,
+        "open_false_acc": 0.274,
+        "open_unknown_acc": 0.44571428571428573,
+        "true_unknown_gap": -0.14571428571428574,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            24,
+            22,
+            34
+          ],
+          [
+            139,
+            137,
+            224
+          ],
+          [
+            185,
+            203,
+            312
+          ]
+        ],
+        "unknown_error_count": 388,
+        "unknown_error_false_share": 0.5231958762886598,
+        "unknown_confidence_all": 0.9778988361358643,
+        "unknown_confidence_incorrect": 0.9778413772583008,
+        "overall_acc": 0.36953125
+      }
+    },
+    {
+      "seed": 2,
+      "val_bal": 1.0,
+      "canonical_test": {
+        "open_true_acc": 1.0,
+        "open_false_acc": 1.0,
+        "open_unknown_acc": 1.0,
+        "true_unknown_gap": 0.0,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            80,
+            0,
+            0
+          ],
+          [
+            0,
+            500,
+            0
+          ],
+          [
+            0,
+            0,
+            700
+          ]
+        ],
+        "unknown_error_count": 0,
+        "unknown_error_false_share": NaN,
+        "unknown_confidence_all": 0.9967641830444336,
+        "unknown_confidence_incorrect": NaN,
+        "overall_acc": 1.0
+      },
+      "random_test": {
+        "open_true_acc": 0.3375,
+        "open_false_acc": 0.25,
+        "open_unknown_acc": 0.44285714285714284,
+        "true_unknown_gap": -0.10535714285714282,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            27,
+            17,
+            36
+          ],
+          [
+            158,
+            125,
+            217
+          ],
+          [
+            207,
+            183,
+            310
+          ]
+        ],
+        "unknown_error_count": 390,
+        "unknown_error_false_share": 0.46923076923076923,
+        "unknown_confidence_all": 0.9494918584823608,
+        "unknown_confidence_incorrect": 0.9358882308006287,
+        "overall_acc": 0.3609375
+      }
+    }
+  ]
+}

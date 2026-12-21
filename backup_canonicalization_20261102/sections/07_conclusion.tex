@@ -1,0 +1,14 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+A relational prompt has multiple label-preserving symmetries, and they need not
+be repaired at the same stage. In controlled open-world posets, fact-order
+canonicalization during training is the dominant intervention, while symbol
+canonicalization is useful mainly as an inference-time interface. Randomizing both
+is not a certificate of invariance: predictions still change under label-preserving
+re-renderings, and raw unseen-name accuracy stays near chance. A canonicalized test
+recovers performance only when training exposes the relational structure. The
+asymmetric recipe is strongest on five- and six-element structural OOD; its effect
+depends on positional binding, while pretrained models are already less name-bound.
+Report native, raw-shifted, and canonicalized accuracy separately; do not confuse
+augmentation with invariance.

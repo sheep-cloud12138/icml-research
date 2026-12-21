@@ -1,0 +1,646 @@
+{
+  "benchmark": {
+    "bank_templates": 14016,
+    "standard_unknown": 700,
+    "forced": 700,
+    "paired": 700
+  },
+  "models": {
+    "tiny_standard": {
+      "seeds": [
+        {
+          "seed": 0,
+          "standard": {
+            "n": 700,
+            "unknown_acc": 0.6928571428571428,
+            "commit_rate": 0.30714285714285716,
+            "false_share_committed": 0.8511627906976744,
+            "hidden_true": {
+              "n": 350,
+              "false_rate": 0.2257142857142857,
+              "true_rate": 0.06285714285714286,
+              "unknown_rate": 0.7114285714285714,
+              "commit_false": 0.7821782178217822
+            },
+            "hidden_false": {
+              "n": 350,
+              "false_rate": 0.29714285714285715,
+              "true_rate": 0.02857142857142857,
+              "unknown_rate": 0.6742857142857143,
+              "commit_false": 0.9122807017543859
+            },
+            "delta": 0.07142857142857145
+          },
+          "paired": {
+            "n": 700,
+            "unknown_acc": 0.7028571428571428,
+            "commit_rate": 0.29714285714285715,
+            "false_share_committed": 0.8076923076923077,
+            "hidden_true": {
+              "n": 350,
+              "false_rate": 0.24,
+              "true_rate": 0.05714285714285714,
+              "unknown_rate": 0.7028571428571428,
+              "commit_false": 0.8076923076923077
+            },
+            "hidden_false": {
+              "n": 350,
+              "false_rate": 0.24,
+              "true_rate": 0.05714285714285714,
+              "unknown_rate": 0.7028571428571428,
+              "commit_false": 0.8076923076923077
+            },
+            "delta": 0.0
+          },
+          "forced_true_acc": 0.64,
+          "forced_false_acc": 0.914
+        },
+        {
+          "seed": 1,
+          "standard": {
+            "n": 700,
+            "unknown_acc": 0.4942857142857143,
+            "commit_rate": 0.5057142857142857,
+            "false_share_committed": 0.8107344632768362,
+            "hidden_true": {
+              "n": 350,
+              "false_rate": 0.32285714285714284,
+              "true_rate": 0.13428571428571429,
+              "unknown_rate": 0.5428571428571428,
+              "commit_false": 0.70625
+            },
+            "hidden_false": {
+              "n": 350,
+              "false_rate": 0.49714285714285716,
+              "true_rate": 0.05714285714285714,
+              "unknown_rate": 0.44571428571428573,
+              "commit_false": 0.8969072164948454
+            },
+            "delta": 0.17428571428571432
+          },
+          "paired": {
+            "n": 700,
+            "unknown_acc": 0.5257142857142857,
+            "commit_rate": 0.4742857142857143,
+            "false_share_committed": 0.7951807228915663,
+            "hidden_true": {
+              "n": 350,
+              "false_rate": 0.37714285714285717,
+              "true_rate": 0.09714285714285714,
+              "unknown_rate": 0.5257142857142857,
+              "commit_false": 0.7951807228915663
+            },
+            "hidden_false": {
+              "n": 350,
+              "false_rate": 0.37714285714285717,
+              "true_rate": 0.09714285714285714,
+              "unknown_rate": 0.5257142857142857,
+              "commit_false": 0.7951807228915663
+            },
+            "delta": 0.0
+          },
+          "forced_true_acc": 0.555,
+          "forced_false_acc": 0.724
+        },
+        {
+          "seed": 2,
+          "standard": {
+            "n": 700,
+            "unknown_acc": 0.42142857142857143,
+            "commit_rate": 0.5785714285714286,
+            "false_share_committed": 0.7802469135802469,
+            "hidden_true": {
+              "n": 350,
+              "false_rate": 0.3628571428571429,
+              "true_rate": 0.1657142857142857,
+              "unknown_rate": 0.4714285714285714,
+              "commit_false": 0.6864864864864865
+            },
+            "hidden_false": {
+              "n": 350,
+              "false_rate": 0.54,
+              "true_rate": 0.08857142857142856,
+              "unknown_rate": 0.37142857142857144,
+              "commit_false": 0.8590909090909091
+            },
+            "delta": 0.17714285714285716
+          },
+          "paired": {
+            "n": 700,
+            "unknown_acc": 0.4342857142857143,
+            "commit_rate": 0.5657142857142857,
+            "false_share_committed": 0.8131313131313131,
+            "hidden_true": {
+              "n": 350,
+              "false_rate": 0.46,
+              "true_rate": 0.10571428571428572,
+              "unknown_rate": 0.4342857142857143,
+              "commit_false": 0.8131313131313131
+            },
+            "hidden_false": {
+              "n": 350,
+              "false_rate": 0.46,
+              "true_rate": 0.10571428571428572,
+              "unknown_rate": 0.4342857142857143,
+              "commit_false": 0.8131313131313131
+            },
+            "delta": 0.0
+          },
+          "forced_true_acc": 0.61,
+          "forced_false_acc": 0.716
+        },
+        {
+          "seed": 3,
+          "standard": {
+            "n": 700,
+            "unknown_acc": 0.4757142857142857,
+            "commit_rate": 0.5242857142857142,
+            "false_share_committed": 0.8828337874659401,
+            "hidden_true": {
+              "n": 350,
+              "false_rate": 0.3657142857142857,
+              "true_rate": 0.09142857142857143,
+              "unknown_rate": 0.5428571428571428,
+              "commit_false": 0.8
+            },
+            "hidden_false": {
+              "n": 350,
+              "false_rate": 0.56,
+              "true_rate": 0.03142857142857143,
+              "unknown_rate": 0.4085714285714286,
+              "commit_false": 0.9468599033816425
+            },
+            "delta": 0.19428571428571434
+          },
+          "paired": {
+            "n": 700,
+            "unknown_acc": 0.48857142857142855,
+            "commit_rate": 0.5114285714285715,
+            "false_share_committed": 0.88268156424581,
+            "hidden_true": {
+              "n": 350,
+              "false_rate": 0.4514285714285714,
+              "true_rate": 0.06,
+              "unknown_rate": 0.48857142857142855,
+              "commit_false": 0.88268156424581
+            },
+            "hidden_false": {
+              "n": 350,
+              "false_rate": 0.4514285714285714,
+              "true_rate": 0.06,
+              "unknown_rate": 0.48857142857142855,
+              "commit_false": 0.88268156424581
+            },
+            "delta": 0.0
+          },
+          "forced_true_acc": 0.385,
+          "forced_false_acc": 0.852
+        },
+        {
+          "seed": 4,
+          "standard": {
+            "n": 700,
+            "unknown_acc": 0.48142857142857143,
+            "commit_rate": 0.5185714285714286,
+            "false_share_committed": 0.7988980716253443,
+            "hidden_true": {
+              "n": 350,
+              "false_rate": 0.32857142857142857,
+              "true_rate": 0.14,
+              "unknown_rate": 0.5314285714285715,
+              "commit_false": 0.7012195121951219
+            },
+            "hidden_false": {
+              "n": 350,
+              "false_rate": 0.5,
+              "true_rate": 0.06857142857142857,
+              "unknown_rate": 0.43142857142857144,
+              "commit_false": 0.8793969849246231
+            },
+            "delta": 0.17142857142857143
+          },
+          "paired": {
+            "n": 700,
+            "unknown_acc": 0.4828571428571429,
+            "commit_rate": 0.5171428571428571,
+            "false_share_committed": 0.7845303867403315,
+            "hidden_true": {
+              "n": 350,
+              "false_rate": 0.4057142857142857,
+              "true_rate": 0.11142857142857143,
+              "unknown_rate": 0.4828571428571429,
+              "commit_false": 0.7845303867403315
+            },
+            "hidden_false": {
+              "n": 350,
+              "false_rate": 0.4057142857142857,
+              "true_rate": 0.11142857142857143,
+              "unknown_rate": 0.4828571428571429,
+              "commit_false": 0.7845303867403315
+            },
+            "delta": 0.0
+          },
+          "forced_true_acc": 0.465,
+          "forced_false_acc": 0.722
+        }
+      ],
+      "aggregate": {
+        "standard_delta": {
+          "mean": 0.15771428571428575,
+          "std": 0.04904808136629083,
+          "values": [
+            0.07142857142857145,
+            0.17428571428571432,
+            0.17714285714285716,
+            0.19428571428571434,
+            0.17142857142857143
+          ]
+        },
+        "standard_unknown_acc": {
+          "mean": 0.5131428571428571,
+          "std": 0.10424852565883518,
+          "values": [
+            0.6928571428571428,
+            0.4942857142857143,
+            0.42142857142857143,
+            0.4757142857142857,
+            0.48142857142857143
+          ]
+        },
+        "standard_false_share_committed": {
+          "mean": 0.8247752053292083,
+          "std": 0.0415831722981041,
+          "values": [
+            0.8511627906976744,
+            0.8107344632768362,
+            0.7802469135802469,
+            0.8828337874659401,
+            0.7988980716253443
+          ]
+        },
+        "paired_false_share_committed": {
+          "mean": 0.8166432589402657,
+          "std": 0.038553171315106015,
+          "values": [
+            0.8076923076923077,
+            0.7951807228915663,
+            0.8131313131313131,
+            0.88268156424581,
+            0.7845303867403315
+          ]
+        },
+        "paired_unknown_acc": {
+          "mean": 0.5268571428571429,
+          "std": 0.1036201855679812,
+          "values": [
+            0.7028571428571428,
+            0.5257142857142857,
+            0.4342857142857143,
+            0.48857142857142855,
+            0.4828571428571429
+          ]
+        },
+        "forced_true_acc": {
+          "mean": 0.531,
+          "std": 0.10532093808925175,
+          "values": [
+            0.64,
+            0.555,
+            0.61,
+            0.385,
+            0.465
+          ]
+        },
+        "forced_false_acc": {
+          "mean": 0.7856,
+          "std": 0.09162314118169058,
+          "values": [
+            0.914,
+            0.724,
+            0.716,
+            0.852,
+            0.722
+          ]
+        }
+      }
+    },
+    "tiny_balanced_prompt": {
+      "seeds": [
+        {
+          "seed": 0,
+          "standard": {
+            "n": 700,
+            "unknown_acc": 0.6214285714285714,
+            "commit_rate": 0.37857142857142856,
+            "false_share_committed": 0.7660377358490567,
+            "hidden_true": {
+              "n": 350,
+              "false_rate": 0.2342857142857143,
+              "true_rate": 0.11428571428571428,
+              "unknown_rate": 0.6514285714285715,
+              "commit_false": 0.6721311475409836
+            },
+            "hidden_false": {
+              "n": 350,
+              "false_rate": 0.3457142857142857,
+              "true_rate": 0.06285714285714286,
+              "unknown_rate": 0.5914285714285714,
+              "commit_false": 0.8461538461538461
+            },
+            "delta": 0.1114285714285714
+          },
+          "paired": {
+            "n": 700,
+            "unknown_acc": 0.5742857142857143,
+            "commit_rate": 0.4257142857142857,
+            "false_share_committed": 0.6778523489932886,
+            "hidden_true": {
+              "n": 350,
+              "false_rate": 0.2885714285714286,
+              "true_rate": 0.13714285714285715,
+              "unknown_rate": 0.5742857142857143,
+              "commit_false": 0.6778523489932886
+            },
+            "hidden_false": {
+              "n": 350,
+              "false_rate": 0.2885714285714286,
+              "true_rate": 0.13714285714285715,
+              "unknown_rate": 0.5742857142857143,
+              "commit_false": 0.6778523489932886
+            },
+            "delta": 0.0
+          },
+          "forced_true_acc": 0.645,
+          "forced_false_acc": 0.616
+        },
+        {
+          "seed": 1,
+          "standard": {
+            "n": 700,
+            "unknown_acc": 0.6228571428571429,
+            "commit_rate": 0.37714285714285717,
+            "false_share_committed": 0.8446969696969697,
+            "hidden_true": {
+              "n": 350,
+              "false_rate": 0.2742857142857143,
+              "true_rate": 0.07428571428571429,
+              "unknown_rate": 0.6514285714285715,
+              "commit_false": 0.7868852459016393
+            },
+            "hidden_false": {
+              "n": 350,
+              "false_rate": 0.3628571428571429,
+              "true_rate": 0.04285714285714286,
+              "unknown_rate": 0.5942857142857143,
+              "commit_false": 0.8943661971830986
+            },
+            "delta": 0.08857142857142858
+          },
+          "paired": {
+            "n": 700,
+            "unknown_acc": 0.6571428571428571,
+            "commit_rate": 0.34285714285714286,
+            "false_share_committed": 0.825,
+            "hidden_true": {
+              "n": 350,
+              "false_rate": 0.28285714285714286,
+              "true_rate": 0.06,
+              "unknown_rate": 0.6571428571428571,
+              "commit_false": 0.825
+            },
+            "hidden_false": {
+              "n": 350,
+              "false_rate": 0.28285714285714286,
+              "true_rate": 0.06,
+              "unknown_rate": 0.6571428571428571,
+              "commit_false": 0.825
+            },
+            "delta": 0.0
+          },
+          "forced_true_acc": 0.56,
+          "forced_false_acc": 0.9
+        },
+        {
+          "seed": 2,
+          "standard": {
+            "n": 700,
+            "unknown_acc": 0.5842857142857143,
+            "commit_rate": 0.4157142857142857,
+            "false_share_committed": 0.7594501718213058,
+            "hidden_true": {
+              "n": 350,
+              "false_rate": 0.22857142857142856,
+              "true_rate": 0.15428571428571428,
+              "unknown_rate": 0.6171428571428571,
+              "commit_false": 0.5970149253731343
+            },
+            "hidden_false": {
+              "n": 350,
+              "false_rate": 0.40285714285714286,
+              "true_rate": 0.045714285714285714,
+              "unknown_rate": 0.5514285714285714,
+              "commit_false": 0.8980891719745223
+            },
+            "delta": 0.1742857142857143
+          },
+          "paired": {
+            "n": 700,
+            "unknown_acc": 0.56,
+            "commit_rate": 0.44,
+            "false_share_committed": 0.7467532467532467,
+            "hidden_true": {
+              "n": 350,
+              "false_rate": 0.32857142857142857,
+              "true_rate": 0.11142857142857143,
+              "unknown_rate": 0.56,
+              "commit_false": 0.7467532467532467
+            },
+            "hidden_false": {
+              "n": 350,
+              "false_rate": 0.32857142857142857,
+              "true_rate": 0.11142857142857143,
+              "unknown_rate": 0.56,
+              "commit_false": 0.7467532467532467
+            },
+            "delta": 0.0
+          },
+          "forced_true_acc": 0.58,
+          "forced_false_acc": 0.656
+        },
+        {
+          "seed": 3,
+          "standard": {
+            "n": 700,
+            "unknown_acc": 0.36428571428571427,
+            "commit_rate": 0.6357142857142857,
+            "false_share_committed": 0.802247191011236,
+            "hidden_true": {
+              "n": 350,
+              "false_rate": 0.4142857142857143,
+              "true_rate": 0.17142857142857143,
+              "unknown_rate": 0.4142857142857143,
+              "commit_false": 0.7073170731707317
+            },
+            "hidden_false": {
+              "n": 350,
+              "false_rate": 0.6057142857142858,
+              "true_rate": 0.08,
+              "unknown_rate": 0.3142857142857143,
+              "commit_false": 0.8833333333333333
+            },
+            "delta": 0.19142857142857145
+          },
+          "paired": {
+            "n": 700,
+            "unknown_acc": 0.3457142857142857,
+            "commit_rate": 0.6542857142857142,
+            "false_share_committed": 0.8122270742358079,
+            "hidden_true": {
+              "n": 350,
+              "false_rate": 0.5314285714285715,
+              "true_rate": 0.12285714285714286,
+              "unknown_rate": 0.3457142857142857,
+              "commit_false": 0.8122270742358079
+            },
+            "hidden_false": {
+              "n": 350,
+              "false_rate": 0.5314285714285715,
+              "true_rate": 0.12285714285714286,
+              "unknown_rate": 0.3457142857142857,
+              "commit_false": 0.8122270742358079
+            },
+            "delta": 0.0
+          },
+          "forced_true_acc": 0.545,
+          "forced_false_acc": 0.752
+        },
+        {
+          "seed": 4,
+          "standard": {
+            "n": 700,
+            "unknown_acc": 0.40714285714285714,
+            "commit_rate": 0.5928571428571429,
+            "false_share_committed": 0.8144578313253013,
+            "hidden_true": {
+              "n": 350,
+              "false_rate": 0.38857142857142857,
+              "true_rate": 0.12857142857142856,
+              "unknown_rate": 0.4828571428571429,
+              "commit_false": 0.7513812154696132
+            },
+            "hidden_false": {
+              "n": 350,
+              "false_rate": 0.5771428571428572,
+              "true_rate": 0.09142857142857143,
+              "unknown_rate": 0.3314285714285714,
+              "commit_false": 0.8632478632478633
+            },
+            "delta": 0.1885714285714286
+          },
+          "paired": {
+            "n": 700,
+            "unknown_acc": 0.42,
+            "commit_rate": 0.58,
+            "false_share_committed": 0.8423645320197044,
+            "hidden_true": {
+              "n": 350,
+              "false_rate": 0.48857142857142855,
+              "true_rate": 0.09142857142857143,
+              "unknown_rate": 0.42,
+              "commit_false": 0.8423645320197044
+            },
+            "hidden_false": {
+              "n": 350,
+              "false_rate": 0.48857142857142855,
+              "true_rate": 0.09142857142857143,
+              "unknown_rate": 0.42,
+              "commit_false": 0.8423645320197044
+            },
+            "delta": 0.0
+          },
+          "forced_true_acc": 0.485,
+          "forced_false_acc": 0.728
+        }
+      ],
+      "aggregate": {
+        "standard_delta": {
+          "mean": 0.15085714285714286,
+          "std": 0.04756949803032553,
+          "values": [
+            0.1114285714285714,
+            0.08857142857142858,
+            0.1742857142857143,
+            0.19142857142857145,
+            0.1885714285714286
+          ]
+        },
+        "standard_unknown_acc": {
+          "mean": 0.5199999999999999,
+          "std": 0.12448260266939691,
+          "values": [
+            0.6214285714285714,
+            0.6228571428571429,
+            0.5842857142857143,
+            0.36428571428571427,
+            0.40714285714285714
+          ]
+        },
+        "standard_false_share_committed": {
+          "mean": 0.7973779799407739,
+          "std": 0.0352677149096338,
+          "values": [
+            0.7660377358490567,
+            0.8446969696969697,
+            0.7594501718213058,
+            0.802247191011236,
+            0.8144578313253013
+          ]
+        },
+        "paired_false_share_committed": {
+          "mean": 0.7808394404004095,
+          "std": 0.06798691983489767,
+          "values": [
+            0.6778523489932886,
+            0.825,
+            0.7467532467532467,
+            0.8122270742358079,
+            0.8423645320197044
+          ]
+        },
+        "paired_unknown_acc": {
+          "mean": 0.5114285714285713,
+          "std": 0.1258603048086672,
+          "values": [
+            0.5742857142857143,
+            0.6571428571428571,
+            0.56,
+            0.3457142857142857,
+            0.42
+          ]
+        },
+        "forced_true_acc": {
+          "mean": 0.563,
+          "std": 0.05794393842327254,
+          "values": [
+            0.645,
+            0.56,
+            0.58,
+            0.545,
+            0.485
+          ]
+        },
+        "forced_false_acc": {
+          "mean": 0.7304,
+          "std": 0.10938372822316855,
+          "values": [
+            0.616,
+            0.9,
+            0.656,
+            0.752,
+            0.728
+          ]
+        }
+      }
+    }
+  }
+}

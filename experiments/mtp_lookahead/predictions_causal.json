@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "created": "2026-11-01",
+    "timezone": "Asia/Hong_Kong",
+    "rule": "Frozen before causal checkpoint analyses.",
+    "interventions": [
+      "Full-prefix hidden-state transplantation from a valid alternative endpoint and from an out-of-graph endpoint.",
+      "Projection of the last-layer linear-probe subspace, with a matched random orthogonal subspace as control."
+    ]
+  },
+  "C1_path_patch": {
+    "hypothesis": "Path-Star marginal MTP does not causally use a goal-specific route representation in either layer.",
+    "quantitative_prediction": {
+      "valid_minus_random_patch_change_layer1": "<= 0.05",
+      "valid_minus_random_patch_change_layer2": "<= 0.05",
+      "patched_valid_goal_first_step_accuracy_layer2": "<= 0.20"
+    },
+    "failure_meaning": "A large goal-specific patch effect would show that the route is encoded internally even when the model's spontaneous counterfactual accuracy is low."
+  },
+  "C2_orbit_projection": {
+    "hypothesis": "On the permutation orbit task, the block-2 second-step probe subspace is causally used by the MTP future head.",
+    "quantitative_prediction": {
+      "rank": 8,
+      "accuracy_drop_relative_to_random_subspace": ">= 0.10"
+    },
+    "failure_meaning": "If probe-subspace ablation is no worse than a random subspace, the probe is decodable but not causally used."
+  }
+}

@@ -1,0 +1,72 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Late prediction ledger for the representation and external tests.
+Predictions were frozen before each run; observations are reported even when
+they contradict the prediction. ``Partial'' means the threshold on the
+correlation passed but another stated clause did not. E63 stopped after
+a single-seed smoke test because validation balanced accuracy remained near
+chance; its row is a stop verdict, not a three-seed estimate.}
+\label{tab:late-predictions}
+\begin{tabular}{@{}l p{0.33\textwidth} p{0.38\textwidth} l@{}}
+\toprule
+ID & Prediction (abridged) & Observation & Status \\
+\midrule
+E57-P1 & RR layer-3 probe AUROC $\ge 0.85$. & $0.730$ on the seed-4 checkpoints. & fail \\
+E57-P2 & Probe exceeds model softmax AUROC by $\ge 0.03$. & $0.730$ vs $0.625$. & pass \\
+E57-P3 & Gate raises U recall by $\ge 0.15$ with FALSE drop $\le 0.05$. & $+0.059$ U recall; FALSE recall drops $0.055$. & fail \\
+E57-P4 & CR probe $\ge 0.93$, U$\to$F $\le 0.10$. & $0.961$, $0.083$. & pass \\
+\midrule
+E61-P1 & RR final L3 $<0.80$, CR $>0.93$. & $0.728$ vs $0.960$. & pass \\
+E61-P2 & RR query L3 $<0.80$, CR $>0.90$. & $0.730$ vs $0.954$. & pass \\
+E61-P3 & RR mean L3 $<0.80$, CR $>0.90$. & $0.728$ vs $0.960$. & pass \\
+E61-P4 & RR MLP $<0.82$, CR $>0.93$. & $0.733$ vs $0.963$. & pass \\
+E61-P5 & RR gate gain $<0.10$; CR U$\to$F $<0.10$. & $+0.049$; $0.089$, but test FALSE recall falls $0.072>0.05$. & partial \\
+\midrule
+E62-P1 & Probe decreases monotonically, Spearman $\le-0.80$. & Spearman $-0.90$, but $0.75$--$1.0$ plateau. & partial \\
+E62-P2 & Endpoint probe gap $\ge0.10$. & $0.961$ to $0.744$: gap $0.218$ $[0.151,0.292]$. & pass \\
+E62-P3 & U recall follows the same monotone ordering. & $0.924,0.862,0.726,0.478,0.465$; Spearman $-1.0$. & pass \\
+E62-P4 & Probe--behavior correlation $\ge0.50$. & $0.864$ over ten cells. & pass \\
+E62-P5 & $p=0.5$ lies strictly between endpoints. & $0.821$ between $0.961$ and $0.744$. & pass \\
+\midrule
+E60-P1 & CR random balanced exceeds RR random by $\ge0.03$. & $0.616$ vs $0.616$. & fail \\
+E60-P2 & On the common canonical test, CR exceeds RR by $\ge0.03$. & $0.618$ vs $0.619$: $-0.001$. & fail \\
+E60-P3 & Some condition reaches U recall $\ge0.20$. & Maximum $0.161$ (RR canonical). & fail \\
+E60-P4 & CR U recall no more than $0.05$ below RR. & $0.006$ vs $0.122$. & fail \\
+E60-P5 & Both conditions exceed $0.60$ on both interfaces. & $0.616$--$0.619$. & pass \\
+E63 & Facts-only canonicalization trains and repairs U. & Validation balanced $0.403$; U recall $0.000$ canonical. & stop \\
+E64 & Explicit True/False/Uncertain instruction repairs U. & RR U $0.156$, CR U $0.031$; balanced $0.609$--$0.626$. & boundary \\
+E65 & Random names plus canonical facts repairs U. & CR $0.619$/$0.011$ original canonical; $0.622$/$0.033$ renamed random. & stop \\
+E66 & Deterministic canonical-name inference repairs U. & CR $0.614$/$0.031$ canonical; $0.611$/$0.019$ random order. & stop \\
+E67 & External layer-3 probe repairs U. & CR probe $0.784$ vs model $0.728$; gate U $0.011\to0.044$, balanced $0.613$. & partial \\
+E69 & Graph-order canonical names repair U. & CR $0.615$/$0.031$; RR $0.612$/$0.011$. & stop \\
+E70 & CR repairs U on a controlled-English surface. & CR $0.367$/$0.346$; CC $0.728$/$0.458$; RC $0.724$/$0.600$ (fold 0). & stop \\
+E71 & Canonical-name training repairs ProofWriter U. & CC graph names $0.616$/$0.058$; CR $0.605$/$0.081$; FALSE recall $0.922$. & stop \\
+\bottomrule
+\end{tabular}
+\vspace{0.6em}
+
+\begin{minipage}[t]{0.48\textwidth}
+\footnotesize\raggedright
+\textbf{Representation predictions.} E57-P1 is the central negative result: the
+$\RR$ layer-3 probe was expected to be at least $0.85$ but reached $0.730$, and
+the gate improved \Unk{} recall by only $0.059$ while dropping \False{} recall
+by $0.055$ (E57-P3). E61 replicated the low-$\RR$/high-$\CR$ pattern across
+folds, seeds, positions, and a nonlinear readout. E62 passed its endpoint and
+correlation predictions but not strict monotonicity near the top of the dose
+curve. These failures are the basis for the representation account, not
+anomalies to be thresholded away.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\footnotesize\raggedright
+\textbf{External predictions.} E60 made the small E58 order effect vanish at
+scale; E63 stopped after its smoke test; E64's explicit three-way instruction
+did not repair \Unk{}; E65/E66/E69 tested inference-time and graph-order name
+maps; E67 found a weak probe signal but no balanced-accuracy gain; E70 moved the
+binding coordinate to names; E71 removed the training-time name mismatch and
+still reached only $0.058$ \Unk{} recall. No external condition in this ledger
+supplies a usable three-way decision. We retain them as boundary evidence and
+do not pool them with the synthetic estimate.
+\end{minipage}
+\end{table*}

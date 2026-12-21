@@ -1,0 +1,24 @@
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\caption{Name-coordinate boundaries. Top: E70 controlled-English bridge on the
+five clean prompt-orbit folds (three seeds per fold; fold~0 was the frozen
+prediction test, folds~1--4 post-hoc); cells are balanced accuracy and \Unk{}
+recall, averaged over folds and seeds. Bottom: E71 trains ProofWriter with graph-order
+canonical entity names and evaluates the same graph-name interface; cells are
+three-seed means. The symbolic $\CR$ recipe does not transfer to either
+language surface.}
+\label{tab:name-training}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Task & Condition & Balanced & \Unk{} recall \\
+\midrule
+E70 English & $\RR$ online & $0.374$ & $0.198$ \\
+            & $\CR$ online & $0.406$ & $0.373$ \\
+            & $\RC$ online & $0.694$ & $0.504$ \\
+            & $\CC$ fixed  & $0.701$ & $0.661$ \\
+\midrule
+E71 ProofWriter & $\RR$ names (E69) & $0.612$ & $0.011$ \\
+                & $\CC$ graph names  & $0.616$ & $0.058$ \\
+                & $\CR$ graph names  & $0.605$ & $0.081$ \\
+\bottomrule
+\end{tabular}

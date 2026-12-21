@@ -1,0 +1,46 @@
+{
+  "checkpoint": "results\\orbit_mtp_seed0_steps2000_L2_d128_A2_K4_decoy0_paper_final.pt",
+  "task": "orbit",
+  "projection": {
+    "rank4": {
+      "original_accuracy": 1.0,
+      "probe_subspace_accuracy": 1.0,
+      "random_subspace_accuracy": 1.0,
+      "probe_minus_random_drop": 0.0
+    },
+    "rank8": {
+      "original_accuracy": 1.0,
+      "probe_subspace_accuracy": 0.9990234375,
+      "random_subspace_accuracy": 0.99609375,
+      "probe_minus_random_drop": -0.0029296875
+    }
+  },
+  "prefix_patch": {
+    "layer1": {
+      "valid_goal_patch_change": 1.0,
+      "random_goal_patch_change": 0.0,
+      "valid_minus_random_patch_change": 1.0,
+      "patched_valid_goal_first_step_acc": 0.9990234375
+    },
+    "layer2": {
+      "valid_goal_patch_change": 1.0,
+      "random_goal_patch_change": 0.0,
+      "valid_minus_random_patch_change": 1.0,
+      "patched_valid_goal_first_step_acc": 0.9990234375
+    }
+  },
+  "token_patch": {
+    "layer1": {
+      "valid_goal_patch_change": 0.4345703125,
+      "random_goal_patch_change": 0.0,
+      "valid_minus_random_patch_change": 0.4345703125,
+      "patched_valid_goal_accuracy": 0.4296875
+    },
+    "layer2": {
+      "valid_goal_patch_change": 0.0,
+      "random_goal_patch_change": 0.0,
+      "valid_minus_random_patch_change": 0.0,
+      "patched_valid_goal_accuracy": 0.0
+    }
+  }
+}

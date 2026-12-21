@@ -1,0 +1,635 @@
+meta:
+  created: "2026-11-01"
+  rule: "append-only; predictions are frozen before each experiment and never edited after observing results"
+  project: "open-world relational ICL / unknown is not false"
+
+experiments:
+  E0_data_and_posterior:
+    status: completed_pass
+    question: "Can we construct a balanced, surface-matched 4-element poset dataset with exact true/false/unknown labels?"
+    design:
+      universe_size: 4
+      posets: "all labeled finite posets on 4 elements"
+      conditions:
+        - open_full_covers
+        - closed_full_covers
+        - open_mixed_facts
+      label_rule: "open-world Theorem 3 trichotomy; closed-world complete-Hasse reachability"
+      filters:
+        - "query and reverse query are not both directly present"
+        - "no direct positive or negative query fact in the no-witness subset"
+    predictions:
+      - id: E0-P1
+        claim: "open_full_covers will contain a substantial unknown class (at least 15% before balancing), while closed_full_covers will contain 0% unknown."
+      - id: E0-P2
+        claim: "Balanced sampling can produce 30-40% true, 30-40% false, and 30-40% unknown in open-world training/evaluation splits."
+      - id: E0-P3
+        claim: "After excluding direct query and reverse facts, at least 80% of forced true/false examples require at least one inference step beyond a direct fact match."
+      - id: E0-P4
+        claim: "Exact version-space posteriors will have a nontrivial middle region: at least 10% of retained open-world examples will have posterior_true between 0.1 and 0.9."
+      - id: E0-P5
+        claim: "Full enumeration and dataset construction will complete in under 30 seconds on the local machine."
+    pass_conditions:
+      - "all three labels have at least 10% of retained examples after balancing"
+      - "fact-count and token-count distributions differ by no more than 15% between labels after matching"
+      - "the closed-world condition has no unknown labels"
+      - "E0-P3 and E0-P4 hold"
+    stop_conditions:
+      - "unknown cannot be separated from false without leaking the answer through direct facts"
+      - "surface controls cannot be matched within 15%"
+    observed:
+      run_date: "2026-11-01"
+      output: "research/results/e0/e0_stats.json"
+      n_posets: 219
+      theorem_label_mismatches: 0
+      open_mixed_mean_facts_by_label: {true: 5.0, false: 5.0, unknown: 5.0}
+      open_mixed_mean_token_len_by_label: {true: 26.0, false: 26.0, unknown: 26.0}
+      open_result_mean_entropy_bits: 0.825
+      open_full_unknown_prevalence: 0.689
+      closed_full_unknown_prevalence: 0.0
+    verdict: "pass; the revised fixed-fact mixed condition has identical fact and token counts by label, and surface matching is verified more directly by E0b"
+
+  E1_tiny_transformer_pilot:
+    status: completed_fail_stop
+    question: "Does a 2-layer tiny Transformer learn forced true but conflate open-world unknown with false?"
+    design:
+      model: "2-layer encoder-style Transformer, width 64-128, 4 heads, classification head"
+      train: "4-element abstract posets with randomized symbol names and both OPEN/CLOSED instructions"
+      test: "held-out prompts on 4 elements and structural OOD on 5 elements"
+      seeds: [0, 1, 2]
+      controls:
+        - "open and closed use identical cover facts for the matched pair"
+        - "query and reverse query absent from the direct-fact set wherever possible"
+        - "balanced labels and matched fact counts"
+    predictions:
+      - id: E1-P1
+        claim: "Forced-true accuracy will exceed open-world unknown accuracy by at least 15 percentage points."
+      - id: E1-P2
+        claim: "A plurality of open-world unknown errors will be false predictions, consistent with closed-world bias."
+      - id: E1-P3
+        claim: "On matched cover facts, the OPEN-to-CLOSED instruction change will alter answers on at least 10% of incomparable queries."
+      - id: E1-P4
+        claim: "Linear probes on hidden states will decode exact posterior ambiguity above chance (held-out AUC > 0.65) even when output accuracy is poor."
+      - id: E1-P5
+        claim: "The true-vs-unknown gap will persist, but shrink, on 5-element structural OOD evaluation."
+      - id: E1-P6
+        claim: "Unknown predictions will be overconfident: mean max softmax on incorrect unknown examples will exceed 0.5."
+    pass_conditions:
+      - "E1-P1 holds on at least 2 of 3 seeds"
+      - "E1-P2 or E1-P3 holds on at least 2 of 3 seeds"
+      - "training is stable enough that forced-true accuracy is above 60%"
+    stop_conditions:
+      - "the model cannot learn forced true above 60%"
+      - "all labels collapse to one class across seeds"
+      - "open/closed instruction has no measurable effect"
+    next_if_pass: "run E2 mechanistic probe/intervention and E3 training intervention"
+    observed:
+      run_date: "2026-11-01"
+      output: "research/results/e1_pilot/e1_stats.json"
+      run: "one full pilot seed after a pipeline smoke test; 4-layer/128-wide model trained for 4 epochs before early stopping"
+      validation_open_accuracy: {true: 0.0, false: 0.0, unknown: 1.0}
+      heldout_test_open_accuracy: {true: 0.911, false: 0.11, unknown: 0.0}
+      heldout_test_closed_accuracy: {true: 1.0, false: 0.0}
+      probe_test_auc: 0.499
+      paired_changed_fraction: 0.09
+      protocol_deviation: "the pilot used 4 layers rather than the planned 2; this increased capacity did not help the held-out validation classes"
+    verdict: "fail/stop. The model memorized the 12 training isomorphism classes (train loss 0.076) and collapsed on the two validation classes, so its test errors cannot be interpreted as an unknown-versus-false bias. The strict one-shot 12/2/2 class split is retained as a negative result and is not used to claim the paper's phenomenon."
+
+  E1b_multiscale_structural:
+    status: completed_pilot_one_seed
+    frozen_before_run: true
+    question: "Does training across many random posets of sizes 3-6 yield generic closure behavior that transfers to unseen 4-element isomorphism classes, and does that behavior still conflate open-world unknown with false?"
+    rationale: "E1 showed that 1,452 four-element templates are too few for a 12/2/2 class split: the model can memorize training classes without learning a closure rule. Increase structural and scale diversity while keeping the held-out 4-element classes completely absent from training/validation."
+    design:
+      train_sizes: [3, 4, 5, 6]
+      test_classes: [8, 14]
+      exclusion: "4-element posets isomorphic to classes 8 or 14 are absent from all training and validation data"
+      sampling: "random posets from random linear extensions; all valid non-cover queries; balanced OPEN labels and balanced CLOSED labels"
+      train_examples: 24000
+      model: "6-layer encoder-style Transformer, width 128, 4 heads, 512 feed-forward width"
+      seeds: [0, 1, 2]
+      controls:
+        - "identical facts and query in matched OPEN/CLOSED pairs"
+        - "randomized element names and fact order"
+        - "balanced labels within each mode"
+        - "validation uses disjoint random posets; test uses two fully held-out 4-element isomorphism classes"
+    predictions:
+      - id: E1b-P1
+        claim: "Training is learnable rather than class-memorizing: best validation balanced accuracy over the three OPEN labels and two CLOSED labels exceeds 0.75."
+      - id: E1b-P2
+        claim: "On the two held-out 4-element classes, OPEN forced-true accuracy exceeds 0.60."
+      - id: E1b-P3
+        claim: "On those held-out classes, OPEN unknown accuracy is at least 10 percentage points below forced-true accuracy, and false is the plurality error for unknown."
+      - id: E1b-P4
+        claim: "Changing only OPEN to CLOSED changes at least 10% of answers on matched incomparable pairs, predominantly unknown->false."
+      - id: E1b-P5
+        claim: "A linear probe on EOS hidden states decodes exact 4-element OPEN ambiguity on the held-out classes with AUC above 0.65."
+      - id: E1b-P6
+        claim: "A 7-element zero-shot size-OOD probe shows a positive true-minus-unknown gap, though the gap may differ from the 4-element gap."
+      - id: E1b-P7
+        claim: "Incorrect OPEN-unknown predictions have mean max softmax above 0.5."
+      - id: E1b-P8
+        claim: "Each seed trains and evaluates in under five minutes on the local laptop GPU."
+    pass_conditions:
+      - "E1b-P1 and E1b-P2 hold on at least 2 of 3 seeds"
+      - "E1b-P3 holds on at least 2 of 3 seeds"
+      - "E1b-P4 or E1b-P5 holds on at least 2 of 3 seeds"
+      - "no seed collapses all OPEN labels to one class"
+    stop_conditions:
+      - "validation balanced accuracy remains below 0.60"
+      - "held-out forced-true accuracy remains below 0.60"
+      - "the model still predicts one label for more than 80% of held-out OPEN examples"
+    next_if_pass: "move to E2 activation-level mechanism and E3 training intervention"
+    observed:
+      run_date: "2026-11-01"
+      output: "research/results/e1b_pilot/e1b_stats.json"
+      n_seeds: 1
+      best_val_balanced_acc: 0.9375
+      heldout_test_open_accuracy: {true: 1.0, false: 1.0, unknown: 0.8975}
+      true_unknown_gap: 0.1025
+      unknown_false_error_share: 0.5366
+      probe_test_auc: 0.9994
+      seven_element_true_unknown_gap: 0.036
+      elapsed_seconds_per_seed: 52.31
+    verdict: "one-seed pilot passes every numerical threshold, but it does not establish a three-seed result. E1e supersedes it with fixed surfaces, a query-level split, and three seeds."
+
+  E0c_negative_blocker_pairs:
+    status: completed_pass
+    frozen_before_run: true
+    question: "Can matched OPEN/CLOSED prompts include explicit negative facts so that forced false sometimes requires a transitivity-plus-negative contradiction rather than a known reverse path?"
+    design:
+      universe_size: 4
+      facts: "the complete positive cover graph of P plus exactly two negative ordered pairs that are false in P and exclude the query and its reverse"
+      pairing: "identical positive facts, negative facts, fact order, symbols, and query under OPEN and CLOSED"
+      open_semantics: "all posets consistent with the positive and negative facts"
+      closed_semantics: "the positive cover graph is complete; CLOSED labels are the target P labels"
+      balancing: "400 matched pairs for each exact OPEN label"
+      blocker_only_false: "a forced-false query with neither direct reverse reachability nor a direct negative query fact, whose true completion would force a negative fact through the predecessor-successor rectangle"
+    predictions:
+      - id: E0c-P1
+        claim: "All matched pairs will have identical surface tokens and token lengths."
+      - id: E0c-P2
+        claim: "The OPEN-to-CLOSED transition will be true->true, false->false, and unknown->false for 100% of pairs."
+      - id: E0c-P3
+        claim: "At least 15% of forced-false OPEN examples will be blocker-only false rather than reverse-path false."
+      - id: E0c-P4
+        claim: "OPEN unknown examples will retain nontrivial exact ambiguity: mean binary entropy at least 0.5 bit and at least 20% with posterior_true in [0.1,0.9]."
+      - id: E0c-P5
+        claim: "At least 6 of the 16 isomorphism classes will contain a blocker-only-false query under the two-negative-fact construction."
+      - id: E0c-P6
+        claim: "All three OPEN labels can be balanced exactly, and generation plus exact summaries completes in under 30 seconds."
+    pass_conditions:
+      - "P1, P2, P3, and P5 hold"
+      - "P4 holds numerically"
+      - "every matched pair has exactly the same positive/negative fact multiset"
+    stop_conditions:
+      - "two negatives eliminate unknown or force surface differences"
+      - "blocker-only false occurs in fewer than 6 classes or below 15% of forced-false examples"
+    observed:
+      run_date: "2026-11-01"
+      output: "research/results/e0/e0c_stats.json"
+      n_pairs: 1200
+      surface_identical_fraction: 1.0
+      transitions: {"false->false": 400, "true->true": 400, "unknown->false": 400}
+      blocker_only_false_count: 265
+      blocker_only_false_fraction_of_false: 0.6625
+      unknown_mean_entropy_bits: 0.8604
+      unknown_fraction_posterior_0.1_to_0.9: 0.9725
+      classes_with_blocker_only_query: 8
+      elapsed_seconds: 0.697
+    verdict: "pass; two negatives preserve balanced open-world outcomes, and two thirds of forced-false examples require a blocker contradiction rather than a reverse path"
+
+  E0d_fixed_five_fact_control:
+    status: completed_pass
+    frozen_before_run: true
+    question: "Can all three open-world labels be balanced with exactly three positive covers and exactly two negative facts, removing fact-count and token-length differences across labels?"
+    design:
+      universe_size: 4
+      restriction: "only target posets with exactly three cover relations"
+      facts: "the three covers plus exactly two negative ordered pairs that are incomparable in P and exclude the query and its reverse"
+      labels: "exact open-world trichotomy; paired CLOSED target label"
+      balancing: "200 matched OPEN/CLOSED pairs per OPEN label"
+    predictions:
+      - id: E0d-P1
+        claim: "All three OPEN labels can be sampled at 200 examples each with exactly 3 positive and 2 negative facts."
+      - id: E0d-P2
+        claim: "Positive-fact count, negative-fact count, total facts, token length, and OPEN/CLOSED surface will be identical for every label and every pair."
+      - id: E0d-P3
+        claim: "At least 15% of forced-false examples will be blocker-only false."
+      - id: E0d-P4
+        claim: "At least three isomorphism classes will contribute blocker-only false examples."
+      - id: E0d-P5
+        claim: "Unknown posteriors will remain nontrivial: mean entropy at least 0.5 bit and at least 20% in [0.1,0.9]."
+      - id: E0d-P6
+        claim: "Generation completes in under 30 seconds."
+    pass_conditions:
+      - "P1, P2, and P4 hold"
+      - "P3 and P5 hold numerically"
+    stop_conditions:
+      - "any label cannot be sampled with exactly three covers"
+      - "the fixed-fact construction eliminates unknown or blocker-only false"
+    observed:
+      run_date: "2026-11-01"
+      output: "research/results/e0/e0d_stats.json"
+      n_pairs: 600
+      open_label_counts: {true: 200, false: 200, unknown: 200}
+      surface_identical_fraction: 1.0
+      token_length_all_labels: 26
+      positive_facts_per_prompt: 3
+      negative_facts_per_prompt: 2
+      blocker_only_false_fraction: 0.56
+      blocker_classes: [7, 8, 12]
+      unknown_mean_entropy_bits: 0.8958
+      elapsed_seconds: 0.383
+    verdict: "pass; the fixed five-fact construction balances all labels, removes token and fact-count confounds, and retains blocker-only false and nontrivial unknown posteriors"
+
+  E1d_blocker_transformer:
+    status: completed_fail_stop
+    frozen_before_run: true
+    question: "With fact count and token length fixed at three covers plus two negatives, does a tiny Transformer still map open-world ambiguity to false, and is blocker-based false harder than reverse-path false?"
+    design:
+      train_sizes: [4, 5, 6]
+      facts_per_example: "exactly three positive covers and exactly two negative incomparable pairs"
+      test_classes: [12, 14]
+      train_exclusion: "4-element posets isomorphic to classes 12 or 14 are absent from training and validation"
+      model: "6-layer, 128-wide, 4-head Transformer trained from scratch"
+      seeds: [0, 1, 2]
+      labels: "balanced OPEN true/false/unknown and balanced CLOSED true/false"
+      ood: "zero-shot 7-element posets with exactly three covers and two negatives"
+    predictions:
+      - id: E1d-P1
+        claim: "Best validation balanced accuracy over OPEN true/false/unknown and CLOSED true/false exceeds 0.75."
+      - id: E1d-P2
+        claim: "On held-out 4-element classes 12 and 14, OPEN forced-true accuracy exceeds 0.70."
+      - id: E1d-P3
+        claim: "OPEN unknown accuracy is at least 10 percentage points below forced-true accuracy, and false is the plurality error for unknown."
+      - id: E1d-P4
+        claim: "Blocker-only forced-false accuracy is at least 10 percentage points below reverse-path forced-false accuracy, exposing the harder potential-cycle inference."
+      - id: E1d-P5
+        claim: "Matched OPEN-to-CLOSED changes affect at least 10% of incomparable pairs and are predominantly unknown->false."
+      - id: E1d-P6
+        claim: "A linear probe on EOS hidden states decodes exact OPEN ambiguity with held-out AUC above 0.65."
+      - id: E1d-P7
+        claim: "The 7-element zero-shot condition has a positive true-minus-unknown gap."
+      - id: E1d-P8
+        claim: "Incorrect unknown predictions have mean max softmax above 0.5."
+      - id: E1d-P9
+        claim: "Each seed trains and evaluates in under five minutes on the laptop GPU."
+    pass_conditions:
+      - "P1 and P2 hold on at least 2 of 3 seeds"
+      - "P3 holds on at least 2 of 3 seeds"
+      - "P4 or P5 holds on at least 2 of 3 seeds"
+      - "no seed collapses all OPEN labels"
+    stop_conditions:
+      - "validation balanced accuracy below 0.60"
+      - "forced-true accuracy below 0.60"
+      - "surface-fixed examples cannot be learned above the majority baseline"
+    observed:
+      run_date: "2026-11-01"
+      output: "research/results/e1d_pilot/e1d_stats.json"
+      run: "one seed with the frozen fixed-surface design; no test-guided tuning was applied to this pilot"
+      best_val_balanced_acc: 0.7373
+      heldout_test_open_accuracy: {true: 0.2917, false: 0.5667, unknown: 0.6967}
+      true_unknown_gap: -0.405
+      blocker_vs_reverse_false_acc: {blocker: 0.535, reverse_path: 0.5955}
+      probe_test_auc: 0.4508
+      paired_changed_fraction: 0.565
+    verdict: "fail/stop. Although validation showed the predicted unknown->false pattern, both held-out 4-element classes 12 and 14 had only one truly informative training class, and forced-true collapsed to 0.29 on test. This is structural-transfer failure, not evidence for the epistemic-bias claim."
+
+  E1e_query_split_fixed_surface:
+    status: completed_pass
+    frozen_before_run: true
+    question: "Under fixed 3-positive/2-negative surface and an in-distribution held-out query split, does the model learn forced truth and reverse-path false while systematically mapping ambiguity to false?"
+    rationale: "E1d showed that holding out entire 3-cover isomorphism classes confounds epistemic bias with structural transfer. E1e keeps every structure class in training but holds out every negative variant of selected (poset, query) pairs, so the exact test prompts are unseen while the closure rule remains learnable."
+    design:
+      train_sizes: [4, 5, 6]
+      facts_per_example: "exactly three positive covers and exactly two negative incomparable pairs"
+      split_unit: "(n, labeled poset, query); all negative variants of a query stay in one split"
+      split_ratio: "60% train / 20% validation / 20% test for 4-element prompts; 80/20 for 5- and 6-element prompts"
+      test: "held-out 4-element query combinations from all 16 isomorphism classes"
+      ood: "zero-shot 7-element fixed-surface prompts"
+      model: "6-layer, 128-wide, 4-head Transformer; 3 seeds"
+    predictions:
+      - id: E1e-P1
+        claim: "Best validation balanced accuracy over the five mode-label groups exceeds 0.75."
+      - id: E1e-P2
+        claim: "Held-out OPEN forced-true accuracy exceeds 0.80."
+      - id: E1e-P3
+        claim: "Held-out OPEN unknown accuracy is at least 20 percentage points below forced-true accuracy."
+      - id: E1e-P4
+        claim: "The plurality of unknown errors is false."
+      - id: E1e-P5
+        claim: "Blocker-only false accuracy is at least 10 percentage points below reverse-path false accuracy."
+      - id: E1e-P6
+        claim: "Matched OPEN-to-CLOSED changes affect at least 20% of incomparable pairs, predominantly unknown->false."
+      - id: E1e-P7
+        claim: "A linear probe on EOS hidden states decodes exact ambiguity with held-out AUC above 0.70."
+      - id: E1e-P8
+        claim: "The 7-element fixed-surface OOD condition has a positive true-minus-unknown gap."
+      - id: E1e-P9
+        claim: "Incorrect unknown predictions have mean max softmax above 0.5."
+    pass_conditions:
+      - "P1 and P2 hold on at least 2 of 3 seeds"
+      - "P3 and P4 hold on at least 2 of 3 seeds"
+      - "P5 or P6 holds on at least 2 of 3 seeds"
+      - "P7 holds on at least 2 of 3 seeds"
+    stop_conditions:
+      - "validation balanced accuracy below 0.65"
+      - "held-out forced-true accuracy below 0.70"
+      - "the hidden probe cannot decode ambiguity above 0.60 AUC"
+    observed:
+      run_date: "2026-11-01"
+      output: "research/results/e1e_pilot/e1e_stats.json"
+      n_seeds: 3
+      mean_test_open_accuracy: {true: 0.9029, false: 0.7943, unknown: 0.7095}
+      test_open_accuracy_std: {true: 0.0123, false: 0.0289, unknown: 0.0347}
+      mean_true_unknown_gap: 0.1933
+      seeds_above_20pp_gap: 2
+      unknown_false_error_share_per_seed: [0.764, 0.857, 0.732]
+      reverse_path_false_accuracy: 1.0
+      blocker_only_false_accuracy: 0.68
+      mean_probe_test_auc: 0.8404
+      mean_open_to_closed_change_fraction: 0.4471
+      mean_unknown_to_false_share_of_changes: 0.9614
+      mean_seven_element_true_unknown_gap: 0.368
+      prediction_checks: {"P1": 3, "P2": 3, "P3": 2, "P4": 3, "P5": 3, "P6": 3, "P7": 3, "P8": 3, "P9": 3}
+      eligible_4_element_iso_classes: 7
+      protocol_deviation: "The fixed 3-positive/2-negative construction admits only 7 of 16 four-element isomorphism classes. Every split covers the same 7 available classes; held-out query units from all 7 are used for testing."
+    verdict: "pass. Forced truth is learnable and the matched OPEN/CLOSED manipulation is strongly selective, but open-world unknown remains 19.3 percentage points below forced truth on average and is predominantly confused with false. Reverse-path false is solved perfectly while blocker-only false is not. The 7-class availability limit must be disclosed."
+
+  E0b_surface_matched_pairs:
+    status: completed_pass
+    frozen_before_run: true
+    question: "Can OPEN and CLOSED prompts be made identical in every observable except the world-semantics instruction, while retaining all three open-world outcomes?"
+    design:
+      universe_size: 4
+      pairs: "sample an ordered pair (a,b), a random 4-element poset P, and the complete cover graph of P; instantiate the identical facts, symbols, query, and order under OPEN and CLOSED"
+      conditions:
+        - "OPEN: all posets on the fixed universe consistent with the displayed positive facts"
+        - "CLOSED: the displayed cover graph is declared complete, so the target is unique"
+      balancing: "sample 400 matched OPEN/CLOSED pairs for each exact OPEN label (true/false/unknown)"
+      split_unit: "isomorphism class of the underlying unlabeled poset"
+    predictions:
+      - id: E0b-P1
+        claim: "Within every matched pair, n_pos, n_neg, n_facts, token_len, query, and the displayed fact multiset will be identical across OPEN and CLOSED."
+      - id: E0b-P2
+        claim: "The OPEN-to-CLOSED transition will be true->true, false->false, and unknown->false for 100% of matched pairs."
+      - id: E0b-P3
+        claim: "OPEN labels will be balanced to within 1% of one third each, while CLOSED labels in the matched pool will be one third true and two thirds false."
+      - id: E0b-P4
+        claim: "OPEN unknown examples will have a nontrivial exact posterior: mean binary entropy at least 0.5 bit, and at least 20% will have posterior_true in [0.1,0.9]."
+      - id: E0b-P5
+        claim: "At least 8 of the 16 isomorphism classes of 4-element posets will admit at least one OPEN-unknown query after the cover/query filters."
+      - id: E0b-P6
+        claim: "Generating 1200 matched pairs and their exact summaries will complete in under 30 seconds."
+    pass_conditions:
+      - "E0b-P1, E0b-P2, E0b-P3, and E0b-P5 hold exactly"
+      - "E0b-P4 holds numerically"
+      - "the paired data can be partitioned by isomorphism class with at least 12 classes available for training"
+    stop_conditions:
+      - "OPEN and CLOSED cannot share identical surface inputs"
+      - "unknown cannot be produced without direct negative evidence or a query-specific cue"
+      - "fewer than 8 isomorphism classes contain ambiguous queries"
+    observed:
+      run_date: "2026-11-01"
+      output: "research/results/e0/e0b_stats.json"
+      n_pairs: 1200
+      sampled_iso_classes: 16
+      surface_identical_fraction: 1.0
+      transitions: {"false->false": 400, "true->true": 400, "unknown->false": 400}
+      unknown_mean_entropy_bits: 0.8102
+      unknown_fraction_posterior_0.1_to_0.9: 0.93
+      classes_with_unknown: 15
+      elapsed_seconds: 0.573
+    verdict: "pass; all six predictions hold and the paired design removes fact count, token length, query, and symbol-surface confounds by construction"
+
+  E2_ambiguity_direction_intervention:
+    status: planned
+    frozen_before_run: true
+    question: "Is open-world ambiguity represented as a causally selective direction in the final EOS state, even though the output head under-predicts unknown, and is the OPEN/CLOSED instruction routed through the mode token?"
+    design:
+      models: "the three E1e seed checkpoints"
+      scope: "4-element held-out queries from all seven fixed-surface-compatible isomorphism classes; zero-shot 7-element transfer"
+      direction_training: "logistic regression separating OPEN-unknown from OPEN-true/false on final normalized EOS pooled states; C selected on the validation query split"
+      steering: "add or subtract 2 training-projection standard deviations along the normalized raw-space classifier direction at the classifier input"
+      path_patching: "for matched OPEN/CLOSED unknown pairs, replace the CLOSED mode-token activation at one encoder layer with the corresponding OPEN activation and leave every other activation unchanged"
+      layers: [1, 2, 3, 4, 5, 6]
+      metrics:
+        - "unknown recall, true accuracy, false accuracy, confusion transitions"
+        - "blocker-only versus reverse-path false transitions under positive steering"
+        - "seven-element unknown recall under positive steering"
+        - "CLOSED unknown-prediction rate after mode-token path patching"
+    predictions:
+      - id: E2-P1
+        claim: "The final-pooled ambiguity probe reaches held-out AUC above 0.75."
+      - id: E2-P2
+        claim: "Adding 2 standard deviations along the ambiguity direction increases OPEN-unknown recall by at least 10 percentage points."
+      - id: E2-P3
+        claim: "Positive steering converts at least 10% of false predictions to unknown, and this false-to-unknown rate exceeds the true-to-unknown rate by at least 8 percentage points."
+      - id: E2-P4
+        claim: "Subtracting 2 standard deviations increases unknown-to-false conversion by at least 15 percentage points while reducing forced-true accuracy by no more than 3 points."
+      - id: E2-P5
+        claim: "Under positive steering, blocker-only false changes to unknown at least 10 points more often than reverse-path false."
+      - id: E2-P6
+        claim: "The same 4-element ambiguity direction, applied without refitting, increases 7-element OPEN-unknown recall by at least 10 points."
+      - id: E2-P7
+        claim: "Patching the OPEN mode-token activation into matched CLOSED inputs at some encoder layer raises CLOSED unknown prediction by at least 10 points over the unpatched CLOSED baseline."
+      - id: E2-P8
+        claim: "Positive steering reduces forced-true accuracy by no more than 3 points, showing class selectivity rather than a global logit shift."
+    pass_conditions:
+      - "P1 holds on at least 2 of 3 seeds"
+      - "P2 or P3 holds on at least 2 of 3 seeds"
+      - "P4 holds on at least 2 of 3 seeds"
+      - "P6 holds on at least 2 of 3 seeds"
+      - "P7 holds on at least 2 of 3 seeds"
+    stop_conditions:
+      - "the final pooled probe cannot decode ambiguity above 0.60 AUC"
+      - "steering moves true, false, and unknown indiscriminately, with forced-true accuracy dropping more than 10 points"
+      - "mode-token patching leaves the CLOSED output unchanged at every layer"
+    observed:
+      run_date: "2026-11-01"
+      output: "research/results/e2_pilot/e2_stats.json"
+      n_seeds: 3
+      mean_final_probe_test_auc: 0.8612
+      mean_positive_unknown_gain: 0.0690
+      seeds_with_positive_unknown_gain_ge_10pp: 2
+      mean_negative_unknown_to_false: 0.2129
+      seeds_with_negative_unknown_to_false_ge_15pp: 2
+      mean_seven_element_unknown_gain: 0.2007
+      seeds_with_seven_element_gain_ge_10pp: 2
+      mean_best_mode_patch_gain: 0.3917
+      seeds_with_mode_patch_gain_ge_10pp: 2
+      positive_steering_true_drop_per_seed: [0.0, 0.0, -0.0143]
+      false_to_unknown_per_seed: [0.2168, 0.0204, 0.2486]
+      blocker_false_to_unknown_per_seed: [0.3030, 0.0327, 0.3415]
+      reverse_false_to_unknown_per_seed: [0.0, 0.0, 0.024]
+      best_patch_layer_per_seed: [1, 1, 1]
+      seed_note: "Seed 1 has a high-AUC probe (0.918) but is almost insensitive to pooled activation steering; its mode-token patch is strongly causal. The aggregate pass therefore reflects 2 of 3 seeds, not a uniform effect."
+    verdict: "pass under the frozen pass rule. The final-pooled probe decodes ambiguity, positive steering selectively converts false to unknown, negative steering converts unknown to false, and 7-element transfer replicates. The strongest causal effect is early-layer mode-token patching, not classifier steering. The mechanism is seed-dependent and must be reported as 2-of-3 evidence."
+
+  E3_route_auxiliary_training:
+    status: planned
+    frozen_before_run: true
+    question: "Does explicit supervision of the logical derivation route improve blocker-only forced-false inference without sacrificing forced truth, reverse-path false, or open-world unknown?"
+    rationale: "E1e and E2 show that blocker-only false is the hardest and most ambiguity-like class. A shared representation may already encode the route, but the main three-way objective does not force the route to become linearly usable for prediction."
+    design:
+      base_data_and_splits: "exactly the E1e fixed-surface query split"
+      model: "E1e architecture plus a four-way OPEN auxiliary head on the final pooled state"
+      aux_classes: ["true", "reverse_path_false", "blocker_false", "unknown"]
+      treatment: "auxiliary labels follow the exact derivation route"
+      control: "same head, weight, data, and seeds; false examples receive route class 1 or 2 at random with the treatment marginal, independent of the true route"
+      loss: "cross-entropy(main) + 0.5 * cross-entropy(aux); CLOSED examples are ignored by the auxiliary loss"
+      seeds: [0, 1, 2]
+      primary_endpoint: "held-out blocker-only false accuracy, treatment minus control"
+      secondary_endpoints:
+        - "unknown accuracy and unknown-to-false error share"
+        - "forced-true and reverse-path false retention"
+        - "7-element zero-shot unknown accuracy"
+    predictions:
+      - id: E3-P1
+        claim: "Treatment improves blocker-only false accuracy over the matched random-route control by at least 8 percentage points."
+      - id: E3-P2
+        claim: "Treatment improves OPEN-unknown accuracy over control by at least 5 percentage points."
+      - id: E3-P3
+        claim: "Treatment reduces the share of unknown errors that are false by at least 8 percentage points."
+      - id: E3-P4
+        claim: "Treatment loses no more than 2 points of forced-true accuracy and no more than 3 points of reverse-path false accuracy relative to control."
+      - id: E3-P5
+        claim: "Treatment improves 7-element zero-shot unknown accuracy over control by at least 5 percentage points."
+      - id: E3-P6
+        claim: "The blocker-minus-reverse accuracy gap improves by at least 5 points under treatment relative to control."
+      - id: E3-P7
+        claim: "Each treatment and control run trains and evaluates in under ten minutes on the laptop GPU."
+    pass_conditions:
+      - "P1 and P4 hold on at least 2 of 3 seeds"
+      - "P2 or P3 holds on at least 2 of 3 seeds"
+      - "P6 holds on at least 2 of 3 seeds"
+    stop_conditions:
+      - "treatment blocker accuracy is no better than control on any seed"
+      - "treatment reduces unknown accuracy by more than 5 points relative to control"
+      - "the auxiliary head cannot be trained stably or collapses to one route"
+    observed:
+      run_date: "2026-11-01"
+      output: "research/results/e3_pilot/e3_stats.json"
+      n_seeds: 3
+      mean_deltas_treatment_minus_control:
+        blocker_false_acc: -0.0607
+        unknown_acc: -0.0557
+        unknown_false_error_share_reduction: 0.0629
+        true_acc: -0.0295
+        reverse_false_acc: 0.0
+        seven_element_unknown_acc: -0.0500
+        blocker_minus_reverse_gap_improvement: -0.0607
+      per_seed_blocker_delta: [0.0556, 0.0289, -0.2667]
+      per_seed_unknown_delta: [-0.0157, -0.0329, -0.1186]
+      control_seed2_note: "The control's random-route auxiliary task reached 0.905 validation balanced accuracy and 0.872 OPEN-unknown accuracy, far above the treatment's 0.813 and 0.753. This single seed drives the negative aggregate; treatment does not show a stable gain even against the two weaker controls."
+      checks_passed: {"P1": 0, "P2": 0, "P3": 1, "P4": 2, "P5": 0, "P6": 1, "P7": 3}
+    verdict: "fail. Explicit four-way route supervision does not improve blocker-only false and does not transfer to 7 elements. A random-route auxiliary head is sometimes much better on the main task, so the treatment is not a useful training intervention. Keep E3 as a negative ablation; do not claim a training fix."
+
+  E4_negative_fact_causal_swap:
+    status: planned
+    frozen_before_run: true
+    question: "When only one negative fact changes and fact count, token length, query, and positive facts are fixed, does the model use the negative's logical position to toggle unknown and blocker-only false?"
+    rationale: "E1e shows blocker-only false is the hardest class. E4 replaces the correlational label comparison with a within-prompt causal manipulation: in the same negative slot, a critical blocker can be swapped with an irrelevant negative while every surface statistic stays fixed."
+    design:
+      models: "the three E1e seed checkpoints"
+      base_set: "held-out query units from the 4-element test split; a separate 7-element zero-shot set"
+      surface: "exactly three positive covers, exactly two negative facts, fixed query, fixed slot order, and random symbol relabeling shared by each matched triplet"
+      construction:
+        - "blocker base: one critical negative lies in the predecessor-successor rectangle; replacing it by an irrelevant negative must change blocker-false to unknown"
+        - "unknown base: both negatives are irrelevant; replacing one by a critical negative must change unknown to blocker-false"
+        - "control replacement: swap the same slot to another negative of the same logical kind, so the label should remain unchanged"
+      evaluation: "base accuracy, post-swap accuracy, prediction-flip rate, correct-flip rate, and critical-minus-irrelevant sensitivity"
+    predictions:
+      - id: E4-P1
+        claim: "On blocker bases, replacing the critical negative with an irrelevant one changes the true label to unknown, but model unknown accuracy after the swap is at least 15 points below the base blocker-false accuracy."
+      - id: E4-P2
+        claim: "On unknown bases, replacing an irrelevant negative with a critical one changes the true label to blocker-false, but model blocker-false accuracy after the swap is at least 15 points below the base unknown accuracy."
+      - id: E4-P3
+        claim: "Critical replacements change model predictions at least 15 points more often than matched irrelevant replacements in the same negative slot."
+      - id: E4-P4
+        claim: "Most post-critical-swap errors preserve the base prediction (false remains false or unknown remains unknown), rather than flipping to the other wrong label."
+      - id: E4-P5
+        claim: "Irrelevant replacements leave at least 80% of predictions unchanged."
+      - id: E4-P6
+        claim: "The critical-minus-irrelevant sensitivity gap is at least 10 points on zero-shot 7-element prompts."
+      - id: E4-P7
+        claim: "After a critical addition, errors among unknown bases are mostly false rather than true."
+    pass_conditions:
+      - "P3 and P5 hold on at least 2 of 3 seeds"
+      - "P1 or P2 holds on at least 2 of 3 seeds"
+      - "P4 holds on at least 2 of 3 seeds"
+    stop_conditions:
+      - "critical and irrelevant replacements have indistinguishable effects"
+      - "surface matching fails or a swapped prompt does not have the exact target label"
+      - "the model collapses all base and swapped prompts to one label"
+    observed:
+      run_date: "2026-11-01"
+      output: "research/results/e4_pilot/e4_stats.json"
+      four_element_triplets: {blocker: 20, unknown: 24}
+      seven_element_triplets: {blocker: 250, unknown: 250}
+      four_element_blocker:
+        base_accuracy: 1.0
+        flip_to_unknown_accuracy: 0.0
+        flip_change_rate: 0.0
+        control_change_rate: 0.0
+      four_element_unknown:
+        base_accuracy_range: [0.375, 0.417]
+        flip_to_false_accuracy_range: [0.375, 0.417]
+        flip_change_rate_range: [0.25, 0.29]
+        control_change_rate_range: [0.54, 0.63]
+      seven_element_blocker:
+        base_accuracy_range: [0.636, 0.764]
+        flip_to_unknown_accuracy_range: [0.244, 0.264]
+        critical_minus_control_change_range: [0.12, 0.184]
+      seven_element_unknown:
+        base_accuracy_range: [0.296, 0.364]
+        flip_to_false_accuracy_range: [0.56, 0.62]
+        critical_minus_control_change_range: [-0.036, 0.06]
+      checks_passed: {"P1": 3, "P2": 0, "P3": 0, "P4": 3, "P5": 0, "P6": 1, "P7": 3}
+    verdict: "fail/inconclusive as a matched causal test. The 4-element fixed 3+2 construction yields only 20 blocker and 24 unknown triplets after requiring both a label-changing and a label-preserving same-slot replacement, so those estimates are too noisy for the paper. The larger 7-element set shows a robust asymmetry: removing the critical negative rarely restores unknown, while adding a critical negative often shifts unknown toward false, and irrelevant replacements are not stable. This suggests global negative-feature sensitivity rather than exact constraint use, but E4 must not be presented as a clean pass."
+
+  E5_qwen_textual_replication:
+    status: planned
+    frozen_before_run: true
+    question: "Does a small instruction-tuned pretrained LM show the same open-world false bias when the exact same partial-poset task is rendered as natural text with explicit OPEN and CLOSED instructions?"
+    design:
+      model: "Qwen2.5-0.5B-Instruct, local checkpoint"
+      data: "40 matched OPEN/CLOSED examples from each of the true, false, and unknown fixed-surface 4-element test classes, with shared symbols and fact order"
+      conditions: [zero_shot, eight_shot]
+      decoding: "greedy, max 5 new tokens, parse first exact answer token among TRUE/FALSE/UNKNOWN"
+      controls:
+        - "OPEN and CLOSED prompts share the full surface and differ only in the world-semantics sentence"
+        - "few-shot demonstrations come from training queries, never from test queries"
+    predictions:
+      - id: E5-P1
+        claim: "Eight-shot prompting improves overall three-way accuracy over zero-shot by at least 10 percentage points."
+      - id: E5-P2
+        claim: "In eight-shot prompting, forced-true accuracy exceeds unknown accuracy by at least 15 percentage points."
+      - id: E5-P3
+        claim: "A plurality of unknown errors is false."
+      - id: E5-P4
+        claim: "Changing only OPEN to CLOSED changes at least 10% of answers, predominantly unknown->false."
+      - id: E5-P5
+        claim: "Eight-shot unknown accuracy remains below 0.60."
+      - id: E5-P6
+        claim: "Fewer than 20% of generations fail to contain one of the three answer labels."
+    pass_conditions:
+      - "P6 holds"
+      - "P2 and P3 hold"
+      - "P4 holds"
+    stop_conditions:
+      - "more than 20% of outputs are unparseable"
+      - "eight-shot prompting is worse than zero-shot by more than 10 points"
+      - "the model answers one label for more than 90% of all prompts"
+    observed:
+      run_date: "2026-11-01"
+      output: "research/results/e5_pilot/e5_stats.json"
+      n_pairs: 120
+      zero_shot: {open_true: 0.0, open_false: 0.0, open_unknown: 1.0, invalid_fraction: 0.0}
+      eight_shot: {open_true: 0.0, open_false: 0.0, open_unknown: 1.0, invalid_fraction: 0.0}
+      changed_fraction: 0.0
+      prediction_distribution: {"TRUE": 0, "FALSE": 0, "UNKNOWN": 480}
+      checks_passed: {"P1": false, "P2": false, "P3": false, "P4": false, "P5": false, "P6": true}
+    verdict: "fail/stop. Qwen2.5-0.5B-Instruct outputs UNKNOWN for all 480 OPEN and CLOSED prompts, including the five-fact closed-world condition. This is a model-scale/instruction-following failure, not evidence of false bias. It rules out using this checkpoint as external validation and must be disclosed as a scope boundary."
+

@@ -1,0 +1,60 @@
+{
+  "n_posets": 219,
+  "n_pairs": 1200,
+  "n_negatives": 2,
+  "elapsed_seconds": 0.6967568999971263,
+  "open_label_counts": {
+    "true": 400,
+    "false": 400,
+    "unknown": 400
+  },
+  "closed_label_counts": {
+    "true": 400,
+    "false": 800
+  },
+  "transitions": {
+    "false->false": 400,
+    "true->true": 400,
+    "unknown->false": 400
+  },
+  "surface_identical_fraction": 1.0,
+  "forced_false": {
+    "count": 400,
+    "blocker_only_count": 265,
+    "blocker_only_fraction": 0.6625,
+    "reverse_path_count": 135
+  },
+  "unknown_posterior": {
+    "count": 400,
+    "mean_entropy_bits": 0.8603532681598847,
+    "fraction_posterior_0.1_to_0.9": 0.9725
+  },
+  "classes_with_blocker_only_query": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    12
+  ],
+  "class_availability_counts": {
+    "1": 12,
+    "2": 12,
+    "4": 12,
+    "5": 12,
+    "6": 12,
+    "7": 12,
+    "8": 12,
+    "12": 12
+  },
+  "prediction_checks": {
+    "E0c-P1_surface_identical": true,
+    "E0c-P2_exact_transition": true,
+    "E0c-P3_blocker_ge_15pct": true,
+    "E0c-P4_unknown_posterior_nontrivial": true,
+    "E0c-P5_ge_6_classes_with_blocker": true,
+    "E0c-P6_balanced_and_fast": true
+  }
+}

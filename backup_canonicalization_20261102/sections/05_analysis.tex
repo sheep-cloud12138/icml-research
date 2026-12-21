@@ -1,0 +1,82 @@
+\section{Analysis}
+\label{sec:analysis}
+
+\paragraph{Why fact order behaves like a training representation.}
+Fact order changes the serialized positions of the same logical facts. A model
+with learned positional embeddings can bind a relation to a location, and random
+order augmentation exposes many versions without forcing the model to identify
+them as one object. Canonical order removes the variation: the same structure
+always appears in the same order, so the model can learn a stable alignment between
+facts and positions. This is why fact-order canonicalization is a training
+intervention. The factorial is consistent with this account: with random facts,
+symbol canonicalization alone reaches $0.654$; with canonical facts, random-symbol
+training reaches $0.894$. E41 sharpens the boundary: removing learned positional
+embeddings drops both fact-order conditions to chance and reduces the gap from
+$0.370$ to $0.001$. Positional binding is therefore necessary for the effect. The
+ablation is not a circuit-level explanation, because the no-position model fails
+the task in both conditions.
+
+\paragraph{Why names behave like an interface.}
+A symbol permutation changes vocabulary tokens but not relational roles. At test
+time, a canonicalizer can map arbitrary names to canonical IDs using the prompt
+structure; the model does not need to learn a new name semantics. The transfer
+matrix shows the conditional nature of this interface. The $\R\C$ model has learned
+the structure in canonical fact order, so the canonicalized test reaches $0.868$.
+The $\R\R$ model has not, and the same transformation leaves it at $0.526$. The
+$\C\C$ model also has a stable structure ($0.840$), but its common raw-unseen
+accuracy is $0.332$; that is an interface result, not evidence of raw name
+invariance. This is why we report three columns instead of one ``unseen'' number.
+
+\paragraph{Output-level invariance.}
+Accuracy under a shifted nuisance can hide residual sensitivity. We measure whether
+the predicted label is stable across eight label-preserving re-renderings of the
+same test prompt. On seen names, the $\R\R$ model gives the same prediction on all
+eight variants for $65.5\%$ of prompts; the $\R\C$ model does so for $68.0\%$. The
+pairwise agreement is higher ($83.5\%$ and $87.2\%$), but the strict criterion still
+shows nuisance dependence. A canonicalized test gives $100\%$ agreement by
+construction. Random training changes the distribution; canonicalization removes
+the nuisance from the input.
+
+\paragraph{Alternative explanations.}
+Token length is matched: every template has three positive facts, two negative
+facts, and a query. The canonical key is computed from prompt structure and query,
+not from the hidden completion, and the group split removes every test key from
+training. Inference-time ensembling is not responsible: the largest eight-variant
+gain is $0.036$ and the main gaps are present for single variants. The result is
+not uniquely neural: the canonical-feature GBM matches the full-canonicalization
+Transformer at $0.840$. The Transformer result is about which representation it
+recovers, not a special reasoning circuit.
+
+\paragraph{Why pretrained models differ.}
+Pythia-70M has a prior over symbols and relations that the tiny encoder lacks. Its
+random model already reaches $0.674$ on raw unseen names, and its
+canonical-minus-random seen-name gap is only $0.056$. Qwen2.5-0.5B is further
+along the same boundary: random training reaches $0.879$ seen and $0.883$ raw
+unseen, full canonicalization $0.928$, and the asymmetric interface $0.871$.
+The pre-registered prediction that the asymmetric Pythia recipe would beat random
+by at least $0.05$ fails. The magnitude of the shortcut therefore depends on the
+model's prior; when the prior already supplies name invariance, canonicalization
+has little room to improve accuracy. This is a boundary condition, not support
+for a universal method.
+
+\paragraph{What the failed predictions teach.}
+The ledger contains $46$ predictions ($35$ pass, $11$ fail). E31-P1--P3 expected
+symbol canonicalization to dominate, but the data reverse that expectation.
+E36-P1/P4, E33-P3, E38-P2, and E40-P2 fail because test-time canonicalization does
+not rescue random training, averaging helps less than expected, the random model is
+biased rather than constant, Latin-square accuracy is $0.567$, and the Pythia gain
+is $0.018$. These failures constrain the claim to a stage-dependent pattern, not a
+generic accuracy boost.
+
+\paragraph{Scope and limitations.}
+Six limitations bound the evidence: the tasks are synthetic four- to six-element
+posets and $3\times3$ Latin squares; the main model is a six-layer encoder, while
+Pythia-70M and Qwen2.5-0.5B cover only fold $0$; the canonicalizer is an oracle
+interface that may be costly at scale; the position ablation shows necessity, not
+a complete circuit; the five-element all-fold analysis is post-hoc and shares one
+OOD bank, and the six-element bank also shares one test set, so these intervals
+measure optimization stability rather than new-task sampling; and accuracy depends
+on model prior, with pretrained models already less name-bound. These limits rule
+out universality or state-of-the-art claims, but not the stage decomposition.
+The prediction ledger is a design audit, not a family-wise test; no multiplicity
+correction is applied.

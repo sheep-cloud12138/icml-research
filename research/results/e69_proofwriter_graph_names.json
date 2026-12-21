@@ -1,0 +1,141 @@
+{
+  "scope": "E65 checkpoints evaluated with graph-order canonical names",
+  "sizes": {
+    "test": 360
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "summary": {
+    "CR_names": {
+      "n": 3,
+      "balanced": 0.6148148148148148,
+      "balanced_sd": 0.005782405554072632,
+      "recalls": {
+        "TRUE": 0.8916666666666666,
+        "FALSE": 0.9222222222222222,
+        "UNKNOWN": 0.030555555555555555
+      },
+      "unknown_to_false": 0.4083333333333334
+    },
+    "RR_names": {
+      "n": 3,
+      "balanced": 0.612037037037037,
+      "balanced_sd": 0.010516496936667199,
+      "recalls": {
+        "TRUE": 0.9222222222222222,
+        "FALSE": 0.9027777777777778,
+        "UNKNOWN": 0.011111111111111112
+      },
+      "unknown_to_false": 0.4055555555555556
+    }
+  },
+  "rows": [
+    {
+      "condition": "RR_names",
+      "seed": 0,
+      "test": {
+        "graph_names_canonical": {
+          "balanced": 0.6166666666666667,
+          "recalls": {
+            "TRUE": 0.9333333333333333,
+            "FALSE": 0.9166666666666666,
+            "UNKNOWN": 0.0
+          },
+          "unknown_to_false": 0.4083333333333333
+        }
+      }
+    },
+    {
+      "condition": "RR_names",
+      "seed": 1,
+      "test": {
+        "graph_names_canonical": {
+          "balanced": 0.6194444444444445,
+          "recalls": {
+            "TRUE": 0.9333333333333333,
+            "FALSE": 0.925,
+            "UNKNOWN": 0.0
+          },
+          "unknown_to_false": 0.4083333333333333
+        }
+      }
+    },
+    {
+      "condition": "RR_names",
+      "seed": 2,
+      "test": {
+        "graph_names_canonical": {
+          "balanced": 0.6,
+          "recalls": {
+            "TRUE": 0.9,
+            "FALSE": 0.8666666666666667,
+            "UNKNOWN": 0.03333333333333333
+          },
+          "unknown_to_false": 0.4
+        }
+      }
+    },
+    {
+      "condition": "CR_names",
+      "seed": 0,
+      "test": {
+        "graph_names_canonical": {
+          "balanced": 0.6083333333333333,
+          "recalls": {
+            "TRUE": 0.8166666666666667,
+            "FALSE": 0.9166666666666666,
+            "UNKNOWN": 0.09166666666666666
+          },
+          "unknown_to_false": 0.4083333333333333
+        }
+      }
+    },
+    {
+      "condition": "CR_names",
+      "seed": 1,
+      "test": {
+        "graph_names_canonical": {
+          "balanced": 0.6194444444444445,
+          "recalls": {
+            "TRUE": 0.9333333333333333,
+            "FALSE": 0.925,
+            "UNKNOWN": 0.0
+          },
+          "unknown_to_false": 0.4083333333333333
+        }
+      }
+    },
+    {
+      "condition": "CR_names",
+      "seed": 2,
+      "test": {
+        "graph_names_canonical": {
+          "balanced": 0.6166666666666667,
+          "recalls": {
+            "TRUE": 0.925,
+            "FALSE": 0.925,
+            "UNKNOWN": 0.0
+          },
+          "unknown_to_false": 0.4083333333333333
+        }
+      }
+    }
+  ],
+  "elapsed_seconds": 67.12971619999735,
+  "config": {
+    "test": "research\\results\\proofwriter_test.jsonl",
+    "checkpoint_dir": "research\\results\\e65_checkpoints",
+    "out": "research\\results\\e69_proofwriter_graph_names.json",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "variants": 4,
+    "eval_seed": 8200,
+    "max_length": 384
+  }
+}

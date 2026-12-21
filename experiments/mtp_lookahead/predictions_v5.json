@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "created": "2026-11-01",
+    "timezone": "Asia/Hong_Kong",
+    "rule": "Frozen before the 1000-step removal comparison. The intervention removes only auxiliary losses; backbone, data, optimizer, and batch order remain unchanged."
+  },
+  "H2G": {
+    "hypothesis": "The marginal-MTP state at step 500 is largely retained in information while its readout coordinates can rotate.",
+    "quantitative_prediction": {
+      "steps_before_removal": 500,
+      "steps_after_removal": 500,
+      "pre_removal_layer2_step1_probe": ">= 0.40",
+      "pre_removal_layer1_step1_probe": "<= 0.20",
+      "frozen_layer2_step1_retention": ">= 0.70",
+      "refit_layer2_step1_drop_points": "<= 0.10",
+      "post_removal_goal_sensitivity": ">= 0.30",
+      "post_removal_paired_goal_accuracy": "<= 0.20"
+    },
+    "failure_meaning": "A large refit-probe drop means erasure. Good refit but poor frozen retention means coordinate rotation. Correct paired-goal accuracy is required to call the surviving state a planner."
+  },
+  "adversarial": {
+    "prediction": "Pure NTP after removal actively erases MTP-specific endpoint sensitivity and reverts toward arbitrary local moves.",
+    "meaning_if_true": "This would support active overwriting rather than inertia."
+  }
+}

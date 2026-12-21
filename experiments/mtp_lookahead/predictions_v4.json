@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "created": "2026-11-01",
+    "timezone": "Asia/Hong_Kong",
+    "rule": "Frozen before measuring counterfactual goal sensitivity. The intervention changes only the queried endpoint in the same graph and source node.",
+    "motivation": "Teacher-forced exact accuracy can be high because a legal center neighbor is followed by deterministic local edges. A goal-conditioned planner must change its first prediction when the endpoint is swapped."
+  },
+  "H1G": {
+    "hypothesis": "Marginal MTP improves legal local moves but not endpoint-conditioned route choice on the decoy topology.",
+    "quantitative_prediction": {
+      "steps": 600,
+      "decoy_parents": 6,
+      "marginal_mtp_local_move_acc": ">= 0.90",
+      "marginal_mtp_goal_sensitivity": "<= 0.10",
+      "marginal_mtp_paired_goal_acc": "<= 0.25",
+      "ntp_goal_sensitivity": "<= 0.10"
+    },
+    "failure_meaning": "A goal sensitivity above 0.30 falsifies the local-move explanation and shows that endpoint information controls the first prediction. Intermediate values indicate partial goal conditioning."
+  },
+  "H1G-R": {
+    "hypothesis": "The shared ranking loss does not repair goal conditioning unless it creates route-sensitive hidden states.",
+    "quantitative_prediction": {
+      "steps": 600,
+      "ranking_goal_sensitivity": "<= 0.15",
+      "ranking_first_step_accuracy": "<= 0.30"
+    },
+    "failure_meaning": "A ranking run with high goal sensitivity requires rewriting the mechanism story around joint prediction, not marginal future heads."
+  }
+}

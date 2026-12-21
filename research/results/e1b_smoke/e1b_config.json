@@ -1,0 +1,30 @@
+{
+  "out": "research\\results\\e1b_smoke",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 2,
+  "patience": 3,
+  "batch_size": 128,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "width": 128,
+  "layers": 6,
+  "heads": 4,
+  "ff_width": 512,
+  "dropout": 0.05,
+  "n5_train": 120,
+  "n6_train": 150,
+  "n5_val": 100,
+  "n6_val": 120,
+  "n7_test": 1500,
+  "smoke": true,
+  "device": "cuda",
+  "train_size": 1000,
+  "val_size": 500,
+  "train_bank_templates": 5886,
+  "val_bank_templates": 4024,
+  "data_seconds": 1.0702299000113271
+}

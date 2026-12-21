@@ -1,0 +1,2942 @@
+{
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "folds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "epochs": 16,
+    "patience": 4,
+    "batch_size": 128,
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "width": 128,
+    "layers": 6,
+    "heads": 4,
+    "ff_width": 512,
+    "dropout": 0.05,
+    "train_variants": 1,
+    "val_variants": 1,
+    "test_variants": 8,
+    "split_seed": 20261102,
+    "data_seed": 20261103,
+    "train_per_label": 900,
+    "val_per_label": 70,
+    "test_per_label": 120,
+    "out": "research\\results\\e41_position_ablation.json",
+    "symbol_mode": "random",
+    "fact_mode": "canonical",
+    "position_mode": "none"
+  },
+  "summary": {
+    "learned/random_random": {
+      "runs": 25,
+      "seen_mean": 0.5248055555555555,
+      "seen_true": 0.62375,
+      "seen_false": 0.6506666666666666,
+      "seen_unknown": 0.3,
+      "seen_unknown_rate": 0.2604563492063492,
+      "canonical_mean": null
+    },
+    "learned/random_canonical": {
+      "runs": 25,
+      "seen_mean": 0.8949166666666666,
+      "seen_true": 0.9804166666666666,
+      "seen_false": 0.8420000000000001,
+      "seen_unknown": 0.8623333333333334,
+      "seen_unknown_rate": 0.38452380952380955,
+      "canonical_mean": 0.8675555555555554
+    },
+    "none/random_random": {
+      "runs": 25,
+      "seen_mean": 0.332,
+      "seen_true": 0.32,
+      "seen_false": 0.16733333333333333,
+      "seen_unknown": 0.5086666666666667,
+      "seen_unknown_rate": 0.5121428571428571,
+      "canonical_mean": null
+    },
+    "none/random_canonical": {
+      "runs": 25,
+      "seen_mean": 0.333,
+      "seen_true": 0.40666666666666673,
+      "seen_false": 0.15266666666666664,
+      "seen_unknown": 0.4396666666666667,
+      "seen_unknown_rate": 0.43972222222222224,
+      "canonical_mean": 0.3303333333333333
+    }
+  },
+  "comparisons": {
+    "learned": {
+      "mean": 0.37011111111111106,
+      "runs": 25
+    },
+    "none": {
+      "mean": 0.0010000000000000009,
+      "runs": 25
+    }
+  },
+  "difference_in_differences": 0.36911111111111106,
+  "rows": [
+    {
+      "position_mode": "learned",
+      "condition": "random_random",
+      "fold": 0,
+      "seed": 0,
+      "val_bal": 0.6047619047619047,
+      "seen": {
+        "true": 0.75,
+        "false": 1.0,
+        "unknown": 0.058333333333333334,
+        "balanced": 0.6027777777777777,
+        "unknown_rate": 0.026785714285714284,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.6394643187522888
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_random",
+      "fold": 0,
+      "seed": 1,
+      "val_bal": 0.6952380952380953,
+      "seen": {
+        "true": 0.75,
+        "false": 0.9666666666666667,
+        "unknown": 0.31666666666666665,
+        "balanced": 0.6777777777777777,
+        "unknown_rate": 0.19642857142857142,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.631531834602356
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_random",
+      "fold": 0,
+      "seed": 2,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0488559007644653
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_random",
+      "fold": 0,
+      "seed": 3,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0528783798217773
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_random",
+      "fold": 0,
+      "seed": 4,
+      "val_bal": 0.5904761904761905,
+      "seen": {
+        "true": 0.75,
+        "false": 0.725,
+        "unknown": 0.2916666666666667,
+        "balanced": 0.5888888888888889,
+        "unknown_rate": 0.25297619047619047,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.7154369354248047
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_canonical",
+      "fold": 0,
+      "seed": 0,
+      "val_bal": 0.8952380952380952,
+      "seen": {
+        "true": 1.0,
+        "false": 0.95,
+        "unknown": 0.7583333333333333,
+        "balanced": 0.9027777777777777,
+        "unknown_rate": 0.28869047619047616,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.3931193947792053
+      },
+      "canonical": {
+        "true": 1.0,
+        "false": 0.85,
+        "unknown": 0.8166666666666667,
+        "balanced": 0.888888888888889,
+        "unknown_rate": 0.34523809523809523,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.34685081243515015
+      }
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_canonical",
+      "fold": 0,
+      "seed": 1,
+      "val_bal": 0.9238095238095237,
+      "seen": {
+        "true": 1.0,
+        "false": 0.9166666666666666,
+        "unknown": 0.8083333333333333,
+        "balanced": 0.9083333333333332,
+        "unknown_rate": 0.31845238095238093,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.3013191223144531
+      },
+      "canonical": {
+        "true": 1.0,
+        "false": 0.9083333333333333,
+        "unknown": 0.85,
+        "balanced": 0.9194444444444444,
+        "unknown_rate": 0.33630952380952384,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.2171214371919632
+      }
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_canonical",
+      "fold": 0,
+      "seed": 2,
+      "val_bal": 0.8809523809523809,
+      "seen": {
+        "true": 1.0,
+        "false": 0.8833333333333333,
+        "unknown": 0.825,
+        "balanced": 0.9027777777777777,
+        "unknown_rate": 0.33630952380952384,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.34062984585762024
+      },
+      "canonical": {
+        "true": 1.0,
+        "false": 0.7666666666666667,
+        "unknown": 0.9583333333333334,
+        "balanced": 0.9083333333333333,
+        "unknown_rate": 0.4255952380952381,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.304470419883728
+      }
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_canonical",
+      "fold": 0,
+      "seed": 3,
+      "val_bal": 0.9238095238095237,
+      "seen": {
+        "true": 1.0,
+        "false": 0.9583333333333334,
+        "unknown": 0.7916666666666666,
+        "balanced": 0.9166666666666666,
+        "unknown_rate": 0.2976190476190476,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.24899443984031677
+      },
+      "canonical": {
+        "true": 1.0,
+        "false": 0.975,
+        "unknown": 0.8333333333333334,
+        "balanced": 0.9361111111111112,
+        "unknown_rate": 0.30654761904761907,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.20779073238372803
+      }
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_canonical",
+      "fold": 0,
+      "seed": 4,
+      "val_bal": 0.8666666666666667,
+      "seen": {
+        "true": 1.0,
+        "false": 0.9166666666666666,
+        "unknown": 0.6833333333333333,
+        "balanced": 0.8666666666666666,
+        "unknown_rate": 0.27380952380952384,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.3722180724143982
+      },
+      "canonical": {
+        "true": 1.0,
+        "false": 0.925,
+        "unknown": 0.7166666666666667,
+        "balanced": 0.8805555555555555,
+        "unknown_rate": 0.28273809523809523,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.36706122756004333
+      }
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_random",
+      "fold": 1,
+      "seed": 0,
+      "val_bal": 0.6095238095238095,
+      "seen": {
+        "true": 0.96875,
+        "false": 0.7333333333333333,
+        "unknown": 0.008333333333333333,
+        "balanced": 0.5701388888888889,
+        "unknown_rate": 0.002976190476190476,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.8943039178848267
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_random",
+      "fold": 1,
+      "seed": 1,
+      "val_bal": 0.6142857142857143,
+      "seen": {
+        "true": 1.0,
+        "false": 0.6833333333333333,
+        "unknown": 0.19166666666666668,
+        "balanced": 0.625,
+        "unknown_rate": 0.18154761904761904,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.8098288178443909
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_random",
+      "fold": 1,
+      "seed": 2,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 1.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.084488034248352
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_random",
+      "fold": 1,
+      "seed": 3,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0890142917633057
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_random",
+      "fold": 1,
+      "seed": 4,
+      "val_bal": 0.6,
+      "seen": {
+        "true": 0.9375,
+        "false": 0.575,
+        "unknown": 0.09166666666666666,
+        "balanced": 0.5347222222222222,
+        "unknown_rate": 0.1488095238095238,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.8702325224876404
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_canonical",
+      "fold": 1,
+      "seed": 0,
+      "val_bal": 0.8714285714285714,
+      "seen": {
+        "true": 1.0,
+        "false": 0.925,
+        "unknown": 0.8666666666666667,
+        "balanced": 0.9305555555555557,
+        "unknown_rate": 0.33630952380952384,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.17836809158325195
+      },
+      "canonical": {
+        "true": 1.0,
+        "false": 0.925,
+        "unknown": 0.875,
+        "balanced": 0.9333333333333332,
+        "unknown_rate": 0.3392857142857143,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.16258950531482697
+      }
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_canonical",
+      "fold": 1,
+      "seed": 1,
+      "val_bal": 0.8571428571428572,
+      "seen": {
+        "true": 0.9895833333333334,
+        "false": 0.85,
+        "unknown": 0.9333333333333333,
+        "balanced": 0.9243055555555556,
+        "unknown_rate": 0.3898809523809524,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.318057656288147
+      },
+      "canonical": {
+        "true": 0.5,
+        "false": 0.85,
+        "unknown": 0.9,
+        "balanced": 0.75,
+        "unknown_rate": 0.5178571428571429,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.19515225291252136
+      }
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_canonical",
+      "fold": 1,
+      "seed": 2,
+      "val_bal": 0.8666666666666666,
+      "seen": {
+        "true": 1.0,
+        "false": 0.9833333333333333,
+        "unknown": 0.825,
+        "balanced": 0.9361111111111112,
+        "unknown_rate": 0.3005952380952381,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.3122340738773346
+      },
+      "canonical": {
+        "true": 1.0,
+        "false": 1.0,
+        "unknown": 0.875,
+        "balanced": 0.9583333333333334,
+        "unknown_rate": 0.3125,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.2504065930843353
+      }
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_canonical",
+      "fold": 1,
+      "seed": 3,
+      "val_bal": 0.8809523809523809,
+      "seen": {
+        "true": 0.9791666666666666,
+        "false": 0.9416666666666667,
+        "unknown": 0.875,
+        "balanced": 0.9319444444444445,
+        "unknown_rate": 0.3392857142857143,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.25828415155410767
+      },
+      "canonical": {
+        "true": 0.5,
+        "false": 1.0,
+        "unknown": 0.9,
+        "balanced": 0.7999999999999999,
+        "unknown_rate": 0.4642857142857143,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.1639462411403656
+      }
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_canonical",
+      "fold": 1,
+      "seed": 4,
+      "val_bal": 0.8285714285714286,
+      "seen": {
+        "true": 1.0,
+        "false": 0.8916666666666667,
+        "unknown": 0.8333333333333334,
+        "balanced": 0.9083333333333333,
+        "unknown_rate": 0.33630952380952384,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.34164679050445557
+      },
+      "canonical": {
+        "true": 1.0,
+        "false": 0.8083333333333333,
+        "unknown": 0.8416666666666667,
+        "balanced": 0.8833333333333333,
+        "unknown_rate": 0.36904761904761907,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.2637895345687866
+      }
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_random",
+      "fold": 2,
+      "seed": 0,
+      "val_bal": 0.6190476190476191,
+      "seen": {
+        "true": 1.0,
+        "false": 0.7333333333333333,
+        "unknown": 0.11666666666666667,
+        "balanced": 0.6166666666666667,
+        "unknown_rate": 0.08928571428571429,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.6926458477973938
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_random",
+      "fold": 2,
+      "seed": 1,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 1.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0970053672790527
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_random",
+      "fold": 2,
+      "seed": 2,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0931202173233032
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_random",
+      "fold": 2,
+      "seed": 3,
+      "val_bal": 0.6952380952380953,
+      "seen": {
+        "true": 1.0,
+        "false": 0.775,
+        "unknown": 0.30833333333333335,
+        "balanced": 0.6944444444444443,
+        "unknown_rate": 0.17857142857142858,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.7839150428771973
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_random",
+      "fold": 2,
+      "seed": 4,
+      "val_bal": 0.7000000000000001,
+      "seen": {
+        "true": 1.0,
+        "false": 0.575,
+        "unknown": 0.3,
+        "balanced": 0.625,
+        "unknown_rate": 0.25,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.6547198295593262
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_canonical",
+      "fold": 2,
+      "seed": 0,
+      "val_bal": 0.9095238095238095,
+      "seen": {
+        "true": 0.7604166666666666,
+        "false": 0.9583333333333334,
+        "unknown": 0.9416666666666667,
+        "balanced": 0.8868055555555555,
+        "unknown_rate": 0.41964285714285715,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.2655065953731537
+      },
+      "canonical": {
+        "true": 0.75,
+        "false": 0.8666666666666667,
+        "unknown": 0.8416666666666667,
+        "balanced": 0.8194444444444445,
+        "unknown_rate": 0.41964285714285715,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.1871274709701538
+      }
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_canonical",
+      "fold": 2,
+      "seed": 1,
+      "val_bal": 0.8809523809523809,
+      "seen": {
+        "true": 1.0,
+        "false": 0.975,
+        "unknown": 1.0,
+        "balanced": 0.9916666666666667,
+        "unknown_rate": 0.36607142857142855,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.14170481264591217
+      },
+      "canonical": {
+        "true": 1.0,
+        "false": 1.0,
+        "unknown": 1.0,
+        "balanced": 1.0,
+        "unknown_rate": 0.35714285714285715,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.10825595259666443
+      }
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_canonical",
+      "fold": 2,
+      "seed": 2,
+      "val_bal": 0.919047619047619,
+      "seen": {
+        "true": 0.8020833333333334,
+        "false": 0.9833333333333333,
+        "unknown": 1.0,
+        "balanced": 0.9284722222222221,
+        "unknown_rate": 0.41964285714285715,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.1948079764842987
+      },
+      "canonical": {
+        "true": 1.0,
+        "false": 0.9083333333333333,
+        "unknown": 1.0,
+        "balanced": 0.9694444444444444,
+        "unknown_rate": 0.3898809523809524,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.09254225343465805
+      }
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_canonical",
+      "fold": 2,
+      "seed": 3,
+      "val_bal": 0.8857142857142857,
+      "seen": {
+        "true": 0.9895833333333334,
+        "false": 0.9916666666666667,
+        "unknown": 0.9666666666666667,
+        "balanced": 0.982638888888889,
+        "unknown_rate": 0.35119047619047616,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.24047018587589264
+      },
+      "canonical": {
+        "true": 1.0,
+        "false": 1.0,
+        "unknown": 0.95,
+        "balanced": 0.9833333333333334,
+        "unknown_rate": 0.3392857142857143,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.14462405443191528
+      }
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_canonical",
+      "fold": 2,
+      "seed": 4,
+      "val_bal": 0.9333333333333335,
+      "seen": {
+        "true": 1.0,
+        "false": 0.9583333333333334,
+        "unknown": 0.9333333333333333,
+        "balanced": 0.9638888888888889,
+        "unknown_rate": 0.3482142857142857,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.31594422459602356
+      },
+      "canonical": {
+        "true": 1.0,
+        "false": 1.0,
+        "unknown": 0.975,
+        "balanced": 0.9916666666666667,
+        "unknown_rate": 0.3482142857142857,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.21270430088043213
+      }
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_random",
+      "fold": 3,
+      "seed": 0,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 1.0,
+        "false": 0.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0717828273773193
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_random",
+      "fold": 3,
+      "seed": 1,
+      "val_bal": 0.6714285714285714,
+      "seen": {
+        "true": 0.75,
+        "false": 0.825,
+        "unknown": 0.5166666666666667,
+        "balanced": 0.6972222222222223,
+        "unknown_rate": 0.31845238095238093,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.6071112751960754
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_random",
+      "fold": 3,
+      "seed": 2,
+      "val_bal": 0.6857142857142856,
+      "seen": {
+        "true": 0.9375,
+        "false": 0.8583333333333333,
+        "unknown": 0.23333333333333334,
+        "balanced": 0.6763888888888889,
+        "unknown_rate": 0.11904761904761904,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.8232538104057312
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_random",
+      "fold": 3,
+      "seed": 3,
+      "val_bal": 0.6571428571428571,
+      "seen": {
+        "true": 0.7708333333333334,
+        "false": 0.7833333333333333,
+        "unknown": 0.44166666666666665,
+        "balanced": 0.6652777777777777,
+        "unknown_rate": 0.2916666666666667,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.7900612950325012
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_random",
+      "fold": 3,
+      "seed": 4,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 1.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.07391357421875
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_canonical",
+      "fold": 3,
+      "seed": 0,
+      "val_bal": 0.8428571428571429,
+      "seen": {
+        "true": 1.0,
+        "false": 0.6833333333333333,
+        "unknown": 0.8666666666666667,
+        "balanced": 0.85,
+        "unknown_rate": 0.4226190476190476,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.39807891845703125
+      },
+      "canonical": {
+        "true": 1.0,
+        "false": 0.6833333333333333,
+        "unknown": 0.8583333333333333,
+        "balanced": 0.8472222222222222,
+        "unknown_rate": 0.41964285714285715,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.2876981496810913
+      }
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_canonical",
+      "fold": 3,
+      "seed": 1,
+      "val_bal": 0.8714285714285714,
+      "seen": {
+        "true": 1.0,
+        "false": 0.9333333333333333,
+        "unknown": 0.8416666666666667,
+        "balanced": 0.9249999999999999,
+        "unknown_rate": 0.3244047619047619,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.3568691611289978
+      },
+      "canonical": {
+        "true": 0.75,
+        "false": 0.8833333333333333,
+        "unknown": 0.85,
+        "balanced": 0.8277777777777778,
+        "unknown_rate": 0.4166666666666667,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.35514187812805176
+      }
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_canonical",
+      "fold": 3,
+      "seed": 2,
+      "val_bal": 0.8904761904761905,
+      "seen": {
+        "true": 1.0,
+        "false": 0.7333333333333333,
+        "unknown": 0.875,
+        "balanced": 0.8694444444444445,
+        "unknown_rate": 0.40773809523809523,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.22880819439888
+      },
+      "canonical": {
+        "true": 1.0,
+        "false": 0.7583333333333333,
+        "unknown": 0.85,
+        "balanced": 0.8694444444444445,
+        "unknown_rate": 0.3898809523809524,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.12267930060625076
+      }
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_canonical",
+      "fold": 3,
+      "seed": 3,
+      "val_bal": 0.8406746031746032,
+      "seen": {
+        "true": 1.0,
+        "false": 0.775,
+        "unknown": 0.875,
+        "balanced": 0.8833333333333333,
+        "unknown_rate": 0.39285714285714285,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.31756556034088135
+      },
+      "canonical": {
+        "true": 0.75,
+        "false": 0.5,
+        "unknown": 0.8166666666666667,
+        "balanced": 0.6888888888888888,
+        "unknown_rate": 0.5416666666666666,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.28801998496055603
+      }
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_canonical",
+      "fold": 3,
+      "seed": 4,
+      "val_bal": 0.8363095238095237,
+      "seen": {
+        "true": 0.9895833333333334,
+        "false": 0.675,
+        "unknown": 0.7916666666666666,
+        "balanced": 0.81875,
+        "unknown_rate": 0.4017857142857143,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.40011096000671387
+      },
+      "canonical": {
+        "true": 0.75,
+        "false": 0.6416666666666667,
+        "unknown": 0.8,
+        "balanced": 0.7305555555555555,
+        "unknown_rate": 0.4851190476190476,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.2924533188343048
+      }
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_random",
+      "fold": 4,
+      "seed": 0,
+      "val_bal": 0.5380952380952381,
+      "seen": {
+        "true": 0.9791666666666666,
+        "false": 0.65,
+        "unknown": 0.125,
+        "balanced": 0.5847222222222223,
+        "unknown_rate": 0.1111111111111111,
+        "n": 288,
+        "counts": {
+          "true": 48,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0526137351989746
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_random",
+      "fold": 4,
+      "seed": 1,
+      "val_bal": 0.6428571428571428,
+      "seen": {
+        "true": 1.0,
+        "false": 0.8333333333333334,
+        "unknown": 0.21666666666666667,
+        "balanced": 0.6833333333333335,
+        "unknown_rate": 0.1527777777777778,
+        "n": 288,
+        "counts": {
+          "true": 48,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.666102409362793
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_random",
+      "fold": 4,
+      "seed": 2,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 1.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 288,
+        "counts": {
+          "true": 48,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0687909126281738
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_random",
+      "fold": 4,
+      "seed": 3,
+      "val_bal": 0.6809523809523809,
+      "seen": {
+        "true": 1.0,
+        "false": 0.8166666666666667,
+        "unknown": 0.21666666666666667,
+        "balanced": 0.6777777777777777,
+        "unknown_rate": 0.1597222222222222,
+        "n": 288,
+        "counts": {
+          "true": 48,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.6758983135223389
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_random",
+      "fold": 4,
+      "seed": 4,
+      "val_bal": 0.5428571428571428,
+      "seen": {
+        "true": 1.0,
+        "false": 0.7333333333333333,
+        "unknown": 0.06666666666666667,
+        "balanced": 0.6,
+        "unknown_rate": 0.03125,
+        "n": 288,
+        "counts": {
+          "true": 48,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0232083797454834
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_canonical",
+      "fold": 4,
+      "seed": 0,
+      "val_bal": 0.8523809523809524,
+      "seen": {
+        "true": 1.0,
+        "false": 0.6333333333333333,
+        "unknown": 0.8,
+        "balanced": 0.8111111111111112,
+        "unknown_rate": 0.4861111111111111,
+        "n": 288,
+        "counts": {
+          "true": 48,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.32680803537368774
+      },
+      "canonical": {
+        "true": 1.0,
+        "false": 0.55,
+        "unknown": 0.8833333333333333,
+        "balanced": 0.8111111111111112,
+        "unknown_rate": 0.5555555555555556,
+        "n": 288,
+        "counts": {
+          "true": 48,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.28779926896095276
+      }
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_canonical",
+      "fold": 4,
+      "seed": 1,
+      "val_bal": 0.8857142857142857,
+      "seen": {
+        "true": 1.0,
+        "false": 0.6333333333333333,
+        "unknown": 0.9083333333333333,
+        "balanced": 0.8472222222222222,
+        "unknown_rate": 0.53125,
+        "n": 288,
+        "counts": {
+          "true": 48,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.30890750885009766
+      },
+      "canonical": {
+        "true": 1.0,
+        "false": 0.4583333333333333,
+        "unknown": 0.9166666666666666,
+        "balanced": 0.7916666666666666,
+        "unknown_rate": 0.6076388888888888,
+        "n": 288,
+        "counts": {
+          "true": 48,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.18051838874816895
+      }
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_canonical",
+      "fold": 4,
+      "seed": 2,
+      "val_bal": 0.9,
+      "seen": {
+        "true": 1.0,
+        "false": 0.6416666666666667,
+        "unknown": 0.9,
+        "balanced": 0.8472222222222222,
+        "unknown_rate": 0.5243055555555556,
+        "n": 288,
+        "counts": {
+          "true": 48,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.2886754274368286
+      },
+      "canonical": {
+        "true": 1.0,
+        "false": 0.675,
+        "unknown": 0.9583333333333334,
+        "balanced": 0.8777777777777778,
+        "unknown_rate": 0.5347222222222222,
+        "n": 288,
+        "counts": {
+          "true": 48,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.21213065087795258
+      }
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_canonical",
+      "fold": 4,
+      "seed": 3,
+      "val_bal": 0.8857142857142858,
+      "seen": {
+        "true": 1.0,
+        "false": 0.675,
+        "unknown": 0.8416666666666667,
+        "balanced": 0.8388888888888889,
+        "unknown_rate": 0.4861111111111111,
+        "n": 288,
+        "counts": {
+          "true": 48,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.283903032541275
+      },
+      "canonical": {
+        "true": 1.0,
+        "false": 0.55,
+        "unknown": 0.8166666666666667,
+        "balanced": 0.7888888888888889,
+        "unknown_rate": 0.5277777777777778,
+        "n": 288,
+        "counts": {
+          "true": 48,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.24920964241027832
+      }
+    },
+    {
+      "position_mode": "learned",
+      "condition": "random_canonical",
+      "fold": 4,
+      "seed": 4,
+      "val_bal": 0.7952380952380952,
+      "seen": {
+        "true": 1.0,
+        "false": 0.5833333333333334,
+        "unknown": 0.8166666666666667,
+        "balanced": 0.8000000000000002,
+        "unknown_rate": 0.5138888888888888,
+        "n": 288,
+        "counts": {
+          "true": 48,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.4970419108867645
+      },
+      "canonical": {
+        "true": 1.0,
+        "false": 0.5833333333333334,
+        "unknown": 0.9166666666666666,
+        "balanced": 0.8333333333333334,
+        "unknown_rate": 0.5555555555555556,
+        "n": 288,
+        "counts": {
+          "true": 48,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 0.3931700885295868
+      }
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_random",
+      "fold": 0,
+      "seed": 0,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0976686477661133
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_random",
+      "fold": 0,
+      "seed": 1,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 1.0,
+        "false": 0.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0961472988128662
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_random",
+      "fold": 0,
+      "seed": 2,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0445867776870728
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_random",
+      "fold": 0,
+      "seed": 3,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0449023246765137
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_random",
+      "fold": 0,
+      "seed": 4,
+      "val_bal": 0.34761904761904766,
+      "seen": {
+        "true": 0.0,
+        "false": 0.19166666666666668,
+        "unknown": 0.7166666666666667,
+        "balanced": 0.30277777777777776,
+        "unknown_rate": 0.8005952380952381,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.095509648323059
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_canonical",
+      "fold": 0,
+      "seed": 0,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 1.0,
+        "false": 0.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0892740488052368
+      },
+      "canonical": {
+        "true": 1.0,
+        "false": 0.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0892480611801147
+      }
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_canonical",
+      "fold": 0,
+      "seed": 1,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 1.0,
+        "false": 0.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0329381227493286
+      },
+      "canonical": {
+        "true": 1.0,
+        "false": 0.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0329320430755615
+      }
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_canonical",
+      "fold": 0,
+      "seed": 2,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 1.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0837055444717407
+      },
+      "canonical": {
+        "true": 0.0,
+        "false": 1.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0837361812591553
+      }
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_canonical",
+      "fold": 0,
+      "seed": 3,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0747801065444946
+      },
+      "canonical": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0747263431549072
+      }
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_canonical",
+      "fold": 0,
+      "seed": 4,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 1.0,
+        "false": 0.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0936493873596191
+      },
+      "canonical": {
+        "true": 1.0,
+        "false": 0.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0936932563781738
+      }
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_random",
+      "fold": 1,
+      "seed": 0,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 1.0,
+        "false": 0.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0669944286346436
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_random",
+      "fold": 1,
+      "seed": 1,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 1.0,
+        "false": 0.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0985771417617798
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_random",
+      "fold": 1,
+      "seed": 2,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 1.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0782670974731445
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_random",
+      "fold": 1,
+      "seed": 3,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0761827230453491
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_random",
+      "fold": 1,
+      "seed": 4,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0870835781097412
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_canonical",
+      "fold": 1,
+      "seed": 0,
+      "val_bal": 0.33809523809523806,
+      "seen": {
+        "true": 0.16666666666666666,
+        "false": 0.8083333333333333,
+        "unknown": 0.0,
+        "balanced": 0.325,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0954564809799194
+      },
+      "canonical": {
+        "true": 0.0,
+        "false": 0.625,
+        "unknown": 0.0,
+        "balanced": 0.20833333333333334,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0954413414001465
+      }
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_canonical",
+      "fold": 1,
+      "seed": 1,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.084611415863037
+      },
+      "canonical": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0846350193023682
+      }
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_canonical",
+      "fold": 1,
+      "seed": 2,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0766512155532837
+      },
+      "canonical": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0766462087631226
+      }
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_canonical",
+      "fold": 1,
+      "seed": 3,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0587490797042847
+      },
+      "canonical": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0588135719299316
+      }
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_canonical",
+      "fold": 1,
+      "seed": 4,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 1.0,
+        "false": 0.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0943852663040161
+      },
+      "canonical": {
+        "true": 1.0,
+        "false": 0.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0943427085876465
+      }
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_random",
+      "fold": 2,
+      "seed": 0,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 1.0,
+        "false": 0.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.083055019378662
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_random",
+      "fold": 2,
+      "seed": 1,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 1.0,
+        "false": 0.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0582760572433472
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_random",
+      "fold": 2,
+      "seed": 2,
+      "val_bal": 0.33809523809523806,
+      "seen": {
+        "true": 0.0,
+        "false": 1.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0941663980484009
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_random",
+      "fold": 2,
+      "seed": 3,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 1.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0819705724716187
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_random",
+      "fold": 2,
+      "seed": 4,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 1.0,
+        "false": 0.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0936046838760376
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_canonical",
+      "fold": 2,
+      "seed": 0,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0920156240463257
+      },
+      "canonical": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0920236110687256
+      }
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_canonical",
+      "fold": 2,
+      "seed": 1,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 1.0,
+        "false": 0.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0756185054779053
+      },
+      "canonical": {
+        "true": 1.0,
+        "false": 0.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0756356716156006
+      }
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_canonical",
+      "fold": 2,
+      "seed": 2,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0698926448822021
+      },
+      "canonical": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0699259042739868
+      }
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_canonical",
+      "fold": 2,
+      "seed": 3,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.094980239868164
+      },
+      "canonical": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0949668884277344
+      }
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_canonical",
+      "fold": 2,
+      "seed": 4,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0774606466293335
+      },
+      "canonical": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.077414870262146
+      }
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_random",
+      "fold": 3,
+      "seed": 0,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 1.0,
+        "false": 0.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0790475606918335
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_random",
+      "fold": 3,
+      "seed": 1,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.094621181488037
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_random",
+      "fold": 3,
+      "seed": 2,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.039665937423706
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_random",
+      "fold": 3,
+      "seed": 3,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0903186798095703
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_random",
+      "fold": 3,
+      "seed": 4,
+      "val_bal": 0.3523809523809524,
+      "seen": {
+        "true": 0.0,
+        "false": 0.9916666666666667,
+        "unknown": 0.0,
+        "balanced": 0.33055555555555555,
+        "unknown_rate": 0.002976190476190476,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.088865876197815
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_canonical",
+      "fold": 3,
+      "seed": 0,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 1.0,
+        "false": 0.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0962285995483398
+      },
+      "canonical": {
+        "true": 1.0,
+        "false": 0.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0962222814559937
+      }
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_canonical",
+      "fold": 3,
+      "seed": 1,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 1.0,
+        "false": 0.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0960891246795654
+      },
+      "canonical": {
+        "true": 1.0,
+        "false": 0.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.096071481704712
+      }
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_canonical",
+      "fold": 3,
+      "seed": 2,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.065930724143982
+      },
+      "canonical": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0659669637680054
+      }
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_canonical",
+      "fold": 3,
+      "seed": 3,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 1.0,
+        "false": 0.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0640743970870972
+      },
+      "canonical": {
+        "true": 1.0,
+        "false": 0.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.064060091972351
+      }
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_canonical",
+      "fold": 3,
+      "seed": 4,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 1.0,
+        "false": 0.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0936696529388428
+      },
+      "canonical": {
+        "true": 1.0,
+        "false": 0.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 336,
+        "counts": {
+          "true": 96,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.093688726425171
+      }
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_random",
+      "fold": 4,
+      "seed": 0,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 288,
+        "counts": {
+          "true": 48,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0410964488983154
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_random",
+      "fold": 4,
+      "seed": 1,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 1.0,
+        "false": 0.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 288,
+        "counts": {
+          "true": 48,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0695379972457886
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_random",
+      "fold": 4,
+      "seed": 2,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 288,
+        "counts": {
+          "true": 48,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0596014261245728
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_random",
+      "fold": 4,
+      "seed": 3,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 288,
+        "counts": {
+          "true": 48,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0977884531021118
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_random",
+      "fold": 4,
+      "seed": 4,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 288,
+        "counts": {
+          "true": 48,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.059478521347046
+      },
+      "canonical": null
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_canonical",
+      "fold": 4,
+      "seed": 0,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 1.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 288,
+        "counts": {
+          "true": 48,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0962183475494385
+      },
+      "canonical": {
+        "true": 0.0,
+        "false": 1.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 288,
+        "counts": {
+          "true": 48,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0962551832199097
+      }
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_canonical",
+      "fold": 4,
+      "seed": 1,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 1.0,
+        "false": 0.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 288,
+        "counts": {
+          "true": 48,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0827369689941406
+      },
+      "canonical": {
+        "true": 1.0,
+        "false": 0.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 288,
+        "counts": {
+          "true": 48,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0827018022537231
+      }
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_canonical",
+      "fold": 4,
+      "seed": 2,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 1.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 288,
+        "counts": {
+          "true": 48,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0837342739105225
+      },
+      "canonical": {
+        "true": 0.0,
+        "false": 1.0,
+        "unknown": 0.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.0,
+        "n": 288,
+        "counts": {
+          "true": 48,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.08370840549469
+      }
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_canonical",
+      "fold": 4,
+      "seed": 3,
+      "val_bal": 0.3428571428571429,
+      "seen": {
+        "true": 0.0,
+        "false": 0.008333333333333333,
+        "unknown": 0.9916666666666667,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 0.9930555555555556,
+        "n": 288,
+        "counts": {
+          "true": 48,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.098215937614441
+      },
+      "canonical": {
+        "true": 0.0,
+        "false": 0.23333333333333334,
+        "unknown": 0.9166666666666666,
+        "balanced": 0.3833333333333333,
+        "unknown_rate": 0.8680555555555556,
+        "n": 288,
+        "counts": {
+          "true": 48,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.098212480545044
+      }
+    },
+    {
+      "position_mode": "none",
+      "condition": "random_canonical",
+      "fold": 4,
+      "seed": 4,
+      "val_bal": 0.3333333333333333,
+      "seen": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 288,
+        "counts": {
+          "true": 48,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.088439702987671
+      },
+      "canonical": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 288,
+        "counts": {
+          "true": 48,
+          "false": 120,
+          "unknown": 120
+        },
+        "entropy": 1.0884356498718262
+      }
+    }
+  ],
+  "elapsed_seconds": 344.215074799984
+}

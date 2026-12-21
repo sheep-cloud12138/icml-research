@@ -1,0 +1,224 @@
+{
+  "scope": "E49 checkpoints; test-time fact/symbol ensemble",
+  "summary": {
+    "rr": {
+      "1": {
+        "balanced_acc": 0.7093333333333333,
+        "true_acc": 0.8950000000000001,
+        "false_acc": 0.8859999999999999,
+        "unknown_acc": 0.347
+      },
+      "4": {
+        "balanced_acc": 0.7293333333333334,
+        "true_acc": 0.8983333333333334,
+        "false_acc": 0.9019999999999999,
+        "unknown_acc": 0.38766666666666666
+      },
+      "16": {
+        "balanced_acc": 0.728111111111111,
+        "true_acc": 0.9,
+        "false_acc": 0.9040000000000001,
+        "unknown_acc": 0.38033333333333336
+      },
+      "32": {
+        "balanced_acc": 0.728111111111111,
+        "true_acc": 0.9,
+        "false_acc": 0.9026666666666667,
+        "unknown_acc": 0.38166666666666665
+      }
+    },
+    "cr_canonical": {
+      "balanced_acc": 0.9382222222222222,
+      "true_acc": 0.96,
+      "false_acc": 0.9413333333333334,
+      "unknown_acc": 0.9133333333333333
+    }
+  },
+  "status": {
+    "E74-P1": false,
+    "E74-P2": true,
+    "E74-P3": true
+  },
+  "rows": [
+    {
+      "fold": 0,
+      "test_n": 1020,
+      "rr": {
+        "1": {
+          "balanced_acc": 0.7211111111111111,
+          "true_acc": 1.0,
+          "false_acc": 0.8533333333333334,
+          "unknown_acc": 0.31
+        },
+        "4": {
+          "balanced_acc": 0.7422222222222222,
+          "true_acc": 1.0,
+          "false_acc": 0.8666666666666667,
+          "unknown_acc": 0.36
+        },
+        "16": {
+          "balanced_acc": 0.7411111111111112,
+          "true_acc": 1.0,
+          "false_acc": 0.8866666666666667,
+          "unknown_acc": 0.33666666666666667
+        },
+        "32": {
+          "balanced_acc": 0.7400000000000001,
+          "true_acc": 1.0,
+          "false_acc": 0.89,
+          "unknown_acc": 0.33
+        }
+      },
+      "cr_canonical": {
+        "balanced_acc": 0.9,
+        "true_acc": 0.8,
+        "false_acc": 0.96,
+        "unknown_acc": 0.94
+      }
+    },
+    {
+      "fold": 1,
+      "test_n": 1020,
+      "rr": {
+        "1": {
+          "balanced_acc": 0.6527777777777777,
+          "true_acc": 0.7,
+          "false_acc": 0.9833333333333333,
+          "unknown_acc": 0.275
+        },
+        "4": {
+          "balanced_acc": 0.6683333333333334,
+          "true_acc": 0.7083333333333334,
+          "false_acc": 1.0,
+          "unknown_acc": 0.2966666666666667
+        },
+        "16": {
+          "balanced_acc": 0.6622222222222223,
+          "true_acc": 0.7083333333333334,
+          "false_acc": 1.0,
+          "unknown_acc": 0.2783333333333333
+        },
+        "32": {
+          "balanced_acc": 0.6616666666666667,
+          "true_acc": 0.7083333333333334,
+          "false_acc": 1.0,
+          "unknown_acc": 0.27666666666666667
+        }
+      },
+      "cr_canonical": {
+        "balanced_acc": 0.9872222222222223,
+        "true_acc": 1.0,
+        "false_acc": 1.0,
+        "unknown_acc": 0.9616666666666667
+      }
+    },
+    {
+      "fold": 2,
+      "test_n": 1020,
+      "rr": {
+        "1": {
+          "balanced_acc": 0.8277777777777778,
+          "true_acc": 1.0,
+          "false_acc": 0.8733333333333333,
+          "unknown_acc": 0.61
+        },
+        "4": {
+          "balanced_acc": 0.8449999999999999,
+          "true_acc": 1.0,
+          "false_acc": 0.9166666666666666,
+          "unknown_acc": 0.6183333333333333
+        },
+        "16": {
+          "balanced_acc": 0.851111111111111,
+          "true_acc": 1.0,
+          "false_acc": 0.9233333333333333,
+          "unknown_acc": 0.63
+        },
+        "32": {
+          "balanced_acc": 0.8594444444444443,
+          "true_acc": 1.0,
+          "false_acc": 0.9266666666666666,
+          "unknown_acc": 0.6516666666666666
+        }
+      },
+      "cr_canonical": {
+        "balanced_acc": 0.9311111111111111,
+        "true_acc": 1.0,
+        "false_acc": 0.8866666666666667,
+        "unknown_acc": 0.9066666666666666
+      }
+    },
+    {
+      "fold": 3,
+      "test_n": 1020,
+      "rr": {
+        "1": {
+          "balanced_acc": 0.6694444444444444,
+          "true_acc": 0.9833333333333333,
+          "false_acc": 0.8166666666666667,
+          "unknown_acc": 0.20833333333333334
+        },
+        "4": {
+          "balanced_acc": 0.6661111111111111,
+          "true_acc": 0.9916666666666667,
+          "false_acc": 0.7966666666666666,
+          "unknown_acc": 0.21
+        },
+        "16": {
+          "balanced_acc": 0.6466666666666666,
+          "true_acc": 1.0,
+          "false_acc": 0.7766666666666666,
+          "unknown_acc": 0.16333333333333333
+        },
+        "32": {
+          "balanced_acc": 0.6355555555555555,
+          "true_acc": 1.0,
+          "false_acc": 0.7533333333333333,
+          "unknown_acc": 0.15333333333333332
+        }
+      },
+      "cr_canonical": {
+        "balanced_acc": 0.8827777777777778,
+        "true_acc": 1.0,
+        "false_acc": 0.89,
+        "unknown_acc": 0.7583333333333333
+      }
+    },
+    {
+      "fold": 4,
+      "test_n": 1020,
+      "rr": {
+        "1": {
+          "balanced_acc": 0.6755555555555555,
+          "true_acc": 0.7916666666666666,
+          "false_acc": 0.9033333333333333,
+          "unknown_acc": 0.33166666666666667
+        },
+        "4": {
+          "balanced_acc": 0.725,
+          "true_acc": 0.7916666666666666,
+          "false_acc": 0.93,
+          "unknown_acc": 0.4533333333333333
+        },
+        "16": {
+          "balanced_acc": 0.7394444444444445,
+          "true_acc": 0.7916666666666666,
+          "false_acc": 0.9333333333333333,
+          "unknown_acc": 0.49333333333333335
+        },
+        "32": {
+          "balanced_acc": 0.7438888888888888,
+          "true_acc": 0.7916666666666666,
+          "false_acc": 0.9433333333333334,
+          "unknown_acc": 0.49666666666666665
+        }
+      },
+      "cr_canonical": {
+        "balanced_acc": 0.9899999999999999,
+        "true_acc": 1.0,
+        "false_acc": 0.97,
+        "unknown_acc": 1.0
+      }
+    }
+  ]
+}

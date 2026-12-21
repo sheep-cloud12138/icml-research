@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{7pt}
+\caption{Architecture-scale check (E53; five folds, three seeds per scale).
+Cells are macro balanced accuracy on the canonical interface, except the last
+three columns, which are paired differences or the conservative
+fact-preserving minus fact-randomizing gap for the \CR{} checkpoint. The
+direction is stable, but the \CR-minus-\CC{} magnitude is below the
+pre-registered $0.03$ threshold at the smallest scale.}
+\label{tab:scale}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Scale & $\CC$ & $\CR$ & $\RC$ & $\RR$ & $\CR-\CC$ & $\CR-\RR$ & fact gap \\
+\midrule
+small ($2\times64$) & $0.765$ & $0.786$ & $0.739$ & $0.333$ &
+$+0.021$ & $+0.453$ & $0.388$ \\
+base ($6\times128$) & $0.825$ & $0.891$ & $0.701$ & $0.710$ &
+$+0.066$ & $+0.181$ & $0.458$ \\
+large ($6\times256$) & $0.867$ & $0.910$ & $0.713$ & $0.702$ &
+$+0.044$ & $+0.208$ & $0.491$ \\
+\bottomrule
+\end{tabular}
+\end{table*}

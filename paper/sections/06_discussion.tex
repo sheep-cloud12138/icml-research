@@ -1,0 +1,43 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{A stage assignment, not a universal recipe.}
+The experiments support a narrow design rule. A nuisance that changes how the
+same structure is serialized---here, fact order---is a training-time
+representation problem. A nuisance that only relabels content---here, symbol
+names---can be handled by an inference interface if the model has already learned
+the relational structure. The rule is not ``canonicalize everything.'' Full
+canonicalization removes the symbol diversity that acts as useful augmentation:
+it costs $0.054$ seen-name accuracy in E36 and $0.080$ on the six-element bank in
+E42. Conversely, randomizing both factors does not force the model to identify
+the orbit; the random/random model remains at chance under raw name transfer and
+is not rescued by test-time canonicalization.
+
+\paragraph{Why augmentation is not a certificate of invariance.}
+Training on $(gx,y)$ for $g\in G$ changes the sample distribution; it does not
+add the constraint $f(gx)=f(x)$ to the objective. A finite-sample model can
+therefore fit the augmented training set while remaining sensitive to the
+nuisance. The output-stability check makes this visible: random/random predictions
+agree on only $65.5\%$ of prompts across eight label-preserving re-renderings, and
+random/canonical predictions on $68.0\%$, despite both being trained on random
+re-renderings. A canonicalized input is invariant by construction. This is why
+the paper reports native seen, raw unseen, and canonicalized-interface accuracy
+separately rather than collapsing them into one ``unseen'' number.
+
+\paragraph{Practical implications.}
+When the invariance group is known, first ask which factor controls the binding
+between symbols and positions. If that factor is randomized during training,
+test-time normalization may have nothing stable to normalize. If it is
+canonicalized, symbols can remain random during training and be quotiented at
+inference. Pretrained models can shrink the effect, so the recipe is a diagnostic
+and a possible intervention, not a universal improvement.
+
+\paragraph{Open questions.}
+A learned canonicalizer could replace the oracle and expose the cost of approximate
+canonicalization. Natural-language prompts and larger pretrained models would test
+whether the stage assignment survives tokenization and a richer prior. A
+circuit-level analysis could ask which position-bound features the successful model
+uses; the present ablation only shows that positional information is necessary.
+Until then, the safe conclusion is the controlled one: identify the nuisance,
+intervene where it is represented, and report raw transfer separately from
+interface accuracy.

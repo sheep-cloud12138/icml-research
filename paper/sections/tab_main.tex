@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.2pt}
+\caption{Clean prompt-orbit factorial (E49; five folds, five seeds). Cells are
+macro balanced accuracy over \True{}, \False{}, and \Unk{}. \emph{Native} is the
+training representation; \emph{canonical} applies both canonicalizations;
+\emph{raw seen} uses a fresh random symbol/fact draw with names $0$--$3$;
+\emph{raw unseen} additionally uses names $4$--$7$. Chance is $1/3$. The last
+column is a vocabulary boundary, not a fair symbol-permutation test. The fixed
+\CR{} row is the E54 control; dashes indicate that raw training interfaces were
+not run for that condition.}
+\label{tab:main}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Training & Native & Canonical & Raw seen & Raw unseen \\
+\midrule
+$\RR$ fixed  & $0.732$ & $0.712$ & $0.731$ & $0.335$ \\
+$\RR$ online & $0.717$ & $0.716$ & $0.716$ & $0.344$ \\
+$\CR$ online & $\mathbf{0.919}$ & $\mathbf{0.908}$ & $0.439$ & $0.343$ \\
+$\CR$ fixed  & $0.924$ & $0.915$ & -- & -- \\
+$\RC$ online & $0.708$ & $0.703$ & $0.361$ & $0.334$ \\
+$\CC$ fixed  & $0.799$ & $0.799$ & $0.330$ & $0.330$ \\
+\bottomrule
+\end{tabular}
+\end{table}

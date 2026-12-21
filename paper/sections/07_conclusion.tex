@@ -1,0 +1,33 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+Open-world relational reasoning has a failure mode that is easy to miss:
+\Unk{} is answered as \False{}. In a controlled partial-order task, the failure
+appears at the tested readouts rather than being only a decision-threshold effect. Random fact
+order gives $0.446$ \Unk{} recall, $0.853$ \False{} recall, and five readouts
+near $0.73$ AUROC; canonical order raises them to $0.909$ and $0.960$. A dose
+experiment traces both, and a gate does not repair the random-order model.
+
+The intervention is asymmetric: canonical facts during training, random names
+during training, and canonical names at inference reach $0.908$ balanced
+accuracy, $0.196$ above fixed random/random and $0.109$ above full
+canonicalization on the common interface. Online augmentation is not the active
+ingredient; one fixed random-name draw matches redrawing. Fact order is a
+training representation, while names are an inference interface.
+
+The scope is the result. Latin squares select full canonicalization, multi-token
+names reverse the advantage, and ProofWriter does not reproduce the repair:
+inference name maps stay below $0.04$ and canonical-name training reaches
+$0.058$. A weak layer-3 signal does not survive a validation gate. Controlled
+English shifts binding to names, reaching $0.661$ \Unk{} recall with both
+coordinates canonical, still below the synthetic model. We offer a diagnostic,
+not a universal recipe: measure \Unk{} separately, identify the binding
+coordinate, and do not confuse randomization with invariance.
+
+\section*{Impact Statement}
+
+This work studies when a reasoning model turns an undetermined query into a
+false assertion. Better separation of \Unk{} from \False{} can reduce
+overconfident commitments but may also increase abstention. The synthetic task
+and small models limit deployment claims; the main risk is treating a diagnostic
+probe as a certificate of reliability. We use no personal data.

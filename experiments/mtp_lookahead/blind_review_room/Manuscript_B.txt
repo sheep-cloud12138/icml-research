@@ -1,0 +1,663 @@
+1. Introduction
+Large language models (LLMs) trained on internet scale
+corpora [REF] showcase a remarkable abil*
+
+to: Aaditya K. Singh <[EMAIL]>.
+
+1
+The residual stream was a term introduced by Elhage et al.
+(2021) and refers to the embeddings after each layer that further
+layers “read” input from. Layers can be viewed as reading from
+and writing back into this stream. The term “stream” is meant to
+emphasize the residual skip connections.
+
+the author(s).
+
+1
+
+What needs to go right for an induction head?
+Network
+output:
+
+0
+
+Induction head
+
+V
+
+K
+0
+
+Q
+0
+
+1
+
+1
+
+1
+
+0
+
+1
+
+0
+
+3
+
+0
+
+3
+
+0
+
+3
+
+embed
+
+embed
+
+label
+
+embed
+
+embed
+
+4
+
+1
+image embed
+
+label
+
+image embed
+
+context (2 exemplar-label pairs)
+
+query
+
+1
+
+1
+
+...
+
+image embed
+
+0
+
+0
+
+0
+
+a)
+
+1
+
+...
+
+Previous token
+head
+
+embed
+
+0
+
+b)
+
+3
+
+context
+(2 exemplar-label pairs)
+
+3
+query
+
+target
+output
+
+Figure 1. a) Schematic of an induction circuit, involving a previous token head in Layer 1 and an induction head in Layer 2. The side-byside labels and exemplars in the residual stream after Layer 1 are meant to indicate that information about both is superimposed (perhaps
+in different subspaces). We highlight3 the “matching” (green) and “copying” (blue) operations that span the two layers. Historically, focus
+has been devoted to the “match” operation. One of our key results is to demonstrate the important interactions from the “copy” operation.
+b) Example training sequences built from the Omniglot dataset and inspired by classical few-shot meta-training. The context consists of
+two exemplar-label pairs, where the exemplars are from different classes. The query exemplar comes from the same class as one of the
+exemplars in context. The in-context labels are randomly chosen. Every exemplar can appear with every possible label in every possible
+position, forcing the transformer to use ICL to minimize the training loss. Validation sequences either use held out class exemplars or held
+out pairs of labels.
+
+In this work, we take inspiration from the field of optogenetics in neuroscience, which allows precise causal manipulations of neural activity [REF]. Here, we develop a novel framework for causally modifying activations
+throughout model training. These causal-through-training
+clamping analyses extend beyond prior work, allowing us to
+easily study interactions between subcircuits and isolate the
+underlying factors that drive induction circuit formation. We
+utilize this framework to analyze induction circuit formation
+in transformers trained to solve a simple few-shot learning
+(FSL) task inspired by prior work (Chan et al., 2022; Lake
+et al., 2015). As with any work towards a mechanistic
+understanding of dynamics, we first provide a thorough investigation of the induction circuits in a network trained
+on this task, shedding light on the dependence (and independence) of induction heads upon each other (Section 3).
+We find that multiple induction heads form, contributing
+additively to minimize the loss. Furthermore, we observe
+emergent redundancy, despite not applying regularization
+techniques such as dropout [REF], mirroring findings on larger-scale language models (Michel et al.,
+2019; Voita et al., 2019). We also find the wiring between induction heads and previous token heads to be many-to-many,
+rather than one-to-one. Next, we focus on the dynamics of
+formation (Section 4), where we use clamping (causal manipulations of activations throughout training) to identify
+three, smoothly evolving underlying subcircuits whose interaction may be causing the seemingly discontinuous phase
+change. Specifically, the third key evolving subcircuit is re-
+
+sponsible for copying input labels to the output (highlighted
+in blue, Figure 1a), a function that was often believed to be
+easy (with most prior work focusing on the “match” operation instead, where an induction circuit has to find the right
+token to attend to). Finally, we show how data properties
+influence the timing of the phase change, and how this shift
+in induction circuit formation can be better understood by
+individually understanding the data-dependent formation of
+each of our identified subcircuits.
+As a resource to the community, we open-source our
+codebase at [LINK]
+icl-dynamics, providing a tool for modifying activations throughout training and conducting further causal analyses of transformers’ circuit elements. Our work and tooling
+represents an important step in mechanistic understanding of
+training dynamics, applied here to induction circuit formation, and we hope it spurs further progress on understanding
+how different computations in transformers are learned.
+
+2. Methods
+2.1. Experimental setup
+We train transformer models on a FSL task. Sequences are
+series of exemplar-label pairs, followed by a query exemplar
+(see Figure 1b). Exemplars come from the Omniglot dataset
+3
+
+We also gray out the previous token head operation for copying
+label tokens. This behavior does not robustly emerge as it isn’t
+necessary since we only train on sequences of a fixed length.
+
+2
+
+What needs to go right for an induction head?
+def example_pattern_preserving_ablation(model, sequence, preserve, ablate):
+# preserve - list of (layer, head) pairs to preserve patterns on
+# ablate - list of (layer, head) pairs to ablate
+base_cache = model.call_with_all_aux(sequence, cache=None, cache_mask=None)
+cache = jax.tree_map(jnp.zeros_like, base_cache)
+cache_mask = jax.tree_map(partial(jnp.zeros_like, dtype=bool), base_cache)
+# preserve head patterns
+for layer, head in preserve:
+cache[layer][head]['attn_pattern'] = base_cache[layer][head]['attn_pattern']
+cache_mask[layer][head]['attn_pattern'] = True
+# perform other ablation, example: turning off heads
+for layer, head in ablate:
+cache[layer][head]['out'] = 0
+cache_mask[layer][head]['out'] = True
+return model(sequence, cache=cache, cache_mask=cache_mask)
+
+Figure 2. Example pseudocode demonstrating a pattern preserving ablation using our framework.
+
+[REF], a common benchmark for FSL also used
+by prior work on ICL in transformers (Chan et al., 2022;
+Singh et al., 2023). Omniglot consists of 1600 classes of 20
+exemplars. Most of our experiments use a simplified dataset
+with a random set of C = 50 classes and E = 1 exemplar
+per class, which we found sufficient to elicit the relevant
+phenomena. To obtain input embeddings, we feed Omniglot
+images through an ImageNet-pretrained, frozen Resnet18
+encoder (He et al., 2015; Russakovsky et al., 2015).
+
+to only after training, as in prior work). The framework
+enables a wide range of analyses—in this work, we use it to
+conduct targeted analyses of induction circuit formation via
+clamping. Our codebase is implemented in Equinox/JAX
+(Kidger & Garcia, 2021; Bradbury et al., 2018), natively
+supports up to 50x speed-ups with jax.jit,5 and is opensource.
+In contrast to the standard practice of having modules with
+a forward function implemented as call , we have an
+underlying call with all aux method which returns a
+pytree of all intermediate activations. The call method
+wraps call with all aux and returns just the output.
+During the training process, call is used. For analysis,
+call with all aux can be easily used to expose all
+intermediate activations.
+
+To isolate FSL capabilities, we use the standard metatraining setup where labels are randomized for each sequence. Specifically, each sequence can be viewed as a
+2-way, 1-shot classification problem (see Figure 1b). Labels
+are randomly selected from L one-hot labels. To obtain input embeddings, we use a standard learnt embedding layer.
+In our default setting4 (C = 50, E = 1, L = 5), we have a
+total of 78400 unique training sequences (Appendix C). On
+this data, we train causal, 2-layer attention-only transformer
+models, as used by prior work [REF], to
+study induction circuit formation. Model and optimizer
+hyperparameters can be found in Appendix A.
+
+To allow for editing/ablating activations throughout
+training (or just post-hoc, as done in prior work),
+call with all aux accepts cache and cache mask
+arguments, which have the same shape as the output pytree
+of call with all aux. These caches can be used to
+insert activations into the network, e.g. clamping activations
+at particular values during training. Combined with the
+functional, automatic differentiation of JAX, these caches
+can be input- and model-dependent, while still allowing
+for proper gradient routing. For example, Figure 2 shows
+how easy it is to implement the “pattern-preserving6 ablation” of prior work [REF]. Importantly, our
+framework allows implementing such causal manipulations
+throughout training, which enables us to isolate the dynamics of subcircuit formation (Section 4.2). While prior work7
+was restricted to conducting mechanistic analyses on check-
+
+To test generalization, we consider two test sets over heldout classes and relabelings. Specifically, for “test (exemplars)”, we evaluate performance on a random, held-out set
+of Ctest = 100 classes, which verifies the generality of the
+“match” operation of induction circuits. For “test (relabel)”,
+we hold out and test on a fixed percentage (20%) of pairs
+of labels. This ensures that, while all labels are seen during
+training, not all pairs are. This test set verifies the generality
+of the “copy” operation of induction circuits.
+
+5
+
+2.2. An artificial-optogenetics framework
+
+See Appendix B for details.
+Here “patterns” are used to refer to the post-softmax attention
+scores from one token to others.
+7
+We note that some prior work in vision [REF]
+or masked language models [REF] has attempted to
+causally manipulate learning, but primarily through the use of regularizing losses. Our framework permits more direct interventions
+(on activations) throughout training.
+6
+
+One of the contributions of this work is a novel training
+and analysis framework that easily exposes activations, and
+allows causal manipulations throughout training (as opposed
+4
+
+In Section 5, we vary these parameters to more deeply study
+the dependence of induction head formation on data properties.
+
+3
+
+What needs to go right for an induction head?
+
+indicating the transformer has learnt a general ICL mechanism and is not simply memorizing the training sequences.
+
+loss plateau
+
+We find that the phase change in the loss corresponds to the
+formation of induction circuits. We measure the “induction
+strength” of a head, a common progress measure, as a difference in attention weights from the query token: [attention to
+the correct in-context label token] - [attention to the incorrect in-context label token]. For example, on the sequence
+“A 0 B 1 A”, this would be the difference [attention weight
+from 5th token to 2nd token] - [attention weight from 5th
+token to 4th token]. We see that the emergence of induction
+heads corresponds to the phase change in the loss.
+
+phase change
+
+a)
+
+To verify that Layer 2 induction heads instead of Layer 1
+heads are primarily contributing to task performance, we use
+our artificial optogenetics framework to ablate the residual
+connection between Layer 1 heads and the output. We
+do this by setting Layer 2 activations (attention patterns
+and values vectors) to those from an un-ablated forward
+pass (keeping induction circuits intact) and then ablating
+Layer 1 head outputs. Such an ablation leads to a negligible
+change in loss and accuracy (which drops by 0.01% to
+99.98%), indicating that Layer 1 heads are not responsible
+for task performance. When we apply this ablation across
+checkpoints, we see that earlier in training, Layer 1 heads
+are contributing to minimizing the loss (perhaps through
+the use of skip-trigrams; Elhage et al., 2021), but no longer
+towards the end (Appendix Figure 12).
+
+b)
+Figure 3. a) Train and test loss curves. Transformers exhibit strong
+generalization to unseen classes (orange) and label pairs (green).
+The loss dynamics reveal a plateau (which may be indicative of a
+saddle point), where the model is randomly guessing between the
+two labels present in context (so it has 50% accuracy, instead of the
+chance level of 20% when there are L = 5 labels). Then, there’s
+a phase change in the loss which corresponds to the formation of
+induction circuits, reproducing the finding of Olsson et al. (2022).
+b) Induction head strength for each Layer 2 head plotted over time.
+Induction head strength is defined as the attention weight given to
+the correct label token minus that to the incorrect token. All heads
+appear to have some induction-like behavior, with Head 3 being
+the strongest and emerging first.
+
+3.1. The additive nature of induction heads
+One of the notable features of Figure 3b is the fact that many
+heads become strong induction heads. What purpose do all
+these heads serve? Are they necessary to solve the task?
+To answer these questions, we consider two types of ablations of the fully trained network (Figure 4a). The first
+type of ablation is similar to prior mechanistic work [REF], where we ablate a given head and observe
+the effect on network performance (triangles, Figure 4a).
+However, we found that this type of ablation was not very informative, and even potentially misleading, as ablating any
+head except the strongest leads to an almost unobservable
+decrease in task performance. Next, we considered an ablation inspired by work on head pruning [REF],
+where all Layer 2 heads are turned off and only one head
+is turned on (circles, Figure 4a). This ablation allows us to
+identify the positive contribution of each head to the task. 9
+As seen in Figure 4a, the latter ablation (circles) reveals a
+
+points from training, providing only correlational evidence,
+our framework allows causal interventions on learning dynamics (see Appendix D.2 for further discussion).
+
+3. Induction head emergence and diversity
+We first establish that training transformers as described
+in Section 2.1 leads to ICL abilities and induction head
+emergence. Figure 3a shows loss dynamics. Initially, the
+transformer reaches a plateau (perhaps indicative of a saddle
+point) where its accuracy is ≈50% (a loss of log 2). This
+corresponds to the network having learned to randomly select from the two labels in context,8 rather than the full set
+of all possible labels (L = 5). Then, a sudden phase change
+in the loss leads to near-0 loss and near-perfect accuracy
+on the task (99.99%). At this point, we also observe strong
+generalization to unseen exemplars and unseen label pairs,
+
+9
+There are some intuitive connections to the commonly used
+logit lens (nostalgebraist, 2020). However, we emphasize that
+our method relies on causal ablations only and takes into account
+LayerNorm, which is often a thorn for interpretability research.
+We measure task performance with the ablation applied, instead of
+a change in logits.
+
+8
+The model tends to place equal weight on the two labels, rather
+than randomly putting high weight on one.
+
+4
+
+What needs to go right for an induction head?
+
+redundancy of language models [REF].11
+Our analysis builds on this work and cautions against the
+use of purely knock-out ablations in mechanistic analyses,
+which may overlook redundancies and incorrectly dismiss
+network pieces as not implementing a certain function.
+3.2. Networks use additional capacity for faster training,
+even if it is not necessary
+Given the additive qualities observed above, a natural question is—does the network need multiple induction heads to
+learn to solve the task? We know that we can ablate many
+heads and not hurt performance at the end of training, but
+perhaps these heads play a crucial role during training? To
+answer these question, we use our artificial optogenetics
+framework to ablate all Layer 2 heads but one throughout
+training. We do this for each Layer 2 head and show train
+loss curves in Figure 4b (all networks trained from the same
+random initialization). We find that final networks attain the
+same near-perfect train performance as the network trained
+with 8 heads in Layer 2 (black dotted line in Figure 4b, blue
+line in Figure 3), but with slightly slower dynamics (delayed
+phase change timing). Thus, it seems the network may make
+use of the additional capacity during training to learn faster,
+even though it is not strictly necessary for the task.
+
+a)
+
+b)
+Figure 4. a) Effect of various ablations on accuracy (effects on
+loss are shown in Appendix Figure 13). Ablating any single head
+(triangles) leads to virtually no decrease in task performance, with
+the exception of Head 3, which leads to a 1% decrease. Ablating
+all but a specific head (circles) isolates how useful that specific
+head is, which correlates well to the induction strength (x-axis),
+the metric from Figure 3b. Importantly, ablating Head 3 (pink
+triangle) performs very similar to ablating everything except Head
+3 (pink circle), which indicates the other heads function additively,
+and together can make up for the deletion of Head 3. b) Training
+loss curves when training from scratch with only a single head
+from Layer 2 active (and the rest ablated). Black dotted line is the
+loss profile from the training run in Figure 3. Colors chosen to
+match Figure 3b. Each Layer 2 head on its own can learn to solve
+the task, though the timing of the phase change shifts and learning
+is slower.
+
+These experiments connect to notions of lottery tickets12
+(Frankle & Carbin, 2018; Nanda, 2023). Specifically, we
+note that different Layer 2 heads exhibit phase changes at
+different times (but all eventually learn to solve the task).
+Head 3 is the “quickest to learn” in Figure 4b, which may
+also be the reason it becomes the strongest when training
+with all heads (Figure 3b)—perhaps heads are racing to
+minimize the loss, similar to the mechanism in Saxe et al.
+(2022). Once Head 3 emerges, though, the ordering of phase
+changes in Figure 4b does not match emergence in the full
+network (Figure 3b)—e.g., Head 1 is the second to emerge
+and second strongest, but the third slowest when trained on
+its own. Additive interactions could be causing Head 1 to
+be learned sooner, due to the presence of Head 3 (we further
+explore such interactions in Appendix H).
+
+clearer picture of the importance of induction heads, showing the correlation between induction head strength (which
+is calculated using attention scores), and task performance.
+
+3.3. Previous token heads influence induction heads in a
+many-to-many fashion
+
+We see that despite Head 3 being able to mostly solve the
+task on its own (achieving an accuracy of 98%), other single
+heads can still achieve strong performance. Furthermore,
+heads seem to have an additive effect, most clearly demonstrated10 by comparing the pink triangle (which corresponds
+to ablating Head 3) and pink circle (which corresponds to
+only keeping Head 3). Both achieve around 98% accuracy,
+indicating that the other, weaker heads together can make
+up for the loss of Head 3. These results echo similar findings in head pruning [REF] and layer-wise
+10
+
+Prior work [REF] has stressed the two-layer
+nature of induction circuits, where induction heads in later
+layers rely on the output of previous token heads in earlier
+layers to attend to the correct token. By inspecting attention
+patterns, we identify three previous token heads in Layer 1:
+Heads 1, 2, and 5. Through a series of ablation analyses, we
+11
+
+Such redundancy is also a common observation in neuroscience [REF].
+12
+Lottery tickets typically refer to sub-networks sufficient to
+solve the task determined largely by initialization.
+
+We provide further evidence in Appendix G Figure 14.
+
+5
+
+What needs to go right for an induction head?
+
+find that each of these heads is enough to elicit above-chance
+accuracy in at least one of the strongest induction heads in
+Layer 2 (see Appendix Figure 11b). These results indicate
+a many-to-many wiring between previous token heads and
+induction heads, with previous token heads operating redundantly (just as induction heads operate redundantly to solve
+the task). Full details are provided in Appendix E.
+
+changes, such as the induction circuit formation, in terms of
+subcircuits with smoother, exponential learning dynamics?
+To motivate our analysis, we extend the toy model from
+Jermyn & Shlegeris (2022) to the case of three interacting
+vectors.15 Specifically, we have three vectors a, b, and
+c that are learnt using a simple mean-squared error loss,
+corresponding to learning their values via a tensor product:
+2
+1 X true true true
+L(a, b, c) =
+ai bj ck − ai bj ck
+2
+
+4. Three interacting subcircuits give rise to the
+phase change in induction head formation
+
+i,j,k
+
+The interaction between the evolution of a, b, and c gives
+rise to a phase change in dynamics (black, Figure 5a) following a loss plateau caused by a saddle point (see proof
+in Appendix F). If we clamp c to its final value, learning
+is faster (blue, Figure 5a), but the co-evolution of a and b
+still results in a phase change. If we clamp b and c (purple,
+Figure 5a), we isolate a smooth exponential loss curves corresponding to the formation dynamics of a. This toy model
+gives us the intuition that phase changes may be caused by
+two or more subcircuits that, when learned on their own,
+evolve exponentially, but when co-evolving, induce phase
+changes. Furthermore, these subcircuits could be isolated by
+clamping all the other interacting components throughout
+training. Notably, it’s not clear how to use existing interpretability techniques, such as progress measures (Nanda
+et al., 2023; Reddy, 2023), to uncover these subcircuits
+(Appendix D.2).
+
+We now turn our attention to the dynamics of induction
+circuit formation. Prior work (Jermyn & Shlegeris, 2022) indicates that reverse-S phase changes in the loss are often due
+to multiple interacting components. Below, we delineate the
+necessary computations that comprise an induction circuit,
+then study their formation dynamics in isolation using our
+artificial optogenetics framework.
+4.1. Terminology for this section
+For clarity, we isolate and define the 5 key computations
+involved in an induction circuit, as illustrated in Figure 5c.
+In Section 4.2, we’ll show that these 5 computations can be
+grouped into the 3 primary interacting subcircuits.
+Step 1 (PT-attend) Layer 1 head attends to previous token.
+Step 2 (PT-copy) Layer 1 head copies previous token value
+into the current token’s residual stream.
+
+We apply these insights from the toy model to understanding the key underlying subcircuits in an induction circuit.
+Specifically, we aim to isolate subcircuits where each individual subcircuit does not exhibit a phase change in its learning dynamics, like variables a, b, and c in the toy model. We
+restrict ourselves to considering the induction circuit with
+induction head Layer 2 Head 3, a minimal setting where
+we observe a phase change in the loss dynamics (see Figure 4b). In Section 5, we will show how understanding these
+subcircuits can help us understand the data-dependence of
+phase change timing, affirming the importance of discovering smoothly-learned underlying subcircuits.
+
+Step 3 (Routing Q/K/V) Layer 2 head reads Q/K/V13 from
+the correct subspaces of the residual stream: Q from the
+residual, K from the output of the Layer 1 head, and V from
+the residual or from other Layer 1 heads.14
+Step 4 (IH-Match) Layer 2 head matches Q to “same” K.
+Step 5 (IH-copy) Layer 2 copies the value to the output.
+Steps 1 and 2 comprise what’s canonically known as a previous token head, while Steps 3-5 form the induction head.
+The “match operation” (Figure 1a, blue) consists of Steps
+1, 2, 3qk, 4. The “copying operation” (Figure 1a, green)
+consists of Steps 3v, 5.
+
+To isolate these subcircuits, we iteratively clamp the computations delineated in Section 4.1 at the activation level,16 using our artificial optogenetics framework. Results are shown
+in Figure 5b. We start by clamping Step 1 (PT-attend), the
+previous token head attention pattern (an oft-used progress
+measure for IH formation). We train a network where one17
+
+4.2. Clamping computations to understand the causal
+effects of subcircuits on dynamics
+Now that we’ve defined these computations, we ask: how
+do the learning dynamics of each of these computations
+causally influence the learning dynamics of the full model?
+Can we explain seemingly discontinuous qualitative phase
+
+15
+
+Our tensor product formalism for analyzing sub-circuits could
+be extended beyond 3. We chose 3 as we ended up finding 3
+primary subcircuits contributing to induction circuit formation.
+We also assume that atrue , btrue , ctrue ̸= 0.
+16
+Specifics of our implementation are provided in Appendix
+D.1.2 and why fixing weights to those at the end of training is not
+sufficient (see Appendix D.1.1).
+17
+We also conducted experiments where multiple previous token
+
+13
+Q/K/V are the query, key, and value in the attention computation of a transformer [REF].
+14
+Unlike Olsson et al. (2022), we observe non-trivial Vcomposition in our networks. See Appendix E for details.
+
+6
+
+What needs to go right for an induction head?
+
+of the Layer 1 heads is clamped from the start of training
+to a perfect PT-attend pattern. We see the loss dynamics
+still exhibit a phase change (orange), with a similar profile, indicating the rest of the computations (2-5) contain
+interacting subcircuits. Next, we clamp the full Layer 1
+computation (PT-attend and PT-copy) and ensure that the
+superimposed residual and output of Layer 1 are disentangled (see Appendix D.1.2 for details). We find that the
+dynamic profile of the loss shifts substantially (red). While
+a phase change is still observed, it is much sharper, lasting
+only ≈ 7.5e4 iterations (compared to 2e5, black). This suggests that the formation of Layer 1 attention+output circuits
+is likely a key sub-component, but there are still interacting
+sub-components in Steps 3, 4, and 5.
+We take this analysis further and clamp the entire match
+operation (green in Figures 1a, Figure 5), so only the copy
+operation (blue, Figure 1a) is being learned. We see this
+loss profile is smoothly exponential, suggesting there are no
+sub-components hidden within it. We then do the opposite,
+clamping the copy operation and focusing on the dynamics of match operation formation. We see a small saddle
+point followed by a quick phase change (lasting ≈ 0.5e5
+iterations), indicating that the match operation should be
+decomposed further. We do so by clamping both layer 1 and
+copy components (Steps 1, 2, 3v, 5), which results in a more
+exponential loss profile (purple, Figure 5).
+
+a)
+
+Given these results, we believe the phase change is primarily
+determined by three interacting subcircuits:
+
+b)
+0
+Induction head
+
+5
+
+3v
+
+4
+3q
+
+3k
+0
+
+Previous 2
+token
+head
+
+c)
+
+Subcircuit A: Layer 1 Attending to previous token and
+copying it forward. Comprised of PT-attend and PT-copy
+(Steps 1 and 2).
+Subcircuit B: IH QK Match Matching queries to keys in
+the induction head. Comprised of Routing Q, Routing K
+and IH-match (Steps 3qk and 4).
+
+1
+
+2
+1
+
+1
+
+0
+
+Subcircuit C: Copy Copying of input label to output. Comprised of Routing V and IH-copy (Steps 3v and 5).
+1
+
+Prior work has often hypothesized the first and second components; our analysis verifies these intuitions and critically
+identifies the third interacting component through the use of
+clamping (causal manipulations of activations throughout
+training).
+
+Figure 5. a) Loss dynamics when clamping various variables in
+the toy model presented in Section 4.2. Black shows the learning
+dynamics when no variable is clamped. Only when all other
+interacting components (b, c) are clamped does the loss curve
+become exponential. b) Loss dynamics when clamping various
+computations outlined in Section 4.1. Black shows the training
+dynamics of the full network with nothing clamped. c) Induction
+circuit schematic (from Figure 1a), with computation steps labeled.
+Arrow colors chosen to illustrate which steps are additionally
+clamped.
+
+5. Subcircuits can explain data-dependent
+shifts in phase change timing
+To demonstrate the relevance of the identified subcircuits,
+we turn towards explaining changes in the timing of the
+phase change as we modify various data properties. Preheads were provided and observed similar loss dynamics. See

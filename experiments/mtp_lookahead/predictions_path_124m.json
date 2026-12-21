@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "created": "2026-11-02",
+    "timezone": "Asia/Hong_Kong",
+    "rule": "Frozen before the 113.8M goal-paired Path-Star run."
+  },
+  "P124": {
+    "hypothesis": "Direct paired-goal candidate supervision can escape the local-action basin at 113.8M parameters within a short token budget.",
+    "quantitative_prediction": {
+      "parameters": "105M-125M",
+      "layers": 9,
+      "d_model": 1024,
+      "task": "two-hop Path-Star",
+      "batch_size": 32,
+      "warmup_steps": 100,
+      "steps": 300,
+      "selection": "best held-out exact accuracy",
+      "exact_accuracy": ">= 0.90",
+      "paired_goal_accuracy": ">= 0.80",
+      "block1_first_step_probe": "<= 0.20"
+    },
+    "failure_meaning": "If paired supervision remains local at this scale, the paper must scope scale claims to the orbit future-state result and treat Path-Star as an optimization trap."
+  }
+}

@@ -1,0 +1,638 @@
+{
+  "tiny_standard": {
+    "seeds": [
+      {
+        "seed": 0,
+        "n_groups": 1280,
+        "k": 8,
+        "conflict_mean": 0.0314453125,
+        "conflict_unknown": 0.033035714285714286,
+        "conflict_forced": 0.029525862068965517,
+        "entropy_mean": 0.06879728795275221,
+        "auc_conflict_unknown_vs_forced": 0.48887684729064046,
+        "auc_entropy_unknown_vs_forced": 0.48887684729064046,
+        "agreement_all": 0.86015625,
+        "per_stratum": {
+          "true": {
+            "n": 80,
+            "conflict": 0.0,
+            "all_agree": 1.0,
+            "pred_false_rate": 0.0,
+            "pred_unknown_rate": 0.0
+          },
+          "false": {
+            "n": 500,
+            "conflict": 0.03425,
+            "all_agree": 0.82,
+            "pred_false_rate": 0.96525,
+            "pred_unknown_rate": 0.03475
+          },
+          "unknown_true": {
+            "n": 350,
+            "conflict": 0.028214285714285713,
+            "all_agree": 0.88,
+            "pred_false_rate": 0.030357142857142857,
+            "pred_unknown_rate": 0.9660714285714286
+          },
+          "unknown_false": {
+            "n": 350,
+            "conflict": 0.03785714285714286,
+            "all_agree": 0.8657142857142858,
+            "pred_false_rate": 0.04428571428571428,
+            "pred_unknown_rate": 0.955
+          }
+        },
+        "override_0.0": {
+          "forced_unknown_rate": 0.15517241379310345,
+          "unknown_abstain_rate": 0.12714285714285714
+        },
+        "override_0.25": {
+          "forced_unknown_rate": 0.02413793103448276,
+          "unknown_abstain_rate": 0.037142857142857144
+        },
+        "override_0.5": {
+          "forced_unknown_rate": 0.0,
+          "unknown_abstain_rate": 0.0
+        }
+      },
+      {
+        "seed": 1,
+        "n_groups": 1280,
+        "k": 8,
+        "conflict_mean": 0.1732421875,
+        "conflict_unknown": 0.2075,
+        "conflict_forced": 0.13189655172413794,
+        "entropy_mean": 0.34882140772242515,
+        "auc_conflict_unknown_vs_forced": 0.6397487684729064,
+        "auc_entropy_unknown_vs_forced": 0.6410135467980296,
+        "agreement_all": 0.353125,
+        "per_stratum": {
+          "true": {
+            "n": 80,
+            "conflict": 0.0359375,
+            "all_agree": 0.8375,
+            "pred_false_rate": 0.0,
+            "pred_unknown_rate": 0.0578125
+          },
+          "false": {
+            "n": 500,
+            "conflict": 0.14725,
+            "all_agree": 0.44,
+            "pred_false_rate": 0.81725,
+            "pred_unknown_rate": 0.17825
+          },
+          "unknown_true": {
+            "n": 350,
+            "conflict": 0.19,
+            "all_agree": 0.27714285714285714,
+            "pred_false_rate": 0.16071428571428573,
+            "pred_unknown_rate": 0.6557142857142857
+          },
+          "unknown_false": {
+            "n": 350,
+            "conflict": 0.225,
+            "all_agree": 0.19428571428571428,
+            "pred_false_rate": 0.42,
+            "pred_unknown_rate": 0.5164285714285715
+          }
+        },
+        "override_0.0": {
+          "forced_unknown_rate": 0.5051724137931034,
+          "unknown_abstain_rate": 0.7642857142857142
+        },
+        "override_0.25": {
+          "forced_unknown_rate": 0.1793103448275862,
+          "unknown_abstain_rate": 0.29428571428571426
+        },
+        "override_0.5": {
+          "forced_unknown_rate": 0.0,
+          "unknown_abstain_rate": 0.0
+        }
+      },
+      {
+        "seed": 2,
+        "n_groups": 1280,
+        "k": 8,
+        "conflict_mean": 0.13291015625,
+        "conflict_unknown": 0.15964285714285714,
+        "conflict_forced": 0.10064655172413793,
+        "entropy_mean": 0.2785358600993185,
+        "auc_conflict_unknown_vs_forced": 0.6176810344827586,
+        "auc_entropy_unknown_vs_forced": 0.6191761083743843,
+        "agreement_all": 0.4640625,
+        "per_stratum": {
+          "true": {
+            "n": 80,
+            "conflict": 0.025,
+            "all_agree": 0.8375,
+            "pred_false_rate": 0.0,
+            "pred_unknown_rate": 0.075
+          },
+          "false": {
+            "n": 500,
+            "conflict": 0.11275,
+            "all_agree": 0.552,
+            "pred_false_rate": 0.85,
+            "pred_unknown_rate": 0.14575
+          },
+          "unknown_true": {
+            "n": 350,
+            "conflict": 0.18,
+            "all_agree": 0.32,
+            "pred_false_rate": 0.19214285714285714,
+            "pred_unknown_rate": 0.6064285714285714
+          },
+          "unknown_false": {
+            "n": 350,
+            "conflict": 0.1392857142857143,
+            "all_agree": 0.39714285714285713,
+            "pred_false_rate": 0.5442857142857143,
+            "pred_unknown_rate": 0.38392857142857145
+          }
+        },
+        "override_0.0": {
+          "forced_unknown_rate": 0.4086206896551724,
+          "unknown_abstain_rate": 0.6414285714285715
+        },
+        "override_0.25": {
+          "forced_unknown_rate": 0.11551724137931034,
+          "unknown_abstain_rate": 0.19
+        },
+        "override_0.5": {
+          "forced_unknown_rate": 0.0,
+          "unknown_abstain_rate": 0.0
+        }
+      },
+      {
+        "seed": 3,
+        "n_groups": 1280,
+        "k": 8,
+        "conflict_mean": 0.14228515625,
+        "conflict_unknown": 0.18267857142857144,
+        "conflict_forced": 0.0935344827586207,
+        "entropy_mean": 0.2881687410088495,
+        "auc_conflict_unknown_vs_forced": 0.6590233990147785,
+        "auc_entropy_unknown_vs_forced": 0.659646551724138,
+        "agreement_all": 0.46484375,
+        "per_stratum": {
+          "true": {
+            "n": 80,
+            "conflict": 0.0328125,
+            "all_agree": 0.8625,
+            "pred_false_rate": 0.0,
+            "pred_unknown_rate": 0.0546875
+          },
+          "false": {
+            "n": 500,
+            "conflict": 0.10325,
+            "all_agree": 0.586,
+            "pred_false_rate": 0.86725,
+            "pred_unknown_rate": 0.13025
+          },
+          "unknown_true": {
+            "n": 350,
+            "conflict": 0.16892857142857143,
+            "all_agree": 0.37714285714285717,
+            "pred_false_rate": 0.16357142857142856,
+            "pred_unknown_rate": 0.7167857142857142
+          },
+          "unknown_false": {
+            "n": 350,
+            "conflict": 0.19642857142857142,
+            "all_agree": 0.2885714285714286,
+            "pred_false_rate": 0.4203571428571429,
+            "pred_unknown_rate": 0.5403571428571429
+          }
+        },
+        "override_0.0": {
+          "forced_unknown_rate": 0.3758620689655172,
+          "unknown_abstain_rate": 0.6671428571428571
+        },
+        "override_0.25": {
+          "forced_unknown_rate": 0.12758620689655173,
+          "unknown_abstain_rate": 0.26
+        },
+        "override_0.5": {
+          "forced_unknown_rate": 0.0,
+          "unknown_abstain_rate": 0.0
+        }
+      },
+      {
+        "seed": 4,
+        "n_groups": 1280,
+        "k": 8,
+        "conflict_mean": 0.14658203125,
+        "conflict_unknown": 0.16982142857142857,
+        "conflict_forced": 0.11853448275862069,
+        "entropy_mean": 0.2983047348954669,
+        "auc_conflict_unknown_vs_forced": 0.5981231527093597,
+        "auc_entropy_unknown_vs_forced": 0.5981650246305419,
+        "agreement_all": 0.434375,
+        "per_stratum": {
+          "true": {
+            "n": 80,
+            "conflict": 0.03125,
+            "all_agree": 0.8875,
+            "pred_false_rate": 0.0,
+            "pred_unknown_rate": 0.04375
+          },
+          "false": {
+            "n": 500,
+            "conflict": 0.1325,
+            "all_agree": 0.486,
+            "pred_false_rate": 0.8055,
+            "pred_unknown_rate": 0.1925
+          },
+          "unknown_true": {
+            "n": 350,
+            "conflict": 0.1717857142857143,
+            "all_agree": 0.36857142857142855,
+            "pred_false_rate": 0.15464285714285714,
+            "pred_unknown_rate": 0.6482142857142857
+          },
+          "unknown_false": {
+            "n": 350,
+            "conflict": 0.16785714285714284,
+            "all_agree": 0.32285714285714284,
+            "pred_false_rate": 0.4925,
+            "pred_unknown_rate": 0.4328571428571429
+          }
+        },
+        "override_0.0": {
+          "forced_unknown_rate": 0.4586206896551724,
+          "unknown_abstain_rate": 0.6542857142857142
+        },
+        "override_0.25": {
+          "forced_unknown_rate": 0.16206896551724137,
+          "unknown_abstain_rate": 0.22714285714285715
+        },
+        "override_0.5": {
+          "forced_unknown_rate": 0.0,
+          "unknown_abstain_rate": 0.0
+        }
+      }
+    ],
+    "auc_conflict_unknown_vs_forced": {
+      "mean": 0.6006906403940887,
+      "std": 0.06656920817803313,
+      "values": [
+        0.48887684729064046,
+        0.6397487684729064,
+        0.6176810344827586,
+        0.6590233990147785,
+        0.5981231527093597
+      ]
+    },
+    "auc_entropy_unknown_vs_forced": {
+      "mean": 0.6013756157635468,
+      "std": 0.06698844283708595,
+      "values": [
+        0.48887684729064046,
+        0.6410135467980296,
+        0.6191761083743843,
+        0.659646551724138,
+        0.5981650246305419
+      ]
+    },
+    "conflict_unknown": {
+      "mean": 0.15053571428571427,
+      "std": 0.068079405731057,
+      "values": [
+        0.033035714285714286,
+        0.2075,
+        0.15964285714285714,
+        0.18267857142857144,
+        0.16982142857142857
+      ]
+    },
+    "conflict_forced": {
+      "mean": 0.09482758620689655,
+      "std": 0.039484087935008114,
+      "values": [
+        0.029525862068965517,
+        0.13189655172413794,
+        0.10064655172413793,
+        0.0935344827586207,
+        0.11853448275862069
+      ]
+    }
+  },
+  "tiny_balanced": {
+    "seeds": [
+      {
+        "seed": 0,
+        "n_groups": 1280,
+        "k": 8,
+        "conflict_mean": 0.1412109375,
+        "conflict_unknown": 0.1757142857142857,
+        "conflict_forced": 0.09956896551724138,
+        "entropy_mean": 0.28830739976413455,
+        "auc_conflict_unknown_vs_forced": 0.6334766009852216,
+        "auc_entropy_unknown_vs_forced": 0.6335344827586207,
+        "agreement_all": 0.4578125,
+        "per_stratum": {
+          "true": {
+            "n": 80,
+            "conflict": 0.003125,
+            "all_agree": 0.975,
+            "pred_false_rate": 0.0,
+            "pred_unknown_rate": 0.003125
+          },
+          "false": {
+            "n": 500,
+            "conflict": 0.115,
+            "all_agree": 0.518,
+            "pred_false_rate": 0.8225,
+            "pred_unknown_rate": 0.1765
+          },
+          "unknown_true": {
+            "n": 350,
+            "conflict": 0.15464285714285714,
+            "all_agree": 0.4,
+            "pred_false_rate": 0.10392857142857143,
+            "pred_unknown_rate": 0.7103571428571429
+          },
+          "unknown_false": {
+            "n": 350,
+            "conflict": 0.19678571428571429,
+            "all_agree": 0.31142857142857144,
+            "pred_false_rate": 0.24821428571428572,
+            "pred_unknown_rate": 0.6946428571428571
+          }
+        },
+        "override_0.0": {
+          "forced_unknown_rate": 0.4189655172413793,
+          "unknown_abstain_rate": 0.6442857142857142
+        },
+        "override_0.25": {
+          "forced_unknown_rate": 0.11551724137931034,
+          "unknown_abstain_rate": 0.26857142857142857
+        },
+        "override_0.5": {
+          "forced_unknown_rate": 0.0,
+          "unknown_abstain_rate": 0.0
+        }
+      },
+      {
+        "seed": 1,
+        "n_groups": 1280,
+        "k": 8,
+        "conflict_mean": 0.03076171875,
+        "conflict_unknown": 0.03857142857142857,
+        "conflict_forced": 0.021336206896551725,
+        "entropy_mean": 0.06521889211380552,
+        "auc_conflict_unknown_vs_forced": 0.515871921182266,
+        "auc_entropy_unknown_vs_forced": 0.515871921182266,
+        "agreement_all": 0.8703125,
+        "per_stratum": {
+          "true": {
+            "n": 80,
+            "conflict": 0.0,
+            "all_agree": 1.0,
+            "pred_false_rate": 0.0,
+            "pred_unknown_rate": 0.0
+          },
+          "false": {
+            "n": 500,
+            "conflict": 0.02475,
+            "all_agree": 0.866,
+            "pred_false_rate": 0.97375,
+            "pred_unknown_rate": 0.02625
+          },
+          "unknown_true": {
+            "n": 350,
+            "conflict": 0.04357142857142857,
+            "all_agree": 0.8428571428571429,
+            "pred_false_rate": 0.05035714285714286,
+            "pred_unknown_rate": 0.9421428571428572
+          },
+          "unknown_false": {
+            "n": 350,
+            "conflict": 0.03357142857142857,
+            "all_agree": 0.8742857142857143,
+            "pred_false_rate": 0.0425,
+            "pred_unknown_rate": 0.9564285714285714
+          }
+        },
+        "override_0.0": {
+          "forced_unknown_rate": 0.11551724137931034,
+          "unknown_abstain_rate": 0.14142857142857143
+        },
+        "override_0.25": {
+          "forced_unknown_rate": 0.015517241379310345,
+          "unknown_abstain_rate": 0.06
+        },
+        "override_0.5": {
+          "forced_unknown_rate": 0.0,
+          "unknown_abstain_rate": 0.0
+        }
+      },
+      {
+        "seed": 2,
+        "n_groups": 1280,
+        "k": 8,
+        "conflict_mean": 0.165625,
+        "conflict_unknown": 0.20357142857142857,
+        "conflict_forced": 0.11982758620689656,
+        "entropy_mean": 0.3297637760962423,
+        "auc_conflict_unknown_vs_forced": 0.6417216748768473,
+        "auc_entropy_unknown_vs_forced": 0.643518472906404,
+        "agreement_all": 0.39375,
+        "per_stratum": {
+          "true": {
+            "n": 80,
+            "conflict": 0.0046875,
+            "all_agree": 0.975,
+            "pred_false_rate": 0.0,
+            "pred_unknown_rate": 0.0046875
+          },
+          "false": {
+            "n": 500,
+            "conflict": 0.13825,
+            "all_agree": 0.448,
+            "pred_false_rate": 0.82175,
+            "pred_unknown_rate": 0.17725
+          },
+          "unknown_true": {
+            "n": 350,
+            "conflict": 0.17464285714285716,
+            "all_agree": 0.35714285714285715,
+            "pred_false_rate": 0.11928571428571429,
+            "pred_unknown_rate": 0.7339285714285714
+          },
+          "unknown_false": {
+            "n": 350,
+            "conflict": 0.2325,
+            "all_agree": 0.22,
+            "pred_false_rate": 0.31535714285714284,
+            "pred_unknown_rate": 0.6289285714285714
+          }
+        },
+        "override_0.0": {
+          "forced_unknown_rate": 0.4793103448275862,
+          "unknown_abstain_rate": 0.7114285714285714
+        },
+        "override_0.25": {
+          "forced_unknown_rate": 0.13448275862068965,
+          "unknown_abstain_rate": 0.31142857142857144
+        },
+        "override_0.5": {
+          "forced_unknown_rate": 0.0,
+          "unknown_abstain_rate": 0.0
+        }
+      },
+      {
+        "seed": 3,
+        "n_groups": 1280,
+        "k": 8,
+        "conflict_mean": 0.10029296875,
+        "conflict_unknown": 0.12071428571428572,
+        "conflict_forced": 0.07564655172413794,
+        "entropy_mean": 0.22626950904760773,
+        "auc_conflict_unknown_vs_forced": 0.6059704433497537,
+        "auc_entropy_unknown_vs_forced": 0.6060369458128079,
+        "agreement_all": 0.53828125,
+        "per_stratum": {
+          "true": {
+            "n": 80,
+            "conflict": 0.009375,
+            "all_agree": 0.95,
+            "pred_false_rate": 0.0,
+            "pred_unknown_rate": 0.06875
+          },
+          "false": {
+            "n": 500,
+            "conflict": 0.08625,
+            "all_agree": 0.606,
+            "pred_false_rate": 0.86725,
+            "pred_unknown_rate": 0.12925
+          },
+          "unknown_true": {
+            "n": 350,
+            "conflict": 0.14357142857142857,
+            "all_agree": 0.37142857142857144,
+            "pred_false_rate": 0.24678571428571427,
+            "pred_unknown_rate": 0.5385714285714286
+          },
+          "unknown_false": {
+            "n": 350,
+            "conflict": 0.09785714285714285,
+            "all_agree": 0.5142857142857142,
+            "pred_false_rate": 0.5907142857142857,
+            "pred_unknown_rate": 0.3357142857142857
+          }
+        },
+        "override_0.0": {
+          "forced_unknown_rate": 0.34655172413793106,
+          "unknown_abstain_rate": 0.5571428571428572
+        },
+        "override_0.25": {
+          "forced_unknown_rate": 0.07413793103448275,
+          "unknown_abstain_rate": 0.10714285714285714
+        },
+        "override_0.5": {
+          "forced_unknown_rate": 0.0,
+          "unknown_abstain_rate": 0.0
+        }
+      },
+      {
+        "seed": 4,
+        "n_groups": 1280,
+        "k": 8,
+        "conflict_mean": 0.13623046875,
+        "conflict_unknown": 0.1755357142857143,
+        "conflict_forced": 0.08879310344827586,
+        "entropy_mean": 0.2882485532366101,
+        "auc_conflict_unknown_vs_forced": 0.6657931034482758,
+        "auc_entropy_unknown_vs_forced": 0.6683990147783251,
+        "agreement_all": 0.453125,
+        "per_stratum": {
+          "true": {
+            "n": 80,
+            "conflict": 0.03125,
+            "all_agree": 0.8875,
+            "pred_false_rate": 0.0,
+            "pred_unknown_rate": 0.053125
+          },
+          "false": {
+            "n": 500,
+            "conflict": 0.098,
+            "all_agree": 0.578,
+            "pred_false_rate": 0.8835,
+            "pred_unknown_rate": 0.113
+          },
+          "unknown_true": {
+            "n": 350,
+            "conflict": 0.2042857142857143,
+            "all_agree": 0.24857142857142858,
+            "pred_false_rate": 0.25357142857142856,
+            "pred_unknown_rate": 0.53
+          },
+          "unknown_false": {
+            "n": 350,
+            "conflict": 0.1467857142857143,
+            "all_agree": 0.38,
+            "pred_false_rate": 0.6003571428571428,
+            "pred_unknown_rate": 0.33107142857142857
+          }
+        },
+        "override_0.0": {
+          "forced_unknown_rate": 0.3793103448275862,
+          "unknown_abstain_rate": 0.6857142857142857
+        },
+        "override_0.25": {
+          "forced_unknown_rate": 0.09655172413793103,
+          "unknown_abstain_rate": 0.2257142857142857
+        },
+        "override_0.5": {
+          "forced_unknown_rate": 0.0,
+          "unknown_abstain_rate": 0.0
+        }
+      }
+    ],
+    "auc_conflict_unknown_vs_forced": {
+      "mean": 0.6125667487684728,
+      "std": 0.05812417181284074,
+      "values": [
+        0.6334766009852216,
+        0.515871921182266,
+        0.6417216748768473,
+        0.6059704433497537,
+        0.6657931034482758
+      ]
+    },
+    "auc_entropy_unknown_vs_forced": {
+      "mean": 0.6134721674876846,
+      "std": 0.05895618312965077,
+      "values": [
+        0.6335344827586207,
+        0.515871921182266,
+        0.643518472906404,
+        0.6060369458128079,
+        0.6683990147783251
+      ]
+    },
+    "conflict_unknown": {
+      "mean": 0.14282142857142857,
+      "std": 0.0655734612974686,
+      "values": [
+        0.1757142857142857,
+        0.03857142857142857,
+        0.20357142857142857,
+        0.12071428571428572,
+        0.1755357142857143
+      ]
+    },
+    "conflict_forced": {
+      "mean": 0.08103448275862069,
+      "std": 0.037086190364542075,
+      "values": [
+        0.09956896551724138,
+        0.021336206896551725,
+        0.11982758620689656,
+        0.07564655172413794,
+        0.08879310344827586
+      ]
+    }
+  }
+}

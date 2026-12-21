@@ -1,0 +1,40 @@
+{
+  "out": "research\\results\\e3_pilot",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 12,
+  "patience": 3,
+  "batch_size": 128,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "width": 128,
+  "layers": 6,
+  "heads": 4,
+  "ff_width": 512,
+  "dropout": 0.05,
+  "aux_weight": 0.5,
+  "n5_posets": 3000,
+  "n6_posets": 4000,
+  "n7_test": 1500,
+  "train_open": 5000,
+  "train_closed": 4500,
+  "val_open": 400,
+  "val_closed": 400,
+  "test_per_label": 700,
+  "n7_per_label": 500,
+  "smoke": false,
+  "device": "cuda",
+  "train_size": 23994,
+  "val_size": 1995,
+  "test_size": 3500,
+  "test7_size": 1500,
+  "treatment_aux_counts": [
+    4998,
+    1685,
+    3313,
+    4998
+  ]
+}

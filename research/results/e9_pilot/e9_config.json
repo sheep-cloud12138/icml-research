@@ -1,0 +1,27 @@
+{
+  "out": "research\\results\\e9_pilot",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 15,
+  "patience": 3,
+  "batch_size": 128,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "width": 128,
+  "layers": 6,
+  "heads": 4,
+  "ff_width": 512,
+  "dropout": 0.05,
+  "train_per_label": 1000,
+  "e8_repeats": 250,
+  "e8_max_per_poset": 400,
+  "device": "cuda",
+  "train_size": 6000,
+  "val_size": 1160,
+  "e1e_test_size": 2100,
+  "e8_test_size": 1300,
+  "data_seconds": 3.3069065999879967
+}

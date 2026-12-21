@@ -1,0 +1,32 @@
+{
+  "checkpoint": "results\\orbit_mtp_seed0_steps600_L2_d128_decoy0_cfact_v2.pt",
+  "task": "orbit",
+  "projection": {
+    "rank4": {
+      "original_accuracy": 0.177734375,
+      "probe_subspace_accuracy": 0.169921875,
+      "random_subspace_accuracy": 0.1728515625,
+      "probe_minus_random_drop": 0.0029296875
+    },
+    "rank8": {
+      "original_accuracy": 0.177734375,
+      "probe_subspace_accuracy": 0.1806640625,
+      "random_subspace_accuracy": 0.1748046875,
+      "probe_minus_random_drop": -0.005859375
+    }
+  },
+  "prefix_patch": {
+    "layer1": {
+      "valid_goal_patch_change": 0.146484375,
+      "random_goal_patch_change": 0.0810546875,
+      "valid_minus_random_patch_change": 0.0654296875,
+      "patched_valid_goal_first_step_acc": 0.1640625
+    },
+    "layer2": {
+      "valid_goal_patch_change": 0.146484375,
+      "random_goal_patch_change": 0.0810546875,
+      "valid_minus_random_patch_change": 0.0654296875,
+      "patched_valid_goal_first_step_acc": 0.1640625
+    }
+  }
+}

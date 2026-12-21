@@ -1,0 +1,40 @@
+\begin{table*}[t]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\input{sections/tab_name_training}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\input{sections/tab_boundaries}
+\end{minipage}
+\vspace{0.6em}
+
+\begin{minipage}[t]{0.48\textwidth}
+\footnotesize\raggedright
+\textbf{What E70 changes.} E70 is a bridge test, not a naturalistic benchmark.
+It re-renders the clean four-element folds in English and fine-tunes Pythia-70M
+under the same four corners. With canonical facts and random names, $\CR$
+reaches only $0.406$ balanced and $0.373$ \Unk{} recall. Canonical names recover
+$0.69$--$0.70$ balanced, with \Unk{} recall $0.504$ for $\RC$ and $0.661$ for
+$\CC$. The RC$-$CR balanced gap is $0.288$ $[0.181,0.391]$; the \Unk{} gap is
+$0.131$ $[-0.208,0.338]$, so the balanced-accuracy switch is stable but the
+\Unk{} gain is not uniform across folds. Changing only the surface language
+moves the stable advantage from fact order to entity names. This does not show
+that English reasoning is impossible, nor that canonicalization can never help.
+It shows that the symbolic $\CR$ recipe cannot be transferred without
+re-identifying which coordinate carries binding.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\footnotesize\raggedright
+\textbf{What E71 rules out.} E71 closes the obvious training-time loophole for
+ProofWriter: instead of randomizing names during training and canonicalizing at
+inference, it trains with graph-order canonical names and evaluates that same
+interface. Canonical names with canonical order reach $0.616$ balanced and
+$0.058$ \Unk{} recall; canonical names with random order reach $0.605/0.081$.
+\False{} recall remains $0.922$. The \Unk{} gain over random names ($0.011$) is
+not a usable decision boundary. The remaining explanation is a closed-world
+prior associated with the natural-language protocol, not a simple train--test
+name mismatch. This is a boundary, not a causal proof.
+\end{minipage}
+\end{table*}

@@ -1,0 +1,889 @@
+1. Introduction
+Large vanilla transformers [CITATION] trained
+for next-token prediction have been successfully applied
+to a wide range of applications such as natural language
+
+Observations
+Actions
+Figure 1. An agent is trained on random walks in an aliased room
+with no reward and unknown layout. At test time, given a novel
+random walk (in fuchsia), it has to find a shortest path (in red)
+between room positions A and B. While a vanilla transformer
+solves this path planning problem with forward rollouts, which can
+be exponentially expensive due to aliasing, our transformer variant
+pairs its learned cognitive map with an external solver.
+processing [CITATION],
+text-conditioned image generation [CITATION], re-
+inforcement learning [CITATION], and code writing
+[CITATION]. These large language models (LLMs)
+also exhibit emergent abilities [CITATION], among
+which is their capacity to in-context learn (ICL), i.e., to
+adapt to a new task at inference time given a few exam-
+ples [CITATION]. However, these models suffer
+from shortcomings that prevent them from being used for
+planning [CITATION].
+Herein, we consider a suite of partially observed environ-
+ments (POEs) [CITATION] where the agent receives
+perceptually aliased observations as it navigates; and can-
+not deterministically recover its spatial positions from its
+observations. Path planning in these POEs is hard: the
+planner has to disambiguate aliasing to locate itself, which
+requires modeling its history of observations and actions.
+Path planning in POEs is particularly hard for LLMs, as
+these models do not learn an interpretable cognitive map
+[CITATION]—i.e. an
+action-conditioned latent graph modeling the POE dynamics
+[CITATION]—which can be flexibly queried.
+Example of a path planning problem in a POE that a
+vanilla transformer cannot solve: We consider the par-
+tially observed 15 × 20 room in Fig.1, which only contains
+four unique observations. The room also has global aliasing:
+
+the 4 × 4 patch with a black border appears twice. An agent
+executes a series of discrete actions, each action leading
+to a discrete observation. The agent does not have access
+to any reward or to the room layout. If an action takes an
+agent to an invalid location (e.g. the agent hits a wall), the
+action is executed but the agent remains in place. At test
+time, the agent wants to find a shortest path (in red) between
+two room positions (A and B) it has been to. A transformer
+trained to predict the next observation given the history of
+past observations and actions can only perform forward roll-
+outs, which, due to aliasing, (a) scale exponentially in the ℓ1
+distance between A and B (b) prevents it from even knowing
+when it reaches the target B.
+In this paper, we propose the transformer with discrete bot-
+tleneck(s), TDB, which adds a single, or multiple, discrete
+bottleneck(s) [CITATION] on top of a trans-
+former to compress the transformer outputs into a finite
+number of latent codes. We train TDB with an augmented
+objective, then extract a cognitive map (Whittington et al.,
+2022; [AUTHOR] et al., 2021) from its active bottleneck(s) in-
+dices. First, we demonstrate that, on aliased rooms, on
+aliased cubes with non-Euclidean dynamics, and on visually
+rich 3D environments [CITATION], these learned
+cognitive maps (a) disambiguate aliasing (b) nearly recover
+the ground truth dynamics and (c) can be paired with exter-
+nal solvers to solve path planning problems—like the one
+in Fig.1. Consequently, TDB (a) retains the nearly perfect
+predictive abilities of vanilla transformers and LSTMs, (b)
+solves (constrained) path planning problems exponentially
+faster. Second, we show that a TDB extracts an interpretable
+latent graph from a text dataset [CITATION] while
+achieving higher test accuracies than vanilla sequence mod-
+els. Finally, when exploring a new POE at test time, TDB
+can (a) in-context predict the next observation given his-
+tory (b) solve in-context path planning problems (c) learn
+accurate in-context cognitive maps.
+The rest of this paper is organized as follows. Sec.2 dis-
+cusses related work. Sec.3 details our proposed TDB model.
+Finally, Sec.4 compares our method with vanilla transformer
+and LSTM in a variety of navigation and text experiments.
+2. Related Work
+Planning with LLMs: Despite their success on simple
+benchmarks including maths [CITATION] and log-
+ics [CITATION], growing evidence suggests
+that LLMs performance collapse on benchmarks that re-
+quire stronger planning skills [CITATION].
+While Pallagani et al. [CITATION] finetune LLMs for planning,
+Guan et al. [CITATION] extract an approximate world model with
+LLMs, then further refine it with an external planner.
+Interpretable circuits: Some works try to reverse-engineer
+LLMs to extract interpretable circuits, i.e., internal struc-
+tures that drive certain model behaviors (Elhage et al., 2021;
+Olsson et al., 2022; Nanda et al., 2023). While circuit anal-
+ysis can be performed at scale [CITATION], it is
+labor intensive [CITATION], and does not extract
+explicit structures to solve planning or navigation tasks.
+Decision transformers: Decision transformers (Chen et al.,
+2021a) abstract reinforcement learning (RL) as sequence
+modeling: they can play Atari games and stack blocks with a
+robot arm [CITATION]. However, they only have been
+applied to shortest path problems on small graphs with 20
+nodes. Decision transformers have also access to a reward,
+which reveals information about the environment. They
+would struggle to solve the shortest path in Fig.1, where
+aliasing is high and no external reward is provided.
+Learning spatial representations and world models
+in POEs: Fraccaro et al. [CITATION] propose an action-
+conditioned generative model that uses a spatial memory to
+store disentangled spatial and visual representations. When
+tested in 2D and 3D POEs, their model is able to correctly
+predict future observations given future actions, over hun-
+dreds of timesteps. Similarly, Guo et al. [CITATION] learns a
+forward model in latent space to predict future latent repre-
+sentations from current latent representations. The authors
+use the model uncertainty as an intrinsic reward to solve
+hard exploration tasks in POEs. However, both works (a)
+do not try to extract interpretable world models of their
+environments and (b) do not solve planning problems at
+inference time in highly aliased environments. In a recent
+work, Lamb et al. [CITATION] use a discrete bottleneck on top
+of a visual encoder. The authors showed that a multi-step
+inverse dynamics loss can be used to learn control-sufficient
+representations that discard visual distractors. They also
+build a transition graph from the learned representation they
+use to solve navigation tasks. However, the authors consider
+fully visible settings and learn representations for each ob-
+servation by discarding the history: their approach would
+not solve the shortest path problem in Fig.1 or in Section 4,
+where the observations are highly aliased.
+Clone-structured causal graphs (CSCGs): CSCG
+[CITATION] is an interpretable probabilistic model
+that learns cognitive maps in aliased POEs and solves path
+planning tasks. However, CSCGs learn a block-sparse tran-
+sition matrix over a large latent space via the expectation-
+maximization (EM) algorithm [CITATION]. This
+large transition matrix occupies a large amount of memory
+and limits CSCGs’ scalability—see Appendix B.1 for a de-
+tailed discussion. CSCGs would also struggle to solve the
+ICL experiments in Sec.4.5 without an external algorithm—
+see Swaminathan et al. [CITATION]. In contrast, the transformer
+variant we introduce in this paper, TDB, builds this same
+transition matrix sparsely, via local counts. Appendix B.2
+
+discusses a CSCG-inspired variant of our proposed model.
+QMDP-Net: The QMDP-Net [CITATION] is a
+neural network architecture for planning in POE with aliased
+observations. QMDP-Net assumes that the agent has access
+to (a) a map of its environment, (b) a goal defined in an
+unaliased way, (c) an initial aliased observation. During
+training, QMDP-net has access to expert trajectories that go
+from the initial state to the known goal. The agent is then
+trained via behavioral cloning on these expert trajectories. In
+contrast, our proposed TDB never has access to a cognitive
+map of its unknown environment. It builds a map after
+training, from the transformer quantized representations.
+Second, aliasing is never broken for TDB: it never has access
+to unaliased goal states. Third, our TDB model is trained to
+predict the next observation on random walks in an unknown
+environment. In fact, during training, TDB does not know
+that it will be asked to solve planning problems at test time.
+3. A Path Planning-Compatible Transformer
+3.1. Problem statement
+Problem: We consider an agent executing a series of
+discrete actions a1, . . . , aN−1 with an ∈ {1, . . . , Nactions},
+e.g. walking in a room. As a result of each action, the
+agent receives a perceptually aliased observation (Chrisman,
+1992), resulting in the stream x1, . . . , xN . The agent does
+not have access to any reward at any time. Our goal is to
+(a) predict the next observation given the history of past
+observations and actions and (b) build a world model that
+disambiguates aliased observations and that can be called
+by an external planner to solve path planning tasks.
+Trajectory representation: We represent a trajectory
+τ = (x1, a1, . . . , aN−1, xN ) by alternating observations
+and actions. This representation allows us to consider the
+autoregressive objective of predicting the next observation
+given the history of past observations and actions:
+Lobs =
+N−1
+n=1
+Lobs(n) = −
+N−1
+n=1
+log p(xn+1|x1, a1, . . . , xn, an)
+(1)
+3.2. Predicting the next observation with a transformer
+We propose to train a vanilla transformer (Vaswani et al.,
+2017) to minimize Equation (1). To do so, we first map
+each categorical observation xn (resp. action an) of τ to a
+linear embedding Eobs(xn) ∈ RD
+(resp. Eact(an) ∈ RD
+).
+Second, we feed the sequence of input embeddings z =
+(Eobs(x1), Eact(a1), . . . , Eobs(xN ), Eact(aN )) to a trans-
+former with causal mask [CITATION], resulting
+in the output sequence (T1, . . . , T2N ). We only retain the
+outputs with even indices (T2, T4, . . . , T2N ): T2n ∈ RD
+is derived after applying the successive self-attention lay-
+ers to the intermediate representations of x1, a1, . . . , xn, an.
+Finally, a linear mapping applied to T2n returns the pre-
+dicted logits for the next observation xn+1. We display this
+transformer architecture in Fig.6, Appendix A.
+As we show in Sec.4, this transformer almost perfectly pre-
+dicts the next observation on a suite of perceptually aliased
+POEs. However, it can only solve the path planning problem
+in Fig.1 with forward rollouts, which have an exponential
+cost in the ℓ1 distance between the room positions A and B.
+3.3. A transformer with a discrete bottleneck
+To address these inherent limitations, we add a discrete
+bottleneck on top of a vanilla transformer, which compresses
+all the information needed to minimize Equation (1).
+After applying the causal transformer from Sec.3.2 to the
+sequence z of observations and actions embeddings, we now
+only extract the encodings with odd indices, which results
+in the stream (T1, T3, . . . , T2N−1): T2n−1 ∈ RD
+is derived
+from x1, a1, . . . , an−1, xn, but is not aware of the action
+an. We then apply vector quantization (Van Den Oord et al.,
+2017) and map each vector T2n−1, ∀n to the closest entry
+in a dictionary of latent codes D = (d1, . . . , dK), where
+dk ∈ RD
+, ∀k1
+. That is, we introduce the operator
+ϕ(y) = argmin
+k=1,...,K
+∥y − dk∥2
+2, ∀y. (2)
+The quantized output of T2n−1 is dϕ(T2n−1). Because T2n−1
+has not been exposed to an, we derive the next observations
+logits via f dϕ(T2n−1) ⊕ Eact(an)
+
+, where f is a two lay-
+ers MLP and ⊕ represents the concatenation operator. We
+refer to our proposed transformer with a discrete bottleneck
+as TDB, and visualize it in Figure 2.
+3.4. Augmenting the objective value
+The discrete bottleneck in Sec.3.3 introduces the additional
+objective term Lbot =
+PN
+n=1 Lbot(n) with
+Lbot(n) = ∥dϕ(e) − sg(e)∥2
+2 + β∥ sg dϕ(e)
+
+− e∥2
+2, (3)
+where e = T2n−1, β = 0.25 and sg the stop-gradient op-
+erator [CITATION]. However, we show
+in Fig.7, Appendix G, that a TDB trained with the simple
+objective Lobs + Lbot fails at disambiguating observations
+with identical neighbors. To allow the TDB to learn richer
+representations of the observations, we propose to augment
+the transformer objective via two solutions.
+Solution 1: Predicting the next S observations. At each
+timestep n, instead of only predicting the next observation—
+which corresponds to S = 1—we predict the next S obser-
+vations and replace the loss Lobs(n) in Equation (1) with
+We explored using Finite Scalar Quantization (FSQ) (Mentzer
+et al., 2023) as an alternative to vector quantization. While FSQ
+guarantees dense codebooks, we were unable to solve the challeng-
+ing in-context learning experiments in Section 4.5.
+
+Causal
+Transformer
+Embedder Vector quantizer Prediction MLP
+Figure 2. Our proposed transformer with a (single) discrete bottleneck. The respective linear embeddings of observations and actions go
+through a causal transformer. The observation outputs are compressed by the vector quantizer, then concatenated with the next action
+embedding in order to predict the next observation. Finally, a cognitive map of the environment is built from the active bottleneck indices.
+LS
+obs(n) = −
+S
+S−1
+s=0
+log p(xn+s+1|x1, a1, . . . , xn, an, . . . , an+s)
+(4)
+The model does not have access to any observation
+after xn: it only sees the S actions an, . . . , an+S−1.
+The logits of the observation xn+s+1 are predicted via
+f(s)
+dϕ(T2n−1) ⊕ Eact(an) ⊕ . . . ⊕ Eact(an+s)
+
+, where
+f(s)
+is a two-layers MLP. In Sec.4, we set S = 3.
+Solution 2: Predicting the next encoding. Our second
+solution is to predict future latent representations (Guo et al.,
+2022). We refer to the TDB described so far as a student
+network, with weights Θ, and introduce a teacher network
+[CITATION], with the same architecture and whose
+weights Θteacher
+are an exponential moving average of Θ. At
+each gradient update, we set Θteacher
+← αΘteacher
++(1−α)Θ,
+where α is the decay rate, which we fix to 0.99.
+The student network predicts both (a) the next observation
+and (b) the next teacher network’s quantized encoding. This
+introduces the objective term Lenc =
+PN−1
+n=1 Lenc with
+Lenc(n) = (5)
+g dϕ(T2n−1) ⊕ Eact(an)
+
+∥g dϕ(T2n−1) ⊕ Eact(an)
+
+∥2
+| {z }
+using Θ
+− sg
+
+
+
+
+
+dϕ(T2n+1)
+∥dϕ(T2n+1)∥2
+| {z }
+using Θteacher
+
+
+
+
+
+where g is a two-layer MLP with same hidden layer as f.
+3.5. Extension to multiple discrete bottlenecks
+TDB supports M > 1 discrete bottlenecks. Each bottle-
+neck induces its own (a) dictionary of latent codes D(i)
+=
+(d
+(i)
+1 , . . . , d
+(i)
+K ), (b) function ϕ(i)
+which acts as in Equa-
+tion (2) and (c) objective L
+(i)
+bot. The transformer output
+T2n−1 passes through the discrete bottlenecks in parallel:
+the ith bottleneck returns the latent code d
+(i)
+ϕ(i)(T2n−1)
+. We
+get back to the previous case by defining (a) dϕ(T2n−1) =
+⊕M
+i=1d
+(i)
+ϕ(i)(T2n−1)
+and (b) Lbot =
+PM
+i=1 L
+(i)
+bot. As we show
+in Sec.4, multiple discrete bottlenecks make training faster
+and sometimes better. However, Appendix F introduces
+a disentanglement metric which shows that the represen-
+tations learned by multiple discrete bottlenecks are highly
+redundant and not disentangled.
+3.6. Learning a cognitive map from bottleneck indices
+When we use a single bottleneck, TDB maps each obser-
+vation xn to the latent code index sn = ϕ(T2n−1) ∈
+{1, . . . , K}. We define a count tensor C which counts the
+empirical latent transitions: Cijk =
+P
+(sn,an,sn+1) 1(sn =
+i, an = j, sn+1 = k). We then threshold C to build an
+action-augmented empirical transition graph G. That is,
+G has an edge between the vertices i and k with the ac-
+tion j∗
+= argmaxj Cijk iff. Cij∗k ≥ tratio · c∗
+, where
+c∗
+= maxijk Cijk and tratio is a threshold. This edge indi-
+cates that the action j∗
+leads from the latent node i to the
+latent node k a large number of times.
+In practice (a) we use multiple discrete bottlenecks (see
+Sec.3.5) and cluster the bottleneck indices using the Ham-
+ming distance with a threshold dHamming and (b) we map
+each discarded node of C to a retained node in G so that we
+can solve all the path planning problems in Sec.4. We detail
+(a) and (b) in Appendix C. As a result, each node in G is
+paired with a collection of tuples of bottleneck indices.
+G is a cognitive map of the agent’s environment which (a)
+is interpretable, (b) is action-conditioned, hence, models the
+agent’s dynamics, and (c) can be paired with an external
+planner to solve path planning problems—see Sec.4. In
+particular, we show in Sec.4.2 that it can be used to solve
+the motivation example from Sec.1.
+3.7. Why does TDB learn an accurate map?
+The TDB latent index ϕ(T2n−1) associated with an observa-
+tion xn given its history corresponds to a node in the latent
+graph G in Sec.3.6. For G to correctly model the environ-
+ment’s dynamics, when this node is active, the agent must
+always be at the same ground truth spatial position.
+
+Method TestAccu (%) ↑ ImpFallback (%) ↑ RatioSP ↓ NormGED ↓
+Vanilla transformer 99.00 (0.01) 29.53 (0.75) 16.82 (0.92) —
+Vanilla LSTM 98.85 (0.01) 31.97 (0.66) 16.81 (0.83) —
+TDB(S = 1, M = 1) 98.94 (0.05) 6.61 (0.53) 1.00 (0.00) 0.532 (0.005)
+TDB(S = 1, enc, M = 1) 98.74 (0.04) 99.20 (0.20) 1.00 (0.00) 0.118 (0.022)
+TDB(S = 3, M = 1) 99.06 (0.01) 99.55 (0.13) 1.00 (0.00) 0.124 (0.019)
+TDB(S = 3, M = 4) 99.00 (0.01) 96.59 (0.15) 1.00 (0.00) 0.186 (0.018)
+Table 1. Results averaged over 10 aliased 15 × 20 rooms with O = 4 observations. See main text for a description of the metrics. Arrows
+pointing up (down) indicate that higher (lower) is better. Our TDB with either multi-step objective or next encoding prediction (a) retains
+the nearly perfect test accuracy of vanilla sequence models, (b) consistently solves the shortest paths problems when paired with an
+external solver—while both transformer or LSTM catastrophically fail—(c) learns cognitive maps nearly isomorphic to the ground truth.
+dϕ(T2n−1) does not know the next action an; and compresses
+all the information needed to minimize the loss at the nth
+step. When TDB predicts the next observation, dϕ(T2n−1)
+must then encode the next observation that each next possi-
+ble action leads to. As we show in Appendix G, dϕ(T2n−1)
+may not disambiguate distinct spatial positions with identi-
+cal neighbors. When TDB predicts the next S observations
+(Solution 1, Sec.3.4), dϕ(T2n−1) must now encode all the
+observations xn+s, 1 ≤ s ≤ S, that each sequence of S
+actions leads to. For a large S, the latent index ϕ(T2n−1)
+is encouraged to only be active at a unique spatial location.
+An alternative approach is to augment dϕ(T2n−1) so that it
+compresses all its neighbors’ encoding (Solution 2).
+4. Computational Results
+We assess the performance of our proposed TDB on four
+experiments: (a) synthetic 2D aliased rooms and aliased
+cubes, (b) simulated 3D environments, (c) text datasets and
+(d) mixtures of 2D aliased rooms. Each experiment is run
+on a 2 × 2 grid of Tensor Processing Unit v2.
+4.1. Methods compared
+Each experiment compares the following methods:
+• The causal transformer described in Sec.3.2, trained with
+the autoregressive objective in Equation (1). The architec-
+ture considered has 4 layers, 8 attention heads, a context
+length of 400, an embedding dimension D = 256, and an
+MLP hidden layer dimension of 512. We use relative posi-
+tional embedding [CITATION] and Gaussian error linear
+units activation functions [CITATION].
+• Several TDBs, using the same causal transformer. We
+refer to each model as TDB(S, M) where (a) S ∈ {1, 3} is
+the number of prediction steps (Solution 1, Sec.3.4), (b)
+M ∈ {1, 4} is the number of discrete bottlenecks (see
+Sec.3.5)—each one contains K = 1000 latent codes. We
+note TDB(S, enc, M) when we predict the next encoding
+(Solution 2, Sec.3.4). After training, we build a cognitive
+map as in Sec.3.6 using dHamming = 0.25, tratio = 0.1.
+• A vanilla LSTM [CITATION] with
+hidden dimension of 256.
+4.2. Random walks in 2D aliased rooms
+Problem: We consider a 2D aliased ground truth (GT)
+room of size 15×20, containing O = 4 unique observations,
+and a 4 × 4 patch repeated twice—similar to Fig.1. An
+agent walking selects, at each timestep, a discrete action
+an ∈ {1, 2, 3, 4} and collects the categorical observation
+xn ∈ {1, . . . , O}. The actions have unknown semantics:
+the agent does not know that an = 1 corresponds to moving
+up. No assumptions about Euclidean geometry are made
+either. The training and test set contains 2048 random walks
+of observations and actions of length 400 each.
+Training: We train each method in Sec.4.1 with Adam
+[CITATION] for 25k training iterations, using a
+learning rate of 0.001 and a batch size of 32. For regulariza-
+tion, we use a dropout of 0.1.
+Solving path planning problems at test time: For a
+test sequence xtest
+of length N = 400, let posn be the GT
+unknown 2D spatial position of the observation xn. At test
+time, given a context C = 50, the path planning task is
+to derive a shortest path, i.e. a sequence of actions, which
+leads from posC to posN−C in the GT room. We emphasize
+that (a) the model only observes xn and does not know posn
+(b) the path (aC, . . . , aN−C−1) is a solution, referred to as
+fallback path. Fig.1 shows this problem for N = 40, C = 5.
+For a vanilla sequence model, we autoregressively sample
+100 random rollouts of length N − 2C each and collect
+all the candidates, i.e., the observations equal to xtest
+N−C.
+Because of aliasing, the model cannot know whether a can-
+didate is at the target position posN−C. We use the tail
+of the last C observations and actions and only return the
+candidates estimated to be at posN−C. For a TDB, after
+learning the cognitive map G, we map xC and xN−C to the
+bottleneck indices ϕ(T2C−1) and ϕ(T2(N−C)−1), then to
+
+Simulated 3D environment Cluster centers Latent graph learned with a TDB
+Figure 3. [Left] Top: 2D aliased room of size 15 × 20 with O = 4 unique observations and 2 identical 4 × 4 patches (in fuchsia).
+Bottom: Aliased cube of edge size 6 with O = 12 and non-Euclidean dynamics. [Center left] Top: cognitive map learned with a
+TDB(S = 3, M = 1). For visualization, each latent node is mapped with the observation (resp. is placed at the 2D GT spatial position)
+with higher empirical frequency when this node is active. Bottom: similar, but we use the Kamada-Kawai algorithm. [Center] Isometric
+view of a simulated 3D environment. The agent navigates with egocentric actions and collects RGB images. [Center right] Three cluster
+centers: the cluster indices serve as categorical observations. [Right] Cognitive map learned with a TDB(S = 3, M = 4): each location is
+represented by four nodes in the latent graph, corresponding to the four agent’s heading directions. Also see Fig.12, Appendix J.
+two nodes of G using the Hamming distance. We then call
+the external solver networkx.shortest path (Hagberg
+et al., 2008) to find the shortest path between these two
+nodes. See Appendix D for details about both procedures.
+Metrics: We evaluate each method for four metrics.
+• A prediction metric, TestAccu: next observation accu-
+racy on the test random walks—regardless of whether the
+agent was trained to predict the S > 1 future observations.
+• Two path planning metrics: we consider 200 shortest
+paths problems and report (a) ImpFallback, the percent-
+age of problems for which a model finds a valid path which
+improves over the fallback path—a path (i.e. a sequence of
+actions) is valid if it correctly leads from posC to posN−C
+in the GT room—and (b) RatioSP, when a better valid
+path is found, the ratio between its length and an optimal
+path length—we derive an optimal path using the GT room.
+• Normalized graph edit distance, defined for
+two graphs G1, G2 as NormGED(G1, G2) =
+GED(G1, G2)/(GED(G1, ∅) + GED(G2, ∅)) where
+GED is the graph edit distance [CITATION] and
+∅ is the empty graph. NormGED is lower than 1.0 and
+is equal to 0.0 iff. G1 and G2 are isomorphic. We use a
+timeout of 15 minutes and empirical positions to accelerate
+the GED computation—see Appendix H.
+Results: Table 1 averages the metrics over 10 experiments:
+each run considers a different GT room. First, we observe
+that both vanilla LSTM and transformer almost perfectly
+predict the next observation given the history. However,
+both sequence models struggle to solve path planning prob-
+lems with forward rollouts: they only improve over the
+fallback path ∼ 30% of the same. When they do so, they
+find shorter paths 16 times longer than an optimal path3
+Second, all the TDBs retain the predictive performance of
+vanilla models. However, TDB(S = 1, M = 1) fails at path
+planning: it only finds better valid paths ∼ 7% of the time
+as it only solves the simplest problems2
+. Indeed, the learned
+cognitive maps merge the observations with identical neigh-
+bors, which introduces unrealistic shortcuts in the latent
+graphs—see Fig.7, Appendix G. In contrast, TDB with ei-
+ther (a) multi-step or (b) next encoding objective learns
+cognitive maps that recover the GT dynamics and reach
+low NormGED—see Fig.3[center left]. They are able to al-
+most consistently find an optimal shortest path. As a result,
+ImpFallback is above 99% while RatioSP is 1.00.
+Multiple discrete bottlenecks accelerate training: Table
+4, Appendix E, reports the average number of training steps
+to reach a 98% train accuracy: for S = 3, this number goes
+from 8300 for M = 1 down to 4000 for M = 4. In addi-
+tion, multiple discrete bottlenecks seem more robust to the
+environment. Table 8, Appendix I.2, shows that, when the
+room contains O = 12 unique observations, all the TDBs
+with M = 4 outperform their M = 1 counterparts.
+Multiple discrete bottlenecks do not learn a factorized
+latent space: We test whether multiple discrete bottlenecks
+learn a disentangled representation by training a logistic re-
+gression to predict each bottleneck index given the other
+indices—see Appendix F for details. If the bottlenecks
+were independent, test disentanglement accuracy would be
+0.10%. However, it is 84.99%(±0.56%), which shows the
+strong redundancy in the representations learned by each
+bottleneck. This is explained by the fact that, the same
+transformer output, T2n−1, passes through the discrete bot-
+tlenecks in parallel (see Sec. 3.5). Each bottleneck then
+compresses T2n−1 in a very similar way, to extract informa-
+tion that help predict the next observation: the bottlenecks
+are not incentivized to learn a factorized representation.
+When TDB(S = 1, M = 1) finds a better valid path, it does
+finds an optimal path, which explains its RatioSP of 1.00
+
+Method TestAccu (%) ↑ ImpFallback (%) ↑ RatioSP ↓ NormGED ↓
+Vanilla transformer 99.80 (0.00) 26.60 (0.58) 16.38 (0.87) —
+Vanilla LSTM 99.79 (0.00) 26.85 (0.58) 16.38 (0.87) —
+TDB(S = 1, enc, M = 1) 72.88 (2.86) 2.85 (1.33) 1.32 (0.21) 0.733 (0.082)
+TDB(S = 3, M = 1) 58.51 (1.43) 1.35 (0.27) 1.35 (0.13) 0.946 (0.007)
+TDB(S = 1, enc, M = 4) 99.79 (0.01) 97.55 (0.42) 1.03 (0.01) 0.005 (0.001)
+TDB(S = 3, M = 4) 99.79 (0.00) 99.95 (0.05) 1.02 (0.00) 0.017 (0.004)
+Table 2. Metrics averaged over 10 simulated 3D environments. Training a TDB with a single discrete bottleneck does not converge. In
+contrast, a TDB with multiple discrete bottlenecks can almost perfectly (a) predict the next observation given history, (b) solve shortest
+paths problems and (c) learn cognitive maps nearly isomorphic to the ground truth map.
+The agent can locate itself after a short context: Ap-
+pendix I.3 first shows that, on test random walks, accuracy
+is initially low then quickly increases: it is above 99.50%
+after the 30th observation—see Fig.9. Second, the latent
+codes can be divided into two clusters. The first cluster con-
+tains codes with low empirical frequencies, which model the
+agent’s uncertainty in the early steps of the random walks.
+The second cluster contains latent codes with high empir-
+ical frequencies, which appear later in the random walks
+when the agent is confident about its location—see Fig.10.
+Finally, the agent can “teleportate” in the room but such
+behavior appears less than 1% of the time after the 60th
+observation—see Fig.11.
+TDB can solve constrained path planning problems:
+TDB can inject constraints on demand into the external
+solver. To illustrate this, we consider a path planning prob-
+lem variant: the new task is to find the shortest path from
+posC to posN−C which avoids, when possible, a randomly
+picked color. To avoid a color, we simply call the short-
+est path solver with a large penalty for all the edges con-
+necting to a node with this color. TDB(S = 3, M = 1)
+is still able to almost consistently solve the problem:
+ImpFallback is still 99.55%(±0.13%) while RatioSP
+is still 1.00(±0.00). The average length of the shortest paths
+is now 13.13(±0.23), as opposed to 10.73(±0.08) when all
+the colors are allowed.
+TDB learn maps for non-Euclidean dynamics: Since
+TDB does not make any assumptions about its environment
+or its dynamics, it can be applied to aliased environments
+with non-Euclidean dynamics. We generate data from a
+3D aliased cube with edge size 6 and O = 12 unique
+observations—see Fig.3[bottom left]. Table 7, Appendix
+I.1 shows that the prediction and planning performance of a
+TDB are near perfect. Fig.3[bottom - center left] visualizes
+the learned graph with the Kamada-Kawai algorithm (Ka-
+mada et al., 1989) and reveals that TDB recovers the POE
+non-Euclidean dynamics.
+TDB handles noise during training: We explore how
+the performance of TDB varies as we increase the amount
+of noise in the training data. We replace a ratio pnoise ∈
+{0.1, 0.15, 0.2, 0.25, 0.3} of the training observations by
+randomly selected observations, and increase the number of
+sequences in the training set to 8092. As we see in Table
+3, even when 30% of the training observations are flipped
+at random, the test accuracies of both vanilla transformers
+and TDB are above 90%, which demonstrates that both mod-
+els are robust to noise. In addition, TDB still significantly
+outperforms the vanilla transformer for solving planning
+problems in the presence of noise: it is still able to solve
+∼ 95% of the planning problems on aliased environments
+when 20% of the observations are randomly replaced.
+pnoise TestAccu (%) ImpFallback (%)
+Transformer TDB Transformer TDB
+0.10 98.88 (± 0.04) 99.08 (± 0.01) 29.50 (± 1.42) 99.49 (± 0.20)
+0.15 98.45 (± 0.05) 98.85 (± 0.03) 22.66 (± 1.27) 98.84 (± 0.37)
+0.20 97.58 (± 0.10) 98.30 (± 0.06) 19.87 (± 0.65) 94.18 (± 1.37)
+0.25 95.98 (± 0.16) 96.98 (± 0.13) 15.83 (± 1.08) 83.70 (± 3.21)
+0.30 91.92 (± 0.33) 93.92 (± 0.33) 8.11 (± 1.02) 58.20 (± 2.80)
+Table 3. Test accuracies and planning performance of a vanilla
+transformer and a TDB(S = 3, M = 1) with increasing amount
+of noise in the training data.
+4.3. Egocentric views in 3D simulated environments
+Problem: We consider a suite of visually rich 3D simulated
+environments [CITATION] with a similar setting as
+Guntupalli et al. [CITATION]—see Fig.3[center, center right]. At
+each step, the agent can take any of three discrete egocentric
+actions—move 1m forward, rotate 90 deg left, rotate 90 deg
+right—and it sees a new view, which is a 64 × 64 RGB
+image. The agent’s egocentric views are clustered with a k-
+means quantizer—with k = 128— and the clusters indices
+are used as categorical observations. The training and test
+set sizes are identical to Sec.4.2.
+Training: We train the same models as in Sec.4.2, with the
+same parameters, on 10 synthetic 3D rooms.
+
+0 10 20 30 40 50 60
+Num. of examples
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+In-context
+accuracy
+k=3
+0 10 20 30 40 50 60
+Num. of examples
+0.7
+0.8
+0.9
+k=5
+0 10 20 30 40 50 60
+Num. of examples
+0.80
+0.85
+0.90
+0.95
+k=8
+0 10 20 30 40 50 60
+Num. of examples
+0.85
+0.90
+0.95
+k=10
+LSTM Transformer TDB(S=1, M=1) TDB(S=1, M=4) TDB(S=5, M=1)
+Latent graph of a TDB on the GINC dataset
+Figure 4. [Left] For all context lengths k, TDB(S = 1, M = 4) achieves higher in-context accuracies than an LSTM and a vanilla
+transformer on the GINC test dataset [CITATION]—while TDB(S = 5, M = 1) is the best model for large contexts. [Right] The
+learned latent graph of TDB(S = 5, M = 1) exhibits five clusters, each corresponding to a color-coded concept.
+Results: Table 2 averages the metrics over 10 3D envi-
+ronments. Despite their excellent predictive performance,
+vanilla sequence models only find a path better than fallback
+for 26.60%(±0.60%) of the problems: these “better” paths
+are 16.38(±0.87) times longer than optimal paths3
+. Com-
+pared with Sec.4.2, training TDBs with a single bottleneck
+do not converge. Consequently, these models reach a low
+test accuracy and cannot solve the path planning problems.
+In contrast, for TDBs with M = 4 discrete bottlenecks, av-
+eraged train accuracies are at least 99.70% after 1000 only
+training steps (see Table 5, Appendix E). These models
+reach nearly perfect (a) test accuracy and (b) path plan-
+ning performance. Their latent maps accurately model the
+POEs dynamics—see Fig.3[right] and Fig.12, Appendix
+J. However, the multiple bottlenecks learn a highly redun-
+dant representation: the test disentanglement accuracy of a
+TDB(S = 3, M = 4) is 99.06% (±0.06%).
+4.4. Extension to text via the GINC dataset
+Problem: Herein, we extend TDB to text datasets to show
+that it can extract interpretable latent graphs on this other
+modality. We consider the text GINC dataset, introduced in
+Xie et al. [CITATION] to study in-context learning (ICL). GINC4
+is generated from a uniform mixture of five factorial HMMs
+[CITATION]—referred to as a concepts.
+Each concept has two factorial chains with 10 states each.
+Each state can emit 50 observations shared across concepts.
+The training set consists of 1000 training documents with
+a total of ∼10 million tokens: each document uniformly
+selects a concept and samples independent sentences from
+it. The test set consists of in-context prompts. Each prompt
+has between n = 0 and n = 64 examples: each example
+is of length k ∈ {3, 5, 8, 10}. There are 2500 prompts
+for each setting (k, n). Each prompt uniformly selects a
+concept, samples n−1 examples x
+(1)
+:k , . . . , x
+(n−1)
+:k of length
+k, and one example x
+(n)
+:k−1 of length k − 1. The in-context
+The transformer and LSTM performance are almost identical
+because the same random walks are used for both models.
+available at [LINK REMOVED]
+incontext-learning/tree/main/data.
+task is to infer the most likely last token of the last example,
+i.e., argmaxx
+(n)
+k−1
+p
+
+(n)
+k−1|x
+(1)
+:k , . . . , x
+(n−1)
+:k , x
+(n)
+:k−1
+
+Since the vocabulary is shared among the concepts, observa-
+tions in GINC are aliased like in natural language. Solving
+the task requires the model to disambiguate the aliased ob-
+servations and correctly infer the latent concepts.
+Training: We train the same models as above using the
+same parameters, except the batch size which we set to 24.
+Results: Fig. 4[left] reports the in-context accuracy—
+defined as the average ratio of correct predictions—for each
+pair (k, n) of the GINC test set. TDB(S = 1, M = 1) is out-
+performed by vanilla sequence models. However, TDB(S =
+1, M = 4) outperforms both transformer and LSTM for all
+context lengths k. For larger contexts k ∈ {8, 10}, the best
+model is TDB(S = 5, M = 1)—it is however slower to
+converge (see Table 6, Appendix E). Finally, the highest in-
+context accuracies for TDB are around 95% and are higher
+than what was reported in Xie et al. [CITATION] for transformers.
+The numerical values are in Table 9, Appendix K.
+Fig. 4[right] displays the latent graph learned by TDB(S =
+5, M = 1). We use tratio = 0.001 and the Kamada-Kawai
+algorithm. Each latent node has a color corresponding to
+the GT concept with higher empirical frequency when this
+node is active. The learned latent graph has an interpretable
+structure: TDB learns five latent subgraphs corresponding
+to the five concepts in the GINC dataset.
+4.5. In-context learning experiments
+Problem: Our last experiment explores whether vanilla
+models and TDB can, in a new test POE, (a) in-context
+predict the next observation (b) solve in-context path plan-
+ning problems (c) learn in-context latent graphs. Similar to
+Sec.4.2, we first generate a 2D aliased room of size 6 × 8
+with O = 4 unique colors, and with global aliasing: a 3 × 3
+patch is repeated twice. We define the room partition as
+the partition S1, . . . , SO of the GT room spatial positions
+such that all the room spatial positions in a set Si have the
+same observation. We then generate many aliased rooms of
+the same size by preserving the room partition: each room
+
+0 2k 4k 6k 8k 10k
+Num. of training rooms
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9
+1.0
+TestAccu ( )
+0 2k 4k 6k 8k 10k
+Num. of training rooms
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+ImpFallback ( )
+0 2k 4k 6k 8k 10k
+Num. of training rooms
+RatioSP ( )
+0 2k 4k 6k 8k 10k
+Num. of training rooms
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+NormGED ( )
+LSTM Transformer TDB(S=3, M=4)
+Figure 5. [Left] In novel 2D aliased test rooms, TDB(S = 3, M = 4) perfectly (a) predicts the next observation (b) solves in-context path
+planning problems. These in-context capacities emerge when the number of training rooms increases. A vanilla transformer only solves
+the prediction problem (a)—which an LSTM struggles to do. [Right] Two latent graphs in-context learned by the TDB on two new test
+rooms. By design (a) a 3 × 3 fuchsia-coded patch is repeated twice and (b) the room partitions induced by the colors are the same.
+picks 4 colors out of 30 without replacement, and assigns
+all the room spatial positions in Si to the same color. See
+Appendix L.1 for details.
+We train each model for a varying number of training rooms:
+200, 500, 1k, 2k, 5k, 10k 5
+. The training set contains 8092
+sequences: each sequence picks a training room at random,
+then generates a random walk of length 400 in it. The test set
+only contains four random walks in each new test room. We
+define in-context path planning problems as before, using a
+context C = 100. Given a new test room, TDB derives the
+test bottleneck indices, builds an in-context cognitive map,
+and uses it to solve the in-context path planning problems.
+Training in base: We map a sequence of observations
+x = (x1, x2, . . . , xN ) in a room—where xn is one of the
+four room observations—to a room-agnostic sequence x̃ =
+(x̃1, . . . , x̃N ) where (a) x̃n ∈ {1, . . . , O} and (b) x̃n = k iff.
+x̃n is the kth lowest observation seen between indices 1 and
+n6
+. We train each model to take x as input and to predict x̃.
+As the model predictions are always in the base {1, . . . , O},
+it is encouraged to share structure across rooms—e.g. TDB
+can reuse the same latent codes across rooms. As before,
+we train for 25k Adam iterations, using a learning rate of
+0.001, a batch size of 32 and a dropout of 0.1.
+Results: Fig. 5[left] averages the results over 10 runs—
+the numerical values are in Table 10, Appendix L.2. For
+NormGED, we use a timeout of 20s. As the number of
+training rooms increases, all the models display a phase
+transition where both prediction and path planning perfor-
+mance improve. When the number of training rooms is
+larger than 5k, in-context learning emerges for the trans-
+former and TDB: both achieve almost perfect in-context
+accuracy on the new test rooms. In contrast, LSTM reaches
+lower in-context accuracy. In addition, in-context path plan-
+ning emerges in the TDB: it can nearly perfectly solve the
+shortest paths problems, which both vanilla models struggle
+with. The in-context latent graphs reach low NormGED and
+As there are 30 × 29 × 28 × 27 = 657, 720 possible rooms,
+we train on at most 1.52% of all the rooms.
+x̃n = 1 may map to different xn through the sequence.
+are nearly isomorphic to the GT, and correctly model the
+room’s dynamics—see Fig. 5[right]. TDB(S = 3, M = 4)
+trained on 10k rooms has a disentanglement accuracy (see
+Appendix F) of 94.02%(±0.27%): again, multiple discrete
+bottlenecks do not learn a disentangled representation. Fi-
+nally, Appendix L.4 studies how spatial exposure to base
+targets in the training data drives in-context performance.
+5. Conclusion
+We propose TDB, a transformer variant that addresses the
+shortcomings of vanilla transformers for path planning. TDB
+(a) introduces discrete bottlenecks which compress the in-
+formation necessary to predict the next observation given
+history then (b) builds interpretable cognitive maps from the
+active bottlenecks indices. On perceptually aliased POEs,
+TDB (a) retains the near-perfect prediction of transform-
+ers, (b) calls an external solver on its latent graph to solve
+path planning problems exponentially faster, (c) learns inter-
+pretable structure from text datasets, (d) exhibits emergent
+in-context prediction and path planning abilities.
+Our approach has two main limitations. First, TDB only
+accepts categorical inputs. Second, though multiple discrete
+bottlenecks accelerate training, they do not learn a disen-
+tangled latent space. To address these points, we want to
+modify the TDB architecture (a) to accept high-dimensional
+continuous observations (images), and (b) so that different
+bottlenecks learn non-redundant representations. Further-
+more, we would like to extend this work into a framework
+to build planning-compatible world models in rich envi-
+ronments. To do so, we want to learn disentangled latent
+dynamics in factored Markov decision processes by (a) ex-
+tracting knowledge with transformers, (b) using multiple
+discrete bottlenecks to compress this knowledge and to gen-
+erate latent nodes—or local latent graphs—and (c) learning
+factorized transition matrices over these latent nodes.

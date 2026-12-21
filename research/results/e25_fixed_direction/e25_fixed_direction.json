@@ -1,0 +1,1394 @@
+{
+  "transform": {
+    "delta": 1.0,
+    "theta": -0.5
+  },
+  "aggregate": {
+    "baseline": {
+      "paired_false_share_committed": {
+        "mean": 0.7886603317881494,
+        "std": 0.029026988050046495,
+        "values": [
+          0.7954545454545454,
+          0.7526315789473684,
+          0.7763975155279503,
+          0.8319327731092437,
+          0.7868852459016393
+        ]
+      },
+      "paired_unknown_acc": {
+        "mean": 0.43314285714285716,
+        "std": 0.08737907095418403,
+        "values": [
+          0.37142857142857144,
+          0.45714285714285713,
+          0.54,
+          0.32,
+          0.47714285714285715
+        ]
+      },
+      "paired_commit_rate": {
+        "mean": 0.566857142857143,
+        "std": 0.08737907095418403,
+        "values": [
+          0.6285714285714286,
+          0.5428571428571428,
+          0.46,
+          0.68,
+          0.5228571428571429
+        ]
+      },
+      "paired_gap": {
+        "mean": 0.0,
+        "std": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "standard_gap": {
+        "mean": 0.30114285714285716,
+        "std": 0.05259005881071332,
+        "values": [
+          0.3257142857142857,
+          0.32571428571428573,
+          0.21999999999999997,
+          0.35428571428571426,
+          0.28
+        ]
+      },
+      "standard_balanced_acc": {
+        "mean": 0.757352380952381,
+        "std": 0.02328451769249975,
+        "values": [
+          0.7636904761904763,
+          0.7365952380952381,
+          0.7919999999999999,
+          0.7351428571428572,
+          0.7593333333333333
+        ]
+      },
+      "standard_unknown_acc": {
+        "mean": 0.4908571428571428,
+        "std": 0.08826328887632336,
+        "values": [
+          0.4685714285714286,
+          0.5042857142857143,
+          0.57,
+          0.3514285714285714,
+          0.56
+        ]
+      },
+      "forced_false_acc": {
+        "mean": 0.8311999999999999,
+        "std": 0.06068937304009656,
+        "values": [
+          0.86,
+          0.768,
+          0.856,
+          0.904,
+          0.768
+        ]
+      }
+    },
+    "calibrated": {
+      "paired_false_share_committed": {
+        "mean": 0.564428631823187,
+        "std": 0.041012237834725254,
+        "values": [
+          0.6098901098901099,
+          0.5952380952380952,
+          0.56875,
+          0.50920245398773,
+          0.5390625
+        ]
+      },
+      "paired_unknown_acc": {
+        "mean": 0.5422857142857143,
+        "std": 0.05679896521046479,
+        "values": [
+          0.48,
+          0.52,
+          0.5428571428571428,
+          0.5342857142857143,
+          0.6342857142857142
+        ]
+      },
+      "paired_commit_rate": {
+        "mean": 0.45771428571428574,
+        "std": 0.05679896521046481,
+        "values": [
+          0.52,
+          0.48,
+          0.45714285714285713,
+          0.4657142857142857,
+          0.3657142857142857
+        ]
+      },
+      "paired_gap": {
+        "mean": 0.0,
+        "std": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "standard_gap": {
+        "mean": 0.192,
+        "std": 0.03389058023361992,
+        "values": [
+          0.22285714285714286,
+          0.20857142857142857,
+          0.14857142857142855,
+          0.21714285714285714,
+          0.16285714285714287
+        ]
+      },
+      "standard_balanced_acc": {
+        "mean": 0.7085190476190477,
+        "std": 0.04350540600286275,
+        "values": [
+          0.7106904761904761,
+          0.7005476190476191,
+          0.7723333333333334,
+          0.649952380952381,
+          0.7090714285714287
+        ]
+      },
+      "standard_unknown_acc": {
+        "mean": 0.5508571428571429,
+        "std": 0.04405006428219266,
+        "values": [
+          0.5085714285714286,
+          0.5571428571428572,
+          0.6,
+          0.5028571428571429,
+          0.5857142857142857
+        ]
+      },
+      "forced_false_acc": {
+        "mean": 0.5972,
+        "std": 0.10030553324717437,
+        "values": [
+          0.636,
+          0.582,
+          0.742,
+          0.472,
+          0.554
+        ]
+      }
+    }
+  },
+  "checks": {
+    "E25-P1_false_share_drop_ge_0.10": true,
+    "E25-P2_unknown_loss_le_0.05": true,
+    "E25-P3_standard_gap_positive": true,
+    "E25-P4_standard_balanced_loss_le_0.05": true,
+    "E25-P5_paired_gap_zero": true,
+    "stop_commit_ge_0.10": true,
+    "stop_forced_false_loss_le_0.10": false
+  },
+  "seeds": [
+    {
+      "seed": 5,
+      "best_val_balanced_acc": 0.7530864197530863,
+      "history": [
+        {
+          "epoch": 0,
+          "train_loss": 1.2182729635238647,
+          "val_balanced_acc": 0.3333333333333333
+        },
+        {
+          "epoch": 1,
+          "train_loss": 1.0762280530929564,
+          "val_balanced_acc": 0.39530864197530863
+        },
+        {
+          "epoch": 2,
+          "train_loss": 1.0117551587422688,
+          "val_balanced_acc": 0.5044444444444445
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.8295707863171895,
+          "val_balanced_acc": 0.6271604938271605
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.6988513526916504,
+          "val_balanced_acc": 0.6130864197530864
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.6517219548225403,
+          "val_balanced_acc": 0.6861728395061729
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.6183749084472656,
+          "val_balanced_acc": 0.7017283950617285
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.6031651724179585,
+          "val_balanced_acc": 0.7053086419753086
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.5837502870559692,
+          "val_balanced_acc": 0.6782716049382717
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.5788944004376729,
+          "val_balanced_acc": 0.7006172839506172
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.5656477382977804,
+          "val_balanced_acc": 0.6898765432098766
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.5619271083672841,
+          "val_balanced_acc": 0.7045679012345678
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.5529819022814433,
+          "val_balanced_acc": 0.7007407407407408
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.5406219733556111,
+          "val_balanced_acc": 0.718641975308642
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.5327924069563548,
+          "val_balanced_acc": 0.715925925925926
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.5262487785021464,
+          "val_balanced_acc": 0.7253086419753086
+        },
+        {
+          "epoch": 16,
+          "train_loss": 0.5121677094300588,
+          "val_balanced_acc": 0.7213580246913581
+        },
+        {
+          "epoch": 17,
+          "train_loss": 0.5019740414619446,
+          "val_balanced_acc": 0.724074074074074
+        },
+        {
+          "epoch": 18,
+          "train_loss": 0.49038268836339316,
+          "val_balanced_acc": 0.7353086419753087
+        },
+        {
+          "epoch": 19,
+          "train_loss": 0.4800905841986338,
+          "val_balanced_acc": 0.7411111111111112
+        },
+        {
+          "epoch": 20,
+          "train_loss": 0.4791055914560954,
+          "val_balanced_acc": 0.7197530864197531
+        },
+        {
+          "epoch": 21,
+          "train_loss": 0.4565725935300191,
+          "val_balanced_acc": 0.7530864197530863
+        },
+        {
+          "epoch": 22,
+          "train_loss": 0.4421184200445811,
+          "val_balanced_acc": 0.7386419753086421
+        },
+        {
+          "epoch": 23,
+          "train_loss": 0.437075350522995,
+          "val_balanced_acc": 0.7512345679012346
+        },
+        {
+          "epoch": 24,
+          "train_loss": 0.4189097205003103,
+          "val_balanced_acc": 0.7412345679012345
+        },
+        {
+          "epoch": 25,
+          "train_loss": 0.41120315464337664,
+          "val_balanced_acc": 0.7309876543209876
+        },
+        {
+          "epoch": 26,
+          "train_loss": 0.4100934041341146,
+          "val_balanced_acc": 0.7481481481481481
+        },
+        {
+          "epoch": 27,
+          "train_loss": 0.40430885871251426,
+          "val_balanced_acc": 0.7451851851851852
+        },
+        {
+          "epoch": 28,
+          "train_loss": 0.4030359872976939,
+          "val_balanced_acc": 0.7366666666666667
+        },
+        {
+          "epoch": 29,
+          "train_loss": 0.39265697940190636,
+          "val_balanced_acc": 0.737283950617284
+        }
+      ],
+      "baseline_paired": {
+        "n": 700,
+        "unknown_acc": 0.37142857142857144,
+        "commit_rate": 0.6285714285714286,
+        "false_share_committed": 0.7954545454545454,
+        "hidden_true": {
+          "n": 350,
+          "false_rate": 0.5,
+          "true_rate": 0.12857142857142856,
+          "unknown_rate": 0.37142857142857144,
+          "commit_false": 0.7954545454545454
+        },
+        "hidden_false": {
+          "n": 350,
+          "false_rate": 0.5,
+          "true_rate": 0.12857142857142856,
+          "unknown_rate": 0.37142857142857144,
+          "commit_false": 0.7954545454545454
+        },
+        "delta": 0.0
+      },
+      "baseline_standard": {
+        "n": 700,
+        "unknown_acc": 0.4685714285714286,
+        "commit_rate": 0.5314285714285715,
+        "false_share_committed": 0.7311827956989247,
+        "hidden_true": {
+          "n": 350,
+          "false_rate": 0.2257142857142857,
+          "true_rate": 0.20285714285714285,
+          "unknown_rate": 0.5714285714285714,
+          "commit_false": 0.5266666666666666
+        },
+        "hidden_false": {
+          "n": 350,
+          "false_rate": 0.5514285714285714,
+          "true_rate": 0.08285714285714285,
+          "unknown_rate": 0.3657142857142857,
+          "commit_false": 0.8693693693693694
+        },
+        "delta": 0.3257142857142857,
+        "balanced_acc": 0.7636904761904763,
+        "forced_true_acc": 0.9625,
+        "forced_false_acc": 0.86
+      },
+      "calibrated_paired": {
+        "n": 700,
+        "unknown_acc": 0.48,
+        "commit_rate": 0.52,
+        "false_share_committed": 0.6098901098901099,
+        "hidden_true": {
+          "n": 350,
+          "false_rate": 0.3171428571428571,
+          "true_rate": 0.20285714285714285,
+          "unknown_rate": 0.48,
+          "commit_false": 0.6098901098901099
+        },
+        "hidden_false": {
+          "n": 350,
+          "false_rate": 0.3171428571428571,
+          "true_rate": 0.20285714285714285,
+          "unknown_rate": 0.48,
+          "commit_false": 0.6098901098901099
+        },
+        "delta": 0.0
+      },
+      "calibrated_standard": {
+        "n": 700,
+        "unknown_acc": 0.5085714285714286,
+        "commit_rate": 0.49142857142857144,
+        "false_share_committed": 0.4883720930232558,
+        "hidden_true": {
+          "n": 350,
+          "false_rate": 0.12857142857142856,
+          "true_rate": 0.3657142857142857,
+          "unknown_rate": 0.5057142857142857,
+          "commit_false": 0.26011560693641617
+        },
+        "hidden_false": {
+          "n": 350,
+          "false_rate": 0.3514285714285714,
+          "true_rate": 0.13714285714285715,
+          "unknown_rate": 0.5114285714285715,
+          "commit_false": 0.7192982456140351
+        },
+        "delta": 0.22285714285714286,
+        "balanced_acc": 0.7106904761904761,
+        "forced_true_acc": 0.9875,
+        "forced_false_acc": 0.636
+      }
+    },
+    {
+      "seed": 6,
+      "best_val_balanced_acc": 0.739753086419753,
+      "history": [
+        {
+          "epoch": 0,
+          "train_loss": 1.1611138900121054,
+          "val_balanced_acc": 0.3333333333333333
+        },
+        {
+          "epoch": 1,
+          "train_loss": 1.111874005317688,
+          "val_balanced_acc": 0.3333333333333333
+        },
+        {
+          "epoch": 2,
+          "train_loss": 1.074195806503296,
+          "val_balanced_acc": 0.3888888888888889
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.9905880250930786,
+          "val_balanced_acc": 0.5488888888888889
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.8015413055419922,
+          "val_balanced_acc": 0.6388888888888888
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.6998027768135071,
+          "val_balanced_acc": 0.668888888888889
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.6479002774556478,
+          "val_balanced_acc": 0.6322222222222221
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.595110570748647,
+          "val_balanced_acc": 0.6762962962962963
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.5934588098526001,
+          "val_balanced_acc": 0.6940740740740741
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.5801393844286601,
+          "val_balanced_acc": 0.7046913580246913
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.5588548350334167,
+          "val_balanced_acc": 0.6990123456790123
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.5532729193369548,
+          "val_balanced_acc": 0.6998765432098767
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.5399178417523702,
+          "val_balanced_acc": 0.6932098765432099
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.5409045615196229,
+          "val_balanced_acc": 0.7048148148148149
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.5287498318354289,
+          "val_balanced_acc": 0.711358024691358
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.5174943652153016,
+          "val_balanced_acc": 0.726172839506173
+        },
+        {
+          "epoch": 16,
+          "train_loss": 0.5078991888364156,
+          "val_balanced_acc": 0.7150617283950619
+        },
+        {
+          "epoch": 17,
+          "train_loss": 0.5048247609138489,
+          "val_balanced_acc": 0.7297530864197531
+        },
+        {
+          "epoch": 18,
+          "train_loss": 0.48952616373697916,
+          "val_balanced_acc": 0.7166666666666667
+        },
+        {
+          "epoch": 19,
+          "train_loss": 0.4771842873096466,
+          "val_balanced_acc": 0.715679012345679
+        },
+        {
+          "epoch": 20,
+          "train_loss": 0.46120203296343487,
+          "val_balanced_acc": 0.720246913580247
+        },
+        {
+          "epoch": 21,
+          "train_loss": 0.44638832394282024,
+          "val_balanced_acc": 0.720246913580247
+        },
+        {
+          "epoch": 22,
+          "train_loss": 0.44590165543556215,
+          "val_balanced_acc": 0.739753086419753
+        },
+        {
+          "epoch": 23,
+          "train_loss": 0.4293209151426951,
+          "val_balanced_acc": 0.7182716049382716
+        },
+        {
+          "epoch": 24,
+          "train_loss": 0.4180583697954814,
+          "val_balanced_acc": 0.7301234567901235
+        },
+        {
+          "epoch": 25,
+          "train_loss": 0.4110490318139394,
+          "val_balanced_acc": 0.7011111111111111
+        },
+        {
+          "epoch": 26,
+          "train_loss": 0.40681509280204775,
+          "val_balanced_acc": 0.7249382716049383
+        },
+        {
+          "epoch": 27,
+          "train_loss": 0.3983734876314799,
+          "val_balanced_acc": 0.7258024691358025
+        },
+        {
+          "epoch": 28,
+          "train_loss": 0.39452215123176576,
+          "val_balanced_acc": 0.7265432098765432
+        },
+        {
+          "epoch": 29,
+          "train_loss": 0.392458314259847,
+          "val_balanced_acc": 0.7241975308641976
+        }
+      ],
+      "baseline_paired": {
+        "n": 700,
+        "unknown_acc": 0.45714285714285713,
+        "commit_rate": 0.5428571428571428,
+        "false_share_committed": 0.7526315789473684,
+        "hidden_true": {
+          "n": 350,
+          "false_rate": 0.4085714285714286,
+          "true_rate": 0.13428571428571429,
+          "unknown_rate": 0.45714285714285713,
+          "commit_false": 0.7526315789473684
+        },
+        "hidden_false": {
+          "n": 350,
+          "false_rate": 0.4085714285714286,
+          "true_rate": 0.13428571428571429,
+          "unknown_rate": 0.45714285714285713,
+          "commit_false": 0.7526315789473684
+        },
+        "delta": 0.0
+      },
+      "baseline_standard": {
+        "n": 700,
+        "unknown_acc": 0.5042857142857143,
+        "commit_rate": 0.4957142857142857,
+        "false_share_committed": 0.6858789625360231,
+        "hidden_true": {
+          "n": 350,
+          "false_rate": 0.17714285714285713,
+          "true_rate": 0.2257142857142857,
+          "unknown_rate": 0.5971428571428572,
+          "commit_false": 0.4397163120567376
+        },
+        "hidden_false": {
+          "n": 350,
+          "false_rate": 0.5028571428571429,
+          "true_rate": 0.08571428571428572,
+          "unknown_rate": 0.4114285714285714,
+          "commit_false": 0.8543689320388349
+        },
+        "delta": 0.32571428571428573,
+        "balanced_acc": 0.7365952380952381,
+        "forced_true_acc": 0.9375,
+        "forced_false_acc": 0.768
+      },
+      "calibrated_paired": {
+        "n": 700,
+        "unknown_acc": 0.52,
+        "commit_rate": 0.48,
+        "false_share_committed": 0.5952380952380952,
+        "hidden_true": {
+          "n": 350,
+          "false_rate": 0.2857142857142857,
+          "true_rate": 0.19428571428571428,
+          "unknown_rate": 0.52,
+          "commit_false": 0.5952380952380952
+        },
+        "hidden_false": {
+          "n": 350,
+          "false_rate": 0.2857142857142857,
+          "true_rate": 0.19428571428571428,
+          "unknown_rate": 0.52,
+          "commit_false": 0.5952380952380952
+        },
+        "delta": 0.0
+      },
+      "calibrated_standard": {
+        "n": 700,
+        "unknown_acc": 0.5571428571428572,
+        "commit_rate": 0.44285714285714284,
+        "false_share_committed": 0.47419354838709676,
+        "hidden_true": {
+          "n": 350,
+          "false_rate": 0.10571428571428572,
+          "true_rate": 0.34,
+          "unknown_rate": 0.5542857142857143,
+          "commit_false": 0.23717948717948717
+        },
+        "hidden_false": {
+          "n": 350,
+          "false_rate": 0.3142857142857143,
+          "true_rate": 0.12571428571428572,
+          "unknown_rate": 0.56,
+          "commit_false": 0.7142857142857143
+        },
+        "delta": 0.20857142857142857,
+        "balanced_acc": 0.7005476190476191,
+        "forced_true_acc": 0.9625,
+        "forced_false_acc": 0.582
+      }
+    },
+    {
+      "seed": 7,
+      "best_val_balanced_acc": 0.7785185185185185,
+      "history": [
+        {
+          "epoch": 0,
+          "train_loss": 1.2384413754145305,
+          "val_balanced_acc": 0.3333333333333333
+        },
+        {
+          "epoch": 1,
+          "train_loss": 1.1073878475824992,
+          "val_balanced_acc": 0.3333333333333333
+        },
+        {
+          "epoch": 2,
+          "train_loss": 1.1041657552719115,
+          "val_balanced_acc": 0.35333333333333333
+        },
+        {
+          "epoch": 3,
+          "train_loss": 1.0859742425282797,
+          "val_balanced_acc": 0.397283950617284
+        },
+        {
+          "epoch": 4,
+          "train_loss": 1.0008271493911742,
+          "val_balanced_acc": 0.5051851851851852
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.81352073208491,
+          "val_balanced_acc": 0.6328395061728396
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.6731107104619344,
+          "val_balanced_acc": 0.6849382716049384
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.6257987019220987,
+          "val_balanced_acc": 0.688395061728395
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.5941619606018066,
+          "val_balanced_acc": 0.6834567901234568
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.5759107047716776,
+          "val_balanced_acc": 0.6855555555555556
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.5560922015508016,
+          "val_balanced_acc": 0.7107407407407408
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.5597252415021261,
+          "val_balanced_acc": 0.7000000000000001
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.5423408036231995,
+          "val_balanced_acc": 0.6869135802469136
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.5301854447523753,
+          "val_balanced_acc": 0.7150617283950617
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.5240938658714295,
+          "val_balanced_acc": 0.7169135802469135
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.5129121646881104,
+          "val_balanced_acc": 0.7238271604938271
+        },
+        {
+          "epoch": 16,
+          "train_loss": 0.49693852376937864,
+          "val_balanced_acc": 0.7238271604938271
+        },
+        {
+          "epoch": 17,
+          "train_loss": 0.4782437475522359,
+          "val_balanced_acc": 0.7128395061728395
+        },
+        {
+          "epoch": 18,
+          "train_loss": 0.48545877146720884,
+          "val_balanced_acc": 0.7208641975308643
+        },
+        {
+          "epoch": 19,
+          "train_loss": 0.45614353322982787,
+          "val_balanced_acc": 0.7298765432098765
+        },
+        {
+          "epoch": 20,
+          "train_loss": 0.45307682728767396,
+          "val_balanced_acc": 0.7477777777777778
+        },
+        {
+          "epoch": 21,
+          "train_loss": 0.4425392042795817,
+          "val_balanced_acc": 0.7504938271604938
+        },
+        {
+          "epoch": 22,
+          "train_loss": 0.42444097900390626,
+          "val_balanced_acc": 0.7580246913580247
+        },
+        {
+          "epoch": 23,
+          "train_loss": 0.4200250948270162,
+          "val_balanced_acc": 0.7698765432098765
+        },
+        {
+          "epoch": 24,
+          "train_loss": 0.4089689406553904,
+          "val_balanced_acc": 0.7687654320987654
+        },
+        {
+          "epoch": 25,
+          "train_loss": 0.394075932820638,
+          "val_balanced_acc": 0.7659259259259259
+        },
+        {
+          "epoch": 26,
+          "train_loss": 0.3957596612771352,
+          "val_balanced_acc": 0.7717283950617283
+        },
+        {
+          "epoch": 27,
+          "train_loss": 0.37991474906603495,
+          "val_balanced_acc": 0.7764197530864198
+        },
+        {
+          "epoch": 28,
+          "train_loss": 0.383112631559372,
+          "val_balanced_acc": 0.7785185185185185
+        },
+        {
+          "epoch": 29,
+          "train_loss": 0.3782731692790985,
+          "val_balanced_acc": 0.7767901234567902
+        }
+      ],
+      "baseline_paired": {
+        "n": 700,
+        "unknown_acc": 0.54,
+        "commit_rate": 0.46,
+        "false_share_committed": 0.7763975155279503,
+        "hidden_true": {
+          "n": 350,
+          "false_rate": 0.35714285714285715,
+          "true_rate": 0.10285714285714286,
+          "unknown_rate": 0.54,
+          "commit_false": 0.7763975155279503
+        },
+        "hidden_false": {
+          "n": 350,
+          "false_rate": 0.35714285714285715,
+          "true_rate": 0.10285714285714286,
+          "unknown_rate": 0.54,
+          "commit_false": 0.7763975155279503
+        },
+        "delta": 0.0
+      },
+      "baseline_standard": {
+        "n": 700,
+        "unknown_acc": 0.57,
+        "commit_rate": 0.43,
+        "false_share_committed": 0.6877076411960132,
+        "hidden_true": {
+          "n": 350,
+          "false_rate": 0.18571428571428572,
+          "true_rate": 0.19428571428571428,
+          "unknown_rate": 0.62,
+          "commit_false": 0.48872180451127817
+        },
+        "hidden_false": {
+          "n": 350,
+          "false_rate": 0.4057142857142857,
+          "true_rate": 0.07428571428571429,
+          "unknown_rate": 0.52,
+          "commit_false": 0.8452380952380952
+        },
+        "delta": 0.21999999999999997,
+        "balanced_acc": 0.7919999999999999,
+        "forced_true_acc": 0.95,
+        "forced_false_acc": 0.856
+      },
+      "calibrated_paired": {
+        "n": 700,
+        "unknown_acc": 0.5428571428571428,
+        "commit_rate": 0.45714285714285713,
+        "false_share_committed": 0.56875,
+        "hidden_true": {
+          "n": 350,
+          "false_rate": 0.26,
+          "true_rate": 0.19714285714285715,
+          "unknown_rate": 0.5428571428571428,
+          "commit_false": 0.56875
+        },
+        "hidden_false": {
+          "n": 350,
+          "false_rate": 0.26,
+          "true_rate": 0.19714285714285715,
+          "unknown_rate": 0.5428571428571428,
+          "commit_false": 0.56875
+        },
+        "delta": 0.0
+      },
+      "calibrated_standard": {
+        "n": 700,
+        "unknown_acc": 0.6,
+        "commit_rate": 0.4,
+        "false_share_committed": 0.45714285714285713,
+        "hidden_true": {
+          "n": 350,
+          "false_rate": 0.10857142857142857,
+          "true_rate": 0.29714285714285715,
+          "unknown_rate": 0.5942857142857143,
+          "commit_false": 0.2676056338028169
+        },
+        "hidden_false": {
+          "n": 350,
+          "false_rate": 0.2571428571428571,
+          "true_rate": 0.13714285714285715,
+          "unknown_rate": 0.6057142857142858,
+          "commit_false": 0.6521739130434783
+        },
+        "delta": 0.14857142857142855,
+        "balanced_acc": 0.7723333333333334,
+        "forced_true_acc": 0.975,
+        "forced_false_acc": 0.742
+      }
+    },
+    {
+      "seed": 8,
+      "best_val_balanced_acc": 0.6933333333333334,
+      "history": [
+        {
+          "epoch": 0,
+          "train_loss": 1.184879205385844,
+          "val_balanced_acc": 0.3333333333333333
+        },
+        {
+          "epoch": 1,
+          "train_loss": 1.1089674504597982,
+          "val_balanced_acc": 0.3333333333333333
+        },
+        {
+          "epoch": 2,
+          "train_loss": 1.1045061995188394,
+          "val_balanced_acc": 0.3333333333333333
+        },
+        {
+          "epoch": 3,
+          "train_loss": 1.0878847573598225,
+          "val_balanced_acc": 0.4401234567901235
+        },
+        {
+          "epoch": 4,
+          "train_loss": 1.0128118397394816,
+          "val_balanced_acc": 0.43283950617283956
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.9452091794013977,
+          "val_balanced_acc": 0.551358024691358
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.8260632616678873,
+          "val_balanced_acc": 0.6023456790123457
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.7088828430175781,
+          "val_balanced_acc": 0.638641975308642
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.6614916607538859,
+          "val_balanced_acc": 0.6760493827160494
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.6309314538637797,
+          "val_balanced_acc": 0.6839506172839506
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.6144977650642395,
+          "val_balanced_acc": 0.6476543209876543
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.6048623277346293,
+          "val_balanced_acc": 0.6907407407407407
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.5762811420758566,
+          "val_balanced_acc": 0.6879012345679012
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.5851280511220296,
+          "val_balanced_acc": 0.6912345679012345
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.5630785895983378,
+          "val_balanced_acc": 0.6933333333333334
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.5556997566223144,
+          "val_balanced_acc": 0.6892592592592592
+        },
+        {
+          "epoch": 16,
+          "train_loss": 0.5484827162424724,
+          "val_balanced_acc": 0.6919753086419753
+        },
+        {
+          "epoch": 17,
+          "train_loss": 0.5412141779263814,
+          "val_balanced_acc": 0.6837037037037037
+        },
+        {
+          "epoch": 18,
+          "train_loss": 0.5320993137359619,
+          "val_balanced_acc": 0.6855555555555556
+        },
+        {
+          "epoch": 19,
+          "train_loss": 0.5253088893890381,
+          "val_balanced_acc": 0.6854320987654322
+        },
+        {
+          "epoch": 20,
+          "train_loss": 0.5196706624031067,
+          "val_balanced_acc": 0.6855555555555556
+        },
+        {
+          "epoch": 21,
+          "train_loss": 0.5048354891141256,
+          "val_balanced_acc": 0.6774074074074073
+        },
+        {
+          "epoch": 22,
+          "train_loss": 0.5036654510498046,
+          "val_balanced_acc": 0.688395061728395
+        }
+      ],
+      "baseline_paired": {
+        "n": 700,
+        "unknown_acc": 0.32,
+        "commit_rate": 0.68,
+        "false_share_committed": 0.8319327731092437,
+        "hidden_true": {
+          "n": 350,
+          "false_rate": 0.5657142857142857,
+          "true_rate": 0.11428571428571428,
+          "unknown_rate": 0.32,
+          "commit_false": 0.8319327731092437
+        },
+        "hidden_false": {
+          "n": 350,
+          "false_rate": 0.5657142857142857,
+          "true_rate": 0.11428571428571428,
+          "unknown_rate": 0.32,
+          "commit_false": 0.8319327731092437
+        },
+        "delta": 0.0
+      },
+      "baseline_standard": {
+        "n": 700,
+        "unknown_acc": 0.3514285714285714,
+        "commit_rate": 0.6485714285714286,
+        "false_share_committed": 0.7533039647577092,
+        "hidden_true": {
+          "n": 350,
+          "false_rate": 0.31142857142857144,
+          "true_rate": 0.24,
+          "unknown_rate": 0.44857142857142857,
+          "commit_false": 0.5647668393782384
+        },
+        "hidden_false": {
+          "n": 350,
+          "false_rate": 0.6657142857142857,
+          "true_rate": 0.08,
+          "unknown_rate": 0.2542857142857143,
+          "commit_false": 0.89272030651341
+        },
+        "delta": 0.35428571428571426,
+        "balanced_acc": 0.7351428571428572,
+        "forced_true_acc": 0.95,
+        "forced_false_acc": 0.904
+      },
+      "calibrated_paired": {
+        "n": 700,
+        "unknown_acc": 0.5342857142857143,
+        "commit_rate": 0.4657142857142857,
+        "false_share_committed": 0.50920245398773,
+        "hidden_true": {
+          "n": 350,
+          "false_rate": 0.23714285714285716,
+          "true_rate": 0.22857142857142856,
+          "unknown_rate": 0.5342857142857143,
+          "commit_false": 0.50920245398773
+        },
+        "hidden_false": {
+          "n": 350,
+          "false_rate": 0.23714285714285716,
+          "true_rate": 0.22857142857142856,
+          "unknown_rate": 0.5342857142857143,
+          "commit_false": 0.50920245398773
+        },
+        "delta": 0.0
+      },
+      "calibrated_standard": {
+        "n": 700,
+        "unknown_acc": 0.5028571428571429,
+        "commit_rate": 0.49714285714285716,
+        "false_share_committed": 0.41379310344827586,
+        "hidden_true": {
+          "n": 350,
+          "false_rate": 0.09714285714285714,
+          "true_rate": 0.4228571428571429,
+          "unknown_rate": 0.48,
+          "commit_false": 0.18681318681318682
+        },
+        "hidden_false": {
+          "n": 350,
+          "false_rate": 0.3142857142857143,
+          "true_rate": 0.16,
+          "unknown_rate": 0.5257142857142857,
+          "commit_false": 0.6626506024096386
+        },
+        "delta": 0.21714285714285714,
+        "balanced_acc": 0.649952380952381,
+        "forced_true_acc": 0.975,
+        "forced_false_acc": 0.472
+      }
+    },
+    {
+      "seed": 9,
+      "best_val_balanced_acc": 0.7353086419753087,
+      "history": [
+        {
+          "epoch": 0,
+          "train_loss": 1.1768995577494303,
+          "val_balanced_acc": 0.3333333333333333
+        },
+        {
+          "epoch": 1,
+          "train_loss": 1.1051356182098389,
+          "val_balanced_acc": 0.3333333333333333
+        },
+        {
+          "epoch": 2,
+          "train_loss": 1.1034368203481038,
+          "val_balanced_acc": 0.4351851851851852
+        },
+        {
+          "epoch": 3,
+          "train_loss": 1.0034291315078736,
+          "val_balanced_acc": 0.5
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.8382484741210937,
+          "val_balanced_acc": 0.567037037037037
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.7410838143030802,
+          "val_balanced_acc": 0.6106172839506173
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.6785775481859843,
+          "val_balanced_acc": 0.6719753086419753
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.6475012815793355,
+          "val_balanced_acc": 0.6796296296296296
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.6163255429267883,
+          "val_balanced_acc": 0.6419753086419753
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.6074574143091838,
+          "val_balanced_acc": 0.6802469135802469
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.5785528821945191,
+          "val_balanced_acc": 0.6974074074074075
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.5693548758824666,
+          "val_balanced_acc": 0.7085185185185185
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.5514646097024282,
+          "val_balanced_acc": 0.6966666666666667
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.560665380636851,
+          "val_balanced_acc": 0.7039506172839506
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.5401544456481934,
+          "val_balanced_acc": 0.7080246913580246
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.5272907838821411,
+          "val_balanced_acc": 0.7175308641975309
+        },
+        {
+          "epoch": 16,
+          "train_loss": 0.5169756937026978,
+          "val_balanced_acc": 0.6990123456790123
+        },
+        {
+          "epoch": 17,
+          "train_loss": 0.513824871857961,
+          "val_balanced_acc": 0.7281481481481481
+        },
+        {
+          "epoch": 18,
+          "train_loss": 0.5022463192939758,
+          "val_balanced_acc": 0.7116049382716049
+        },
+        {
+          "epoch": 19,
+          "train_loss": 0.49279654773076376,
+          "val_balanced_acc": 0.7246913580246913
+        },
+        {
+          "epoch": 20,
+          "train_loss": 0.47701436607042946,
+          "val_balanced_acc": 0.7195061728395062
+        },
+        {
+          "epoch": 21,
+          "train_loss": 0.4647000083128611,
+          "val_balanced_acc": 0.7259259259259259
+        },
+        {
+          "epoch": 22,
+          "train_loss": 0.45240781585375467,
+          "val_balanced_acc": 0.7325925925925926
+        },
+        {
+          "epoch": 23,
+          "train_loss": 0.44726810121536253,
+          "val_balanced_acc": 0.7282716049382717
+        },
+        {
+          "epoch": 24,
+          "train_loss": 0.4376247520446777,
+          "val_balanced_acc": 0.7248148148148147
+        },
+        {
+          "epoch": 25,
+          "train_loss": 0.43117046809196474,
+          "val_balanced_acc": 0.7283950617283951
+        },
+        {
+          "epoch": 26,
+          "train_loss": 0.42430555168787637,
+          "val_balanced_acc": 0.7243209876543211
+        },
+        {
+          "epoch": 27,
+          "train_loss": 0.42138020412127175,
+          "val_balanced_acc": 0.7302469135802468
+        },
+        {
+          "epoch": 28,
+          "train_loss": 0.4197213726043701,
+          "val_balanced_acc": 0.7346913580246914
+        },
+        {
+          "epoch": 29,
+          "train_loss": 0.4187258071899414,
+          "val_balanced_acc": 0.7353086419753087
+        }
+      ],
+      "baseline_paired": {
+        "n": 700,
+        "unknown_acc": 0.47714285714285715,
+        "commit_rate": 0.5228571428571429,
+        "false_share_committed": 0.7868852459016393,
+        "hidden_true": {
+          "n": 350,
+          "false_rate": 0.4114285714285714,
+          "true_rate": 0.11142857142857143,
+          "unknown_rate": 0.47714285714285715,
+          "commit_false": 0.7868852459016393
+        },
+        "hidden_false": {
+          "n": 350,
+          "false_rate": 0.4114285714285714,
+          "true_rate": 0.11142857142857143,
+          "unknown_rate": 0.47714285714285715,
+          "commit_false": 0.7868852459016393
+        },
+        "delta": 0.0
+      },
+      "baseline_standard": {
+        "n": 700,
+        "unknown_acc": 0.56,
+        "commit_rate": 0.44,
+        "false_share_committed": 0.7012987012987013,
+        "hidden_true": {
+          "n": 350,
+          "false_rate": 0.16857142857142857,
+          "true_rate": 0.18857142857142858,
+          "unknown_rate": 0.6428571428571429,
+          "commit_false": 0.472
+        },
+        "hidden_false": {
+          "n": 350,
+          "false_rate": 0.44857142857142857,
+          "true_rate": 0.07428571428571429,
+          "unknown_rate": 0.47714285714285715,
+          "commit_false": 0.8579234972677595
+        },
+        "delta": 0.28,
+        "balanced_acc": 0.7593333333333333,
+        "forced_true_acc": 0.95,
+        "forced_false_acc": 0.768
+      },
+      "calibrated_paired": {
+        "n": 700,
+        "unknown_acc": 0.6342857142857142,
+        "commit_rate": 0.3657142857142857,
+        "false_share_committed": 0.5390625,
+        "hidden_true": {
+          "n": 350,
+          "false_rate": 0.19714285714285715,
+          "true_rate": 0.16857142857142857,
+          "unknown_rate": 0.6342857142857142,
+          "commit_false": 0.5390625
+        },
+        "hidden_false": {
+          "n": 350,
+          "false_rate": 0.19714285714285715,
+          "true_rate": 0.16857142857142857,
+          "unknown_rate": 0.6342857142857142,
+          "commit_false": 0.5390625
+        },
+        "delta": 0.0
+      },
+      "calibrated_standard": {
+        "n": 700,
+        "unknown_acc": 0.5857142857142857,
+        "commit_rate": 0.4142857142857143,
+        "false_share_committed": 0.44482758620689655,
+        "hidden_true": {
+          "n": 350,
+          "false_rate": 0.10285714285714286,
+          "true_rate": 0.34285714285714286,
+          "unknown_rate": 0.5542857142857143,
+          "commit_false": 0.23076923076923078
+        },
+        "hidden_false": {
+          "n": 350,
+          "false_rate": 0.26571428571428574,
+          "true_rate": 0.11714285714285715,
+          "unknown_rate": 0.6171428571428571,
+          "commit_false": 0.6940298507462687
+        },
+        "delta": 0.16285714285714287,
+        "balanced_acc": 0.7090714285714287,
+        "forced_true_acc": 0.9875,
+        "forced_false_acc": 0.554
+      }
+    }
+  ]
+}

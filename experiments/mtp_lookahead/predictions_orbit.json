@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "created": "2026-11-01",
+    "timezone": "Asia/Hong_Kong",
+    "rule": "Frozen before the first permutation-orbit run.",
+    "task": "Permutation-orbit prediction. A random 12-symbol permutation and one start symbol are shown. The target is the first eight orbit states. No future target after the start is present in the source."
+  },
+  "O1": {
+    "hypothesis": "When future states cannot be copied or reverse-reached from the prompt, marginal MTP creates a block-1 future-state representation that NTP does not need.",
+    "quantitative_prediction": {
+      "steps": 600,
+      "layers": 2,
+      "d_model": 128,
+      "mtp_block1_step3_probe": ">= 0.60",
+      "mtp_block1_step5_probe": ">= 0.35",
+      "mtp_minus_ntp_step3_probe": ">= 0.20",
+      "mtp_exact_autoregressive": ">= 0.80",
+      "ntp_exact_autoregressive": ">= 0.60"
+    },
+    "failure_meaning": "If the NTP model already composes the rule in block 1, lookahead is task-driven rather than MTP-specific. If both models fail, the task exceeds the two-layer pilot."
+  },
+  "O2": {
+    "hypothesis": "MTP will improve early-layer access to distant orbit states more strongly than it improves one-step transition accuracy.",
+    "quantitative_prediction": {
+      "mtp_minus_ntp_first_step": "<= 0.10",
+      "mtp_minus_ntp_step5_probe": ">= 0.15"
+    },
+    "failure_meaning": "A uniform accuracy gain without a horizon-specific representation supports an optimization-speed explanation rather than a planning-state explanation."
+  }
+}

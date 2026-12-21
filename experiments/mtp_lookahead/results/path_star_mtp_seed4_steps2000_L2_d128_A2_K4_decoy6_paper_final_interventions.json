@@ -1,0 +1,52 @@
+{
+  "checkpoint": "results\\path_star_mtp_seed4_steps2000_L2_d128_A2_K4_decoy6_paper_final.pt",
+  "task": "path_star",
+  "projection": {
+    "rank4": {
+      "original_accuracy": 0.513671875,
+      "probe_subspace_accuracy": 0.5146484375,
+      "random_subspace_accuracy": 0.5146484375,
+      "probe_minus_random_drop": 0.0
+    },
+    "rank8": {
+      "original_accuracy": 0.513671875,
+      "probe_subspace_accuracy": 0.5068359375,
+      "random_subspace_accuracy": 0.5087890625,
+      "probe_minus_random_drop": 0.001953125
+    },
+    "rank16": {
+      "original_accuracy": 0.513671875,
+      "probe_subspace_accuracy": 0.51953125,
+      "random_subspace_accuracy": 0.4951171875,
+      "probe_minus_random_drop": -0.0244140625
+    }
+  },
+  "prefix_patch": {
+    "layer1": {
+      "valid_goal_patch_change": 0.48046875,
+      "random_goal_patch_change": 0.51953125,
+      "valid_minus_random_patch_change": -0.0390625,
+      "patched_valid_goal_first_step_acc": 0.37890625
+    },
+    "layer2": {
+      "valid_goal_patch_change": 0.48046875,
+      "random_goal_patch_change": 0.51953125,
+      "valid_minus_random_patch_change": -0.0390625,
+      "patched_valid_goal_first_step_acc": 0.37890625
+    }
+  },
+  "token_patch": {
+    "layer1": {
+      "valid_goal_patch_change": 0.00390625,
+      "random_goal_patch_change": 0.013671875,
+      "valid_minus_random_patch_change": -0.009765625,
+      "patched_valid_goal_accuracy": 0.51171875
+    },
+    "layer2": {
+      "valid_goal_patch_change": 0.0,
+      "random_goal_patch_change": 0.0,
+      "valid_minus_random_patch_change": 0.0,
+      "patched_valid_goal_accuracy": 0.513671875
+    }
+  }
+}

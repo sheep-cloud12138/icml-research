@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "created": "2026-11-01",
+    "timezone": "Asia/Hong_Kong",
+    "rule": "Frozen after the 1750-step checkpoint still showed transition-in-progress, before removing MTP at step 2000."
+  },
+  "F3_removal": {
+    "hypothesis": "Once the local-action solution is established at step 2000, removing MTP will leave its final-layer representation stable for 500 NTP steps.",
+    "quantitative_prediction": {
+      "drop_step": 2000,
+      "total_steps": 2500,
+      "pre_drop_local_move_accuracy": ">= 0.95",
+      "post_drop_frozen_last_layer_step1_retention": ">= 0.75",
+      "post_drop_paired_goal_accuracy": "<= 0.20",
+      "post_drop_goal_minus_random_sensitivity": "<= 0.10"
+    },
+    "failure_meaning": "A stable local probe with non-correct goal responses demonstrates goal-agnostic feature inertia. A probe collapse indicates the final action state is not stable without the auxiliary objective."
+  }
+}

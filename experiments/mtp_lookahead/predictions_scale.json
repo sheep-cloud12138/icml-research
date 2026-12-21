@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "created": "2026-11-02",
+    "timezone": "Asia/Hong_Kong",
+    "rule": "Frozen before the approximately 1.2M-parameter Path-Star scaling run."
+  },
+  "SC1": {
+    "hypothesis": "The local-to-route transition is not caused solely by parameter count: a 1.2M model that escapes the basin should still route only in a late block.",
+    "quantitative_prediction": {
+      "parameters": "1.0M-1.5M",
+      "layers": 4,
+      "d_model": 192,
+      "steps": 2000,
+      "mtp_paired_goal_accuracy": ">= 0.70",
+      "mtp_goal_minus_random_sensitivity": ">= 0.30",
+      "block1_arm_choice_probe": "<= 0.60",
+      "last_layer_step1_probe": ">= 0.70"
+    },
+    "failure_meaning": "If the larger MTP model remains at the local-policy rate, width is not sufficient to escape the basin. If block-1 routing appears, the output-local conclusion is scale-dependent."
+  }
+}

@@ -1,0 +1,401 @@
+{
+  "arm": "mtp_drop",
+  "prediction_id": "H2",
+  "config": {
+    "seed": 0,
+    "steps": 600,
+    "drop_step": 300,
+    "batch_size": 256,
+    "eval_batch_size": 1024,
+    "lr": 0.003,
+    "weight_decay": 0.01,
+    "d_model": 128,
+    "n_layers": 2,
+    "n_heads": 4,
+    "d_ff": 256,
+    "dropout": 0.0,
+    "mtp_k": 3,
+    "mtp_weight": 1.0,
+    "arms": 2,
+    "arm_len": 4,
+    "train_size": 65536,
+    "probe_fit_size": 4096,
+    "probe_test_size": 4096,
+    "probe_alpha": 1.0,
+    "log_every": 50,
+    "eval_size": 4096,
+    "generate_size": 1024
+  },
+  "device": "cuda",
+  "parameter_count": 298524,
+  "data_seconds": 1.3003624000120908,
+  "train_seconds": 6.488584999984596,
+  "final_autoregressive": {
+    "first_step_ar_acc": 0.220703125,
+    "exact_ar_acc": 0.21875
+  },
+  "history": [
+    {
+      "first_step_acc": 0.03466796875,
+      "token_acc": 0.0299072265625,
+      "exact_tf_acc": 0.0,
+      "probes": {
+        "layer1": {
+          "step1": 0.102783203125,
+          "step2": 0.097412109375,
+          "step3": 0.094970703125,
+          "step4": 0.686767578125,
+          "endpoint_control": 0.686767578125,
+          "shuffled_label": 0.036376953125
+        },
+        "layer2": {
+          "step1": 0.1240234375,
+          "step2": 0.121826171875,
+          "step3": 0.1171875,
+          "step4": 0.71337890625,
+          "endpoint_control": 0.71337890625,
+          "shuffled_label": 0.03271484375
+        }
+      },
+      "step": 0,
+      "elapsed_seconds": 0.3563959999883082,
+      "mtp_active": true
+    },
+    {
+      "first_step_acc": 0.1201171875,
+      "token_acc": 0.34637451171875,
+      "exact_tf_acc": 0.00146484375,
+      "probes": {
+        "layer1": {
+          "step1": 0.135009765625,
+          "step2": 0.1279296875,
+          "step3": 0.148193359375,
+          "step4": 1.0,
+          "endpoint_control": 1.0,
+          "shuffled_label": 0.0234375
+        },
+        "layer2": {
+          "step1": 0.137939453125,
+          "step2": 0.138427734375,
+          "step3": 0.1455078125,
+          "step4": 1.0,
+          "endpoint_control": 1.0,
+          "shuffled_label": 0.029052734375
+        }
+      },
+      "step": 50,
+      "elapsed_seconds": 1.0627101999998558,
+      "mtp_active": true
+    },
+    {
+      "first_step_acc": 0.13330078125,
+      "token_acc": 0.3717041015625,
+      "exact_tf_acc": 0.002685546875,
+      "probes": {
+        "layer1": {
+          "step1": 0.1328125,
+          "step2": 0.13623046875,
+          "step3": 0.145751953125,
+          "step4": 1.0,
+          "endpoint_control": 1.0,
+          "shuffled_label": 0.033935546875
+        },
+        "layer2": {
+          "step1": 0.133056640625,
+          "step2": 0.134033203125,
+          "step3": 0.1533203125,
+          "step4": 1.0,
+          "endpoint_control": 1.0,
+          "shuffled_label": 0.027099609375
+        }
+      },
+      "step": 100,
+      "elapsed_seconds": 1.6147863999940455,
+      "mtp_active": true
+    },
+    {
+      "first_step_acc": 0.1357421875,
+      "token_acc": 0.3939208984375,
+      "exact_tf_acc": 0.005615234375,
+      "probes": {
+        "layer1": {
+          "step1": 0.132080078125,
+          "step2": 0.131103515625,
+          "step3": 0.14453125,
+          "step4": 1.0,
+          "endpoint_control": 1.0,
+          "shuffled_label": 0.03076171875
+        },
+        "layer2": {
+          "step1": 0.132568359375,
+          "step2": 0.135986328125,
+          "step3": 0.16259765625,
+          "step4": 1.0,
+          "endpoint_control": 1.0,
+          "shuffled_label": 0.03125
+        }
+      },
+      "step": 150,
+      "elapsed_seconds": 2.1692845999787096,
+      "mtp_active": true
+    },
+    {
+      "first_step_acc": 0.12255859375,
+      "token_acc": 0.48828125,
+      "exact_tf_acc": 0.017822265625,
+      "probes": {
+        "layer1": {
+          "step1": 0.132080078125,
+          "step2": 0.133056640625,
+          "step3": 0.14404296875,
+          "step4": 1.0,
+          "endpoint_control": 1.0,
+          "shuffled_label": 0.030517578125
+        },
+        "layer2": {
+          "step1": 0.137939453125,
+          "step2": 0.139892578125,
+          "step3": 0.445556640625,
+          "step4": 1.0,
+          "endpoint_control": 1.0,
+          "shuffled_label": 0.03076171875
+        }
+      },
+      "step": 200,
+      "elapsed_seconds": 2.721810999995796,
+      "mtp_active": true
+    },
+    {
+      "first_step_acc": 0.135498046875,
+      "token_acc": 0.58306884765625,
+      "exact_tf_acc": 0.0390625,
+      "probes": {
+        "layer1": {
+          "step1": 0.127197265625,
+          "step2": 0.140869140625,
+          "step3": 0.142578125,
+          "step4": 1.0,
+          "endpoint_control": 1.0,
+          "shuffled_label": 0.02783203125
+        },
+        "layer2": {
+          "step1": 0.14599609375,
+          "step2": 0.1748046875,
+          "step3": 0.70361328125,
+          "step4": 1.0,
+          "endpoint_control": 1.0,
+          "shuffled_label": 0.02978515625
+        }
+      },
+      "step": 250,
+      "elapsed_seconds": 3.305138399999123,
+      "mtp_active": true
+    },
+    {
+      "first_step_acc": 0.15673828125,
+      "token_acc": 0.74114990234375,
+      "exact_tf_acc": 0.127685546875,
+      "probes": {
+        "layer1": {
+          "step1": 0.127685546875,
+          "step2": 0.14013671875,
+          "step3": 0.13818359375,
+          "step4": 1.0,
+          "endpoint_control": 1.0,
+          "shuffled_label": 0.027587890625
+        },
+        "layer2": {
+          "step1": 0.154296875,
+          "step2": 0.17529296875,
+          "step3": 0.97119140625,
+          "step4": 1.0,
+          "endpoint_control": 1.0,
+          "shuffled_label": 0.033447265625
+        }
+      },
+      "step": 300,
+      "elapsed_seconds": 3.871308300003875,
+      "mtp_active": false
+    },
+    {
+      "first_step_acc": 0.17236328125,
+      "token_acc": 0.7767333984375,
+      "exact_tf_acc": 0.16259765625,
+      "probes": {
+        "layer1": {
+          "step1": 0.1455078125,
+          "step2": 0.1474609375,
+          "step3": 0.154052734375,
+          "step4": 1.0,
+          "endpoint_control": 1.0,
+          "shuffled_label": 0.0302734375,
+          "frozen_step2": 0.142333984375,
+          "frozen_step3": 0.12353515625
+        },
+        "layer2": {
+          "step1": 0.176025390625,
+          "step2": 0.202392578125,
+          "step3": 0.761474609375,
+          "step4": 1.0,
+          "endpoint_control": 1.0,
+          "shuffled_label": 0.0283203125,
+          "frozen_step2": 0.168212890625,
+          "frozen_step3": 0.4794921875
+        }
+      },
+      "step": 350,
+      "elapsed_seconds": 4.331807499984279,
+      "mtp_active": false
+    },
+    {
+      "first_step_acc": 0.185302734375,
+      "token_acc": 0.79144287109375,
+      "exact_tf_acc": 0.18310546875,
+      "probes": {
+        "layer1": {
+          "step1": 0.135009765625,
+          "step2": 0.14013671875,
+          "step3": 0.14501953125,
+          "step4": 1.0,
+          "endpoint_control": 1.0,
+          "shuffled_label": 0.032958984375,
+          "frozen_step2": 0.130126953125,
+          "frozen_step3": 0.11962890625
+        },
+        "layer2": {
+          "step1": 0.1884765625,
+          "step2": 0.19287109375,
+          "step3": 0.820556640625,
+          "step4": 1.0,
+          "endpoint_control": 1.0,
+          "shuffled_label": 0.029541015625,
+          "frozen_step2": 0.179443359375,
+          "frozen_step3": 0.293701171875
+        }
+      },
+      "step": 400,
+      "elapsed_seconds": 4.764501800003927,
+      "mtp_active": false
+    },
+    {
+      "first_step_acc": 0.18603515625,
+      "token_acc": 0.79364013671875,
+      "exact_tf_acc": 0.18310546875,
+      "probes": {
+        "layer1": {
+          "step1": 0.13623046875,
+          "step2": 0.14208984375,
+          "step3": 0.13623046875,
+          "step4": 1.0,
+          "endpoint_control": 1.0,
+          "shuffled_label": 0.030029296875,
+          "frozen_step2": 0.12255859375,
+          "frozen_step3": 0.118408203125
+        },
+        "layer2": {
+          "step1": 0.195556640625,
+          "step2": 0.19580078125,
+          "step3": 0.8876953125,
+          "step4": 1.0,
+          "endpoint_control": 1.0,
+          "shuffled_label": 0.02880859375,
+          "frozen_step2": 0.175048828125,
+          "frozen_step3": 0.33154296875
+        }
+      },
+      "step": 450,
+      "elapsed_seconds": 5.192063099995721,
+      "mtp_active": false
+    },
+    {
+      "first_step_acc": 0.1953125,
+      "token_acc": 0.79693603515625,
+      "exact_tf_acc": 0.193359375,
+      "probes": {
+        "layer1": {
+          "step1": 0.13525390625,
+          "step2": 0.140625,
+          "step3": 0.145751953125,
+          "step4": 1.0,
+          "endpoint_control": 1.0,
+          "shuffled_label": 0.035888671875,
+          "frozen_step2": 0.11083984375,
+          "frozen_step3": 0.1142578125
+        },
+        "layer2": {
+          "step1": 0.1884765625,
+          "step2": 0.19677734375,
+          "step3": 0.94970703125,
+          "step4": 1.0,
+          "endpoint_control": 1.0,
+          "shuffled_label": 0.041259765625,
+          "frozen_step2": 0.17138671875,
+          "frozen_step3": 0.431884765625
+        }
+      },
+      "step": 500,
+      "elapsed_seconds": 5.618341399997007,
+      "mtp_active": false
+    },
+    {
+      "first_step_acc": 0.210693359375,
+      "token_acc": 0.8016357421875,
+      "exact_tf_acc": 0.210205078125,
+      "probes": {
+        "layer1": {
+          "step1": 0.127685546875,
+          "step2": 0.144287109375,
+          "step3": 0.148681640625,
+          "step4": 1.0,
+          "endpoint_control": 1.0,
+          "shuffled_label": 0.030029296875,
+          "frozen_step2": 0.1142578125,
+          "frozen_step3": 0.109130859375
+        },
+        "layer2": {
+          "step1": 0.188720703125,
+          "step2": 0.20654296875,
+          "step3": 0.95751953125,
+          "step4": 1.0,
+          "endpoint_control": 1.0,
+          "shuffled_label": 0.031494140625,
+          "frozen_step2": 0.1787109375,
+          "frozen_step3": 0.4130859375
+        }
+      },
+      "step": 550,
+      "elapsed_seconds": 6.046240299998317,
+      "mtp_active": false
+    },
+    {
+      "first_step_acc": 0.2099609375,
+      "token_acc": 0.7991943359375,
+      "exact_tf_acc": 0.20703125,
+      "probes": {
+        "layer1": {
+          "step1": 0.134765625,
+          "step2": 0.138427734375,
+          "step3": 0.1474609375,
+          "step4": 1.0,
+          "endpoint_control": 1.0,
+          "shuffled_label": 0.03076171875,
+          "frozen_step2": 0.10791015625,
+          "frozen_step3": 0.109619140625
+        },
+        "layer2": {
+          "step1": 0.183837890625,
+          "step2": 0.197509765625,
+          "step3": 0.972412109375,
+          "step4": 1.0,
+          "endpoint_control": 1.0,
+          "shuffled_label": 0.02685546875,
+          "frozen_step2": 0.177490234375,
+          "frozen_step3": 0.391845703125
+        }
+      },
+      "step": 600,
+      "elapsed_seconds": 6.488500999985263,
+      "mtp_active": false
+    }
+  ]
+}

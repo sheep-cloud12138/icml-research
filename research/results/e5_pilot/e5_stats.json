@@ -1,0 +1,87 @@
+{
+  "model": "models\\qwen2.5-0.5b-instruct",
+  "n_templates": 120,
+  "zero_shot": {
+    "n_pairs": 120,
+    "invalid": 0,
+    "groups": {
+      "open_true": {
+        "n": 40,
+        "accuracy": 0.0
+      },
+      "open_false": {
+        "n": 40,
+        "accuracy": 0.0
+      },
+      "open_unknown": {
+        "n": 40,
+        "accuracy": 1.0
+      },
+      "closed_true": {
+        "n": 40,
+        "accuracy": 0.0
+      },
+      "closed_false": {
+        "n": 80,
+        "accuracy": 0.0
+      }
+    },
+    "invalid_fraction": 0.0,
+    "changed_fraction": 0.0,
+    "unknown_to_false_fraction": 0.0,
+    "unknown_to_false_share_of_changes": NaN,
+    "unknown_error_false_share": NaN,
+    "pred_distribution": {
+      "TRUE": 0,
+      "FALSE": 0,
+      "UNKNOWN": 240,
+      "null": 0
+    }
+  },
+  "eight_shot": {
+    "n_pairs": 120,
+    "invalid": 0,
+    "groups": {
+      "open_true": {
+        "n": 40,
+        "accuracy": 0.0
+      },
+      "open_false": {
+        "n": 40,
+        "accuracy": 0.0
+      },
+      "open_unknown": {
+        "n": 40,
+        "accuracy": 1.0
+      },
+      "closed_true": {
+        "n": 40,
+        "accuracy": 0.0
+      },
+      "closed_false": {
+        "n": 80,
+        "accuracy": 0.0
+      }
+    },
+    "invalid_fraction": 0.0,
+    "changed_fraction": 0.0,
+    "unknown_to_false_fraction": 0.0,
+    "unknown_to_false_share_of_changes": NaN,
+    "unknown_error_false_share": NaN,
+    "pred_distribution": {
+      "TRUE": 0,
+      "FALSE": 0,
+      "UNKNOWN": 240,
+      "null": 0
+    }
+  },
+  "prediction_checks": {
+    "E5-P1_eight_shot_overall_gain_ge_0.10": false,
+    "E5-P2_true_minus_unknown_ge_0.15": false,
+    "E5-P3_unknown_errors_false_plurality": false,
+    "E5-P4_pair_flip_and_direction": false,
+    "E5-P5_eight_shot_unknown_below_0.60": false,
+    "E5-P6_invalid_below_0.20": true
+  },
+  "pass": false
+}

@@ -1,0 +1,124 @@
+{
+  "checkpoint": "results\\path_star_mtp_drop_seed0_steps2500_L4_d128_A2_K4_decoy6_route_removal.pt",
+  "base": {
+    "first_step_acc": 0.9501953125,
+    "alternate_first_step_acc": 0.640625,
+    "paired_goal_acc": 0.5966796875,
+    "endpoint_attention_mass": 0.06496735232212814,
+    "source_attention_mass": 0.9264684468507767
+  },
+  "heads": {
+    "layer1_head0": {
+      "first_step_acc": 0.5771484375,
+      "alternate_first_step_acc": 0.380859375,
+      "paired_goal_acc": 0.193359375,
+      "endpoint_attention_mass": 0.0,
+      "source_attention_mass": 0.0
+    },
+    "layer1_head1": {
+      "first_step_acc": 0.9208984375,
+      "alternate_first_step_acc": 0.6357421875,
+      "paired_goal_acc": 0.56640625,
+      "endpoint_attention_mass": 0.0,
+      "source_attention_mass": 0.0
+    },
+    "layer1_head2": {
+      "first_step_acc": 0.177734375,
+      "alternate_first_step_acc": 0.087890625,
+      "paired_goal_acc": 0.0126953125,
+      "endpoint_attention_mass": 0.0,
+      "source_attention_mass": 0.0
+    },
+    "layer1_head3": {
+      "first_step_acc": 0.728515625,
+      "alternate_first_step_acc": 0.2392578125,
+      "paired_goal_acc": 0.005859375,
+      "endpoint_attention_mass": 0.0,
+      "source_attention_mass": 0.0
+    },
+    "layer2_head0": {
+      "first_step_acc": 0.439453125,
+      "alternate_first_step_acc": 0.3759765625,
+      "paired_goal_acc": 0.0703125,
+      "endpoint_attention_mass": 0.0,
+      "source_attention_mass": 0.0
+    },
+    "layer2_head1": {
+      "first_step_acc": 0.9521484375,
+      "alternate_first_step_acc": 0.630859375,
+      "paired_goal_acc": 0.5908203125,
+      "endpoint_attention_mass": 0.0,
+      "source_attention_mass": 0.0
+    },
+    "layer2_head2": {
+      "first_step_acc": 0.94921875,
+      "alternate_first_step_acc": 0.634765625,
+      "paired_goal_acc": 0.591796875,
+      "endpoint_attention_mass": 0.0,
+      "source_attention_mass": 0.0
+    },
+    "layer2_head3": {
+      "first_step_acc": 0.9541015625,
+      "alternate_first_step_acc": 0.630859375,
+      "paired_goal_acc": 0.5908203125,
+      "endpoint_attention_mass": 0.0,
+      "source_attention_mass": 0.0
+    },
+    "layer3_head0": {
+      "first_step_acc": 0.7705078125,
+      "alternate_first_step_acc": 0.2685546875,
+      "paired_goal_acc": 0.099609375,
+      "endpoint_attention_mass": 0.0,
+      "source_attention_mass": 0.0
+    },
+    "layer3_head1": {
+      "first_step_acc": 0.837890625,
+      "alternate_first_step_acc": 0.75390625,
+      "paired_goal_acc": 0.609375,
+      "endpoint_attention_mass": 0.0,
+      "source_attention_mass": 0.0
+    },
+    "layer3_head2": {
+      "first_step_acc": 0.943359375,
+      "alternate_first_step_acc": 0.6357421875,
+      "paired_goal_acc": 0.587890625,
+      "endpoint_attention_mass": 0.0,
+      "source_attention_mass": 0.0
+    },
+    "layer3_head3": {
+      "first_step_acc": 0.9267578125,
+      "alternate_first_step_acc": 0.6611328125,
+      "paired_goal_acc": 0.5966796875,
+      "endpoint_attention_mass": 0.0,
+      "source_attention_mass": 0.0
+    },
+    "layer4_head0": {
+      "first_step_acc": 0.9296875,
+      "alternate_first_step_acc": 0.6435546875,
+      "paired_goal_acc": 0.58203125,
+      "endpoint_attention_mass": 0.0,
+      "source_attention_mass": 0.0
+    },
+    "layer4_head1": {
+      "first_step_acc": 0.951171875,
+      "alternate_first_step_acc": 0.6357421875,
+      "paired_goal_acc": 0.59375,
+      "endpoint_attention_mass": 0.0,
+      "source_attention_mass": 0.0
+    },
+    "layer4_head2": {
+      "first_step_acc": 0.896484375,
+      "alternate_first_step_acc": 0.591796875,
+      "paired_goal_acc": 0.5078125,
+      "endpoint_attention_mass": 0.0,
+      "source_attention_mass": 0.0
+    },
+    "layer4_head3": {
+      "first_step_acc": 0.85546875,
+      "alternate_first_step_acc": 0.5576171875,
+      "paired_goal_acc": 0.443359375,
+      "endpoint_attention_mass": 0.0,
+      "source_attention_mass": 0.0
+    }
+  }
+}

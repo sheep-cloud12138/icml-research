@@ -1,0 +1,588 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{times}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+\captionsetup{font=small}
+\title{\textbf{Predictive State Is Not a Plan:\\A Counterfactual and Causal Audit of Multi-Token Prediction}}
+\author{Research draft}
+\date{November 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Multi-token prediction (MTP) is often interpreted as teaching a language model
+to plan: auxiliary losses predict future tokens, and the heads disappear at
+inference. We show why improved token accuracy cannot establish goal-conditioned
+planning. On a controlled Path-Star task, a goal-agnostic policy that chooses any
+legal first edge reaches 87.4\% token accuracy and 49.6\% exact-path accuracy,
+with 99.9\% legal-move accuracy but 0.05\% paired-goal accuracy. Exact accuracy
+follows the predicted $1/A$ law as the number of arms $A$ varies from 2 to 4.
+First-block probes stay near chance; the decision state appears only in the
+final block. On a hidden permutation-orbit task, MTP raises last-layer
+second-step decodability from 10.5\% to 98.5\% across three seeds, while
+first-layer decodability remains at chance. Rule-directed activation patching
+changes predictions by 100 percentage points versus 0 for an irrelevant edit.
+When a four-layer route emerges, it survives MTP removal; a two-layer local
+action state also survives but remains goal-agnostic. These results separate
+predictive information, decodability, and causal use. MTP can create a
+future-predictive state without creating an early, goal-conditioned plan.
+The output-local effect survives at 113.8M parameters: NTP and MTP are both
+near 100\% exact, while their final-block x2 probes are 12.1\% and 90.8\%.
+These results turn an evaluation ambiguity into a design criterion:
+future-token supervision can improve prediction without installing goal
+routing, so goal-conditioned planning must be tested and trained as a
+goal-dependent causal pathway rather than inferred from token accuracy.
+\end{abstract}
+
+\section{Introduction}
+
+Next-token prediction (NTP) optimizes the immediate conditional. MTP adds
+supervision on several future tokens and has improved pretraining, reasoning,
+and speculative decoding~\cite{gloeckle2024,deepseek2024,medusa2024}. A common
+interpretation is that future losses force a short-horizon belief state into
+the backbone. The evidence is usually behavioral: an MTP model scores higher on
+a reasoning benchmark, and auxiliary heads are not needed at inference.
+
+Behavioral improvement is insufficient for the mechanistic claim. A model can
+score future tokens correctly by taking a legal local action and then following
+a deterministic transition. It can also encode a future token because that
+token is visible in the prompt. Neither behavior proves that the model chooses
+the action required by a goal. Path-level accuracy therefore mixes four
+different quantities: token predictability, linear decodability, causal use by
+the output circuit, and goal conditioning.
+
+Recent work studies parts of this space. Ustaomeroglu et al.~\cite{internal}
+compare NTP and MTP using compressed mutual-information estimates and warn that
+probe scores are sensitive to target complexity. Frydenlund et
+al.~\cite{pathstar} show that MTP improves Path-Star learning. Ahn et
+al.~\cite{jtp} argue that a joint bottleneck should enrich hidden states. We
+ask a narrower question: when MTP improves a planning task, is the model using
+a goal-conditioned route, a goal-agnostic local action, or a visible future
+token?
+
+Zhong et al.~\cite{worldmtp} independently identify structural hallucinations
+in MTP on graph navigation and propose LSE-MTP, which grounds latent
+trajectories with ground-truth hidden states. Our contribution is
+complementary: a label-free identification protocol for goal-conditioned route
+use. LSE-MTP asks how to ground a trajectory; this paper asks how to tell
+whether the model uses the goal when choosing an action at all.
+
+We introduce a counterfactual audit. Two prompts show the same graph and source
+node but query different endpoints. A model that ignores the goal cannot solve
+both. A second prompt replaces the endpoint with an out-of-graph node, separating
+goal-specific behavior from generic prompt fragility. We combine this behavior
+test with layerwise probes, hidden-state transplantation, rule-targeted
+activation patching, and removal of the auxiliary objective.
+
+Our results support five claims. First, a quantitative local-action trap
+exists: token accuracy can be near its policy-specific ceiling while exact and
+paired-goal accuracy remain at chance. Second, the useful state is output-local:
+first-block probes are at chance across two tasks and 2--4 layers. Third,
+decodability is not causal use: probe-subspace projection is no worse than a
+random projection, while activation transplantation from a valid rule
+counterfactual is decisive. Fourth, depth can break the local-action basin, but
+initialization makes the transition unreliable. Fifth, both local-action and
+route states have inertia after MTP removal; the content of the retained state,
+not persistence alone, determines whether the model plans.
+
+Operationally, we call a state a plan only when it supports a goal-conditioned
+first action: changing the goal alone must change the action, and an
+intervention on the state must causally change that action. A future token can
+be encoded in the final block and still fail both tests. This definition
+reconciles the orbit and Path-Star results: MTP can improve future prediction
+without making the requested goal select the first decision. The central lesson
+is therefore not that MTP is useless, but that prediction and planning are
+different computational achievements.
+
+\section{Related Work}
+
+\paragraph{Multi-token prediction.}
+Gloeckle et al.~\cite{gloeckle2024} train independent future-token heads on a
+shared decoder and report gains at language-model scale. DeepSeek-V3
+~\cite{deepseek2024} uses chained MTP modules, while Medusa~\cite{medusa2024}
+uses multiple draft heads for speculative decoding. Ahn et
+al.~\cite{jtp} argue that a joint prediction bottleneck should create a
+short-horizon belief state. Zhong et al.~\cite{worldmtp} identify structural
+hallucinations in MTP graph navigation and propose trajectory grounding.
+Ustaomeroglu et al.~\cite{internal} compare NTP and MTP through compressed
+mutual-information estimates and conclude that planning is strongly
+task-dependent. Our contribution is an identification protocol for
+goal-conditioned route use, not a claim to discover that MTP shortcuts exist.
+
+\paragraph{Path-Star and sequential shortcuts.}
+Bachmann and Nagarajan~\cite{pitfalls} show that teacher forcing can make
+next-token learning prefer a local Clever Hans solution on Path-Star graphs.
+Frydenlund et al.~\cite{pathstar} show that denser ranking supervision and
+alternative tokenization improve learning. We retain the minimal Path-Star
+structure but add reverse parents and paired goal queries. This separates
+exact route selection from the cheaper policy of choosing any legal first edge.
+
+\paragraph{Mechanism and probes.}
+Linear probes establish recoverability, not use; control tasks are therefore
+important~\cite{probes}. Singh et al.~\cite{induction} demonstrate that circuit
+formation can be analyzed causally through activation interventions during
+learning. We combine probes with matched random subspaces, hidden-state
+transplantation, token-restricted patches, head ablation, and loss removal.
+This makes the evidence less dependent on any single probe classifier.
+
+\section{Tasks and Audit Protocol}
+
+\subsection{Path-Star with reverse decoys}
+
+A graph has a source center $s$, $A$ arms, and four nodes per arm. The edge list
+is shuffled. The query is $(s,t)$, where $t$ is the endpoint of one arm, and the
+answer lists the four nodes from the first arm node through $t$. We add six
+random incoming edges to $t$ from nodes outside the true path. The forward route
+from $s$ remains unique, but local backward traversal from $t$ is ambiguous.
+
+For each graph we create an original prompt, a paired-goal prompt querying the
+endpoint of another arm, and a random control whose endpoint is absent from the
+graph. The paired prompt preserves all structural evidence. The random prompt
+controls for generic endpoint-token perturbation.
+
+\subsection{The local-policy ceiling}
+
+For $A$ arms and four path nodes, a goal-agnostic model that chooses any legal
+first neighbor has first-step accuracy $1/A$. Teacher forcing then supplies the
+chosen neighbor, making the remaining three transitions local and
+deterministic. Its token accuracy is
+\begin{equation}
+ \frac{1/A+3}{4},
+\end{equation}
+and its exact-path accuracy is $1/A$. For $A=2,3,4$, the predicted exact
+accuracies are 50\%, 33.3\%, and 25\%. This law turns a qualitative shortcut
+into a quantitative test.
+
+\paragraph{Proposition 1 (local-policy ceiling).}
+For a uniformly sampled goal in Path-Star with $A$ arms and $L$ target nodes, a
+policy that chooses any legal first neighbor without reading the goal and then
+follows the unique outgoing arm transition has expected token accuracy
+$(1/A+L-1)/L$ and exact-path accuracy $1/A$.
+
+\emph{Proof.} The first action is correct with probability $1/A$. Teacher
+forcing then supplies that action, after which the remaining $L-1$ transitions
+are deterministic and correct. Averaging over the $L$ positions gives the token
+expression; all positions are correct exactly when the chosen arm matches the
+goal. The result is a reachability result rather than an optimization theorem.
+
+There is an objective-level corollary. Once the first arm node is selected,
+every later node on that arm is a deterministic function of the current local
+state and the graph. Conditional on the first action, later targets carry no
+additional information about which arm was requested. Marginal MTP adds more
+prediction terms, but those terms can be reduced through local transitions and
+add no new goal constraint. MTP adds route-relevant supervision only when future
+targets remain conditionally dependent on the goal or hidden rule after
+conditioning on the current local state. The orbit task instead isolates
+representation sharing: its future rule is hidden from NTP's immediate target,
+but it is not a goal-selection task.
+
+\paragraph{Proposition 2 (goal-information bottleneck).}
+Let $G$ be the queried goal, $X$ the graph and source state, $A$ the first
+action, and $Y_{\mathrm{after}}$ the remaining target sequence. In a single-arm
+deterministic Path-Star, $Y_{\mathrm{after}}$ is a deterministic function of
+$X,A$, so
+\begin{equation}
+ I(G;Y_{\mathrm{after}}\mid X,A)=0.
+\end{equation}
+
+\emph{Proof.} Determinism gives $H(Y_{\mathrm{after}}\mid X,A)=0$. The
+data-processing inequality rules out an increase in conditional mutual
+information after deterministic conditioning.
+
+The proposition does not say that MTP is useless. Marginal future-token
+supervision cannot increase the information-theoretic goal signal beyond the
+first action, but it can reshape optimization and representation sharing. MTP
+adds a new future-state constraint only when future labels are not deterministic
+from the local state, or when a joint bottleneck forces the action and future
+targets to be represented together.
+
+\subsection{Permutation orbit}
+
+The source contains a random permutation of 12 symbols and one start state. The
+target is the first eight orbit states $x_{t+1}=\pi(x_t)$. Except for $x_0$,
+future states are absent from the source. A one-entry counterfactual changes the
+rule at $x_1$: $x_1$ is unchanged and $x_2$ changes. A control edit swaps two
+entries that affect none of $x_0,x_1,x_2$.
+
+\subsection{Models and measures}
+
+The primary model has two Transformer blocks, width 128, four heads, FFN width
+256, and 308K parameters. We train with AdamW at learning rate $3\times10^{-3}$,
+weight decay 0.01, batch size 256, and 2000 steps. Three independent marginal
+MTP heads predict offsets 2, 3, and 4. They are discarded at inference.
+
+Training, evaluation, probe-fit, and probe-test sets are disjoint slices of one
+unique episode pool. The Path-Star comparison uses five seeds and the orbit
+comparison uses three. We report first-step, exact, token, legal-move, and
+paired-goal accuracy. Goal-specific sensitivity is the first-prediction change
+rate under a valid endpoint minus the rate under an out-of-graph endpoint.
+
+At the answer-start token we fit ridge classifiers on every block. Probe fits
+and tests use disjoint graphs, and shuffled labels provide a control. Since
+probes can read information that the model does not use, we treat activation
+interventions as the causal evidence.
+
+For hidden-state transplantation, we run a donor prompt through layer $l$,
+replace the target prefix residual by the donor residual, and continue the
+forward pass. Token-restricted patches replace only source positions whose token
+identities differ. Probe-subspace projection removes the top left singular
+vectors of the fitted probe at the last block, with a random orthogonal
+subspace of equal rank as control.
+
+\paragraph{Identification criterion.}
+We call behavior goal-conditioned only when paired prompts select both correct
+goals, the paired advantage exceeds the out-of-graph control, and a valid goal
+intervention changes the output more than the random intervention. Linear
+decodability is not sufficient.
+
+\section{Results}
+
+\subsection{Path-Star learns local action coverage}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Path-Star, two layers, five seeds, 2000 steps. Mean $\pm$ standard deviation.}
+\begin{tabular}{lccccccc}
+\toprule
+Method & First & Exact & Token & Legal & Paired goal & Block-1 probe & Final probe\\
+\midrule
+NTP & $49.6\pm0.9$ & $49.6\pm0.9$ & $87.4\pm0.2$ & $99.9\pm0.1$ & $0.05\pm0.03$ & $9.6\pm0.6$ & $49.6\pm0.7$\\
+MTP & $40.4\pm14.9$ & $37.6\pm21.0$ & $76.9\pm21.9$ & $81.6\pm29.6$ & $5.9\pm6.7$ & $13.5\pm1.3$ & $39.2\pm14.8$\\
+\bottomrule
+\end{tabular}
+\label{tab:path}
+\end{table}
+
+Table~\ref{tab:path} shows that NTP converges in all five seeds to the
+local-policy solution. Token accuracy is 87.4\%, nearly the predicted 87.5\%
+ceiling; exact accuracy is 49.6\% versus 50\%. Legal-move accuracy is 99.9\%,
+while paired-goal accuracy is below 0.1\%.
+
+MTP does not improve this regime. It reaches the local-action basin in three of
+five seeds. Conditional on reaching the basin, exact and token accuracies are
+$48.1\pm1.8\%$ and $87.0\pm0.4\%$, again indistinguishable from the local
+policy.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{results/paper_figure_1.png}
+\caption{Top left: Path-Star exact accuracy versus legal-move accuracy. Top
+right: arm-count sweep matches the local-policy law. Bottom left: orbit probes
+place the future state in the last block, not the first. Bottom right: MTP does
+not install the orbit state in block 1.}
+\end{figure}
+
+\subsection{The arm sweep matches the law}
+
+For converged two-arm runs, exact accuracy is 48.1\% against 50\%. For three and
+four arms it is $33.6\pm0.8\%$ and $25.7\pm0.1\%$ across three seeds each,
+against 33.3\% and 25.0\%. Token accuracy is 83.4\% and 81.4\%, against 83.3\%
+and 81.25\%. Legal-move accuracy remains above 99.9\%. The match identifies the
+learned behavior: the model reads enough structure to produce a legal move but
+not enough to select the arm containing the endpoint.
+
+\subsection{Goal information is not causally routed}
+
+Across three converged two-layer seeds, full-prefix transplantation from a
+valid alternate goal changes the first prediction at 67.9\%, while the
+random-prefix control changes it at 70.7\%. The goal-specific difference is
+$-2.5$ points. The patched alternate-goal prediction is correct 43.4\% of the
+time, close to the 50\% coin-flip rate for choosing an arm. An
+endpoint-token-only patch gives a $-0.7$-point goal-specific difference.
+
+The model reacts to endpoint identity, but the reaction does not select the
+route. This is why the random control matters: without it, a large generic
+change rate could be mistaken for goal sensitivity.
+
+The intervention is not intrinsically null. On the four-layer checkpoint that
+actually routes, valid-minus-random prefix transplantation is 36.0 points and
+patched alternate-goal accuracy is 64.1\%. It therefore detects an existing
+route in the high-capacity case while rejecting the local-action regime in the
+low-capacity case.
+
+\subsection{Orbit: a real future state, in the last block}
+
+Both objectives solve autoregressive orbit prediction exactly. MTP's x2 head
+reaches 98.9\%. A final-block x2 probe reaches 98.5\%, versus 10.5\% for NTP.
+Block-1 x2 probes are 9.7\% for MTP and 8.5\% for NTP, close to the 8.3\%
+chance rate.
+
+The positive orbit result and the negative Path-Star result are compatible. MTP
+does learn a future-predictive state when a hidden future state must be
+composed. It places that information near the output head and does not force it
+into an early global workspace. On Path-Star, the future losses can be reduced
+through visible endpoints and local transitions, so the objective does not
+force the first goal-dependent decision.
+
+A 1.25M-parameter, four-layer orbit model reproduces the same pattern across two
+seeds: exact accuracy is 100\%, block-1 x2 decodability is approximately 8\%,
+and final-block x2 decodability is approximately 100\%. The output-local result
+is therefore not limited to the 308K model.
+
+The 113.8M-parameter orbit comparison is converged across two seeds. NTP and MTP
+reach $99.5\pm0.7\%$ and $99.8\pm0.3\%$ autoregressive exact accuracy. Block-1
+x2 probes are $8.4\pm0.3\%$ for NTP and $8.9\pm0.1\%$ for MTP. Final-block x2
+probes are $12.1\pm1.4\%$ for NTP and $90.8\pm9.9\%$ for MTP. The future-state
+difference survives an approximately two-order-of-magnitude parameter increase.
+
+\subsection{Decodability is not causal use}
+
+Rank-8 projection of the orbit probe subspace changes x2 accuracy from 100\% to
+99.9\%; a random rank-8 projection gives 99.6\%. The linear probe directions are
+not a privileged causal basis for the trained head.
+
+Activation transplantation is decisive. Across three seeds, the valid-minus-
+random prefix-patch change is 98.9 points and the patched x2 prediction is
+correct 98.9\% of the time. Restricting the patch to changed source-token
+positions at block 1 gives a 46.6-point difference, while block-2 source-token
+patches do not affect the answer-start state because the rule has already been
+aggregated. This separates information presence, linear readout, and routing.
+
+\subsection{Depth can break the basin, but not reliably}
+
+Two- and three-layer MTP models remain local. One four-layer, width-128 seed
+reaches 93.9\% first-step accuracy and 61.6\% paired-goal accuracy. Its block-1
+probe remains at 13.2\%, while its final-block probe is 91.7\%. Two further
+four-layer seeds reach paired-goal accuracies of 14.6\% and 10.7\%.
+
+A 1.2M-parameter, four-layer, width-192 model still remains local: paired-goal
+accuracy is 7.4\%, exact accuracy 49.2\%, and block-1 probe 9.9\%. Parameter
+count alone does not select the route.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{results/paper_figure_2.png}
+\caption{Left: four layers can escape the local basin in one seed but not the
+others. Right: valid rule counterfactuals change orbit predictions, while
+random endpoint replacements do not.}
+\end{figure}
+
+\subsection{Both local and route states show inertia}
+
+At step 2000, a two-layer MTP model has 99.4\% legal-move accuracy and 49.0\%
+final-block first-step probe accuracy. After removing MTP and training NTP for
+500 more steps, legal-move accuracy is 100\%, the refitted probe is 50.4\%, and
+the frozen probe is 48.1\% (98.2\% of its original accuracy). Paired-goal
+accuracy is 7.8\%, and goal-specific sensitivity is $-2.4$ points. The local
+action state persists; no route appears.
+
+For the four-layer route seed, first-step accuracy is 93.3\% and paired-goal
+accuracy is 56.3\% at removal. After 500 NTP steps they become 95.2\% and
+59.9\%; goal-specific sensitivity remains 35.1 points and the frozen final
+probe is 91.7\%. A formed route also has inertia.
+
+Persistence alone therefore does not identify a planner. A local action and a
+goal-conditioned route can both survive removal; the content of the retained
+state is the relevant variable.
+
+\subsection{Head ablation shows distributed route use}
+
+We zero one attention head at a time and recompute both goal-swapped prompts.
+Across three converged local two-layer models, no head ablation increases
+paired-goal accuracy by more than one percentage point over its own baseline.
+In the four-layer route model, no single head is the planner: after most head
+ablations first-step accuracy remains above 90\%. The main exception is block-1
+head 2, whose removal drops first-step accuracy to 17.8\%. The route is
+therefore distributed and partly redundant rather than localized to one
+induction-style head.
+
+\subsection{Corrected RITF still admits the local-action basin}
+
+Our initial ranking implementation incorrectly reused the final semantic
+output head. We corrected it to follow the architecture in the appendix of
+Frydenlund et al.~\cite{pathstar}: the ranking head reads the second-to-last
+layer, uses a separate projection, and applies Plackett--Luce renormalization
+after each ranked token.
+
+The corrected four-layer model reaches 49.2\% exact accuracy and 99.95\%
+legal-move accuracy, but only 0.34\% paired-goal accuracy. Its block-1
+arm-choice probe is 50.2\%, while the first-step decision state appears only at
+the final block. The result is not a full reproduction of the external
+data/tokenization pipeline, but the local-action confound survives a corrected
+RITF-style objective in this controlled topology.
+
+\section{Discussion}
+
+The local-policy law explains why token accuracy can be high while exact
+control is at chance. In a four-step two-arm task, three deterministic
+post-choice transitions outnumber the single goal-dependent choice. A model can
+learn the local transitions and receive 87.5\% token accuracy without reading
+the endpoint.
+
+MTP does more than duplicate NTP on the orbit task: it creates a final-block
+future state that is causally used by the auxiliary head. The missing
+ingredient on Path-Star is goal conditioning. A future head can be correct
+about an endpoint and a locally identifiable neighbor without selecting the
+first edge that reaches that endpoint.
+
+The intervention protocol has a general consequence. A probe score answers
+whether information is readable. An activation patch answers whether the
+information is routed. A paired-goal test answers whether the information is
+specific to the goal. Mechanistic claims about MTP should report all three when
+the target of interest is planning.
+
+\subsection{From audit to design}
+
+The results support three practical conclusions. First, a planning benchmark
+should not be summarized by token or exact-path accuracy alone. It should
+report paired goals, an out-of-graph control, and an intervention showing
+whether the goal information is causally routed to the first decision.
+
+Second, a future-predictive state should not be renamed a plan merely because
+it is linearly decodable. In our orbit task, MTP creates a real and causally
+used future state, but that state is output-local and does not supply an early
+workspace for the first action.
+
+Third, if goal-conditioned planning is the target, the objective must make the
+goal affect the decision pathway. Additional marginal future heads are
+insufficient in our controlled tasks. This is a design constraint, not evidence
+that a particular goal-conditioned architecture will succeed: the experiments
+show what is missing, but do not establish which training intervention removes
+the bottleneck.
+
+\section{Limitations}
+
+Path-Star route experiments use symbolic tasks and models up to 1.25M
+parameters. The output-local orbit result is also tested at 113.8M. Neither
+result establishes the same mechanism at 7B or 70B scale or on natural-language
+planning. The activation analyses use selected converged checkpoints. The
+corrected RITF-style baseline still differs from the external data pipeline,
+node-list tokenization, and graph scale. The decoy topology is adversarial; it
+tests whether future-token supervision necessarily implies goal-conditioned
+planning, rather than replacing standard language-model benchmarks.
+
+All MTP experiments use independent marginal future heads. The reduced
+RITF-style comparison is not a substitute for chained, joint-bottleneck, or
+otherwise structurally different MTP objectives.
+
+\section{Conclusion}
+
+We asked whether an MTP improvement on a planning task demonstrates a
+goal-conditioned plan. In our controlled tests, the answer is no. Aggregate
+accuracy can be produced by goal-agnostic local coverage, and MTP can create an
+output-local predictive state without installing an early plan. The useful
+distinction is not whether future information exists, but whether the requested
+goal selects and causally controls the first action.
+
+Our central claim is consequently narrower than ``MTP cannot plan'': planning
+must be measured as goal-dependent causal use, not inferred from token
+accuracy. The paired-goal, random-control, probe, intervention, and removal
+protocol turns that statement into a reusable audit. It also identifies the
+missing ingredient for design: future supervision supplies prediction, while
+goal-conditioned routing must be supplied and tested separately. These claims
+are bounded to the symbolic Path-Star and orbit tasks and the model scales
+reported above.
+
+\section{Reproducibility}
+
+Every experiment has a frozen prediction file, refuses to overwrite an observed
+result, and uses disjoint train/evaluation/probe pools. The generator,
+interventions, aggregation script, complete run logs, and summary tables are
+released with this draft.
+
+\appendix
+\section{Experiment Registry}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Fixed protocol for the main 2-layer comparison.}
+\begin{tabular}{ll}
+\toprule
+Item & Value\\
+\midrule
+Transformer blocks & 2\\
+Width / heads / FFN & 128 / 4 / 256\\
+Optimizer & AdamW\\
+Learning rate / weight decay & $3\times10^{-3}$ / 0.01\\
+Batch size & 256\\
+Optimization steps & 2000\\
+Path-Star arms / arm length & 2 / 4\\
+Decoy incoming parents & 6\\
+Orbit vocabulary / horizon & 12 / 8\\
+Path-Star seeds & 0, 1, 2, 3, 4\\
+Orbit seeds & 0, 1, 2\\
+Data split & 65536 / 2048 / 2048 / 2048\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The larger synthetic checks used width 64, 3--4 layers, width 192, and a
+113.8M-parameter width-1024 model. Runs that did not converge are retained in
+the experiment log but excluded from mechanism claims.
+
+\section{Failed Predictions and Scale Attempts}
+
+The initial hypothesis that MTP would create a high-accuracy future-node
+representation in block 1 was rejected. The first ranking implementation used
+the wrong output pathway and was replaced. The Path-Star 120.8M and 113.8M runs
+did not converge under the available shared-GPU budget; the paired-goal
+Path-Star run P124 was terminated before producing a result. The separate
+113.8M orbit comparison did converge and is reported above. These failures are
+reported rather than filtered.
+
+The final evidence package therefore distinguishes:
+
+\begin{itemize}
+  \item converged small-model mechanism results;
+  \item exploratory depth and width transitions;
+  \item underfit scale attempts that support no mechanism claim.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Attention-head ablation summary. ``Max paired'' is the highest
+goal-paired accuracy after removing any single head.}
+\begin{tabular}{lrrr}
+\toprule
+Checkpoint & Base paired & Max paired after ablation & Base first step\\
+\midrule
+Local seed 2 & 0.021 & 0.019 & 0.470\\
+Local seed 3 & 0.146 & 0.147 & 0.510\\
+Local seed 4 & 0.118 & 0.118 & 0.490\\
+\midrule
+Route seed 0 & 0.597 & 0.593 & 0.950\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The route model's minimum first-step accuracy after a single-head ablation is
+17.8\%, but most heads retain above 90\%. This is consistent with a distributed,
+partly redundant route rather than one necessary planner head.
+
+\begin{thebibliography}{99}
+\bibitem{gloeckle2024} F. Gloeckle et al. Better \& Faster Large Language
+Models via Multi-token Prediction. ICML, 2024.
+\bibitem{deepseek2024} DeepSeek-AI. DeepSeek-V3 Technical Report, 2024.
+\bibitem{medusa2024} T. Cai et al. Medusa: Simple LLM Inference Acceleration
+Framework with Multiple Decoding Heads, 2024.
+\bibitem{pitfalls} G. Bachmann and V. Nagarajan. The Pitfalls of Next-Token
+Prediction. ICML, 2024.
+\bibitem{probes} J. Hewitt and P. Liang. Designing and Interpreting Probes with
+Control Tasks. EMNLP, 2019.
+\bibitem{induction} A. K. Singh et al. What Needs to Go Right for an Induction
+Head? A Mechanistic Study of In-Context Learning Circuits and Their Formation.
+ICML, 2024.
+\bibitem{internal} M. Ustaomeroglu et al. Internal Planning in Language Models:
+Characterizing Horizon and Branch Awareness, 2026.
+\bibitem{pathstar} A. Frydenlund et al. Multi-Token Prediction and Alternative
+Tokenization Improve Learning Latent Multi-Hop Graph Search at Scale, 2026.
+\bibitem{jtp} K. Ahn, A. Lamb, and J. Langford. Efficient Joint Prediction of
+Multiple Future Tokens, 2025.
+\bibitem{worldmtp} Q. Zhong et al. Toward Consistent World Models with
+Multi-Token Prediction and Latent Semantic Enhancement, 2026.
+\end{thebibliography}
+
+\end{document}

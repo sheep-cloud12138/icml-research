@@ -1,0 +1,76 @@
+{
+  "checkpoint": "results\\path_star_mtp_drop_seed0_steps2500_L4_d128_A2_K4_decoy6_route_removal.pt",
+  "task": "path_star",
+  "projection": {
+    "rank4": {
+      "original_accuracy": 0.94921875,
+      "probe_subspace_accuracy": 0.9482421875,
+      "random_subspace_accuracy": 0.94921875,
+      "probe_minus_random_drop": 0.0009765625
+    },
+    "rank8": {
+      "original_accuracy": 0.94921875,
+      "probe_subspace_accuracy": 0.94921875,
+      "random_subspace_accuracy": 0.94140625,
+      "probe_minus_random_drop": -0.0078125
+    },
+    "rank16": {
+      "original_accuracy": 0.94921875,
+      "probe_subspace_accuracy": 0.9462890625,
+      "random_subspace_accuracy": 0.9423828125,
+      "probe_minus_random_drop": -0.00390625
+    }
+  },
+  "prefix_patch": {
+    "layer1": {
+      "valid_goal_patch_change": 0.6201171875,
+      "random_goal_patch_change": 0.259765625,
+      "valid_minus_random_patch_change": 0.3603515625,
+      "patched_valid_goal_first_step_acc": 0.640625
+    },
+    "layer2": {
+      "valid_goal_patch_change": 0.6201171875,
+      "random_goal_patch_change": 0.259765625,
+      "valid_minus_random_patch_change": 0.3603515625,
+      "patched_valid_goal_first_step_acc": 0.640625
+    },
+    "layer3": {
+      "valid_goal_patch_change": 0.6201171875,
+      "random_goal_patch_change": 0.259765625,
+      "valid_minus_random_patch_change": 0.3603515625,
+      "patched_valid_goal_first_step_acc": 0.640625
+    },
+    "layer4": {
+      "valid_goal_patch_change": 0.6201171875,
+      "random_goal_patch_change": 0.259765625,
+      "valid_minus_random_patch_change": 0.3603515625,
+      "patched_valid_goal_first_step_acc": 0.640625
+    }
+  },
+  "token_patch": {
+    "layer1": {
+      "valid_goal_patch_change": 0.0087890625,
+      "random_goal_patch_change": 0.01953125,
+      "valid_minus_random_patch_change": -0.0107421875,
+      "patched_valid_goal_accuracy": 0.046875
+    },
+    "layer2": {
+      "valid_goal_patch_change": 0.0078125,
+      "random_goal_patch_change": 0.017578125,
+      "valid_minus_random_patch_change": -0.009765625,
+      "patched_valid_goal_accuracy": 0.046875
+    },
+    "layer3": {
+      "valid_goal_patch_change": 0.0009765625,
+      "random_goal_patch_change": 0.001953125,
+      "valid_minus_random_patch_change": -0.0009765625,
+      "patched_valid_goal_accuracy": 0.044921875
+    },
+    "layer4": {
+      "valid_goal_patch_change": 0.0,
+      "random_goal_patch_change": 0.0,
+      "valid_minus_random_patch_change": 0.0,
+      "patched_valid_goal_accuracy": 0.0458984375
+    }
+  }
+}

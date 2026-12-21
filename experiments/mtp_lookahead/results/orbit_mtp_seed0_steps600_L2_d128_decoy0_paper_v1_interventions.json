@@ -1,0 +1,18 @@
+{
+  "checkpoint": "results\\orbit_mtp_seed0_steps600_L2_d128_decoy0_paper_v1.pt",
+  "task": "orbit",
+  "projection": {
+    "rank4": {
+      "original_accuracy": 0.716796875,
+      "probe_subspace_accuracy": 0.720703125,
+      "random_subspace_accuracy": 0.71875,
+      "probe_minus_random_drop": -0.001953125
+    },
+    "rank8": {
+      "original_accuracy": 0.716796875,
+      "probe_subspace_accuracy": 0.7197265625,
+      "random_subspace_accuracy": 0.7138671875,
+      "probe_minus_random_drop": -0.005859375
+    }
+  }
+}

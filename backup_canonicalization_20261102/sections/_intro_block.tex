@@ -1,0 +1,35 @@
+Our first result is a large and reproducible gap. With random symbols and random
+fact order, a six-layer tiny Transformer reaches $0.528$ balanced accuracy on seen
+names but only $0.335$ on raw unseen names. With canonical symbols and canonical
+fact order, evaluated with canonicalization, the same architecture reaches
+$0.823$. A canonical-feature gradient-boosting baseline reaches $0.840$, so the
+task is learnable from the canonical representation without a Transformer; the
+neural result is not evidence of a uniquely neural algorithm. A paired group
+bootstrap puts the canonical-minus-random gap at $0.318$ with a $95\%$ interval of
+$[0.256, 0.385]$.
+
+The second result changes the prescription. A $2\times2$ factorial over symbol
+canonicalization and fact-order canonicalization does not show two interchangeable
+repairs. Fact-order canonicalization is the dominant training intervention:
+random symbols with canonical facts reach $0.907$ seen-name accuracy, whereas
+canonical symbols with random facts reach $0.649$. Symbol canonicalization is not
+free either: adding it to canonical facts lowers seen-name accuracy from $0.907$ to
+$0.826$. Yet symbol canonicalization is essential for the name interface. In the
+five-seed transfer run, random-symbol/canonical-fact training reaches $0.894$ seen
+but $0.368$ on raw unseen names; applying symbol canonicalization at test raises
+the same checkpoint to $0.868$. The same test-time intervention cannot rescue a
+model trained with both nuisances randomized: it changes $0.526$ to $0.526$. The
+asymmetry is the central empirical finding: fact order is a training-time
+representation problem, while symbol names are primarily an inference interface.
+
+This asymmetry yields a simple recipe: train with canonical fact order and random
+symbol names, then canonicalize symbols and facts at inference. On independently
+generated five-element structures, this recipe reaches $0.706$ balanced accuracy.
+Full canonicalization reaches $0.659$ and random/random training reaches $0.463$.
+The recipe is also the best seen-name condition on the four-element transfer run
+($0.868$ with test canonicalization, versus $0.840$ for full canonicalization), so
+the gain is not purchased by sacrificing in-distribution accuracy. We are careful
+about the strength of this comparison: the $0.047$ advantage over full
+canonicalization on five-element prompts is not statistically resolved by a
+paired seed analysis (approximate $95\%$ interval $[-0.021, 0.116]$), whereas the
+advantage over random/random is larger and consistent across seeds.

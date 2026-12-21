@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "reviewer_id": "methods-1",
+  "reviewer_role": "methods",
+  "review_mode": "comparative",
+  "blind_context": false,
+  "limitations": [
+    "This role was executed by the coordinator without a technically isolated subagent context.",
+    "Only anonymized text bodies were assessed; figure and typography quality were not compared."
+  ],
+  "manuscripts": [
+    {
+      "anonymous_id": "A",
+      "central_claim": "Predicting several future tokens with independent heads improves sample efficiency and downstream performance.",
+      "evidence_status": "supported",
+      "scores": {"novelty": 21, "rigor": 22, "evidence": 18, "clarity": 13, "fit": 14},
+      "total_score": 88,
+      "rank": 3,
+      "recommendation": "accept",
+      "confidence": 0.86,
+      "summary": "A large-scale empirical paper that tests the method across model sizes, token budgets, code, natural language, and inference speed.",
+      "strengths": [
+        "The core intervention is compared with matched next-token baselines.",
+        "Scale and multiple domains make the empirical claim credible.",
+        "Training and inference consequences are both analyzed."
+      ],
+      "blocking_issues": [],
+      "minor_issues": [
+        "The mechanism remains behavioral rather than localized to specific representations."
+      ],
+      "decision_rationale": "The contribution is established by large-scale, controlled evidence and does not depend on a fragile mechanism claim."
+    },
+    {
+      "anonymous_id": "B",
+      "central_claim": "Induction-head formation can be decomposed into partially independently learned subcircuits whose timing explains the overall phase change.",
+      "evidence_status": "supported",
+      "scores": {"novelty": 22, "rigor": 23, "evidence": 18, "clarity": 13, "fit": 14},
+      "total_score": 90,
+      "rank": 2,
+      "recommendation": "accept",
+      "confidence": 0.88,
+      "summary": "A causal mechanistic study that intervenes during learning and isolates multiple circuit stages.",
+      "strengths": [
+        "The mechanism claim is tied to causal clamping interventions.",
+        "Learning dynamics and data-property ablations are connected.",
+        "Alternative explanations are tested directly."
+      ],
+      "blocking_issues": [],
+      "minor_issues": [
+        "The model and task are deliberately narrow."
+      ],
+      "decision_rationale": "The paper has a clear causal chain from intervention to circuit formation and a well-scoped claim."
+    },
+    {
+      "anonymous_id": "C",
+      "central_claim": "Teacher-forced next-token training fails on Path-Star because local supervision admits a Clever Hans shortcut.",
+      "evidence_status": "supported",
+      "scores": {"novelty": 23, "rigor": 23, "evidence": 17, "clarity": 14, "fit": 14},
+      "total_score": 91,
+      "rank": 1,
+      "recommendation": "accept",
+      "confidence": 0.9,
+      "summary": "A theory-and-experiment paper that isolates a concrete failure mode of next-token learning with a minimal task.",
+      "strengths": [
+        "The problem is sharply formalized.",
+        "The shortcut mechanism is clear and experimentally demonstrated.",
+        "The minimal task makes alternative explanations easier to reject."
+      ],
+      "blocking_issues": [],
+      "minor_issues": [
+        "The scope is intentionally synthetic and minimal."
+      ],
+      "decision_rationale": "The mechanism is specific, falsifiable, and supported by both analysis and experiment."
+    },
+    {
+      "anonymous_id": "D",
+      "central_claim": "MTP can create future-predictive states without creating an early goal-conditioned plan; target counterfactuals and causal patches identify the difference.",
+      "evidence_status": "partially_supported",
+      "scores": {"novelty": 21, "rigor": 22, "evidence": 15, "clarity": 14, "fit": 14},
+      "total_score": 86,
+      "rank": 4,
+      "recommendation": "major_revision",
+      "confidence": 0.82,
+      "summary": "A focused audit with strong counterfactual controls but an incomplete evidential chain at scale.",
+      "strengths": [
+        "The random-endpoint control directly rules out a generic prompt-perturbation explanation.",
+        "Multi-seed activation interventions and head ablation separate decodability from causal use.",
+        "The formal local-policy ceiling and counterfactual identification criterion provide a quantitative falsification test."
+      ],
+      "blocking_issues": [
+        {
+          "priority": "P0",
+          "issue": "No converged large-model or natural-language replication.",
+          "evidence": "The largest converged comparison is 1.25M parameters; the 120.8M attempts are underfit.",
+          "required_action": "Complete a converged 124M FineWeb-Edu or matched synthetic replication.",
+          "acceptance_criteria": "At least one 100M+ run has learned the task and supports or rejects the output-local conclusion."
+        },
+        {
+          "priority": "P1",
+          "issue": "The external RITF data and tokenization protocol is not reproduced exactly.",
+          "evidence": "The corrected ranking head follows the architecture but not the complete external pipeline.",
+          "required_action": "Use the official implementation or move this result to an explicit boundary discussion.",
+          "acceptance_criteria": "The main comparison contains either an exact baseline or no claim depending on it."
+        },
+        {
+          "priority": "P1",
+          "issue": "The novelty is an audit protocol rather than discovery of MTP shortcuts.",
+          "evidence": "Prior work already reports structural hallucinations and failed planning behavior.",
+          "required_action": "Frame the contribution around identification, causal separation, and the local-policy law.",
+          "acceptance_criteria": "The introduction and related work make the incremental claim unmistakable."
+        }
+      ],
+      "minor_issues": [
+        "Only text bodies were compared; final figure quality was not assessed in the blind review."
+      ],
+      "decision_rationale": "The central idea is promising and the controls are strong, but the scale gate and exact external baseline are essential before an A-venue claim."
+    },
+    {
+      "anonymous_id": "E",
+      "central_claim": "Discrete bottlenecks in a Transformer can support interpretable cognitive maps and in-context path planning.",
+      "evidence_status": "supported",
+      "scores": {"novelty": 20, "rigor": 21, "evidence": 18, "clarity": 13, "fit": 13},
+      "total_score": 85,
+      "rank": 5,
+      "recommendation": "accept",
+      "confidence": 0.84,
+      "summary": "A representation-and-planning paper with interpretable structure, prediction tests, and in-context planning experiments.",
+      "strengths": [
+        "The representation is connected to an external planner.",
+        "Both interpretability and planning utility are measured.",
+        "Ablations test the role of the bottleneck."
+      ],
+      "blocking_issues": [],
+      "minor_issues": [
+        "The main setting is categorical and synthetic."
+      ],
+      "decision_rationale": "The paper connects internal structure to an explicit planning capability with substantial evidence."
+    }
+  ]
+}

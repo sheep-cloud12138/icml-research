@@ -1,0 +1,48 @@
+# Python / local environment
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+
+# Large binary assets (restored from GitHub Release)
+models/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npz
+
+# Build / runtime logs
+*.log
+*.aux
+*.out
+*.blg
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Paper render and layout intermediates
+paper/render*/
+paper/preview/
+paper/finalcheck*/
+paper/archive_pre_e78/
+paper/*.png
+paper/*.txt
+paper/*.html
+paper/paper/
+
+# MTP previews, renders, and third-party PDFs
+experiments/mtp_lookahead/paper_preview*/
+experiments/mtp_lookahead/render_final/
+experiments/mtp_lookahead/blind_review_source/
+experiments/mtp_lookahead/blind_review_source*.pdf
+
+# Literature PDFs and dumps (CLAIMS.md is kept in Git)
+research/lit/*
+!research/lit/CLAIMS.md
+
+# Local scratch files
+.patch_tmp.txt
+*.patch_tmp.txt
+/D:/

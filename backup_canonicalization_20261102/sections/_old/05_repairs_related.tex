@@ -1,0 +1,80 @@
+\section{Why the Repairs Fail}
+\label{sec:repairs}
+
+The prompt-balanced model still contains a decodable ambiguity signal. A
+logistic probe on its final state predicts whether the open-world label is
+\Unk{} with AUC \ProbeAUC. Tuning an abstention threshold on validation raises
+\Unk{} recall from \ProbeUnknownBase\% to \ProbeUnknownChosen\% and balanced
+accuracy from \ProbeBalancedBase\% to \ProbeBalancedChosen\%---a gain of
+\ProbeDeltaUnknown{} and \ProbeDeltaBalanced{} points. The signal is present,
+but it is not a calibrated decision variable.
+
+An auxiliary posterior-consistency loss is also ineffective. Training the
+prompt-balanced model with an extra head that predicts the exact posterior
+lowers \Unk{} accuracy to \AuxUnknown\% (from \UniUnknown\% without the
+auxiliary loss), while the hidden-truth gap remains \AuxGap{} points. The
+model can represent the ambiguity without using it to decide when to abstain.
+
+A third family of repairs changes only the output prior. A global
+TRUE/FALSE/\Unk{} logit shift selected on a held-out validation model lowers
+the paired false share from \CalBasePairedCommit\% to \CalPairedCommit\%, but
+also lowers paired \Unk{} accuracy from \CalBasePairedUnknown\% to
+\CalPairedUnknown\%. Per-checkpoint calibration goes further in the wrong
+direction: it appears to reduce the false share to \CalBPairedCommit\% and
+raise \Unk{} accuracy to \CalBPairedUnknown\%, but it does so by committing on
+only \CalBCommit\% of ambiguous prompts. Four of five checkpoints lose
+46.8--86.2 points of forced-false accuracy. A fixed correction confirmed on
+fresh seeds shows the same trade-off: false share falls from
+\FixBasePairedCommit\% to \FixPairedCommit\% and \Unk{} accuracy rises from
+\FixBaseUnknown\% to \FixUnknown\%, but forced-false accuracy falls from
+\FixForcedFalseBase\% to \FixForcedFalse\% (a \FixForcedFalseLoss-point loss).
+The pre-registered stop condition is triggered on all five seeds.
+
+These negative results matter for the interpretation. They rule out the simple
+hypothesis that the residual bias is only a missing representation, and they
+rule out a cheap output-prior correction. A representation-level signal can be
+decoded and still not control the three-way decision. The failure is at the
+commitment boundary, not at the availability of evidence. They also show why a
+probe AUC should not be reported as a repair: decodability and control are
+different claims.
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Relational in-context learning.}
+Transformers can implement simple function classes and gradient-like learning
+in context \citep{garg2022what,akyurek2023what,olsson2022incontext}, and
+in-context behavior depends strongly on the demonstration distribution
+\citep{brown2020language}. Dutta et al. \citep{dutta2025assessing} evaluate
+in-context learning on partially ordered relations and show that performance
+often saturates as prompt complexity increases, even with more
+demonstrations. They study the relation-learning task, not the open-world
+label used here. Our task instead enumerates all completions and asks whether
+a hidden-stratum false-rate gap identifies model behavior. The answer is no
+when the hidden label is metadata attached to the prompt.
+
+\paragraph{Prompt composition.}
+Min et al. \citep{min2022rethinking} show that replacing demonstration labels
+with random labels barely hurts performance on many tasks; the label space,
+input distribution, and format are stronger drivers. Liu et al.
+\citep{liu2022makes} show that the choice of in-context examples causes large
+accuracy variance, and Chan et al. \citep{chan2022data} connect emergent
+in-context learning to data distributional properties. Hendel et al.
+\citep{hendel2023task} further show that demonstrations can be compressed into
+a task vector. These results motivate our composition control: balancing
+marginal label counts is not a conditional distribution match, and a
+prompt-only classifier can predict the hidden stratum from the same tokens the
+model sees.
+
+\paragraph{Abstention and latent evidence.}
+Abstention research asks when a model should withhold an answer because the
+context is insufficient \citep{wen2025know}. A parallel literature shows that
+models often encode answerability or truthfulness even when their verbalized
+behavior is poor: Slobodkin et al. \citep{slobodkin2023answerability} find
+that (un)answerability is decodable from hidden states of over-confident
+models, and Li et al. \citep{li2023inference} steer truthfulness at inference
+time. Our results are consistent with this separation, but identify a
+different evaluation confound: prompt-conditional predictability can make a
+composition contrast look like a truth-tracking mechanism. The right
+diagnostic is a paired prompt composition plus a commitment-level report, not
+another probe alone.

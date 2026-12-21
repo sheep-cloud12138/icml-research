@@ -1,0 +1,71 @@
+{
+  "aggregate": {
+    "n_seeds": 1,
+    "mean_e1e_true": 0.67,
+    "mean_e1e_unknown": 0.3242857142857143,
+    "mean_e1e_unknown_error_false_share": 0.5221987315010571,
+    "mean_e8_hidden_true_false_rate": 0.3,
+    "mean_e8_hidden_false_false_rate": 0.3628571428571429,
+    "mean_e8_false_rate_gap": 0.06285714285714289,
+    "mean_e8_probe_auc": 0.6489836734693878
+  },
+  "seeds": [
+    {
+      "seed": 0,
+      "best_val_balanced_acc": 0.5553104575163399,
+      "history": [
+        {
+          "epoch": 0,
+          "train_loss": 1.85874290372196,
+          "val_acc": 0.5689655172413793,
+          "val_balanced_acc": 0.44577205882352944
+        },
+        {
+          "epoch": 1,
+          "train_loss": 0.8565693748624701,
+          "val_acc": 0.4836206896551724,
+          "val_balanced_acc": 0.5553104575163399
+        }
+      ],
+      "e1e_test": {
+        "true_acc": 0.67,
+        "true_n": 700,
+        "false_acc": 0.8028571428571428,
+        "false_n": 700,
+        "unknown_acc": 0.3242857142857143,
+        "unknown_n": 700,
+        "unknown_error_false_share": 0.5221987315010571,
+        "true_unknown_gap": 0.34571428571428575
+      },
+      "e8_test": {
+        "true_acc": 0.63,
+        "true_n": 100,
+        "false_acc": 0.65,
+        "false_n": 500,
+        "unknown_acc": 0.33285714285714285,
+        "unknown_n": 700,
+        "unknown_error_false_share": 0.49678800856531047,
+        "true_unknown_gap": 0.29714285714285715
+      },
+      "e8_unknown_true": {
+        "n": 350,
+        "true_rate": 0.3514285714285714,
+        "false_rate": 0.3,
+        "unknown_rate": 0.3485714285714286
+      },
+      "e8_unknown_false": {
+        "n": 350,
+        "true_rate": 0.32,
+        "false_rate": 0.3628571428571429,
+        "unknown_rate": 0.3171428571428571
+      },
+      "e8_false_rate_gap_false_minus_true": 0.06285714285714289,
+      "e8_hidden_truth_probe": {
+        "selected_C": 0.01,
+        "val_auc": 0.6605416666666666,
+        "test_auc": 0.6489836734693878
+      },
+      "elapsed_seconds": 12.668415599997388
+    }
+  ]
+}

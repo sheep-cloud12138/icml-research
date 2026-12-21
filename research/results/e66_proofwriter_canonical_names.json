@@ -1,0 +1,222 @@
+{
+  "scope": "E65 checkpoints evaluated with a deterministic canonical-name interface",
+  "instruction": "Task: decide whether the question is entailed by the premises.\nAnswer True if the premises entail the question.\nAnswer False if the premises entail its negation.\nAnswer Uncertain if neither the question nor its negation is entailed.\n",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "sizes": {
+    "test": 360
+  },
+  "summary": {
+    "CR_names": {
+      "canonical_names_canonical": {
+        "n": 3,
+        "balanced": 0.6138888888888889,
+        "balanced_sd": 0.004811252243246928,
+        "recalls": {
+          "TRUE": 0.8916666666666666,
+          "FALSE": 0.9194444444444444,
+          "UNKNOWN": 0.030555555555555555
+        },
+        "unknown_to_false": 0.4083333333333334
+      },
+      "canonical_names_random": {
+        "n": 3,
+        "balanced": 0.6111111111111112,
+        "balanced_sd": 0.01001542020962222,
+        "recalls": {
+          "TRUE": 0.8944444444444445,
+          "FALSE": 0.9194444444444444,
+          "UNKNOWN": 0.019444444444444445
+        },
+        "unknown_to_false": 0.4083333333333334
+      }
+    },
+    "RR_names": {
+      "canonical_names_canonical": {
+        "n": 3,
+        "balanced": 0.6101851851851853,
+        "balanced_sd": 0.011226255234242748,
+        "recalls": {
+          "TRUE": 0.9222222222222222,
+          "FALSE": 0.9,
+          "UNKNOWN": 0.008333333333333333
+        },
+        "unknown_to_false": 0.4055555555555556
+      },
+      "canonical_names_random": {
+        "n": 3,
+        "balanced": 0.6157407407407408,
+        "balanced_sd": 0.0016037507477489547,
+        "recalls": {
+          "TRUE": 0.9222222222222222,
+          "FALSE": 0.9083333333333333,
+          "UNKNOWN": 0.016666666666666666
+        },
+        "unknown_to_false": 0.39999999999999997
+      }
+    }
+  },
+  "rows": [
+    {
+      "condition": "RR_names",
+      "seed": 0,
+      "test": {
+        "canonical_names_canonical": {
+          "balanced": 0.6166666666666667,
+          "recalls": {
+            "TRUE": 0.9333333333333333,
+            "FALSE": 0.9166666666666666,
+            "UNKNOWN": 0.0
+          },
+          "unknown_to_false": 0.4083333333333333
+        },
+        "canonical_names_random": {
+          "balanced": 0.6166666666666667,
+          "recalls": {
+            "TRUE": 0.9333333333333333,
+            "FALSE": 0.9166666666666666,
+            "UNKNOWN": 0.0
+          },
+          "unknown_to_false": 0.4083333333333333
+        }
+      }
+    },
+    {
+      "condition": "RR_names",
+      "seed": 1,
+      "test": {
+        "canonical_names_canonical": {
+          "balanced": 0.6166666666666667,
+          "recalls": {
+            "TRUE": 0.9333333333333333,
+            "FALSE": 0.9166666666666666,
+            "UNKNOWN": 0.0
+          },
+          "unknown_to_false": 0.4083333333333333
+        },
+        "canonical_names_random": {
+          "balanced": 0.6166666666666667,
+          "recalls": {
+            "TRUE": 0.9333333333333333,
+            "FALSE": 0.9166666666666666,
+            "UNKNOWN": 0.0
+          },
+          "unknown_to_false": 0.4083333333333333
+        }
+      }
+    },
+    {
+      "condition": "RR_names",
+      "seed": 2,
+      "test": {
+        "canonical_names_canonical": {
+          "balanced": 0.5972222222222222,
+          "recalls": {
+            "TRUE": 0.9,
+            "FALSE": 0.8666666666666667,
+            "UNKNOWN": 0.025
+          },
+          "unknown_to_false": 0.4
+        },
+        "canonical_names_random": {
+          "balanced": 0.6138888888888889,
+          "recalls": {
+            "TRUE": 0.9,
+            "FALSE": 0.8916666666666667,
+            "UNKNOWN": 0.05
+          },
+          "unknown_to_false": 0.38333333333333336
+        }
+      }
+    },
+    {
+      "condition": "CR_names",
+      "seed": 0,
+      "test": {
+        "canonical_names_canonical": {
+          "balanced": 0.6083333333333333,
+          "recalls": {
+            "TRUE": 0.8166666666666667,
+            "FALSE": 0.9166666666666666,
+            "UNKNOWN": 0.09166666666666666
+          },
+          "unknown_to_false": 0.4083333333333333
+        },
+        "canonical_names_random": {
+          "balanced": 0.6,
+          "recalls": {
+            "TRUE": 0.825,
+            "FALSE": 0.9166666666666666,
+            "UNKNOWN": 0.058333333333333334
+          },
+          "unknown_to_false": 0.4083333333333333
+        }
+      }
+    },
+    {
+      "condition": "CR_names",
+      "seed": 1,
+      "test": {
+        "canonical_names_canonical": {
+          "balanced": 0.6166666666666667,
+          "recalls": {
+            "TRUE": 0.9333333333333333,
+            "FALSE": 0.9166666666666666,
+            "UNKNOWN": 0.0
+          },
+          "unknown_to_false": 0.4083333333333333
+        },
+        "canonical_names_random": {
+          "balanced": 0.6194444444444445,
+          "recalls": {
+            "TRUE": 0.9333333333333333,
+            "FALSE": 0.925,
+            "UNKNOWN": 0.0
+          },
+          "unknown_to_false": 0.4083333333333333
+        }
+      }
+    },
+    {
+      "condition": "CR_names",
+      "seed": 2,
+      "test": {
+        "canonical_names_canonical": {
+          "balanced": 0.6166666666666667,
+          "recalls": {
+            "TRUE": 0.925,
+            "FALSE": 0.925,
+            "UNKNOWN": 0.0
+          },
+          "unknown_to_false": 0.4083333333333333
+        },
+        "canonical_names_random": {
+          "balanced": 0.6138888888888889,
+          "recalls": {
+            "TRUE": 0.925,
+            "FALSE": 0.9166666666666666,
+            "UNKNOWN": 0.0
+          },
+          "unknown_to_false": 0.4083333333333333
+        }
+      }
+    }
+  ],
+  "elapsed_seconds": 57.862463900004514,
+  "config": {
+    "test": "research\\results\\proofwriter_test.jsonl",
+    "checkpoint_dir": "research\\results\\e65_checkpoints",
+    "out": "research\\results\\e66_proofwriter_canonical_names.json",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "variants": 4,
+    "eval_seed": 8100,
+    "max_length": 384
+  }
+}

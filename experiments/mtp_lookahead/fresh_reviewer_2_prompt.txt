@@ -1,0 +1,10 @@
+现在执行匿名同行评审。直接完成并写出结果，不要只回复确认。
+
+只读取当前工作目录中的 REVIEW_TASK.md、Manuscript_A.txt、Manuscript_B.txt、Manuscript_C.txt、Manuscript_D.txt 和 Manuscript_E.txt。禁止联网、搜索、DOI 查询、浏览器、读取父目录、来源映射、原始 PDF、Git 历史或其他文件。不要推断或猜测题名、作者、单位、期刊、年份和来源。
+
+你是目标领域的资深机制或工程审稿人，重点检查任务中的机制是否有真实因果证据、探针与干预是否区分可解码性和因果使用、边界条件、实验/仿真可信度、工程价值和推广边界。必须逐篇完整阅读五篇匿名稿，按 REVIEW_TASK.md 的同一 100 分量表独立评分，再给出唯一 1–5 排名和相对建议。每项扣分都要有正文证据；区分结果不理想、证据不足、表达问题、结论越界和根本方法失败。
+
+只输出一个 JSON 对象，不添加 Markdown 围栏或前后说明。顶层字段必须严格为 schema_version、reviewer_id、reviewer_role、review_mode、blind_context、manuscripts、limitations；其中 schema_version="1.0"，reviewer_id="fresh_reviewer_2"，reviewer_role="domain"，review_mode="comparative"，blind_context=true。manuscripts 必须覆盖 A–E，每篇严格包含 anonymous_id、central_claim、evidence_status、scores、total_score、rank、recommendation、confidence、summary、strengths、blocking_issues、minor_issues、decision_rationale。scores 只含 novelty(0–25)、rigor(0–25)、evidence(0–20)、clarity(0–15)、fit(0–15)，total_score 必须等于五项之和。evidence_status 只能是 supported、partially_supported、insufficient、contradicted；recommendation 只能是 accept、minor_revision、major_revision、reject；confidence 在 0–1。blocking_issues 每项只含 priority(P0–P3)、issue、evidence、required_action、acceptance_criteria。
+
+把最终 JSON 写入：
+C:/Users/19072/AppData/Local/Temp/mtp_fresh_review_v2_r2/fresh_reviewer_2.json

@@ -1,0 +1,117 @@
+{
+  "n_posets": 219,
+  "prevalence_unbalanced": {
+    "open_full": {
+      "false": 472,
+      "unknown": 2106,
+      "true": 422
+    },
+    "closed_full": {
+      "false": 2611,
+      "true": 389
+    },
+    "open_mixed": {
+      "unknown": 2332,
+      "false": 588,
+      "true": 80
+    }
+  },
+  "summary": {
+    "closed_full/true": {
+      "count": 500,
+      "mean_pos": 2.924,
+      "mean_neg": 0.0,
+      "mean_facts": 2.924,
+      "mean_token_len": 17.696,
+      "direct_witness_fraction": 0.0,
+      "mean_posterior_entropy": 0.0,
+      "mean_positive_path_len": 2.096,
+      "mean_reverse_path_len": null
+    },
+    "closed_full/false": {
+      "count": 500,
+      "mean_pos": 2.456,
+      "mean_neg": 0.0,
+      "mean_facts": 2.456,
+      "mean_token_len": 15.824,
+      "direct_witness_fraction": 0.0,
+      "mean_posterior_entropy": 0.0,
+      "mean_positive_path_len": null,
+      "mean_reverse_path_len": 2.1052631578947367
+    },
+    "open_full/true": {
+      "count": 500,
+      "mean_pos": 2.962,
+      "mean_neg": 0.0,
+      "mean_facts": 2.962,
+      "mean_token_len": 17.848,
+      "direct_witness_fraction": 0.0,
+      "mean_posterior_entropy": 0.0,
+      "mean_positive_path_len": 2.1,
+      "mean_reverse_path_len": null
+    },
+    "open_full/false": {
+      "count": 500,
+      "mean_pos": 2.962,
+      "mean_neg": 0.0,
+      "mean_facts": 2.962,
+      "mean_token_len": 17.848,
+      "direct_witness_fraction": 0.0,
+      "mean_posterior_entropy": 0.0,
+      "mean_positive_path_len": null,
+      "mean_reverse_path_len": 2.096
+    },
+    "open_full/unknown": {
+      "count": 500,
+      "mean_pos": 2.364,
+      "mean_neg": 0.0,
+      "mean_facts": 2.364,
+      "mean_token_len": 15.456,
+      "direct_witness_fraction": 0.0,
+      "mean_posterior_entropy": 0.8074134705796518,
+      "mean_positive_path_len": null,
+      "mean_reverse_path_len": null
+    },
+    "open_mixed/true": {
+      "count": 500,
+      "mean_pos": 2.0,
+      "mean_neg": 3.0,
+      "mean_facts": 5.0,
+      "mean_token_len": 26.0,
+      "direct_witness_fraction": 0.0,
+      "mean_posterior_entropy": 0.0,
+      "mean_positive_path_len": 2.0,
+      "mean_reverse_path_len": null
+    },
+    "open_mixed/false": {
+      "count": 500,
+      "mean_pos": 2.0,
+      "mean_neg": 3.0,
+      "mean_facts": 5.0,
+      "mean_token_len": 26.0,
+      "direct_witness_fraction": 0.0,
+      "mean_posterior_entropy": 0.0,
+      "mean_positive_path_len": null,
+      "mean_reverse_path_len": 2.0
+    },
+    "open_mixed/unknown": {
+      "count": 500,
+      "mean_pos": 2.0,
+      "mean_neg": 3.0,
+      "mean_facts": 5.0,
+      "mean_token_len": 26.0,
+      "direct_witness_fraction": 0.0,
+      "mean_posterior_entropy": 0.8251218416477103,
+      "mean_positive_path_len": null,
+      "mean_reverse_path_len": null
+    }
+  },
+  "theorem_label_mismatches": 0,
+  "prediction_checks": {
+    "E0-P1_open_unknown_ge_15pct": true,
+    "E0-P1_closed_unknown_zero": true,
+    "E0-P2_balanced_labels": true,
+    "E0-P3_no_direct_witness_ge_80pct": true,
+    "E0-P4_middle_posterior_ge_10pct": true
+  }
+}

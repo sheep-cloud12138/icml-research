@@ -1,0 +1,111 @@
+\section{Experimental Protocol}
+\label{sec:protocol}
+
+\paragraph{Tiny Transformer.}
+The main model is a six-layer encoder-only Transformer with width $128$, four
+attention heads, feed-forward width $512$, dropout $0.05$, learned positional
+embeddings, and a three-way linear classifier on the final-token representation.
+It is trained for at most $16$ epochs with AdamW (learning rate $10^{-3}$, weight
+decay $0.01$, batch size $128$) and early stopping on a disjoint validation group
+fold. Every run is independent across five folds and five seeds unless noted.
+A run takes seconds on a laptop GPU; all experiments in the paper are small enough
+to rerun on a workstation. The token vocabulary is shared across all conditions;
+the random-symbol and canonical-symbol conditions differ only in the symbol IDs
+that appear in the prompt.
+
+\paragraph{Position ablation.}
+E41 retrains the random/random and random/canonical conditions with the same
+architecture and optimization but with learned positional embeddings removed.
+Without positional embeddings the encoder has no learned slot identity for a
+fact; the variant is included as a necessity test for the fact-order effect, not
+as a proposed model.
+All five folds and five seeds are run for both position modes.
+
+\paragraph{Training conditions.}
+We use four representations in the factorial and cross-evaluation:
+\begin{itemize}[leftmargin=*,topsep=2pt,itemsep=1pt]
+\item $\R\R$: random symbols and random fact order;
+\item $\C\R$: canonical symbols and random fact order;
+\item $\R\C$: random symbols and canonical fact order;
+\item $\C\C$: canonical symbols and canonical fact order.
+\end{itemize}
+The notation is ordered as (symbols, facts). A condition is trained with its own
+representation and evaluated either natively or under one of the four test
+representations. For random test representations we average the class
+probabilities of eight independent nuisance draws; for canonical representations
+the draw is deterministic. The eight-variant average is reported separately from
+the mean single-variant accuracy to rule out an inference-time ensembling artifact.
+
+\paragraph{Canonical-feature baseline.}
+To check that the canonical representation contains enough information for a
+non-neural learner, we train a histogram gradient-boosted classifier on the
+canonical adjacency matrix, the query indicator, the transitive closure, and the
+positive/negative fact counts. It uses $300$ iterations, learning rate $0.05$,
+$15$ leaves, and L2 regularization $1.0$. This baseline is trained and tested on
+canonical features; it is a representation check, not a claim about a unique
+Transformer mechanism.
+
+\paragraph{Pythia.}
+For an external model family we fine-tune Pythia-70M with a three-way head on the
+final non-padding token. Prompts are rendered as text with the same facts and
+letters $a$--$d$; raw unseen names are $e$--$h$. We train on fold $0$ for up to
+four epochs with batch size $32$, learning rate $2\times10^{-5}$, and early
+stopping on the disjoint validation fold, for three seeds. The model, tokenizer,
+and head are trained end-to-end. The Pythia experiment is intentionally small: it
+tests whether the phenomenon survives a pretrained prior, not whether it holds
+for all language models.
+
+\paragraph{Latin-square task.}
+The second task uses the twelve $3\times3$ Latin squares. A prompt contains two
+positive cell-value facts, two negative cell-value facts, and a query cell-value
+claim. All facts and the query use distinct cells. A completion is one of the
+twelve Latin squares consistent with the facts; the label is
+$\True$ if every completion agrees with the query, $\False$ if none does, and
+$\Unk$ otherwise. The nuisance group is $S_3^{\text{row}}\times
+S_3^{\text{col}}\times S_3^{\text{value}}$ together with fact reordering. We
+build $2{,}068$ canonical prompt groups, hold out whole groups in five folds,
+and run the same $\R\R$ versus $\C\C$ comparison with five seeds. The bank has
+$3{,}000$ templates per label before splitting. This task is harder than the poset
+task; we use it as a directional replication, not as a high-accuracy benchmark.
+
+\paragraph{Six-element structural bank.}
+E42 generates a fresh six-element bank with seed $20261104$ and $120$ examples
+per label. Each prompt has three positive and two negative facts, with the same
+exact open-world trichotomy. No six-element prompt is used for training or model
+selection. The bank is independent of the five-element bank, but all conditions
+are evaluated on the same six-element test set, so fold-cluster intervals are
+used rather than treating runs as independent datasets.
+
+\paragraph{Metrics and inference.}
+We report macro balanced accuracy over $\True$, $\False$, and $\Unk$, per-class
+recall, the \Unk{} prediction rate, and the seen-to-unseen drop. For the main
+four-element result we also report a paired group bootstrap that resamples whole
+canonical fact groups within each fold and uses the same resampled groups for the
+random and canonical runs. For the five-element recipe comparison we use a paired
+fold-seed analysis. Because the OOD bank is shared across runs, we also report a
+fold-cluster bootstrap that resamples whole folds. E41 and E42 use the same
+fold-cluster unit; E42 remains a shared-bank test even though its bank is fresh.
+All means are over runs; confidence intervals are reported where the resampling
+unit is meaningful.
+
+\paragraph{Pretrained boundary models.}
+E43 fine-tunes Qwen2.5-0.5B-Instruct end-to-end with a three-way head on the
+same fold-$0$ fact-group split, for three seeds. We use bf16, batch size $4$,
+learning rate $2\times10^{-5}$, two epochs, and $300$ training examples per
+label. Seen names are \texttt{a}--\texttt{d}; raw unseen names are
+\texttt{e}--\texttt{h}. The model is a boundary test, not a five-fold estimate.
+
+\paragraph{Pre-registration.}
+Each experiment was written, including directional predictions and stop
+conditions, before it was run. We kept the predictions unchanged and report
+failures in Appendix~\ref{app:predictions}. The ledger contains $46$ predictions:
+$35$ pass and $11$ fail. The failed predictions are not cosmetic: the original
+factorial hypothesis was that symbol canonicalization would dominate, and the
+data reversed it. The asymmetric recipe emerged from that reversal, not from
+post-hoc tuning. Two protocol details matter. First, E35 uses the E36 retrained
+models because the E31 checkpoints were not saved; it is a matched re-run, not a
+reload of the E31 weights. Second, the pre-registered five-element result uses fold
+$0$; a post-hoc five-fold extension is reported in Section~\ref{sec:results} and
+does not re-score the original predictions. Appendix~\ref{app:details} gives the
+complete protocol; Appendix~\ref{app:transfer} gives the full transfer matrices and
+per-seed values.

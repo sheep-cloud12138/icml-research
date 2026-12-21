@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{2.8pt}
+\caption{Exploratory Pythia-70M check with multi-token names (E56; five folds,
+three seeds per fold). The names are \texttt{zuma}, \texttt{kilo},
+\texttt{vora}, and \texttt{nemi}. Deltas are balanced accuracy; ``Fact gap'' is
+the \CR{} checkpoint's two fact-preserving interfaces minus its two
+fact-randomizing interfaces. Y/N applies the frozen E56 thresholds. Fold $0$ is
+the first exploratory fold; all five folds were run after the one-token boundary.
+This block is not a replication of E49.}
+\label{tab:pythia_names}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Fold & $\CR-\RR$ & $\CR-\CC$ & Fact gap & P1 & P2 & P3 & P4 \\
+\midrule
+$0$ & $-0.046$ & $-0.088$ & $0.045$ & N & N & N & N \\
+$1$ & $+0.006$ & $-0.024$ & $0.066$ & N & N & Y & Y \\
+$2$ & $-0.031$ & $+0.031$ & $0.201$ & N & Y & Y & N \\
+$3$ & $-0.063$ & $-0.250$ & $0.091$ & N & N & N & N \\
+$4$ & $-0.122$ & $-0.135$ & $0.055$ & N & N & N & N \\
+\midrule
+Mean & $-0.051$ & $-0.093$ & $0.092$ & $0/5$ & $1/5$ & $2/5$ & $1/5$ \\
+\bottomrule
+\end{tabular}
+\end{table}

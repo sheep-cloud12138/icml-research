@@ -1,0 +1,42 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\caption{External ProofWriter premise-order tests. E58 uses a 288-example
+balanced training subset; E60 uses 2{,}676 balanced training examples sampled
+from the full training split (672 validation examples); E64 repeats E60 with an
+explicit True/False/Uncertain instruction and otherwise matched data, model,
+and optimizer. E65 restores random entity names during training; E66 evaluates
+the E65 checkpoints with a deterministic canonical-name inference map. E58,
+E60, and E64 keep entity names fixed. All blocks are three-seed means (seeds
+0--2). E58 is a small-subset exploratory test; E60 is the scale replication;
+E64 is the interface control; E65/E66 are name-coordinate boundary tests.
+``orig. canon.'' and ``canon.'' abbreviate original and canonical names.}
+\label{tab:external}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Data & Train order & Test order & Balanced & TRUE & FALSE & UNKNOWN \\
+\midrule
+E58 & RR random & random & $0.579$ & $0.856$ & $0.772$ & $0.108$ \\
+    & RR random & canonical & $0.587$ & $0.831$ & $0.775$ & $0.156$ \\
+    & CR canonical & random & $0.614$ & $0.869$ & $0.925$ & $0.047$ \\
+    & CR canonical & canonical & $0.618$ & $0.869$ & $0.922$ & $0.061$ \\
+\midrule
+E60 & RR random & random & $0.616$ & $0.800$ & $0.925$ & $0.122$ \\
+    & RR random & canonical & $0.619$ & $0.769$ & $0.925$ & $0.161$ \\
+    & CR canonical & random & $0.616$ & $0.919$ & $0.922$ & $0.006$ \\
+    & CR canonical & canonical & $0.618$ & $0.906$ & $0.925$ & $0.022$ \\
+\midrule
+E64 & RR explicit & random & $0.617$ & $0.772$ & $0.922$ & $0.156$ \\
+    & RR explicit & canonical & $0.626$ & $0.714$ & $0.925$ & $0.239$ \\
+    & CR explicit & random & $0.609$ & $0.869$ & $0.928$ & $0.031$ \\
+    & CR explicit & canonical & $0.611$ & $0.875$ & $0.925$ & $0.033$ \\
+\midrule
+E65 & RR names & orig. canon. & $0.613$ & $0.919$ & $0.903$ & $0.017$ \\
+    & CR names & orig. canon. & $0.619$ & $0.922$ & $0.925$ & $0.011$ \\
+\midrule
+E66 & RR canon. names & canon. & $0.610$ & $0.922$ & $0.900$ & $0.008$ \\
+    & CR canon. names & canon. & $0.614$ & $0.892$ & $0.919$ & $0.031$ \\
+\bottomrule
+\end{tabular}
+\end{table}

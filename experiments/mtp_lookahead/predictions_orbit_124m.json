@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "created": "2026-11-02",
+    "timezone": "Asia/Hong_Kong",
+    "rule": "Frozen before the 113.8M orbit scale replication."
+  },
+  "O124": {
+    "hypothesis": "At 113.8M parameters, orbit prediction still places future information in the final block rather than block 1.",
+    "quantitative_prediction": {
+      "parameters": "105M-125M",
+      "layers": 9,
+      "d_model": 1024,
+      "batch_size": 32,
+      "warmup_steps": 100,
+      "steps": 1500,
+      "lr": 0.0005,
+      "exact_autoregressive_accuracy": ">= 0.95",
+      "block1_x2_probe": "<= 0.20",
+      "final_block_x2_probe": ">= 0.80"
+    },
+    "failure_meaning": "If the 113.8M model does not converge, the scale gate remains open. If it places a strong x2 state in block 1, the output-local conclusion is scale-dependent."
+  },
+  "O124-ES": {
+    "hypothesis": "Selecting the held-out exact-accuracy checkpoint avoids the late-training instability while preserving the output-local probe result.",
+    "quantitative_prediction": {
+      "selection": "best held-out exact accuracy",
+      "selected_exact_accuracy": ">= 0.95",
+      "block1_x2_probe": "<= 0.20",
+      "final_block_x2_probe": ">= 0.80"
+    },
+    "failure_meaning": "If the selected checkpoint fails the probe criterion, scale changes the representation location."
+  },
+  "O124-NTP": {
+    "hypothesis": "At 113.8M parameters, NTP reaches the same orbit output accuracy without a strong final-block x2 probe.",
+    "quantitative_prediction": {
+      "selection": "best held-out exact accuracy",
+      "exact_autoregressive_accuracy": ">= 0.95",
+      "block1_x2_probe": "<= 0.20",
+      "final_block_x2_probe": "<= 0.30"
+    },
+    "failure_meaning": "A strong NTP x2 probe would show that MTP is not required for the future state at this scale."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "created": "2026-11-01",
+    "timezone": "Asia/Hong_Kong",
+    "rule": "Frozen before the arm-count scaling experiment.",
+    "theory": "For a k=4 Path-Star and A arms, a model that chooses any legal center neighbor but ignores the goal has expected teacher-forced token accuracy (1/A + 3) / 4 and exact-path accuracy 1/A."
+  },
+  "A1": {
+    "hypothesis": "The local-action trap becomes more severe as the number of arms grows, following the closed-form chance rate.",
+    "quantitative_prediction": {
+      "steps": 2000,
+      "arms": [3, 4],
+      "local_move_accuracy": ">= 0.90",
+      "exact_accuracy_absolute_error_from_1_over_A": "<= 0.08",
+      "token_accuracy_absolute_error_from_(1_over_A_plus_3)_over_4": "<= 0.04",
+      "paired_goal_accuracy": "<= 0.10",
+      "goal_minus_random_sensitivity": "<= 0.05"
+    },
+    "failure_meaning": "If the model exceeds the local-policy formula, some route information is being used despite local moves. If it stays below, the task has not converged and the formula is not yet testable."
+  }
+}

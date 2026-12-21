@@ -1,0 +1,227 @@
+{
+  "schema_version": "1.0",
+  "reviewer_id": "fresh_reviewer_2",
+  "reviewer_role": "domain",
+  "review_mode": "comparative",
+  "blind_context": true,
+  "manuscripts": [
+    {
+      "anonymous_id": "A",
+      "central_claim": "在简化的少样本 Omniglot 任务上，逐训练过程钳制激活可把 induction circuit 的形成分解为三个平滑演化的相互作用子电路，并据此解释相变时序与数据属性之间的关系。",
+      "evidence_status": "partially_supported",
+      "scores": {
+        "novelty": 21,
+        "rigor": 20,
+        "evidence": 16,
+        "clarity": 13,
+        "fit": 13
+      },
+      "total_score": 83,
+      "rank": 4,
+      "recommendation": "major_revision",
+      "confidence": 0.85,
+      "summary": "A 用贯穿训练的因果钳制把 induction-circuit 相变拆成三个子电路，并给出数据依赖的解释，但关键动力学结论缺少重复训练与不确定性，尚不足以稳定支撑“主要由三者决定”的强因果表述。",
+      "strengths": [
+        "把激活干预扩展到训练全过程，并对单头消融与只保留单头两种方案作对照，指出了纯 knockout 分析会漏掉冗余的问题。",
+        "围绕 PT-attend、PT-copy、QK matching 和 value copying 设计了针对性钳制，直接检验 match 与 copy 的交互，而不只依赖相关性 progress measure。",
+        "不仅报告最终性能，还用类别数和标签数变化连接子电路形成速度与整体相变时序，形成了较完整的机制解释链。"
+      ],
+      "blocking_issues": [
+        {
+          "priority": "P1",
+          "issue": "核心相变分解只报损失曲线，正文没有给出关键钳制实验的独立训练重复、误差带或初始化敏感性。",
+          "evidence": "Figure 5(b) 用单条黑、橙、红、绿、紫曲线判定三个子电路；Figure 4(b) 明确各单头训练来自同一随机初始化；Figure 6 的时序差异也未在正文报告重复统计。",
+          "required_action": "对完整训练、三种单子电路隔离和联合子电路训练使用多个独立随机种子与初始化，报告损失曲线中位数、离散程度和相变时间估计；若无法增加实验，则把“primarily determined”降为单次运行下的机制假说。",
+          "acceptance_criteria": "多个随机种子下三个子电路的平滑/相变形态及排序保持一致，并报告可量化不确定性；否则正文、摘要和结论不得把该分解表述为稳定的主要因果来源。"
+        },
+        {
+          "priority": "P2",
+          "issue": "三个主成分是通过逐级人工钳制选出的分解，正文没有排除更粗、更细或不同拆分同样解释同一条损失曲线。",
+          "evidence": "Section 4.2 从单独固定 PT-attend、到固定完整 Layer 1、再到固定整个 match/copy 操作逐步选择结果；三成分是在观察到这些曲线后命名，而非预注册的模型比较。",
+          "required_action": "加入预先定义的替代分解或对等数量的随机/错位钳制，比较预测能力、最终任务性能和相变解释力；同时报告钳制是否改变优化器有效步长或最终收敛点。",
+          "acceptance_criteria": "目标三成分在预先定义的比较中优于或至少不劣于合理替代分解，且收益不能由钳制幅度或训练预算变化解释；否则应把结论限定为一种可操作分解，而非唯一主因。"
+        }
+      ],
+      "minor_issues": [
+        "Figure 1(a) 先将 matching 标为绿色、copying 标为蓝色，Section 4.1 又把 match 称为蓝色、copy 称为绿色，颜色语义前后冲突。",
+        "Figure 3 将 1-up/2-way 任务的随机猜中率写为 50%，而同段又提到标签总数为 L=5；应明确 50% 是二选一条件随机率，20% 是全局标签随机率。",
+        "大量关键对照放在未提供的附录，正文应至少概括样本量、重复次数和失败运行。"
+      ],
+      "decision_rationale": "创新性 21/25：训练中钳制和 copy 子电路的因果定位确有增量，正文也以 progress-measure 的相关性方法为对照；扣分在于核心思想仍建立在既有 induction circuit 架构上，且“新一套机制”的范围限于一个合成任务。严谨性 20/25：Figure 3-5 的干预逻辑与 Figure 6 的数据扰动形成较紧密的证据链；主要扣分是 Figure 4(b) 共用初始化、Figure 5/6 无重复统计，以及逐级钳制后的事后三分解。证据 16/20：99.99% 任务准确率、98% 单头性能和跨类别/标签泛化是可验证的强结果；但没有报告关键动力学图的不确定性，也未跨任务或初始化验证。表达 13/15：主线清楚，子电路定义集中，Figure 2 的伪代码有帮助；扣分来自 match/copy 颜色矛盾、随机率解释不清和正文过多依赖附录。匹配 13/15：小模型与工具化框架对机制研究读者高度相关；扣分是单任务、小规模设置使用户级和通用 LLM 外推有限。与 B 相比，A 的机制因果证据更直接，但 B 有更大规模、更多下游证据；A 因核心动力学缺少重复性而排在 B 后。与 C 相比，A 至少把干预与目标机制直接绑定，而 C 的最终规划收益混合了外部求解器贡献，因此 A 高于 C。"
+    },
+    {
+      "anonymous_id": "B",
+      "central_claim": "在共享主干上增加多个未来 token 预测头，可在相近参数规模下改善代码与算法推理表现，并让自推测解码达到约 3 倍加速。",
+      "evidence_status": "partially_supported",
+      "scores": {
+        "novelty": 19,
+        "rigor": 21,
+        "evidence": 18,
+        "clarity": 13,
+        "fit": 14
+      },
+      "total_score": 85,
+      "rank": 3,
+      "recommendation": "minor_revision",
+      "confidence": 0.9,
+      "summary": "B 以 0.3B 至 13B 参数、代码与自然语言基准系统展示了多 token 预测的收益和自推测解码能力，但“等参数”被当成“等计算/等样本效率”，且自然语言结果呈混合甚至退化。",
+      "strengths": [
+        "模型尺寸从 0.3B 延伸到 13B，覆盖 pass@1/10/100、byte-level 训练、微调和多个自然语言任务，证据广度在五篇中最高。",
+        "顺序执行各预测头并累积主干梯度的实现，针对 logits 内存瓶颈给出了清晰的 O(V+d) 路径，方法简单且工程可落地。",
+        "正文主动报告了 4-token 模型在自然语言选择题上的退化、GSM8K 在 500B token 后的反转，以及小模型上的劣势，结果呈现较诚实。"
+      ],
+      "blocking_issues": [
+        {
+          "priority": "P2",
+          "issue": "正文把等参数对照和“相同计算预算”“无训练时间开销”混为一谈，未在主文给出训练 FLOPs、墙钟时间和吞吐的统一测量。",
+          "evidence": "Section 3 明说加入 n-1 个预测头时会从共享 trunk 删除 n-1 层，并称比较“always equal amount of parameters”；Section 2 同时声称多 token 预测“no train time or memory overhead”，Section 3.1 又称“exact same computational budget”。",
+          "required_action": "增加同 token 数、同训练 FLOPs、同墙钟时间和同评估预算的对照表；分别报告主干、预测头、反向传播和优化器步数成本，并把结论限定在真实匹配的量上。",
+          "acceptance_criteria": "每个主结果至少有一个显式匹配的计算维度，且正文不再把参数匹配写成计算匹配；若“no train time overhead”不能由测量支持，则删除该表述。"
+        },
+        {
+          "priority": "P2",
+          "issue": "“提升 sample efficiency”“训练更强模型”的总体表述覆盖了未受支持的领域，尤其自然语言生成和选择题结果并不一致。",
+          "evidence": "Section 3.7 报告 n=2 与基线持平、n=4 在 6 个标准 NLP 基准上退化；GSM8K 在 200B token 时 n=2 更好，而 500B 后模式反转，n=4 始终更差；结论仍总称多 token 预测改善语言模型。",
+          "required_action": "把中心主张限定为代码/算法任务与投机解码；删除或条件化“sample efficiency”“更强的语言模型”等跨任务总称，并把自然语言负结果提升到摘要和结论。",
+          "acceptance_criteria": "摘要、贡献列表和结论逐项对应实验结果，不再让读者把代码任务收益外推到自然语言质量或通用推理。"
+        }
+      ],
+      "minor_issues": [
+        "Section 3 出现未编号的“Section il.”，结论写“up to 7B”而前文包含 13B 模型，模型规模叙述前后不一致。",
+        "MBPP 的“around 15% more code problems”与图中分模型、不同 pass@k 的增量之间缺少汇总口径。",
+        "Table 1 使用测试集最优温度，虽已注明 oracle temperature，但摘要和贡献段未提醒这一评估边界。"
+      ],
+      "decision_rationale": "创新性 19/25：正文自己承认已有 Qi 等工作研究多 token 预测，本文增量主要是训练架构、等参数设计和规模实验；共享主干加多头的组合有工程价值，但概念新颖度不是最高。严谨性 21/25：六种模型规模、tokenizer/byte-level 消融、多个 n 值和多渠道评估构成强实验网络，且诚实报告负结果；扣分在于参数匹配不等于计算匹配，主文没有训练成本测量。证据 18/20：13B MBPP、7B 多任务、1T token 和 3.0 倍/6.4 倍投机解码均有正文数字支撑；但自然语言收益不稳定，sample-efficiency 与“更强”的总体主张超出证据。表达 13/15：层次清楚、表格完整，关键机制有公式和信息论解释；扣分是模型规模矛盾、章节编号错误和核心成本口径不够直白。匹配 14/15：训练目标、推理加速和代码能力对模型训练读者高度相关，方法也容易复用；扣分是结论跨到自然语言时边界不清。与 A 相比，B 的规模与外部效度明显更强，虽因果机制不如 A 精细，但主结果更稳，因此排第 3。"
+    },
+    {
+      "anonymous_id": "C",
+      "central_claim": "在 causal transformer 上加入离散瓶颈并配合多步或未来编码目标，可从未知 aliased environment 的轨迹中提取可查询的 action-conditioned cognitive map，并借此用外部求解器完成路径规划。",
+      "evidence_status": "partially_supported",
+      "scores": {
+        "novelty": 20,
+        "rigor": 18,
+        "evidence": 15,
+        "clarity": 12,
+        "fit": 14
+      },
+      "total_score": 79,
+      "rank": 5,
+      "recommendation": "major_revision",
+      "confidence": 0.82,
+      "summary": "C 将离散瓶颈、认知图和外部图搜索组合成结构清楚的规划框架，并报告多项高成功率实验，但核心比较把外部求解器与模型前向 rollout 混在一起，“指数级更快”和地图来源也缺少独立基准。",
+      "strengths": [
+        "将 aliasing 消歧、latent transition counting 与 shortest-path solver 串成一个可解释的工程流程，比仅改进下一观测预测更接近规划需求。",
+        "同时在 2D aliased rooms、非欧几里得 cube、3D 场景、GINC 文本和新环境 in-context learning 上测试，任务覆盖广。",
+        "正文不仅报告成功率，还报告 NormGED、RatioSP、噪声鲁棒性、单/多瓶颈和 disentanglement，问题刻画较完整。"
+      ],
+      "blocking_issues": [
+        {
+          "priority": "P1",
+          "issue": "“指数级更快”及规划优势没有与同等预算的独立规划方法比较，当前主要对比是 TDB 加外部 shortest-path solver 对 vanilla transformer 的 100 次前向 rollout。",
+          "evidence": "Figure 1 和 Section 4.2 把 TDB 的 networkx shortest-path 与 vanilla 的 100 random rollouts 对照；Table 1/2 只给 ImpFallback 和 RatioSP，没有给出求解延迟、扩展节点数或随图规模变化的复杂度测量。",
+          "required_action": "增加等算力、等延迟和等候选预算的规划基线，并在房间尺寸、图直径和 aliasing 强度扫描中同时报告成功率、路径最优性与墙钟/搜索节点数。",
+          "acceptance_criteria": "扣除建图、索引映射和外部求解器成本后，TDB 仍随规模保持可测优势，且相对强规划基线有统计重复支持；否则删除“exponentially faster”并将结论限定为“可接入外部求解器”。"
+        },
+        {
+          "priority": "P2",
+          "issue": "若干决定性结果依赖事后聚类、Hamming 映射和计数阈值，正文没有证明高规划成功率不是由这些映射与 GT 评估图共同决定。",
+          "evidence": "Section 3.6 和附录引用使用 dHamming=0.25、tratio=0.1，并把 discarded nodes 映射回保留节点；Table 1 的 NormGED 又用 ground-truth graph 评估，但主文未报告阈值或映射规则的敏感性。",
+          "required_action": "对阈值、聚类半径、节点回填规则和 latent codebook 大小做预注册式扫描，并加入不查看 GT 的 held-out map construction；报告失败地图、合并节点和捷径的具体比例。",
+          "acceptance_criteria": "在事先固定的一组阈值和独立 held-out 环境中，地图质量与路径成功率保持稳定，且关键升降不能仅由 post-hoc mapping 解释；否则“learns an accurate map”必须降级。"
+        }
+      ],
+      "minor_issues": [
+        "正文承认 TDB 只接受 categorical inputs；3D 图像先被 k-means 聚类为 128 类，因此“visually rich”实验并非直接在高维连续图像上训练。",
+        "Table 2 中单瓶颈模型明显不收敛，而多瓶颈成功；正文应以训练容量与优化稳定性解释这一缺失而非只归因于 architecture capability。",
+        "文中出现“teleportate”等笔误，且多瓶颈 disentanglement 数值高达 94.02%-99.06%，与“multiple bottlenecks”直觉存在张力，需要在摘要中直接说明。"
+      ],
+      "decision_rationale": "创新性 20/25：把 transformer latent bottleneck、计数式 transition graph 与 external planner 组合，确实形成一个面向 aliased POE planning 的完整方案；扣分在于 CSCG、VQ 和外部 planner 都是正文自己承认的既有组件，增量主要是组合与训练目标。严谨性 18/25：实验覆盖噪声、2D/3D、文本和 in-context 设置，且有 NormGED 等结构化指标；扣分是 100 次 rollout 与 shortest-path 的控制并不等预算，地图提取依赖多个阈值和事后节点合并，单/多瓶颈比较同时改变了容量与优化难度。证据 15/20：Table 1/2 给出接近 99% 的预测和规划成功率、较低 NormGED，噪声实验也量化到 30% 翻转，属于真实强结果；但“指数级更快”、地图精度和文本泛化没有独立计算或阈值敏感性证据，central claim 只能算部分支持。表达 12/15：先讲问题、再给模型与实验，结构可读；但公式排版受损、架构与地图构建边界分散在附录，摘要对 categorical clustering 和冗余瓶颈的警告不足。匹配 14/15：aliased POE planning 是 transformer 与认知图读者的直接问题，外接求解器的工程价值明显；跨到自然语言时“action-conditioned”语义又被弱化。与 A 相比，C 的实验面更广，但 A 的因果干预与指标直接绑定更强；C 的规划收益同时由 learned map、mapping 和 solver 产生，无法把成功稳定归因给模型机制，因此排末位。"
+    },
+    {
+      "anonymous_id": "D",
+      "central_claim": "MTP 的行为改善不能证明目标条件规划；通过局部策略上界、配对目标与随机控制、层间探测、状态移植、token-limited patching、去除辅助目标和多头消融，可以区分局部动作、可解码性与被输出电路因果使用的目标路径。",
+      "evidence_status": "supported",
+      "scores": {
+        "novelty": 22,
+        "rigor": 23,
+        "evidence": 18,
+        "clarity": 14,
+        "fit": 14
+      },
+      "total_score": 91,
+      "rank": 1,
+      "recommendation": "accept",
+      "confidence": 0.92,
+      "summary": "D 用可计算的局部策略上界、配对目标与随机对照及多种激活干预，清楚区分了 MTP 任务中的 token 准确率、未来状态可解码性和目标条件路径使用，并以谨慎的规模边界报告了一个可复用的机制审计协议。",
+      "strengths": [
+        "Proposition 1 将 goal-agnostic local policy 的 token/exact accuracy 写成 1/A 与 (1/A+L-1)/L，Table 1 的 87.4% 对 87.5% 和 49.6% 对 50% 直接验证了该定律，而不是只凭性能好坏猜机制。",
+        "同一套 paired-goal、out-of-graph control、valid-rule counterfactual、random subspace projection 和 token-restricted patch 在负结果与正结果上都可重复，能够把 decodability 与 causal use 分开。",
+        "Orbit 任务在 308K、1.25M 与 113.8M 参数模型上重复验证未来状态主要位于 final block，并将 Path-Star 的负结果与 orbit 的正结果统一解释为 goal conditioning 是否真正缺失。"
+      ],
+      "blocking_issues": [
+        {
+          "priority": "P3",
+          "issue": "跨规模边界已经诚实报告，但主文摘要仍可能让读者把该识别协议直接外推到自然语言规划或十亿级模型。",
+          "evidence": "Section 6 明确说明 Path-Star 只到 1.25M 参数、orbit 到 113.8M、未涉及 7B/70B 或自然语言；正文中心贡献仍是 protocol，而非普适机制。",
+          "required_action": "在摘要和贡献列表各补一句显式边界，并把“does not establish same mechanism at scale”与 protocol 的适用条件放在一起。",
+          "acceptance_criteria": "摘要、贡献、结论均不暗示已完成自然语言或十亿级模型的因果机制验证，且读者能直接从主文看到适用边界。"
+        }
+      ],
+      "minor_issues": [
+        "Table 1 的 paired-goal 数值与正文百分数措辞单位不够直观，应明确 0.05 是百分数还是概率。",
+        "Section 4.6 只有一个 four-layer seed 真正进入 route basin，正文应把该点放在主要结果而非只放在 limitations。",
+        "RITF-style 对照与外部 pipeline 不同，相关口径虽已说明，仍应在主表中与主模型分开标识。"
+      ],
+      "decision_rationale": "创新性 22/25：把 goal conditioning 从行为分数中拆出，并用 local-policy ceiling、paired goals、随机目标、状态移植和 token-restricted patches 构成识别标准，是清楚的增量；扣分在于底层工具多为已有 probe、patching 和 ablation 的组合，且任务仍是小规模合成图。严谨性 23/25：Proposition 1 有可验证的数值预测，训练/评估/probe 池分离，随机对照与valid-rule counterfactual 对齐，Table 1、arm sweep 和 113.8M orbit 结果互相约束；扣分主要是 Path-Star route 只有一个小模型 seed 成功、四层结果初始化敏感，且理论仅覆盖确定性的本地拓扑。证据 18/20：正负结果均由具体数字支撑，如 NTP 87.4% token、49.6% exact、0.05% paired-goal；route model 的 valid-minus-random transplant 为 36.0 点，orbit 的 valid-minus-random 为 98.9 点；扣分是规模外推没有直接证据。表达 14/15：协议、控制量、正负结果和限制之间的逻辑非常清楚，Figure 1/2 把失败模式与正确因果判据对齐；扣分是部分表格单位和 seed 边界可以更醒目。匹配 14/15：直接回应 MTP 机制可解释性与 planning 读者最关心的核心混淆，且 protocol 可迁移；扣分是自然语言与大规模应用尚未覆盖。与 E 相比，D 的核心优势是把“看似在规划”的行为拆成可干预、可判别的因果量，并设置了对等随机控制；E 的教师强制解释更一般，但其核心反事实主要停在行为与训练目标层，缺少同等强度的因果路由证据，因此 D 排第 1。"
+    },
+    {
+      "anonymous_id": "E",
+      "central_claim": "Teacher-forced next-token prediction 在 lookahead 任务上可能因 “Clever Hans cheat” 消耗后段监督，并让首 token 成为 indecipherable token，从而在训练分布内也失败；路径反转或 teacherless 多 token 目标可以移除这一失败机制。",
+      "evidence_status": "supported",
+      "scores": {
+        "novelty": 22,
+        "rigor": 19,
+        "evidence": 17,
+        "clarity": 14,
+        "fit": 14
+      },
+      "total_score": 86,
+      "rank": 2,
+      "recommendation": "major_revision",
+      "confidence": 0.88,
+      "summary": "E 将 autoregressive inference 与 teacher forcing 明确拆开，并以 Path-Star 的完整训练分布失败、Clever Hans 行为、首 token 随机化和反转/teacherless 对照支撑一个重要的训练目标批评，但形式化不可解性主张强于当前证明。",
+      "strengths": [
+        "把既有讨论中常被混用的 inference-time autoregression 与 training-time teacher forcing 拆开，并给出统一的 chain-rule、snowballing 与 teacher-forced failure 对照。",
+        "在 Transformer、Mamba 以及 pretrained GPT-2 large 上复现同一分布内失败，且用随机插入邻居验证约 100% 的 cheat path，超越单一架构或单一样本现象。",
+        "路径反转与 teacherless 目标从两个不同方向移除机制，且 teacherless 模型在较容易图上出现由后向前逐 token 学到的曲线，为因果解释提供了独立线索。"
+      ],
+      "blocking_issues": [
+        {
+          "priority": "P1",
+          "issue": "Proposition 3 把 teacher-forced 首 token 学习描述为必须指数搜索 |C|^l，但正文没有给出 sufficient assumptions、不可分解性或排除 learner 利用其他结构的形式证明。",
+          "evidence": "原文只给出离散候选 subroutines、all-or-nothing loss 的直觉，并用“barring the corner cases listed in Remark 1”代替条件化定理；Remark 1 不在提供的正文中，且候选 subroutine 空间本身就是人为定义的。",
+          "required_action": "要么在明确的计算与样本复杂度模型下给出完整证明，要么将 Proposition 3 降为 conjecture/interpretation，并把“must brute-force search”和 exponential intractability 从主结论中移除。",
+          "acceptance_criteria": "定理包含明确假设、证明每一步并说明与实验拓扑的映射；若保留为假说，摘要和结论不得将其作为已证明的指数下界。"
+        },
+        {
+          "priority": "P2",
+          "issue": "teacherless 多 token 训练被作为移除 Clever Hans 的主要验证，但正文同时承认它在大量拓扑上连训练集都无法拟合，因而不能直接支持“可行替代范式”的广泛结论。",
+          "evidence": "Section 5.1 明确说 teacherless objective 在多数情况下“too hard ... to even fit the training data”，只在 some easier graphs 成功；Fig. 3 的曲线同时包含大量失败点。",
+          "required_action": "逐拓扑报告 teacherless 训练/测试成功条件，并加入至少一个非 Path-Star 的 lookahead 任务或训练预算扫描；把“可以 circumvent”限定到已观察到的拓扑与预算范围。",
+          "acceptance_criteria": "声称的替代训练收益在多个拓扑和至少一个独立任务上重复，或者摘要、贡献和结论只保留“移除 cheat 后可能恢复首 token 学习”的有限结论。"
+        }
+      ],
+      "minor_issues": [
+        "Path-Star 的 adjacency-list 边方向和 tokenisation 是该失败的关键前提，正文应把“easy-to-learn”与这一 tokenisation 依赖写在同一段。",
+        "Section 5 的 200k 样本和 100% 训练拟合缺少逐架构的重复次数、随机种子和收敛失败统计。",
+        "故事写作例子被用来说明机制外推，但它没有实验支持，应在措辞上保持明确 conjecture。"
+      ],
+      "decision_rationale": "创新性 22/25：把 teacher forcing 本身而非 autoregressive inference 定位为失灵来源，并给出 Clever Hans 与 lost-supervision 两阶段解释，具有清晰的概念增量；扣分是问题核心与路径图结构高度绑定，且“指数不可解”主要建立在自定义 subroutine 空间上。严谨性 19/25：同类分布训练、随机邻接干预、首 token 度量、反转目标和跨 Transformer/Mamba/GPT-2 的对照形成了较好的三角验证；扣分在于 Proposition 3 证明不足、teacherless 仅在少数拓扑成功，以及关键附录条件缺失。证据 17/20：Fig. 3/4、200k 样本和约 1/d 的首 token 准确率直接支持失败机制，随机邻居下近 100% 的 cheat path 也是有解释力的证据；但没有给出充分的不确定性、跨任务正结果和与失败机制一一对应的独立干预。表达 14/15：两种 next-token 模式的区分清楚，概念图与反事实/替代目标安排合理；扣分是更强的形式化语言与实验限制之间不够同步。匹配 14/15：直接触及语言模型训练、lookahead 与 planning 的边界，读者面广；扣分是小图任务到自然语言的说法需要更保守。与 D 相比，E 的贡献更像一般性失效理论，实验跨架构更广，但没有 D 那样用状态移植和 token-limited patching 把“信息存在”与“因果使用”分开，所以尽管理论解释更宏大，证据链略弱，排第 2。"
+    }
+  ],
+  "limitations": [
+    "仅依据任务文件与五篇匿名主文，未评价图像质量；匿名化后附录、引用和来源信息不可见，部分阈值敏感性、初始化设置和完整表格只能按正文报告判断。",
+    "五篇研究的任务、模型规模与证据形态不同，跨领域分数只能在本次五篇内部作相对定位，不能解释为目标期刊总体质量分布、正式同行评审裁决或录用预测。",
+    "总分使用 1 分粒度的近似评分；相邻论文在小分差上不宜制造虚假精度，尤其是 A、B、E 的部分机制与规模维度需要不同权重时。"
+  ]
+}

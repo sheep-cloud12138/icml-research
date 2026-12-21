@@ -1,0 +1,9 @@
+{
+  "n_unknown_rows": 700,
+  "n_exact_token_sequences": 698,
+  "n_canonical_classes": 115,
+  "canonical_shared": 42,
+  "canonical_true_only": 8,
+  "canonical_false_only": 65,
+  "definition": "canonical_features: full prompt (positive facts, negative facts, and query) minimized over all permutations of the four symbols"
+}

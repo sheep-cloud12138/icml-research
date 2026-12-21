@@ -1,0 +1,12 @@
+{
+  "n": 9984,
+  "train": 5868,
+  "val": 1916,
+  "test": 2200,
+  "canonical_overlap_train_test": 188,
+  "test_canon_in_train": 2200,
+  "test_canon_unique": 188,
+  "train_canon_unique": 192,
+  "fact_canonical_overlap_train_test": 51,
+  "test_fact_canon_in_train": 2200
+}

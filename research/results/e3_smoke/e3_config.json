@@ -1,0 +1,38 @@
+{
+  "out": "research\\results\\e3_smoke",
+  "seeds": [
+    0
+  ],
+  "epochs": 2,
+  "patience": 3,
+  "batch_size": 128,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "width": 128,
+  "layers": 6,
+  "heads": 4,
+  "ff_width": 512,
+  "dropout": 0.05,
+  "aux_weight": 0.5,
+  "n5_posets": 120,
+  "n6_posets": 160,
+  "n7_test": 120,
+  "train_open": 600,
+  "train_closed": 540,
+  "val_open": 120,
+  "val_closed": 120,
+  "test_per_label": 120,
+  "n7_per_label": 60,
+  "smoke": true,
+  "device": "cuda",
+  "train_size": 2880,
+  "val_size": 600,
+  "test_size": 600,
+  "test7_size": 180,
+  "treatment_aux_counts": [
+    600,
+    198,
+    402,
+    600
+  ]
+}

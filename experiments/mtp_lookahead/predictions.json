@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "created": "2026-11-01",
+    "timezone": "Asia/Hong_Kong",
+    "rule": "Frozen before the first pilot run. Never edit after observing results."
+  },
+  "H1": {
+    "hypothesis": "MTP creates a linearly readable block-1 lookahead state on held-out Path-Star graphs.",
+    "quantitative_prediction": {
+      "steps": 600,
+      "block1_step2_accuracy": ">= 0.45",
+      "block1_step3_accuracy": ">= 0.45",
+      "mtp_minus_ntp_probe_gap": ">= 0.20",
+      "mtp_first_step_accuracy": ">= 0.80",
+      "ntp_first_step_accuracy": "< 0.65"
+    },
+    "failure_meaning": "If MTP improves output but not block-1 probes, the useful state is later or the gain is optimization/routing rather than a shallow planning representation."
+  },
+  "H2": {
+    "hypothesis": "The MTP lookahead state has feature inertia after the auxiliary loss is removed.",
+    "quantitative_prediction": {
+      "mtp_steps_before_removal": 300,
+      "ntp_steps_after_removal": 300,
+      "frozen_probe_retention": ">= 0.75",
+      "refit_probe_drop_points": "<= 0.10",
+      "first_step_drop_points": "<= 0.10"
+    },
+    "failure_meaning": "Fast erasure supports active NTP overwriting. Retention under the same task is not yet evidence of an NTP preference for the feature."
+  },
+  "adversarial": [
+    "MTP improves only final-layer decoding and output accuracy; block-1 probe gap is below 0.10.",
+    "Both NTP and MTP encode future nodes in block 1, so shallow lookahead is not MTP-specific.",
+    "The probe gap vanishes at matched first-step accuracy, indicating an optimization-speed effect.",
+    "Removing MTP preserves frozen coordinates but destroys refitted decodability, indicating representational rotation."
+  ]
+}
+

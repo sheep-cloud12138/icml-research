@@ -1,0 +1,176 @@
+{
+  "args": {
+    "kind": "prompt",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "epochs": 15,
+    "patience": 3,
+    "canonical": true
+  },
+  "split_sizes": {
+    "train": 6000,
+    "val": 1896,
+    "test": 2088
+  },
+  "gbm": {
+    "accuracy": 0.8850574712643678,
+    "classes": {
+      "true": 0.8,
+      "false": 0.7142857142857143,
+      "unknown": 0.9814814814814815,
+      "balanced": 0.8319223985890652,
+      "n": 2088,
+      "counts": {
+        "true": 120,
+        "false": 672,
+        "unknown": 1296
+      }
+    }
+  },
+  "seeds": [
+    {
+      "seed": 0,
+      "val_bal": 0.9803921568627452,
+      "test": {
+        "open_true_acc": 0.8,
+        "open_false_acc": 0.9285714285714286,
+        "open_unknown_acc": 0.8703703703703703,
+        "true_unknown_gap": -0.0703703703703703,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            96,
+            0,
+            24
+          ],
+          [
+            0,
+            624,
+            48
+          ],
+          [
+            0,
+            168,
+            1128
+          ]
+        ],
+        "unknown_error_count": 168,
+        "unknown_error_false_share": 1.0,
+        "unknown_confidence_all": 0.9892359375953674,
+        "unknown_confidence_incorrect": 0.9218581318855286,
+        "overall_acc": 0.8850574712643678
+      },
+      "test_classes": {
+        "true": 0.8,
+        "false": 0.9285714285714286,
+        "unknown": 0.8703703703703703,
+        "balanced": 0.8663139329805997,
+        "n": 2088,
+        "counts": {
+          "true": 120,
+          "false": 672,
+          "unknown": 1296
+        }
+      },
+      "elapsed": 10.835559600003762
+    },
+    {
+      "seed": 1,
+      "val_bal": 0.9869281045751634,
+      "test": {
+        "open_true_acc": 0.8,
+        "open_false_acc": 0.8571428571428571,
+        "open_unknown_acc": 0.9259259259259259,
+        "true_unknown_gap": -0.12592592592592589,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            96,
+            0,
+            24
+          ],
+          [
+            0,
+            576,
+            96
+          ],
+          [
+            0,
+            96,
+            1200
+          ]
+        ],
+        "unknown_error_count": 96,
+        "unknown_error_false_share": 1.0,
+        "unknown_confidence_all": 0.9914055466651917,
+        "unknown_confidence_incorrect": 0.9683207869529724,
+        "overall_acc": 0.896551724137931
+      },
+      "test_classes": {
+        "true": 0.8,
+        "false": 0.8571428571428571,
+        "unknown": 0.9259259259259259,
+        "balanced": 0.8610229276895943,
+        "n": 2088,
+        "counts": {
+          "true": 120,
+          "false": 672,
+          "unknown": 1296
+        }
+      },
+      "elapsed": 5.737692299997434
+    },
+    {
+      "seed": 2,
+      "val_bal": 0.8006535947712418,
+      "test": {
+        "open_true_acc": 0.6,
+        "open_false_acc": 0.8571428571428571,
+        "open_unknown_acc": 0.9444444444444444,
+        "true_unknown_gap": -0.34444444444444444,
+        "closed_true_acc": NaN,
+        "closed_false_acc": NaN,
+        "open_confusion": [
+          [
+            72,
+            0,
+            48
+          ],
+          [
+            0,
+            576,
+            96
+          ],
+          [
+            48,
+            24,
+            1224
+          ]
+        ],
+        "unknown_error_count": 72,
+        "unknown_error_false_share": 0.3333333333333333,
+        "unknown_confidence_all": 0.9907122254371643,
+        "unknown_confidence_incorrect": 0.9924290180206299,
+        "overall_acc": 0.896551724137931
+      },
+      "test_classes": {
+        "true": 0.6,
+        "false": 0.8571428571428571,
+        "unknown": 0.9444444444444444,
+        "balanced": 0.8005291005291005,
+        "n": 2088,
+        "counts": {
+          "true": 120,
+          "false": 672,
+          "unknown": 1296
+        }
+      },
+      "elapsed": 9.781865399971139
+    }
+  ]
+}

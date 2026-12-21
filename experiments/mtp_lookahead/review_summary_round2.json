@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-02T10:00:38.875342+00:00",
+  "reviewer_count": 2,
+  "reviewer_sources": [
+    "reviewer_1_round2.json",
+    "reviewer_2_round2.json"
+  ],
+  "manuscripts": [
+    {
+      "anonymous_id": "C",
+      "reviewer_count": 2,
+      "mean_total_score": 90.5,
+      "min_total_score": 90.0,
+      "max_total_score": 91.0,
+      "dimension_means": {
+        "novelty": 23.0,
+        "rigor": 22.5,
+        "evidence": 17.0,
+        "clarity": 14.0,
+        "fit": 14.0
+      },
+      "median_rank": 1.0,
+      "best_rank": 1,
+      "worst_rank": 1,
+      "recommendation_counts": {
+        "accept": 2
+      },
+      "blocking_issue_counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0,
+        "P3": 0
+      },
+      "mean_score_rank": 1
+    },
+    {
+      "anonymous_id": "B",
+      "reviewer_count": 2,
+      "mean_total_score": 89.0,
+      "min_total_score": 88.0,
+      "max_total_score": 90.0,
+      "dimension_means": {
+        "novelty": 22.0,
+        "rigor": 22.5,
+        "evidence": 17.5,
+        "clarity": 13.0,
+        "fit": 14.0
+      },
+      "median_rank": 2.0,
+      "best_rank": 2,
+      "worst_rank": 2,
+      "recommendation_counts": {
+        "accept": 2
+      },
+      "blocking_issue_counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0,
+        "P3": 0
+      },
+      "mean_score_rank": 2
+    },
+    {
+      "anonymous_id": "A",
+      "reviewer_count": 2,
+      "mean_total_score": 87.5,
+      "min_total_score": 87.0,
+      "max_total_score": 88.0,
+      "dimension_means": {
+        "novelty": 20.5,
+        "rigor": 21.5,
+        "evidence": 18.0,
+        "clarity": 13.5,
+        "fit": 14.0
+      },
+      "median_rank": 3.0,
+      "best_rank": 3,
+      "worst_rank": 3,
+      "recommendation_counts": {
+        "accept": 2
+      },
+      "blocking_issue_counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0,
+        "P3": 0
+      },
+      "mean_score_rank": 3
+    },
+    {
+      "anonymous_id": "D",
+      "reviewer_count": 2,
+      "mean_total_score": 85.5,
+      "min_total_score": 85.0,
+      "max_total_score": 86.0,
+      "dimension_means": {
+        "novelty": 21.0,
+        "rigor": 21.5,
+        "evidence": 15.0,
+        "clarity": 14.0,
+        "fit": 14.0
+      },
+      "median_rank": 4.0,
+      "best_rank": 4,
+      "worst_rank": 4,
+      "recommendation_counts": {
+        "major_revision": 2
+      },
+      "blocking_issue_counts": {
+        "P0": 2,
+        "P1": 3,
+        "P2": 0,
+        "P3": 0
+      },
+      "mean_score_rank": 4
+    },
+    {
+      "anonymous_id": "E",
+      "reviewer_count": 2,
+      "mean_total_score": 83.5,
+      "min_total_score": 82.0,
+      "max_total_score": 85.0,
+      "dimension_means": {
+        "novelty": 20.0,
+        "rigor": 20.5,
+        "evidence": 17.5,
+        "clarity": 12.5,
+        "fit": 13.0
+      },
+      "median_rank": 5.0,
+      "best_rank": 5,
+      "worst_rank": 5,
+      "recommendation_counts": {
+        "accept": 2
+      },
+      "blocking_issue_counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0,
+        "P3": 0
+      },
+      "mean_score_rank": 5
+    }
+  ],
+  "target": {
+    "anonymous_id": "D",
+    "mean_score_rank": 4,
+    "best_rank": 4,
+    "worst_rank": 4,
+    "recommendation_counts": {
+      "major_revision": 2
+    },
+    "dimension_comparison": {
+      "novelty": {
+        "target_mean": 21.0,
+        "published_median": 21.25,
+        "difference": -0.25
+      },
+      "rigor": {
+        "target_mean": 21.5,
+        "published_median": 22.0,
+        "difference": -0.5
+      },
+      "evidence": {
+        "target_mean": 15.0,
+        "published_median": 17.5,
+        "difference": -2.5
+      },
+      "clarity": {
+        "target_mean": 14.0,
+        "published_median": 13.25,
+        "difference": 0.75
+      },
+      "fit": {
+        "target_mean": 14.0,
+        "published_median": 14.0,
+        "difference": 0.0
+      }
+    },
+    "blinding_limited": true
+  }
+}

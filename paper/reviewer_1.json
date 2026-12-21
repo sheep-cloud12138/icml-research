@@ -1,0 +1,314 @@
+{
+  "schema_version": "1.0",
+  "reviewer_id": "methods_blank_20261102",
+  "reviewer_role": "methods",
+  "review_mode": "comparative",
+  "blind_context": true,
+  "limitations": [
+    "仅阅读了 REVIEW_TASK.md 与五份匿名主文；稿件中引用的附录、补充表（如 Table S5、S12–S14）和代码/数据均未提供，无法核验这些部分。",
+    "按任务要求未联网、未查 DOI、未使用外部来源，也未推断题名、作者、单位、期刊、年份或来源；所有判断只基于给定正文。",
+    "评分为同一量表下的相对判断，不是外部校准的绝对质量分；venue fit 仅按 ICML 的主题与证据标准判断。",
+    "五篇均缺少可执行的复现实验；因此可复现性主要按主文披露程度评分，而非实际重跑结果。"
+  ],
+  "manuscripts": [
+    {
+      "anonymous_id": "D",
+      "central_claim": "在精确的开放世界偏序任务上，随机事实顺序会使 UNKNOWN 与 FALSE 的区分在所用读出中不可靠；训练时固定事实顺序、随机符号名并在推理时规范化符号名，可在共同规范接口上达到 0.908 平衡准确率，说明事实顺序是训练表征、符号名是推理接口。",
+      "evidence_status": "supported",
+      "scores": {
+        "novelty": 19,
+        "rigor": 22,
+        "evidence": 17,
+        "clarity": 13,
+        "fit": 14
+      },
+      "total_score": 85,
+      "rank": 1,
+      "recommendation": "minor_revision",
+      "confidence": 0.87,
+      "summary": "五篇中方法最扎实的一篇：按规范轨道整组划分、5 折×5 种子、预注册阈值、四接口因子、剂量实验、多种探针与因果注入检验齐全；外部迁移被如实报告为失败或条件性成功。主要扣分在“模型不知道只是不说”的措辞超出探针证据、自然语言外部效度有限、主文未给出代码/数据复现包。",
+      "strengths": [
+        "按 canonical prompt key 整组划分，train/validation/test 的 canonical-key overlap 为 0（Section 2, Splits）。",
+        "5 折×5 种子、预注册阈值、paired fold-level cluster bootstrap；E61/E62 明确区分 confirmatory 与 post-hoc（Sections 3–4）。",
+        "四接口因子加剂量实验：CR 0.908 vs RR fixed 0.712、CC 0.799；UNKNOWN recall 0.446→0.897；probe 0.728→0.960（Tables 1–3）。",
+        "多读出（final token、query span、mean pool、MLP）与 E78 因果注入；负结果照实报告（Section 5）。",
+        "外部边界图清楚：ProofWriter 不能修复 UNKNOWN、受控英语把优势移到 names、Qwen2.5 只支持 fact-order gradient（Section 5）。"
+      ],
+      "blocking_issues": [
+        {
+          "priority": "P2",
+          "issue": "“模型不知道、只是不说”这一核心表述超出探针证据：探针是相关性读出，唯一的因果注入实验 E78 为负，主文却在引言写成强认知结论。",
+          "evidence": "引言写“The model does not ‘know but not say’ under random order”；第 5 节自己限定为“readout-level claim, not a circuit explanation”；E78 将 UNKNOWN recall 从 0.373 提到 0.398，但 FALSE recall 从 0.898 降到 0.851，平衡准确率从 0.723 降到 0.715，且 component-permuted 方向达到 0.412 UNKNOWN recall/0.729 平衡准确率。",
+          "required_action": "把摘要、引言和结论统一改为“在所测试的读出上没有可靠恢复 UNKNOWN/FALSE 区分”，把 E78 负结果放进主文，并明确不能排除未测试表征。",
+          "acceptance_criteria": "全文不再出现“模型不知道”的无限定表述；E78 及其零结果在主文可见；结论只声称 tested readouts。"
+        },
+        {
+          "priority": "P2",
+          "issue": "外部效度与实用建议被压得过窄：ProofWriter 完全不能修复 UNKNOWN，受控英语又把优势移到符号名，说明“事实顺序训练、名字推理”不是可迁移配方。",
+          "evidence": "第 5 节：ProofWriter 训练从 E58 到 E60 后总体效应归零，UNKNOWN recall 从 0.122 降到 0.006；推理时 name map <0.04，canonical-name training 仅 0.058；受控英语 canonical names 0.69–0.70 平衡、0.50–0.66 UNKNOWN，而 symbolic CR 仅 0.406/0.373。",
+          "required_action": "在摘要中写明合成任务边界，把建议改成条件性诊断规则（先判断哪个坐标承载 binding），并给出失败时的决策流程。",
+          "acceptance_criteria": "摘要/结论明确合成范围与 ProofWriter/受控英语的反例；实用建议不再像通用配方。"
+        },
+        {
+          "priority": "P3",
+          "issue": "主文没有代码、数据或规范化脚本链接；只引用 Appendix B.7 的 prediction ledger，无法核对全部 E 编号实验。",
+          "evidence": "第 3 节末“The prediction ledger in Appendix B.7 is a design audit”；全文无匿名代码库、fold assignment 或 canonicalization 脚本说明。",
+          "required_action": "提供匿名仓库、fold 划分文件、canonicalization 脚本、全部 prompt 与运行命令；报告算力。",
+          "acceptance_criteria": "一条命令可复现 Tables 1–4 与 E61/E62；仓库含 exact split 与 prediction ledger。"
+        }
+      ],
+      "minor_issues": [
+        "5 折 cluster bootstrap 只有 5 个 cluster，区间可能不稳；补 seed-level 与 template-level 敏感性分析。",
+        "E49/E54/E57/E61/E62/E78 编号密集且依赖附录，主文可读性和可审计性下降；给出一张实验地图。",
+        "n=4 的规范化枚举 4!×5!=2,880 个变换；说明运行时间与 n 增大时的近似方案。",
+        "0.196 与 0.109 的对比分别使用 canonical 接口与不同基线，正文需在每处标明接口，避免读者误读。"
+      ],
+      "decision_rationale": "排名第 1。理由：它是唯一同时做到 orbit-level split、5×5 seeds、预注册、四接口、剂量实验、探针加因果注入和外部边界测试的稿件；内部效度明显高于其余四篇。扣分：novelty 19/25（trichotomy 是借用，贡献在 diagnostic 与 stage decomposition）；rigor 22/25（probe 因果性有限、5 折 bootstrap 较粗）；evidence 17/20（合成任务为主，ProofWriter 与受控英语未复现）；clarity 13/15（E 编号密集、依赖附录）；fit 14/15（ICML 的表示与推理主题契合，但实践范围窄）。建议 minor_revision，而不是 accept，是因为“不知道只是不说”的措辞和复现包仍需修正。"
+    },
+    {
+      "anonymous_id": "B",
+      "central_claim": "通过在训练全程对激活做因果钳制，可以识别出前一词元 attend/copy、induction-head QK match 与 label copy 三个相互作用子电路，它们的共同演化造成 induction circuit 的相变；多个 induction head 近似可加且冗余，前一词元头到 induction head 的接线是多对多。",
+      "evidence_status": "partially_supported",
+      "scores": {
+        "novelty": 19,
+        "rigor": 16,
+        "evidence": 13,
+        "clarity": 13,
+        "fit": 14
+      },
+      "total_score": 75,
+      "rank": 2,
+      "recommendation": "minor_revision",
+      "confidence": 0.78,
+      "summary": "因果钳制框架和“copy 子电路”发现是真实贡献，实验在 2 层 attention-only Transformer/Omniglot 设定内很有说服力；但三子电路分解主要靠损失曲线目测，缺少种子级误差与定量模型比较，外部效度仅限玩具设定。",
+      "strengths": [
+        "clamping 框架支持训练全程激活干预并正确路由梯度；pattern-preserving ablation 实现简洁（Section 2.2, Figure 2）。",
+        "用 causal-through-training 分离 PT-attend/copy、QK match、copy，并给出平滑指数与相变的机制解释（Section 4.2, Figure 5）。",
+        "additive/redundant 分析：ablate Head 3 与 only-Head-3 都约 98%；单头训练也能解题（Section 3.1, Figure 4）。",
+        "数据属性操纵显示 #classes 主要延迟 Subcircuit B、#labels 主要延迟 Subcircuit C（Section 5, Figure 6）。",
+        "三向量 toy model 给出相变的鞍点直觉（Section 4.2, Figure 5a）。"
+      ],
+      "blocking_issues": [
+        {
+          "priority": "P2",
+          "issue": "三子电路分解是顺序钳制后目测损失曲线得到，缺少定量拟合、种子误差与替代分解检验；“只有这三个”或“这三个导致相变”的因果强度没有被充分识别。",
+          "evidence": "第 4.2 节先定义 Steps 1–5，再依次 clamp 得到 Subcircuits A/B/C；图 5b/6 用“smoothly exponential”“much sharper”等目测描述，未给指数/鞍点拟合或相变时间置信区间；图 6 每个数据条件看起来是单次运行。",
+          "required_action": "每个 clamp 条件至少 3–5 个种子，报告相变时间或指数斜率及 CI；拟合 toy saddle 模型；至少比较一种替代分解（如只 clamp copy 或只 clamp match 的对照）。",
+          "acceptance_criteria": "相变时间有点估计与 CI；三子电路模型优于至少一个替代分解；结论在种子间稳定。"
+        },
+        {
+          "priority": "P2",
+          "issue": "所有主结果来自 2 层 attention-only Transformer 与简化 Omniglot few-shot 任务（C=50、E=1、L=5、78,400 序列），对 LLM 中 induction circuit 的推论是外推。",
+          "evidence": "第 2.1 节实验设置；第 7 节自认“small scale compared to frontier foundation model interpretability”；没有多层、自然语言或更大模型实验。",
+          "required_action": "增加一个多层或自然语言/更大模型的验证，或把标题、摘要和结论限定为玩具模型机制。",
+          "acceptance_criteria": "标题/摘要/结论的范围与证据一致；至少有 1 个外部效度检查或明确的范围声明。"
+        },
+        {
+          "priority": "P3",
+          "issue": "多对多接线的证据是“each previous token head is enough to elicit above-chance accuracy in at least one strong induction head”，above-chance 是低门槛。",
+          "evidence": "第 3.3 节与 Appendix Figure 11b；没有逐对消融的效应量或 CI。",
+          "required_action": "给出 3 个 PT 头乘多个 IH 头的完整消融矩阵、效应量与 CI。",
+          "acceptance_criteria": "矩阵支持多对多而非单对单或全冗余。"
+        }
+      ],
+      "minor_issues": [
+        "图 3/5/6 没有误差条；标注每条曲线的种子数。",
+        "additive 声称只比较 Head 3 ablation 与 all-but-Head-3，补 formal interaction test。",
+        "phase change onset 目前靠目测，给出定量定义（如 loss 斜率最大点或阈值穿越）。",
+        "开源链接在盲审文件中被遮蔽；最终版给持久仓库、依赖版本与运行时间。"
+      ],
+      "decision_rationale": "排名第 2。理由：因果钳制比 A 的规模相关更有识别力，且没有 A 的 test-set 调参；比 D 低是因为证据仅在 2 层玩具设定、曲线靠目测、无种子级统计。分数：novelty 19/25（clamping 加 copy 子电路）；rigor 16/25（干预设计强，但定量与统计弱）；evidence 13/20（窄设定内可信，外部效度低）；clarity 13/15；fit 14/15。建议 minor_revision，补 seeds/CI 与 scope 即可。"
+    },
+    {
+      "anonymous_id": "A",
+      "central_claim": "用共享主干加 n 个独立预测头训练 LLM 同时预测未来 n 个 token，可在参数量匹配下提升代码任务表现与样本效率，且不增加训练时间或显存，并支持最高约 3 倍的精确自推测解码。",
+      "evidence_status": "partially_supported",
+      "scores": {
+        "novelty": 17,
+        "rigor": 16,
+        "evidence": 15,
+        "clarity": 12,
+        "fit": 14
+      },
+      "total_score": 74,
+      "rank": 3,
+      "recommendation": "minor_revision",
+      "confidence": 0.82,
+      "summary": "规模证据最强：300M–13B、至少 91B code tokens、最高 1T tokens、MBPP/HumanEval/APPS、字节级与多轮训练；但主表 pass@k 使用测试集选出的 oracle 温度，关键大模型多为单次训练，且自然语言结果混合，使“更强且无开销”的总声称被削弱。",
+      "strengths": [
+        "六个尺寸 300M–13B、至少 91B code tokens、最高 1T tokens；MBPP/HumanEval/APPS 上 scale trend 清楚（Section 3.1, Figure 3, Table 1）。",
+        "参数匹配（加 n−1 个 head 层就减 n−1 个 trunk 层）与 memory-efficient sequential head backward O(V+d)（Section 2）。",
+        "n=1/2/4/6/8 消融、8-byte model、多 epoch、CodeContests finetune、合成 induction/arithmetic（Sections 3.3–4）。",
+        "自推测解码 3.0× code、2.7× text、6.4× byte model（Section 3.2, Tables S2–S3）。",
+        "自然语言退化结果被报告而非隐藏（Section 3.7, Figures 5–6）。"
+      ],
+      "blocking_issues": [
+        {
+          "priority": "P2",
+          "issue": "主表 pass@k 的温度是在测试分数上选的 oracle temperature，CodeContests 还取 max over T；这是测试集调参，直接抬高绝对值和模型间差异。",
+          "evidence": "Table 1 caption 明说“temperatures were chosen optimally (based on test scores; i.e. these are oracle temperatures)”；Figure 4 明说“we grant access to a temperature oracle”，并对 T 属于 {0.5,...,0.9} 取 max；Section 3.2 用“best 4-token prediction model”在 test prompts 上报告 3.0×。",
+          "required_action": "用 validation-selected 温度或固定温度重跑主表；同时报告 oracle 与 validation 两版；不要用 test max 作 headline。",
+          "acceptance_criteria": "主表温度由 validation 选；MTP 的 15%/3× 结论在无 test 调参下仍有 CI 支持。"
+        },
+        {
+          "priority": "P2",
+          "issue": "关键 300M–13B 对比看起来是单次训练；Figure 3 的 90% CI 是 dataset-sample bootstrap，不是训练种子方差。",
+          "evidence": "Figure 3 caption“Error bars are confidence intervals of 90% computed with bootstrapping over dataset samples”；第 3.1 节只写训练六个尺寸；只有 toy induction 图 7 明确两次独立运行；大模型没有 seed 数。",
+          "required_action": "至少对 7B/13B 关键点跑 3 个种子，或提供 checkpoint/学习曲线方差；用 paired seed-level 检验。",
+          "acceptance_criteria": "headline gain 有 seed-level CI；若仍单次运行，明确标注并降低声称。"
+        },
+        {
+          "priority": "P2",
+          "issue": "“无训练时间或显存开销”没有被主文证据支持：加 n−1 个 head 层、减 n−1 个 trunk 层只匹配参数量，不匹配深度或 FLOPs；显存论证只覆盖 logits，runtime 表在不可见的 Table S5。",
+          "evidence": "第 1 节贡献 1“no train time or memory overhead”；第 2 节“O(V+d), at no expense in runtime (Table S5)”；架构在 trunk 外增加 n 个 head；主文无 FLOPs、wall-clock 或 peak memory 数字。",
+          "required_action": "主文报告 baseline 与 MTP 各 n 的参数量、训练 FLOPs、wall-clock、peak memory；明确“无开销”的定义。",
+          "acceptance_criteria": "主文有 compute/memory 对照表；若存在开销，改写贡献 1。"
+        },
+        {
+          "priority": "P2",
+          "issue": "“训练更强模型”的自然语言证据是混合的：4-token 在 500B 的 multiple-choice 与 GSM8K 上退化，作者以 benchmark 不适合为由弱化，但没有预注册的生成式对照。",
+          "evidence": "第 3.7 节：4-future-token model 在 6 个 NLP benchmarks 上“suffers a performance degradation”；GSM8K 在 500B 后“pattern reverses and n=4 is worse throughout”；Figure 6 只显示 summarization 平均 ROUGE-L 的较小提升。",
+          "required_action": "把主声称限定到 code/byte-level，或增加预注册的生成式 NL 评测并证明一致收益。",
+          "acceptance_criteria": "摘要/结论范围与混合 NL 证据一致；不再泛称“stronger models”。"
+        },
+        {
+          "priority": "P3",
+          "issue": "规模声称前后不一致：引言说 up to 13B 和 15% more code problems，结论说 experiments up to 7B and 1T tokens；第 3 节还有缺失的“Section illustrates”。",
+          "evidence": "Introduction contribution 2；Conclusion 第一段；Section 3 overview。",
+          "required_action": "统一规模表述，修正 cross-reference。",
+          "acceptance_criteria": "全文尺度一致；无缺失 section 编号。"
+        }
+      ],
+      "minor_issues": [
+        "pass@100 只用 200 samples/problem，估计器方差大；报告 estimator variance 或增加 samples。",
+        "没有 code/data release；500K GPU hours 的 proprietary 训练难以复现。",
+        "speculative decoding 用“best” checkpoint/test prompts；报告 acceptance rate、verification 正确性与 batch-size 分布。",
+        "Table 1 的 1T token 行在 HumanEval pass@1 与 APPS 上并不优于 baseline，正文应明确这些例外。"
+      ],
+      "decision_rationale": "排名第 3。理由：规模和基准覆盖最强，但主表用 test-selected oracle temperatures、关键大模型单次训练、自然语言结果混合，导致“更强且无开销”的总声称只能部分支持；因此排在 B 之后。分数：novelty 17/25（多 token 预测已有先例，贡献在 scale/memory/spec decoding）；rigor 16/25（参数匹配、多个基准，但泄漏/单种子/算力匹配不足）；evidence 15/20（代码结果强，NL 混合）；clarity 12/15（overclaim 与 13B/7B 不一致）；fit 14/15。建议 minor_revision，重跑无 test 调参的主表并补种子方差。"
+    },
+    {
+      "anonymous_id": "C",
+      "central_claim": "在 path-star 这类需要前瞻的任务上，teacher-forced 下一词预测即使同分布也会失败：暴露的答案前缀诱导 Clever Hans 捷径，并让首个路径 token 失去监督；teacherless 多 token 训练或反转目标可缓解。",
+      "evidence_status": "partially_supported",
+      "scores": {
+        "novelty": 18,
+        "rigor": 13,
+        "evidence": 11,
+        "clarity": 14,
+        "fit": 13
+      },
+      "total_score": 69,
+      "rank": 4,
+      "recommendation": "major_revision",
+      "confidence": 0.76,
+      "summary": "概念区分（推理期自回归与训练期 teacher forcing）和最小反例都很清楚，GPT-Mini/GPT-2 large/Mamba 上复现了约 1/d 的同分布失败；但 teacherless 干预同时改变了训练目标与推理接口，理论命题是半形式的，且没有自然语言证据，因而只能支持窄结论。",
+      "strengths": [
+        "严格区分 inference-time autoregression 与 training-time teacher forcing（Section 2, Definitions 1–2）。",
+        "path-star 最小任务，同分布 exact-match；GPT-Mini/GPT-2 large/Mamba 上失败约 1/d（Section 5, Figure 3）。",
+        "Acc_cheat 约 100% 与 Acc_1st 约 1/d 直接对应 Clever Hans 与 indecipherable token（Section 5.1, Figures 2/4）。",
+        "teacherless dollar 训练与 reversal 在较易图上改善，支持机制（Section 5, Eq 4, Tables 3–4）。",
+        "写作清晰，概念贡献明确。"
+      ],
+      "blocking_issues": [
+        {
+          "priority": "P1",
+          "issue": "teacherless 干预同时改变训练目标和推理接口：训练时把 r 换成重复 dollar，推理时也条件于 dollar 而非自回归喂回输出；因此提升不能单独归因于消除 Clever Hans。",
+          "evidence": "第 5 节 Eq 4：J_t-less 用 r-dollar 作输入；同节“perform inference simply by conditioning on dollar tokens ... rather than autoregressively feeding the output”；teacherless 在多数图上甚至无法 fit training data，只在较容易图上成功（Figure 3）。",
+          "required_action": "加 interface-matched 对照：teacherless 训练加自回归推理；或 parallel-decoding baseline 用 next-token loss 训练；再加一个只去掉 prefix shortcut、不换推理接口的对照。",
+          "acceptance_criteria": "teacherless 优势在 interface-matched 对照下仍存在；否则把结论限定为“训练加推理组合”。"
+        },
+        {
+          "priority": "P2",
+          "issue": "Proposition 3 的指数搜索下界是半形式的，依赖离散候选子程序、all-or-nothing 首 token loss、无 credit assignment 等强假设；主文没有证明。",
+          "evidence": "第 4.4 节 Proposition 3 与“barring the corner cases listed in Remark 1”；没有 formal proof；all-or-nothing 论证是直觉。",
+          "required_action": "给出带假设与证明的定理，或降级为 conjecture，并测试 predicted scaling（accuracy vs path length/degree）。",
+          "acceptance_criteria": "只有带证明才称 theorem；否则明确 conjecture 加经验 scaling。"
+        },
+        {
+          "priority": "P2",
+          "issue": "证据集中在单一 path-star 拓扑族，主文没有种子级误差；failure 跨架构复现，但 remedy 与数据依赖声称没有量化。",
+          "evidence": "第 5 节固定 G_{d,l}(N)、200k samples、N=100；Figure 3 给不同图上的 accuracy，但无 seeds/CI；Tables 2–4 在附录；主文没有 variance。",
+          "required_action": "每条件 3–5 seeds 加 CI；变化 tokenization、图规模和训练长度；加 chain-of-thought/scratchpad 监督 baseline。",
+          "acceptance_criteria": "failure 不是单一 tokenization/topology 的 artifact；remedy 有种子级支持。"
+        },
+        {
+          "priority": "P2",
+          "issue": "对自然语言和故事写作的推论是明示的 conjecture，没有自然语言实验。",
+          "evidence": "第 4.5 节 Story-writing 段“we conjecture”；第 7 节问“can a model ... learn to generate plot twists?”但无实验。",
+          "required_action": "加一个小型自然语言 lookahead 任务，或把论文限定为合成 existence proof。",
+          "acceptance_criteria": "标题/摘要/结论范围与合成证据一致。"
+        }
+      ],
+      "minor_issues": [
+        "chain-rule defense 与 snowballing critique 更像综述；novelty 主要在 reframing 与 path-star 构造。",
+        "indecipherable token 未正式定义；给出可操作定义。",
+        "reversal 是右到左 chain-of-thought，不是中性 control；正文应说明。",
+        "1/d chance-level 声称需要 CI，尤其 d=2。"
+      ],
+      "decision_rationale": "排名第 4。理由：概念清晰、最小反例有说服力，但 teacherless 干预混淆训练目标与推理接口，理论命题半形式，证据只在单一合成族，故低于 A/B/D。分数：novelty 18/25（teacher forcing 与 inference 的区分、Clever Hans/indecipherable token）；rigor 13/25（控制任务好，但无统计、理论不正式、接口混淆）；evidence 11/20（failure 强，remedy 弱）；clarity 14/15；fit 13/15。建议 major_revision，补 interface-matched control 与自然语言/统计证据，或缩为 position paper。"
+    },
+    {
+      "anonymous_id": "E",
+      "central_claim": "在观测别名化的部分可观测环境中，带离散瓶颈的 Transformer（TDB）可把历史压缩为有限潜码并构建动作条件认知图；把该图交给外部最短路求解器，可比前向 rollout 的序列模型更快求解路径规划，同时保持下一观测预测精度。",
+      "evidence_status": "partially_supported",
+      "scores": {
+        "novelty": 16,
+        "rigor": 12,
+        "evidence": 12,
+        "clarity": 12,
+        "fit": 14
+      },
+      "total_score": 66,
+      "rank": 5,
+      "recommendation": "major_revision",
+      "confidence": 0.74,
+      "summary": "2D/3D/GINC/新房间 in-context 实验覆盖面广，TDB 的规划指标提升很大；但核心比较把“学习到的图加外部求解器”与只做前向 rollout 的 vanilla 模型相比，且 TDB 还独享 S=3 或 next-encoding 辅助目标，缺少同信息、同算力基线，因而不能把收益归因于离散瓶颈。",
+      "strengths": [
+        "TDB 结构清楚：causal transformer、VQ bottleneck、action-conditioned prediction、count-based latent graph（Sections 3.2–3.6, Figure 2）。",
+        "2D 合成房间规划指标强：ImpFallback 99.55 vs 29.53，RatioSP 1.00 vs 16.82，NormGED 0.124（Table 1）。",
+        "覆盖 2D、3D、非欧 cube、GINC、新房间 in-context（Sections 4.2–4.5）。",
+        "S/M/next-encoding 消融、噪声鲁棒性、约束规划；单瓶颈失败与多瓶颈冗余都照实报告（Tables 1–3, Section 4）。",
+        "latent graph 可解释，in-context map learning 有趣。"
+      ],
+      "blocking_issues": [
+        {
+          "priority": "P1",
+          "issue": "核心比较不是同信息、同算力：TDB 得到学习到的 latent graph 加外部最短路求解器，vanilla Transformer/LSTM 只做 forward rollout；且 TDB 独享 S=3 或 next-encoding 辅助目标。规划收益不能归因于离散瓶颈。",
+          "evidence": "第 4.2 节：TDB 把 xC/xN−C 映射到 bottleneck indices，建 G，再调 networkx.shortest_path；vanilla 模型“autoregressively sample random rollouts”；Table 1 TDB ImpFallback 99.55 vs 29.53；第 3.4 节给 TDB 加 S=3/EMA next-encoding，baseline 只用 Eq.1。",
+          "required_action": "加 (i) 无 bottleneck 的 multi-step/next-encoding Transformer，(ii) 用同一 solver 的 CSCG/HMM/clustering map baseline，(iii) TDB 无 solver 或等规划预算。",
+          "acceptance_criteria": "TDB 相对最强 map+solver baseline 仍有优势；否则把 claim 改成 full pipeline。"
+        },
+        {
+          "priority": "P1",
+          "issue": "主文没有说明 2D/3D 主实验的 cognitive map G 是只用训练 walks 构建，还是也用了 test walks；若用 test walks，规划指标有泄漏。",
+          "evidence": "第 3.6 节从 (sn,an,sn+1) 统计 C；第 4.2 节“training and test set contains 2048 random walks”；随后“after learning the cognitive map G, we map xC and xN−C...”未明确 C 的来源；Appendix D 未提供。",
+          "required_action": "算法框明确 G 只用训练 walks；主实验重跑 train-only G；in-context 实验单独标注使用 test context。",
+          "acceptance_criteria": "train/test 分离写清；train-only G 的指标与主表一致。"
+        },
+        {
+          "priority": "P2",
+          "issue": "“exponentially faster”没有实测：只报路径质量 ImpFallback/RatioSP/NormGED，没有 wall-clock、visited nodes 或 solver 时间。",
+          "evidence": "第 1 节“exponentially faster”；第 4 节 metrics 只有 TestAccu/ImpFallback/RatioSP/NormGED；无 runtime 表。",
+          "required_action": "报告 map construction 与 query 的 wall-clock/visited nodes，和 forward rollout 对比；分离 solver 时间。",
+          "acceptance_criteria": "runtime 曲线支持指数级说法；否则删掉“exponentially”。"
+        },
+        {
+          "priority": "P2",
+          "issue": "3D“visually rich”被夸大：RGB 视图先经 k-means（k=128）变成类别索引，模型并不处理连续图像；单瓶颈 TDB 在 3D 失败（72.88%/58.51%），需要 M=4。",
+          "evidence": "第 4.3 节“64×64 RGB image ... clustered with k-means ... cluster indices used as categorical observations”；Table 2 单瓶颈 72.88/58.51；结论自认“TDB only accepts categorical inputs”。",
+          "required_action": "把 pre-quantization 明确为 pipeline 一部分；加端到端连续图像变体或弱化“visually rich”；报告 k 的敏感性。",
+          "acceptance_criteria": "claim 与 categorical pipeline 一致；k 敏感性与失败案例报告。"
+        }
+      ],
+      "minor_issues": [
+        "没有 CSCG/QMDP-Net 实证对照；related work 的 scalability 说法未测。",
+        "dHamming=0.25、tratio=0.1、K=1000、M=4 缺主文敏感性分析。",
+        "10 rooms/environments 的 std 混合了环境与训练方差；补 paired tests 与 seeds。",
+        "GINC Figure 4 无 error bars；五个 cluster 可能只是五个生成 HMM 的反映。",
+        "无 code release；2×2 TPU v2 的算力与超参需完整列出。"
+      ],
+      "decision_rationale": "排名第 5。理由：实验面广、TDB 在合成 2D/3D 上结果亮眼，但核心 claim 被外部 solver、辅助目标和可能的 map 泄漏混淆，缺少同信息/同算力 baseline 和 runtime 证据，故低于 C。分数：novelty 16/25（离散瓶颈加认知图是已知组件组合）；rigor 12/25（baseline、消融、泄漏、统计均有缺口）；evidence 12/20（多环境但归因不清）；clarity 12/15（结构清楚但附录依赖、3D 预处理表述夸大）；fit 14/15。建议 major_revision，补 matched baselines、train-only map、runtime 与连续图像实验。"
+    }
+  ]
+}

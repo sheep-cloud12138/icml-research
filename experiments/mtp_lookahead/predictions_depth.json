@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "created": "2026-11-01",
+    "timezone": "Asia/Hong_Kong",
+    "rule": "Frozen after observing the exploratory 4-layer seed-0 run, before seeds 1/2 and before the 4-layer NTP comparison.",
+    "scope": "Confirmatory replication of a depth-dependent transition; not a discovery-grade p-value."
+  },
+  "D1": {
+    "hypothesis": "Four layers are sufficient to escape the local-action basin and form a goal-conditioned route.",
+    "quantitative_prediction": {
+      "layers": 4,
+      "seeds": [1, 2],
+      "first_step_accuracy": ">= 0.80",
+      "paired_goal_accuracy": ">= 0.50",
+      "goal_minus_random_sensitivity": ">= 0.20"
+    },
+    "failure_meaning": "A single successful checkpoint is insufficient. Without replication, the 4-layer transition must be treated as a seed-specific exploratory observation."
+  },
+  "D2": {
+    "hypothesis": "The route remains absent from block 1 even when it appears behaviorally.",
+    "quantitative_prediction": {
+      "block1_first_step_probe": "<= 0.25",
+      "block1_arm_choice_probe": "<= 0.60",
+      "final_layer_first_step_probe": ">= 0.70"
+    },
+    "failure_meaning": "A first-layer route probe would support the original early-planning hypothesis after all."
+  },
+  "D3": {
+    "hypothesis": "Depth alone is insufficient; MTP plus four layers will have better goal-conditioned accuracy than four-layer NTP.",
+    "quantitative_prediction": {
+      "mtp_minus_ntp_paired_goal_accuracy": ">= 0.10"
+    },
+    "failure_meaning": "If four-layer NTP matches MTP, the effect is a depth transition rather than an MTP-specific mechanism."
+  }
+}

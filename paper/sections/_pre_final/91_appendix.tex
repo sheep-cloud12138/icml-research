@@ -1,0 +1,239 @@
+\section{Complete Transfer Matrices and Prediction Ledger}
+\label{app:transfer}
+
+\subsection{Full $4\times4$ transfer matrices}
+
+Tables~\ref{tab:transfer-seen} and~\ref{tab:transfer-unseen} give all $16$ cells
+of the train/test representation matrix. Rows are training representations;
+columns are test representations. The order of the label is (symbols, facts):
+$\R$ = random, $\C$ = canonical. The diagonal is the native condition. The
+$\C\C$ test column is the canonicalized interface; the raw unseen matrix uses
+names $4$--$7$ without remapping. The canonical/unseen matrix is identical to the
+canonical/seen matrix by construction, because canonicalization maps both name
+sets to the same canonical symbols; it is shown for completeness but should not
+be read as raw name transfer.
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Seen-name transfer matrix (five folds, five seeds, eight variants;
+post-hoc stability extension; balanced accuracy). Rows: training representation. Columns: test
+representation. `RR' = random symbols/random facts, `CR' = canonical
+symbols/random facts, `RC' = random symbols/canonical facts, `CC' = canonical
+symbols/canonical facts.}
+\label{tab:transfer-seen}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccc}
+\toprule
+Train $\backslash$ Test & RR & CR & RC & CC \\
+\midrule
+RR & $0.526$ & $0.519$ & $0.527$ & $0.526$ \\
+CR & $0.364$ & $0.654$ & $0.364$ & $0.653$ \\
+RC & $0.420$ & $0.417$ & $\mathbf{0.894}$ & $\mathbf{0.868}$ \\
+CC & $0.329$ & $0.493$ & $0.426$ & $0.840$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Raw-unseen-name transfer matrix (five folds, five seeds; post-hoc
+extension). Test names are $4$--$7$ with no remapping. The CR and CC columns
+evaluate the canonical-symbol interface (with random or canonical facts), not
+raw-name transfer; only RR and RC are raw-name results, and both are near chance.}
+\label{tab:transfer-unseen}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccc}
+\toprule
+Train $\backslash$ Test & RR & CR & RC & CC \\
+\midrule
+RR & $0.333$ & $0.519$ & $0.336$ & $0.526$ \\
+CR & $0.333$ & $0.654$ & $0.331$ & $0.653$ \\
+RC & $0.344$ & $0.417$ & $0.368$ & $\mathbf{0.868}$ \\
+CC & $0.332$ & $0.493$ & $0.335$ & $0.840$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The matrix has two readings. Along a row, canonicalizing the test
+representation helps only when the training representation already contains the
+structure. Along a column, adding canonicalization to training helps the
+canonicalized test but does not make raw unseen names work. This is why the paper
+treats the three interfaces separately.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_factorial.pdf}
+\caption{(a) $2\times2$ factorial on seen names. Fact-order canonicalization is
+the dominant training intervention; symbol canonicalization alone is weaker and
+can reduce the best seen-name accuracy. (b) Train/test representation matrix on
+seen names. The $\R\C$ model is strong in its native representation and after
+test-time canonicalization, but fails under the common raw-token draw ($0.344$). The $\C\C$
+model fails when the test representation is randomized.}
+\label{fig:factorial}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{fig_overview.pdf}
+\caption{(a) Four training representations under native seen, raw unseen, and
+canonicalized test evaluation; within each cluster the bars are in that order.
+The dotted line marks chance. Raw unseen accuracy is near chance for every
+condition; the canonicalized interface separates the conditions. (b) Distribution
+shifts. The asymmetric recipe is shown where it was run; the 5- and 6-element
+rows are structural OOD, and the 6-element bank is independent of the 5-element
+bank. The random-to-canonical direction is consistent, while pretrained models
+are much less name-bound.}
+\label{fig:overview}
+\end{figure*}
+
+\subsection{Output-level agreement}
+
+Table~\ref{tab:agreement} reports the fraction of test prompts whose predicted
+label is identical across all eight label-preserving random re-renderings. The
+randomly trained conditions are not exactly invariant even though they were
+trained on random re-renderings. The canonical test is deterministic and therefore
+has $100\%$ agreement by construction. Pairwise agreement is higher than the
+all-eight criterion, which is why we report both the strict criterion and the
+accuracy.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Output stability under eight label-preserving re-renderings (seen names,
+five seeds; post-hoc stability extension). ``All eight'' is the fraction of prompts with the same prediction in
+all eight variants.}
+\label{tab:agreement}
+\begin{tabular}{lcc}
+\toprule
+Training & All eight & Pairwise \\
+\midrule
+RR, random test & $65.5\%$ & $83.5\%$ \\
+RC, random test & $68.0\%$ & $87.2\%$ \\
+RR, canonical test & $100\%$ & $100\%$ \\
+RC, canonical test & $100\%$ & $100\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Per-seed main results}
+
+Table~\ref{tab:main-seeds} reports the seed-level balanced accuracies behind the
+main four-element result. The random/random condition is unstable across seeds:
+some runs collapse to a constant prediction, while others learn partial
+TRUE/FALSE structure. The canonical condition is consistently above chance. We
+report the full range rather than selecting the favorable seeds.
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Per-seed balanced accuracy for the main $4$-element conditions (E30).
+Each cell is one seed, averaged over five folds. The canonical condition is
+evaluated with the canonicalized interface; the random condition uses native
+random names.}
+\label{tab:main-seeds}
+\begin{tabular}{lcccccc}
+\toprule
+Condition & Seed 0 & Seed 1 & Seed 2 & Seed 3 & Seed 4 & Mean \\
+\midrule
+RR (native seen) & $0.537$ & $0.606$ & $0.403$ & $0.543$ & $0.549$ & $0.528$ \\
+CC (canonical test) & $0.822$ & $0.857$ & $0.799$ & $0.828$ & $0.809$ & $0.823$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The random seed means range from $0.403$ to $0.606$; the canonical seed means
+range from $0.799$ to $0.857$. One random seed (seed 2) is closer to chance, and
+the fold-level results show that some runs collapse while others learn partial
+structure. This variation is why the paper emphasizes paired comparisons and
+raw-versus-canonicalized columns rather than a single average.
+
+\subsection{New pre-registered extensions}
+
+E41, E42, and E43 were frozen before execution. E41's three predictions all
+pass: learned positions give a fact-order gap of $0.370$, no positions give
+$0.001$, and the difference-in-differences is $0.369$. E42's three predictions
+also pass: the asymmetric recipe reaches $0.658$ on the fresh six-element bank,
+exceeds random/random native accuracy by $0.241$, and is $0.080$ above full
+canonicalization. E43's four predictions pass as well: random/random Qwen reaches
+$0.879$ seen, its raw-unseen drop is $-0.004$, canonical training reaches $0.928$
+seen, and the asymmetric canonical interface reaches $0.871$. The Qwen result is
+a boundary check, not evidence of a universal accuracy gain. These results are
+part of the confirmatory sequence, not a post-hoc rescue.
+
+\subsection{Pre-registered prediction failures}
+\label{app:predictions}
+
+The orbit-invariance ledger (E30--E43) contains $46$ directional predictions,
+frozen before each experiment. $35$ pass and $11$ fail. The passed IDs are E30-P1,
+E30-P3, E30-P4, E30-P5, E32-P1, E33-P1, E33-P2, E34-P1--P3, E35-P1--P3, E36-P2,
+E36-P3, E37-P1--P3, E38-P1, E38-P3, E39-P1--P3, E40-P1, E40-P3, E41-P1--P3, E42-P1--P3,
+and E43-P1--P4. Table~\ref{tab:failures} lists the failed predictions and the
+observed values. None of the claims was edited after observing the result.
+
+\begin{table*}[t]
+\centering
+\small
+\caption{All failed pre-registered predictions. ``Observed'' gives the relevant
+metric, not a full re-description of the experiment. The failures are part of the
+evidence: the original symbol-canonicalization hypothesis is reversed by E31.}
+\label{tab:failures}
+\begin{tabular}{@{}l p{0.26\textwidth} p{0.48\textwidth}@{}}
+\toprule
+ID & Prediction (abridged) & Observed \\
+\midrule
+E30-P2 & RR $\le 0.45$; UNK recall $\ge 0.75$; TRUE/FALSE recall $\le 0.30$. &
+RR $=0.528$; UNK recall $=0.302$; TRUE/FALSE $=0.627/0.654$. \\
+E31-P1 & CR at least $0.10$ above RC. &
+CR $=0.649$, RC $=0.907$; CR is $0.258$ below RC. \\
+E31-P2 & Adding fact canonicalization to symbol canonicalization improves by at most $0.08$. &
+CR $=0.649$ to CC $=0.826$: $+0.177$. \\
+E31-P3 & Fact canonicalization alone changes RR by at most $0.05$. &
+RR $=0.512$ to RC $=0.907$: $+0.395$. \\
+E32-P2 & Random Pythia $\le 0.45$. & Random Pythia $=0.771$ seen. \\
+E32-P3 & Canonical minus random Pythia $\ge 0.12$ in mean. & Gap $=0.056$. \\
+E33-P3 & Random five-element UNKNOWN rate $\ge 0.70$. & UNKNOWN rate $=0.570$. \\
+E36-P1 & Test-time canonicalization raises RR seen accuracy by at least $0.15$. &
+$0.512$ to $0.489$ ($-0.023$). \\
+E36-P4 & Eight-variant averaging gains at least $0.04$ in at least two conditions. &
+Maximum gain $=0.036$. \\
+E38-P2 & Canonical Latin-square accuracy $\ge 0.65$. & Accuracy $=0.567$. \\
+E40-P2 & Asymmetric Pythia exceeds random by at least $0.05$. &
+$0.789$ vs $0.771$: $+0.018$. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The E31 and E36-P1/P4 rows above are the original three-seed, pre-registered
+observations. The transfer matrix above is a five-seed E36 post-hoc stability
+extension; because it was run after the predictions were frozen, it does not
+re-score any prediction and is not counted as a new pre-registered test. The
+extension reproduces the E31 ordering (E36: RR $0.526$, CR $0.654$, RC $0.894$,
+CC $0.840$) and leaves RR unchanged under test-time canonicalization ($0.526$ to
+$0.526$).
+
+\subsection{Reproducibility}
+
+The repository contains the data generator, model, and evaluation scripts. The
+main entry points are:
+\begin{itemize}[leftmargin=*,topsep=2pt,itemsep=1pt]\small
+\item \texttt{python -m research.orbit\_invariance --exp e30 --run-gbm}
+\item \texttt{python -m research.orbit\_invariance --exp e31}
+\item \texttt{python -m research.e36\_transfer}
+\item \texttt{python -m research.five\_element\_ood --folds 0 1 2 3 4}
+\item \texttt{python -m research.e39\_recipe\_ood --folds 0 1 2 3 4}
+\item \texttt{python -m research.e41\_position\_ablation}
+\item \texttt{python -m research.e42\_six\_element\_ood}
+\item \texttt{python -m research.e43\_qwen\_orbit}
+\item \texttt{python -m research.latin\_orbit}
+\item \texttt{python -m research.pythia\_orbit}
+\item \texttt{python -m research.pythia\_recipe}
+\item \texttt{python -m research.fold\_cluster\_bootstrap}
+\item \texttt{python -m research.group\_bootstrap}
+\item \texttt{python research/make\_figures.py}
+\end{itemize}
+All result JSON files in \texttt{research/results} contain the per-run metrics.
+The Pythia checkpoint is loaded from \texttt{models/pythia-70m} with
+\texttt{local\_files\_only=True}. The small models and all reported runs are
+CPU/GPU-light; the complete set is reproducible on a single laptop GPU.

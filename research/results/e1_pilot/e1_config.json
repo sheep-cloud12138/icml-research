@@ -1,0 +1,32 @@
+{
+  "out": "research\\results\\e1_pilot",
+  "seeds": [
+    0
+  ],
+  "train_open_per_label": 2500,
+  "train_closed_per_label": 2500,
+  "val_open_per_label": 500,
+  "val_closed_per_label": 500,
+  "test_open_per_label": 800,
+  "test_closed_per_label": 800,
+  "paired_per_label": 400,
+  "probe_open_per_label": 1500,
+  "five_per_label": 500,
+  "epochs": 12,
+  "patience": 3,
+  "batch_size": 128,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "width": 128,
+  "layers": 4,
+  "heads": 4,
+  "ff_width": 512,
+  "dropout": 0.0,
+  "smoke": false,
+  "device": "cuda",
+  "train_size": 12500,
+  "val_size": 2500,
+  "test_size": 4000,
+  "test5_size": 1500,
+  "pair_count": 1200
+}

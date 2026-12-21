@@ -1,0 +1,68 @@
+{
+  "checkpoint": "results\\path_star_mtp_seed4_steps2000_L2_d128_A2_K4_decoy6_paper_final.pt",
+  "base": {
+    "first_step_acc": 0.486328125,
+    "alternate_first_step_acc": 0.37890625,
+    "paired_goal_acc": 0.1123046875,
+    "endpoint_attention_mass": 0.06696395628387108,
+    "source_attention_mass": 0.9115405678749084
+  },
+  "heads": {
+    "layer1_head0": {
+      "first_step_acc": 0.4228515625,
+      "alternate_first_step_acc": 0.1884765625,
+      "paired_goal_acc": 0.0478515625,
+      "endpoint_attention_mass": 0.0,
+      "source_attention_mass": 0.0
+    },
+    "layer1_head1": {
+      "first_step_acc": 0.490234375,
+      "alternate_first_step_acc": 0.373046875,
+      "paired_goal_acc": 0.1181640625,
+      "endpoint_attention_mass": 0.0,
+      "source_attention_mass": 0.0
+    },
+    "layer1_head2": {
+      "first_step_acc": 0.4951171875,
+      "alternate_first_step_acc": 0.326171875,
+      "paired_goal_acc": 0.1103515625,
+      "endpoint_attention_mass": 0.0,
+      "source_attention_mass": 0.0
+    },
+    "layer1_head3": {
+      "first_step_acc": 0.017578125,
+      "alternate_first_step_acc": 0.013671875,
+      "paired_goal_acc": 0.0,
+      "endpoint_attention_mass": 0.0,
+      "source_attention_mass": 0.0
+    },
+    "layer2_head0": {
+      "first_step_acc": 0.470703125,
+      "alternate_first_step_acc": 0.369140625,
+      "paired_goal_acc": 0.1123046875,
+      "endpoint_attention_mass": 0.0,
+      "source_attention_mass": 0.0
+    },
+    "layer2_head1": {
+      "first_step_acc": 0.15625,
+      "alternate_first_step_acc": 0.0791015625,
+      "paired_goal_acc": 0.0107421875,
+      "endpoint_attention_mass": 0.0,
+      "source_attention_mass": 0.0
+    },
+    "layer2_head2": {
+      "first_step_acc": 0.4951171875,
+      "alternate_first_step_acc": 0.3701171875,
+      "paired_goal_acc": 0.1064453125,
+      "endpoint_attention_mass": 0.0,
+      "source_attention_mass": 0.0
+    },
+    "layer2_head3": {
+      "first_step_acc": 0.486328125,
+      "alternate_first_step_acc": 0.3818359375,
+      "paired_goal_acc": 0.1142578125,
+      "endpoint_attention_mass": 0.0,
+      "source_attention_mass": 0.0
+    }
+  }
+}

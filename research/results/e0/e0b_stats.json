@@ -1,0 +1,190 @@
+{
+  "n_posets": 219,
+  "n_iso_classes": 16,
+  "n_pairs": 1200,
+  "sampled_iso_classes": 16,
+  "elapsed_seconds": 0.5728636999847367,
+  "open_label_counts": {
+    "true": 400,
+    "false": 400,
+    "unknown": 400
+  },
+  "closed_label_counts": {
+    "true": 400,
+    "false": 800
+  },
+  "transitions": {
+    "false->false": 400,
+    "true->true": 400,
+    "unknown->false": 400
+  },
+  "max_balance_deviation": 0.0,
+  "surface_identical_fraction": 1.0,
+  "unknown_posterior": {
+    "count": 400,
+    "mean_entropy_bits": 0.8102000595040986,
+    "fraction_entropy_ge_0.5": 0.885,
+    "fraction_posterior_0.1_to_0.9": 0.93,
+    "posterior_quantiles": {
+      "0": 0.05,
+      "10": 0.1,
+      "25": 0.16666666666666666,
+      "50": 0.3125,
+      "75": 0.4375,
+      "90": 0.59375,
+      "100": 0.7
+    }
+  },
+  "class_availability": {
+    "0": {
+      "unknown": 12
+    },
+    "1": {
+      "unknown": 120
+    },
+    "2": {
+      "unknown": 96
+    },
+    "3": {
+      "unknown": 24
+    },
+    "4": {
+      "unknown": 96
+    },
+    "5": {
+      "true": 24,
+      "unknown": 144,
+      "false": 24
+    },
+    "6": {
+      "unknown": 96
+    },
+    "7": {
+      "unknown": 144
+    },
+    "8": {
+      "true": 24,
+      "unknown": 96,
+      "false": 24
+    },
+    "9": {
+      "unknown": 24
+    },
+    "10": {
+      "true": 24,
+      "false": 24,
+      "unknown": 24
+    },
+    "11": {
+      "unknown": 24
+    },
+    "12": {
+      "unknown": 96,
+      "true": 24,
+      "false": 24
+    },
+    "13": {
+      "true": 12,
+      "unknown": 24,
+      "false": 12
+    },
+    "14": {
+      "unknown": 24,
+      "true": 24,
+      "false": 24
+    },
+    "15": {
+      "true": 72,
+      "false": 72
+    }
+  },
+  "class_samples": {
+    "0": {
+      "unknown": 3
+    },
+    "1": {
+      "unknown": 47
+    },
+    "2": {
+      "unknown": 29
+    },
+    "3": {
+      "unknown": 11
+    },
+    "4": {
+      "unknown": 41
+    },
+    "5": {
+      "true": 35,
+      "false": 47,
+      "unknown": 55
+    },
+    "6": {
+      "unknown": 43
+    },
+    "7": {
+      "unknown": 43
+    },
+    "8": {
+      "true": 49,
+      "false": 42,
+      "unknown": 32
+    },
+    "9": {
+      "unknown": 12
+    },
+    "10": {
+      "true": 42,
+      "false": 45,
+      "unknown": 13
+    },
+    "11": {
+      "unknown": 8
+    },
+    "12": {
+      "true": 52,
+      "false": 38,
+      "unknown": 44
+    },
+    "13": {
+      "true": 28,
+      "false": 27,
+      "unknown": 8
+    },
+    "14": {
+      "true": 53,
+      "false": 49,
+      "unknown": 11
+    },
+    "15": {
+      "true": 141,
+      "false": 152
+    }
+  },
+  "classes_with_unknown": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "prediction_checks": {
+    "E0b-P1_surface_identical": true,
+    "E0b-P2_exact_transition": true,
+    "E0b-P3_balanced_open_within_1pct": true,
+    "E0b-P4_unknown_posterior_nontrivial": true,
+    "E0b-P5_ge_8_iso_classes_with_unknown": true,
+    "E0b-P6_under_30_seconds": true,
+    "E0b-P7_ge_12_classes_available": true
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "epochs": 4,
+    "patience": 2,
+    "batch_size": 32,
+    "lr": 2e-05,
+    "weight_decay": 0.01,
+    "train_per_label": 700,
+    "val_per_label": 50,
+    "test_per_label": 80,
+    "split_seed": 20261102,
+    "data_seed": 20261103,
+    "eval_seed": 778,
+    "out": "research/results/pythia_recipe.json",
+    "symbol_mode": "random",
+    "fact_mode": "canonical"
+  },
+  "rows": [
+    {
+      "condition": "random_canonical_train__canonical_test",
+      "seed": 0,
+      "val_bal": 0.8866666666666667,
+      "seen": {
+        "true": 1.0,
+        "false": 0.9,
+        "unknown": 0.4875,
+        "balanced": 0.7958333333333333,
+        "unknown_rate": 0.19583333333333333,
+        "n": 240,
+        "counts": {
+          "true": 80,
+          "false": 80,
+          "unknown": 80
+        },
+        "entropy": 0.2141561210155487
+      },
+      "unseen": {
+        "true": 1.0,
+        "false": 0.9,
+        "unknown": 0.4875,
+        "balanced": 0.7958333333333333,
+        "unknown_rate": 0.19583333333333333,
+        "n": 240,
+        "counts": {
+          "true": 80,
+          "false": 80,
+          "unknown": 80
+        },
+        "entropy": 0.2141561210155487
+      }
+    },
+    {
+      "condition": "random_canonical_train__canonical_test",
+      "seed": 1,
+      "val_bal": 0.8333333333333334,
+      "seen": {
+        "true": 0.75,
+        "false": 0.95,
+        "unknown": 0.575,
+        "balanced": 0.7583333333333333,
+        "unknown_rate": 0.2916666666666667,
+        "n": 240,
+        "counts": {
+          "true": 80,
+          "false": 80,
+          "unknown": 80
+        },
+        "entropy": 0.4201287031173706
+      },
+      "unseen": {
+        "true": 0.75,
+        "false": 0.95,
+        "unknown": 0.575,
+        "balanced": 0.7583333333333333,
+        "unknown_rate": 0.2916666666666667,
+        "n": 240,
+        "counts": {
+          "true": 80,
+          "false": 80,
+          "unknown": 80
+        },
+        "entropy": 0.4201287031173706
+      }
+    },
+    {
+      "condition": "random_canonical_train__canonical_test",
+      "seed": 2,
+      "val_bal": 0.7266666666666666,
+      "seen": {
+        "true": 0.75,
+        "false": 0.825,
+        "unknown": 0.8625,
+        "balanced": 0.8125,
+        "unknown_rate": 0.42916666666666664,
+        "n": 240,
+        "counts": {
+          "true": 80,
+          "false": 80,
+          "unknown": 80
+        },
+        "entropy": 0.36507099866867065
+      },
+      "unseen": {
+        "true": 0.75,
+        "false": 0.825,
+        "unknown": 0.8625,
+        "balanced": 0.8125,
+        "unknown_rate": 0.42916666666666664,
+        "n": 240,
+        "counts": {
+          "true": 80,
+          "false": 80,
+          "unknown": 80
+        },
+        "entropy": 0.36507099866867065
+      }
+    }
+  ],
+  "elapsed_seconds": 37.82778358199994
+}

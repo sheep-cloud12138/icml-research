@@ -1,0 +1,71 @@
+\section{Relational Task and Invariance Group}
+\label{sec:task}
+
+\paragraph{Open-world partial orders.}
+Let $U=\{0,\ldots,n-1\}$ and let a prompt contain a positive fact set
+$D^+\subseteq U\times U$, a negative fact set $D^-\subseteq U\times U$, and a
+query $q=(a,b)$. A completion is a partial order $P$ on $U$ that contains every
+positive fact and no negative fact. The exact open-world label is
+\begin{equation}
+y(D,q)=
+\begin{cases}
+\True & \text{if } a\preceq_P b \text{ for every completion }P,\\
+\False & \text{if } a\not\preceq_P b \text{ for every completion }P,\\
+\Unk & \text{otherwise}.
+\end{cases}
+\end{equation}
+This is the completion trichotomy characterized by \citet{ansari2026identifiability}
+for finite open-world prompts. We use it as a label oracle, not as a contribution.
+For $n=4$, all $219$ labeled partial orders are enumerable. Templates contain
+three positive facts, two negative facts, and a query that is not itself a direct
+fact; the exact label is computed from the version space.
+
+\paragraph{The nuisance group.}
+Two transformations preserve every label. A symbol permutation
+$\sigma\in S_n$ relabels every element, and a fact permutation
+$\tau\in S_m$ reorders the $m=5$ facts:
+\begin{equation}
+g=(\sigma,\tau),\qquad
+g(D^+,D^-,q)=(\sigma D^+,\sigma D^-,\sigma q,\tau(D^+,D^-)).
+\end{equation}
+The label is invariant: $y(gx)=y(x)$ for every $g\in G=S_n\times S_m$.
+A prompt is rendered as a token sequence
+\texttt{BOS OPEN [FACT $s_i$ $\to$ $s_j$] ... QUERY $s_a$ $\to$ $s_b$ EOS},
+with a separate token for negative facts.
+
+\paragraph{Canonicalization.}
+For a prompt $x$, define $\pi(x)$ to be the lexicographically smallest
+serialization over all $g\in G$. It is a complete invariant of the orbit: two
+prompts have the same canonical key exactly when they differ by a symbol
+permutation and a fact reorder. On the four-element task the group has
+$4!\cdot5!=2880$ elements. We compute $\pi$ exactly by enumeration, which is
+cheap at this scale. A model trained on $\pi(x)$ and deployed on $\pi(x)$ is
+invariant by construction; a model trained on random $gx$ is not.
+
+\paragraph{Group-held-out splits.}
+Random IID splits are insufficient here. A test prompt can have the same
+canonical structure as a training prompt after another symbol permutation, which
+turns a structural generalization test into a name-memorization test. We
+therefore group the $9{,}984$ templates by canonical fact set (for the main split)
+or by canonical fact set plus query (for a stricter prompt split), and assign
+whole groups to folds. The fact-group split has $52$ groups; the prompt split has
+$192$. Each five-fold run holds out all templates of the test groups, samples
+$900$ balanced training templates per label from the remaining groups, and uses
+a disjoint validation group fold for early stopping. Test templates are sampled
+without replacement and balanced across the three labels.
+
+\paragraph{Seen and unseen names.}
+The training vocabulary contains symbol tokens $0$--$3$. For the unseen-name
+condition we render with tokens $4$--$7$ while keeping the same logical template.
+A random-symbol model receives a fresh permutation of the four names; a canonical
+model maps the new names back to $0$--$3$. This is deliberately an interface test:
+it asks whether a model can accept new names, not whether the abstract relation
+has changed.
+
+\paragraph{Why this task.}
+The labels are exact, the nuisance group is finite and known, and every test
+prompt can be traced to its orbit. The task is small enough for many controlled
+runs but not a single-function regression: it requires transitivity, negative
+evidence, and genuine unknown answers. The same design can be instantiated with
+other exact relational tasks; we use a Latin-square completion task in
+Section~\ref{sec:protocol} as a second family.

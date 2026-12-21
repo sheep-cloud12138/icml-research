@@ -1,0 +1,12 @@
+\icmltitle{Canonicalize Order, Not Names:\\Asymmetric Invariance in Relational In-Context Learning}
+
+\icmlauthor{Anonymous Author(s)}{anon}
+\icmlaffiliation{Anonymous Institution}{anonymous@example.com}
+\icmlcorrespondingauthor{Anonymous Author(s)}{anonymous@example.com}
+\icmlkeywords{in-context learning, relational reasoning, invariance, canonicalization, shortcut learning}
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+Relational reasoning should not depend on the names of variables or on the order in which facts are stated. Yet a Transformer trained on relation instances can fit the training distribution by using token identity and serialized position as predictive features. We study this failure with exact open-world partial-order prompts and a group-held-out protocol that removes every canonical fact or prompt orbit from the training fold. Randomly permuting symbols and facts, the standard augmentation strategy, reaches 0.528 balanced accuracy and falls to 0.335 when the symbol names are replaced. Exact orbit canonicalization reaches 0.823 on both. A $2\times2$ factorial shows that the two nuisance factors are not interchangeable: fact-order canonicalization raises seen-name accuracy from 0.512 to 0.907, while symbol canonicalization alone reaches 0.649 and can lower the best seen-name accuracy. Cross-evaluating training and test representations explains the asymmetry: test-time symbol canonicalization recovers 0.871 for a model trained with random names and canonical order, but cannot rescue a model trained with random order. The resulting asymmetric recipe---canonicalize fact order during training and names at inference---is strongest on five-element structural out-of-distribution prompts (0.706, versus 0.659 for full canonicalization and 0.463 for random training), and is directionally consistent on a stricter prompt split, a Latin-square task, and Pythia-70M. Pythia is substantially less name-bound than the tiny encoder, so the phenomenon is model-dependent rather than universal. Nuisance randomization is not invariance; different symmetries require different interventions.
+\end{abstract}

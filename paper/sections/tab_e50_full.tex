@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\caption{Full E50 dose grid (five folds, three seeds; macro balanced accuracy).
+The first five rows are the fact-dose arm with random symbols; the last four are
+the symbol-dose arm with canonical facts. The shared endpoint is shown once.}
+\label{tab:e50-full}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Condition & $p_{\mathrm{symbol}}$ & $p_{\mathrm{fact}}$ &
+$\CC$ test & $\CR$ test & $\RC$ test & $\RR$ test \\
+\midrule
+fact0.00\_symbol1.00 & $1.00$ & $0.00$ & $0.891$ & $0.927$ & $0.439$ & $0.463$ \\
+fact0.25\_symbol1.00 & $1.00$ & $0.25$ & $0.907$ & $0.909$ & $0.731$ & $0.732$ \\
+fact0.50\_symbol1.00 & $1.00$ & $0.50$ & $0.833$ & $0.854$ & $0.751$ & $0.753$ \\
+fact0.75\_symbol1.00 & $1.00$ & $0.75$ & $0.722$ & $0.763$ & $0.703$ & $0.723$ \\
+fact1.00\_symbol1.00 & $1.00$ & $1.00$ & $0.710$ & $0.723$ & $0.720$ & $0.724$ \\
+\midrule
+fact0.00\_symbol0.00 & $0.00$ & $0.00$ & $0.825$ & $0.399$ & $0.580$ & $0.335$ \\
+fact0.00\_symbol0.25 & $0.25$ & $0.00$ & $0.921$ & $0.900$ & $0.446$ & $0.474$ \\
+fact0.00\_symbol0.50 & $0.50$ & $0.00$ & $0.920$ & $0.929$ & $0.418$ & $0.458$ \\
+fact0.00\_symbol0.75 & $0.75$ & $0.00$ & $0.958$ & $0.943$ & $0.431$ & $0.462$ \\
+\bottomrule
+\end{tabular}
+\end{table*}

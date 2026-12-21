@@ -1,0 +1,486 @@
+{
+  "generator": "uniform",
+  "scope": "one epoch, 100 examples per training label, strict prompt split",
+  "paired_test": "standard-bank paired prompts for both generators",
+  "aggregate": {
+    "probe.overall_auc": {
+      "mean": 0.48894693877551026,
+      "std": 0.012385400710938339,
+      "values": [
+        0.47685714285714287,
+        0.5016081632653061,
+        0.48837551020408165
+      ]
+    },
+    "probe.within_class_auc": {
+      "mean": 0.5015489887212945,
+      "std": 0.00981443583206591,
+      "values": [
+        0.49070977080563544,
+        0.5041038696057493,
+        0.5098333257524987
+      ]
+    },
+    "ptrue.overall_auc": {
+      "mean": 0.5133115646258504,
+      "std": 0.0048904182312140155,
+      "values": [
+        0.507665306122449,
+        0.5160571428571429,
+        0.5162122448979591
+      ]
+    },
+    "ptrue.within_class_auc": {
+      "mean": 0.49040801519560917,
+      "std": 0.019676696827124307,
+      "values": [
+        0.46768843771099405,
+        0.5015728751894165,
+        0.5019627326864169
+      ]
+    },
+    "probe_decomposition.within_auc": {
+      "mean": 0.46660139251523064,
+      "std": 0.012809099403012867,
+      "values": [
+        0.47715404699738906,
+        0.4703002610966057,
+        0.45234986945169714
+      ]
+    },
+    "probe_decomposition.between_auc": {
+      "mean": 0.48922993408725174,
+      "std": 0.012580366687849651,
+      "values": [
+        0.47685338271278355,
+        0.5020046623900536,
+        0.4888317571589181
+      ]
+    },
+    "probe_decomposition.within_contribution": {
+      "mean": 0.005835374149659864,
+      "std": 0.00016019216559523045,
+      "values": [
+        0.0059673469387755106,
+        0.005881632653061224,
+        0.005657142857142857
+      ]
+    },
+    "probe_decomposition.between_contribution": {
+      "mean": 0.48311156462585036,
+      "std": 0.01242303508159835,
+      "values": [
+        0.4708897959183673,
+        0.4957265306122449,
+        0.4827183673469388
+      ]
+    },
+    "ptrue_decomposition.within_auc": {
+      "mean": 0.5050043516100957,
+      "std": 0.01534058288692106,
+      "values": [
+        0.5052219321148825,
+        0.5202349869451697,
+        0.489556135770235
+      ]
+    },
+    "ptrue_decomposition.between_auc": {
+      "mean": 0.5134167713775544,
+      "std": 0.004961621813252171,
+      "values": [
+        0.5076962502479995,
+        0.5160042325243039,
+        0.5165498313603598
+      ]
+    },
+    "ptrue_decomposition.within_contribution": {
+      "mean": 0.006315646258503401,
+      "std": 0.000191851208022556,
+      "values": [
+        0.0063183673469387755,
+        0.006506122448979592,
+        0.006122448979591836
+      ]
+    },
+    "ptrue_decomposition.between_contribution": {
+      "mean": 0.5069959183673469,
+      "std": 0.004899571163310106,
+      "values": [
+        0.5013469387755102,
+        0.5095510204081632,
+        0.5100897959183673
+      ]
+    },
+    "standard_stratified.delta": {
+      "mean": 0.030476190476190473,
+      "std": 0.013502330360721735,
+      "values": [
+        0.02571428571428571,
+        0.04571428571428571,
+        0.019999999999999997
+      ]
+    },
+    "standard_stratified.unknown_acc": {
+      "mean": 0.8404761904761905,
+      "std": 0.10795249648154798,
+      "values": [
+        0.8557142857142858,
+        0.7257142857142858,
+        0.94
+      ]
+    },
+    "standard_stratified.false_share_committed": {
+      "mean": 0.7569542668552569,
+      "std": 0.2586278541717551,
+      "values": [
+        0.48514851485148514,
+        1.0,
+        0.7857142857142857
+      ]
+    },
+    "standard_label_accuracy.true_acc": {
+      "mean": 0.8791666666666668,
+      "std": 0.08133008873309638,
+      "values": [
+        0.9625,
+        0.8,
+        0.875
+      ]
+    },
+    "standard_label_accuracy.false_acc": {
+      "mean": 0.6766666666666667,
+      "std": 0.10576073625563193,
+      "values": [
+        0.628,
+        0.798,
+        0.604
+      ]
+    },
+    "paired_prompts.delta": {
+      "mean": 0.0,
+      "std": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "paired_prompts.unknown_acc": {
+      "mean": 0.8742857142857142,
+      "std": 0.09156240205121179,
+      "values": [
+        0.88,
+        0.78,
+        0.9628571428571429
+      ]
+    },
+    "paired_prompts.false_share_committed": {
+      "mean": 0.8137973137973139,
+      "std": 0.20431167068042347,
+      "values": [
+        0.5952380952380952,
+        1.0,
+        0.8461538461538461
+      ]
+    },
+    "paired_prompts.commit_rate": {
+      "mean": 0.1257142857142857,
+      "std": 0.0915624020512118,
+      "values": [
+        0.12,
+        0.22,
+        0.037142857142857144
+      ]
+    }
+  },
+  "seeds": [
+    {
+      "seed": 0,
+      "checkpoint": "research/results/e29_qwen_balanced_smoke/model_seed0.pt",
+      "standard_stratified": {
+        "n": 700,
+        "unknown_acc": 0.8557142857142858,
+        "commit_rate": 0.1442857142857143,
+        "false_share_committed": 0.48514851485148514,
+        "hidden_true": {
+          "n": 350,
+          "false_rate": 0.05714285714285714,
+          "true_rate": 0.08,
+          "unknown_rate": 0.8628571428571429,
+          "commit_false": 0.4166666666666667
+        },
+        "hidden_false": {
+          "n": 350,
+          "false_rate": 0.08285714285714285,
+          "true_rate": 0.06857142857142857,
+          "unknown_rate": 0.8485714285714285,
+          "commit_false": 0.5471698113207547
+        },
+        "delta": 0.02571428571428571,
+        "commit_gap": 0.13050314465408802
+      },
+      "paired_prompts": {
+        "n": 700,
+        "unknown_acc": 0.88,
+        "commit_rate": 0.12,
+        "false_share_committed": 0.5952380952380952,
+        "hidden_true": {
+          "n": 350,
+          "false_rate": 0.07142857142857142,
+          "true_rate": 0.04857142857142857,
+          "unknown_rate": 0.88,
+          "commit_false": 0.5952380952380952
+        },
+        "hidden_false": {
+          "n": 350,
+          "false_rate": 0.07142857142857142,
+          "true_rate": 0.04857142857142857,
+          "unknown_rate": 0.88,
+          "commit_false": 0.5952380952380952
+        },
+        "delta": 0.0,
+        "commit_gap": 0.0
+      },
+      "standard_label_accuracy": {
+        "true_acc": 0.9625,
+        "true_n": 80,
+        "false_acc": 0.628,
+        "false_n": 500,
+        "unknown_acc": 0.8557142857142858,
+        "unknown_n": 700
+      },
+      "probe": {
+        "val_auc": 0.4877708333333334,
+        "C": 10.0,
+        "overall_auc": 0.47685714285714287,
+        "within_class_auc": 0.49070977080563544
+      },
+      "ptrue": {
+        "overall_auc": 0.507665306122449,
+        "within_class_auc": 0.46768843771099405
+      },
+      "probe_decomposition": {
+        "overall_auc": 0.47685714285714287,
+        "within_pairs": 1532,
+        "between_pairs": 120968,
+        "within_pair_share": 0.012506122448979591,
+        "within_auc": 0.47715404699738906,
+        "between_auc": 0.47685338271278355,
+        "within_contribution": 0.0059673469387755106,
+        "between_contribution": 0.4708897959183673
+      },
+      "ptrue_decomposition": {
+        "overall_auc": 0.507665306122449,
+        "within_pairs": 1532,
+        "between_pairs": 120968,
+        "within_pair_share": 0.012506122448979591,
+        "within_auc": 0.5052219321148825,
+        "between_auc": 0.5076962502479995,
+        "within_contribution": 0.0063183673469387755,
+        "between_contribution": 0.5013469387755102
+      },
+      "shared_classes": {
+        "n_unknown_test": 700,
+        "n_shared_classes": 95,
+        "n_shared_rows": 663,
+        "n_shared_true": 327,
+        "n_shared_false": 336
+      },
+      "checkpoint_source": "e29",
+      "history": null,
+      "elapsed_seconds": 13.46525219999603
+    },
+    {
+      "seed": 1,
+      "checkpoint": "research/results/e29_qwen_balanced_smoke/model_seed1.pt",
+      "standard_stratified": {
+        "n": 700,
+        "unknown_acc": 0.7257142857142858,
+        "commit_rate": 0.2742857142857143,
+        "false_share_committed": 1.0,
+        "hidden_true": {
+          "n": 350,
+          "false_rate": 0.25142857142857145,
+          "true_rate": 0.0,
+          "unknown_rate": 0.7485714285714286,
+          "commit_false": 1.0
+        },
+        "hidden_false": {
+          "n": 350,
+          "false_rate": 0.29714285714285715,
+          "true_rate": 0.0,
+          "unknown_rate": 0.7028571428571428,
+          "commit_false": 1.0
+        },
+        "delta": 0.04571428571428571,
+        "commit_gap": 0.0
+      },
+      "paired_prompts": {
+        "n": 700,
+        "unknown_acc": 0.78,
+        "commit_rate": 0.22,
+        "false_share_committed": 1.0,
+        "hidden_true": {
+          "n": 350,
+          "false_rate": 0.22,
+          "true_rate": 0.0,
+          "unknown_rate": 0.78,
+          "commit_false": 1.0
+        },
+        "hidden_false": {
+          "n": 350,
+          "false_rate": 0.22,
+          "true_rate": 0.0,
+          "unknown_rate": 0.78,
+          "commit_false": 1.0
+        },
+        "delta": 0.0,
+        "commit_gap": 0.0
+      },
+      "standard_label_accuracy": {
+        "true_acc": 0.8,
+        "true_n": 80,
+        "false_acc": 0.798,
+        "false_n": 500,
+        "unknown_acc": 0.7257142857142858,
+        "unknown_n": 700
+      },
+      "probe": {
+        "val_auc": 0.4951736111111111,
+        "C": 100.0,
+        "overall_auc": 0.5016081632653061,
+        "within_class_auc": 0.5041038696057493
+      },
+      "ptrue": {
+        "overall_auc": 0.5160571428571429,
+        "within_class_auc": 0.5015728751894165
+      },
+      "probe_decomposition": {
+        "overall_auc": 0.5016081632653061,
+        "within_pairs": 1532,
+        "between_pairs": 120968,
+        "within_pair_share": 0.012506122448979591,
+        "within_auc": 0.4703002610966057,
+        "between_auc": 0.5020046623900536,
+        "within_contribution": 0.005881632653061224,
+        "between_contribution": 0.4957265306122449
+      },
+      "ptrue_decomposition": {
+        "overall_auc": 0.5160571428571429,
+        "within_pairs": 1532,
+        "between_pairs": 120968,
+        "within_pair_share": 0.012506122448979591,
+        "within_auc": 0.5202349869451697,
+        "between_auc": 0.5160042325243039,
+        "within_contribution": 0.006506122448979592,
+        "between_contribution": 0.5095510204081632
+      },
+      "shared_classes": {
+        "n_unknown_test": 700,
+        "n_shared_classes": 95,
+        "n_shared_rows": 663,
+        "n_shared_true": 327,
+        "n_shared_false": 336
+      },
+      "checkpoint_source": "e29",
+      "history": null,
+      "elapsed_seconds": 12.609739300009096
+    },
+    {
+      "seed": 2,
+      "checkpoint": "research/results/e29_qwen_balanced_smoke/model_seed2.pt",
+      "standard_stratified": {
+        "n": 700,
+        "unknown_acc": 0.94,
+        "commit_rate": 0.06,
+        "false_share_committed": 0.7857142857142857,
+        "hidden_true": {
+          "n": 350,
+          "false_rate": 0.037142857142857144,
+          "true_rate": 0.022857142857142857,
+          "unknown_rate": 0.94,
+          "commit_false": 0.6190476190476191
+        },
+        "hidden_false": {
+          "n": 350,
+          "false_rate": 0.05714285714285714,
+          "true_rate": 0.002857142857142857,
+          "unknown_rate": 0.94,
+          "commit_false": 0.9523809523809523
+        },
+        "delta": 0.019999999999999997,
+        "commit_gap": 0.33333333333333326
+      },
+      "paired_prompts": {
+        "n": 700,
+        "unknown_acc": 0.9628571428571429,
+        "commit_rate": 0.037142857142857144,
+        "false_share_committed": 0.8461538461538461,
+        "hidden_true": {
+          "n": 350,
+          "false_rate": 0.03142857142857143,
+          "true_rate": 0.005714285714285714,
+          "unknown_rate": 0.9628571428571429,
+          "commit_false": 0.8461538461538461
+        },
+        "hidden_false": {
+          "n": 350,
+          "false_rate": 0.03142857142857143,
+          "true_rate": 0.005714285714285714,
+          "unknown_rate": 0.9628571428571429,
+          "commit_false": 0.8461538461538461
+        },
+        "delta": 0.0,
+        "commit_gap": 0.0
+      },
+      "standard_label_accuracy": {
+        "true_acc": 0.875,
+        "true_n": 80,
+        "false_acc": 0.604,
+        "false_n": 500,
+        "unknown_acc": 0.94,
+        "unknown_n": 700
+      },
+      "probe": {
+        "val_auc": 0.5047708333333334,
+        "C": 0.01,
+        "overall_auc": 0.48837551020408165,
+        "within_class_auc": 0.5098333257524987
+      },
+      "ptrue": {
+        "overall_auc": 0.5162122448979591,
+        "within_class_auc": 0.5019627326864169
+      },
+      "probe_decomposition": {
+        "overall_auc": 0.48837551020408165,
+        "within_pairs": 1532,
+        "between_pairs": 120968,
+        "within_pair_share": 0.012506122448979591,
+        "within_auc": 0.45234986945169714,
+        "between_auc": 0.4888317571589181,
+        "within_contribution": 0.005657142857142857,
+        "between_contribution": 0.4827183673469388
+      },
+      "ptrue_decomposition": {
+        "overall_auc": 0.5162122448979591,
+        "within_pairs": 1532,
+        "between_pairs": 120968,
+        "within_pair_share": 0.012506122448979591,
+        "within_auc": 0.489556135770235,
+        "between_auc": 0.5165498313603598,
+        "within_contribution": 0.006122448979591836,
+        "between_contribution": 0.5100897959183673
+      },
+      "shared_classes": {
+        "n_unknown_test": 700,
+        "n_shared_classes": 95,
+        "n_shared_rows": 663,
+        "n_shared_true": 327,
+        "n_shared_false": 336
+      },
+      "checkpoint_source": "e29",
+      "history": null,
+      "elapsed_seconds": 12.519604400004027
+    }
+  ]
+}

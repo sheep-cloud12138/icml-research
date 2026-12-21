@@ -1,0 +1,40 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Relational in-context reasoning and order.}
+Most ICL theory studies function classes or algorithmic tasks
+\citep{garg2022what,akyurek2023what,olsson2022incontext}. Relational prompts add
+transitivity, antisymmetry, and genuine incomparability, so a finite prompt may
+not identify a unique completion. \citet{dutta2025assessing} report saturation as
+prompt complexity grows; \citet{ansari2026identifiability} give an exact
+open-world trichotomy and an order-dimension account. We use their trichotomy as a
+label oracle, not as a new theorem. \citet{fang2025rethinking} and
+\citet{chen2023positional} study ordering sensitivity and positional binding;
+\citet{zhou2026geometry} find that language models address facts by order of
+mention rather than only by their names. Our intervention is representation-level
+rather than architectural: we ask where in the training/inference pipeline a
+symmetry should be removed.
+
+\paragraph{Symmetry breaking, symbols, and shortcuts.}
+\citet{akyurek2023lexsym} formalize compositionality as lexical symmetry and use
+renaming augmentation. \citet{lawrence2026augment} show that canonicalization can
+remove label-relevant information. We add a boundary: random renaming does not by
+itself produce invariance to new token IDs, and a canonical interface recovers
+same-vocabulary symbol permutation only when training exposes the relational
+structure. The failure is a shortcut in the sense of \citet{geirhos2020shortcut}:
+a feature is predictive in training but not part of the target relation, and the
+group-held-out split makes it useless at test time. Variable-binding and
+task-schema work \citep{wu2025variable,kim2025taskschema} offers compatible
+mechanisms, but we do not identify the underlying circuit.
+
+\paragraph{Open-world and three-valued reasoning.}
+ProofWriter and related benchmarks evaluate natural-language theories with
+explicit proofs and uncertain answers \citep{tafjord2021proofwriter}. Work on
+abstention asks when a model should withhold an answer \citep{wen2025know}; a
+parallel line finds that answerability or truthfulness can be decodable from
+hidden states even when verbalized behavior is poor
+\citep{slobodkin2023answerability,li2023inference}. Our probe test is narrower
+than ``the model knows'': we test whether the \Unk{}-versus-\False{} distinction
+is available at the classifier's readout, and we treat decodability and control
+as separate claims. Probing classifiers are diagnostics, not circuit evidence
+\citep{belinkov2022probing,hewitt2019structural}.

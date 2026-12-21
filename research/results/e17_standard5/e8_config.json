@@ -1,0 +1,86 @@
+{
+  "out": "research\\results\\e17_standard5",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "epochs": 15,
+  "patience": 3,
+  "batch_size": 128,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "width": 128,
+  "layers": 6,
+  "heads": 4,
+  "ff_width": 512,
+  "dropout": 0.05,
+  "repeats_per_poset": 250,
+  "max_per_poset": 400,
+  "data_only": false,
+  "split_by": "prompt",
+  "device": "cuda",
+  "audit": {
+    "all": {
+      "name": "all",
+      "templates": 9984,
+      "labels": {
+        "2": 6768,
+        "1": 2784,
+        "0": 432
+      },
+      "unknown_closed_labels": {
+        "1": 5184,
+        "0": 1584
+      },
+      "query_units": 720
+    },
+    "train": {
+      "name": "train",
+      "templates": 5868,
+      "labels": {
+        "2": 3880,
+        "1": 1710,
+        "0": 278
+      },
+      "unknown_closed_labels": {
+        "1": 2964,
+        "0": 916
+      },
+      "query_units": 668
+    },
+    "val": {
+      "name": "val",
+      "templates": 1916,
+      "labels": {
+        "2": 1345,
+        "1": 502,
+        "0": 69
+      },
+      "unknown_closed_labels": {
+        "1": 1033,
+        "0": 312
+      },
+      "query_units": 457
+    },
+    "test": {
+      "name": "test",
+      "templates": 2200,
+      "labels": {
+        "2": 1543,
+        "1": 572,
+        "0": 85
+      },
+      "unknown_closed_labels": {
+        "1": 1187,
+        "0": 356
+      },
+      "query_units": 494
+    }
+  },
+  "train_size": 6000,
+  "val_size": 900,
+  "test_size": 1280
+}

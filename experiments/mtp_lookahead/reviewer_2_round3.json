@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0",
+  "reviewer_id": "domain-1",
+  "reviewer_role": "domain",
+  "review_mode": "comparative",
+  "blind_context": false,
+  "limitations": [
+    "This role was executed by the coordinator without a technically isolated subagent context.",
+    "Only anonymized text bodies were assessed; figure and typography quality were not compared."
+  ],
+  "manuscripts": [
+    {
+      "anonymous_id": "A",
+      "central_claim": "Multi-token prediction improves sample efficiency and downstream performance at language-model scale.",
+      "evidence_status": "supported",
+      "scores": {"novelty": 20, "rigor": 21, "evidence": 18, "clarity": 14, "fit": 14},
+      "total_score": 87,
+      "rank": 4,
+      "recommendation": "accept",
+      "confidence": 0.84,
+      "summary": "A strong scaling study with broad empirical coverage and a practical decoding benefit.",
+      "strengths": [
+        "Multiple scales and domains.",
+        "Matched baselines and compute analysis.",
+        "Clear practical relevance."
+      ],
+      "blocking_issues": [],
+      "minor_issues": [
+        "The representation mechanism is not localized."
+      ],
+      "decision_rationale": "The empirical case is broad enough that the main method claim does not depend on one hidden-state interpretation."
+    },
+    {
+      "anonymous_id": "B",
+      "central_claim": "Induction circuits emerge through interacting subcircuits with distinguishable learning dynamics.",
+      "evidence_status": "supported",
+      "scores": {"novelty": 22, "rigor": 22, "evidence": 17, "clarity": 13, "fit": 14},
+      "total_score": 88,
+      "rank": 2,
+      "recommendation": "accept",
+      "confidence": 0.86,
+      "summary": "A convincing mechanistic paper with causal interventions and a concrete circuit decomposition.",
+      "strengths": [
+        "Causal clamping rather than correlational probing.",
+        "Clear circuit-level decomposition.",
+        "Data-property ablations explain phase-change timing."
+      ],
+      "blocking_issues": [],
+      "minor_issues": [
+        "Scope is restricted to a synthetic few-layer setup."
+      ],
+      "decision_rationale": "The mechanism is tested through intervention and the scope is stated explicitly."
+    },
+    {
+      "anonymous_id": "C",
+      "central_claim": "Next-token teacher forcing can prefer a local Clever Hans solution over the intended multi-step plan.",
+      "evidence_status": "supported",
+      "scores": {"novelty": 23, "rigor": 22, "evidence": 17, "clarity": 14, "fit": 14},
+      "total_score": 90,
+      "rank": 1,
+      "recommendation": "accept",
+      "confidence": 0.88,
+      "summary": "A clear and durable failure analysis with a minimal task and an explicit shortcut mechanism.",
+      "strengths": [
+        "Falsifiable and precise problem definition.",
+        "Clear connection between training factorization and learned shortcut.",
+        "Strong conceptual value for planning research."
+      ],
+      "blocking_issues": [],
+      "minor_issues": [
+        "Synthetic evidence dominates."
+      ],
+      "decision_rationale": "The paper changes how readers interpret a common objective and is supported by a concrete mechanism."
+    },
+    {
+      "anonymous_id": "D",
+      "central_claim": "Future-token supervision can yield output-local predictive states while leaving the first goal-dependent action unplanned.",
+      "evidence_status": "partially_supported",
+      "scores": {"novelty": 21, "rigor": 21.5, "evidence": 17, "clarity": 14, "fit": 14},
+      "total_score": 87.5,
+      "rank": 3,
+      "recommendation": "major_revision",
+      "confidence": 0.8,
+      "summary": "A sharp diagnostic contribution whose causal controls are stronger than its current validation breadth.",
+      "strengths": [
+        "The local-policy proposition makes the failure quantitative.",
+        "Goal swap plus random token is a strong identification design.",
+        "The orbit task tests whether future tokens are visible.",
+        "Removal and head-ablation experiments distinguish local action from route inertia."
+      ],
+      "blocking_issues": [
+        {
+          "priority": "P0",
+          "issue": "The scale claim is not established.",
+          "evidence": "The 120.8M runs are explicitly underfit and excluded.",
+          "required_action": "Run a converged 124M comparison with a much larger example/token budget.",
+          "acceptance_criteria": "A converged 100M+ checkpoint yields a reportable local-versus-route comparison."
+        },
+        {
+          "priority": "P1",
+          "issue": "The novelty may be read as a narrower version of known MTP shortcut work.",
+          "evidence": "A related paper already reports structural hallucinations and latent trajectory violations.",
+          "required_action": "Lead with the counterfactual identification protocol and output-local causal finding.",
+          "acceptance_criteria": "Reviewers can state the new empirical object in one sentence."
+        }
+      ],
+      "minor_issues": [
+        "The target draft has less full-scale experimental breadth than the four published comparators."
+      ],
+      "decision_rationale": "The methodological contribution is real, but the paper needs stronger scale evidence and sharper novelty positioning before acceptance."
+    },
+    {
+      "anonymous_id": "E",
+      "central_claim": "Discrete Transformer bottlenecks produce interpretable cognitive maps that support in-context planning.",
+      "evidence_status": "supported",
+      "scores": {"novelty": 20, "rigor": 20, "evidence": 17, "clarity": 12, "fit": 13},
+      "total_score": 82,
+      "rank": 5,
+      "recommendation": "accept",
+      "confidence": 0.8,
+      "summary": "A useful representation-for-planning study with interpretable structure and explicit solver coupling.",
+      "strengths": [
+        "Latent maps are evaluated structurally and behaviorally.",
+        "Planning performance is compared against vanilla transformers and LSTMs.",
+        "Architecture and planning objective are aligned."
+      ],
+      "blocking_issues": [],
+      "minor_issues": [
+        "The representation is restricted to categorical observations."
+      ],
+      "decision_rationale": "The paper provides a clear and validated representation-to-planning link, though with narrower utility than the top-ranked papers."
+    }
+  ]
+}

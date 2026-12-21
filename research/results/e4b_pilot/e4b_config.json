@@ -1,0 +1,33 @@
+{
+  "out": "research\\results\\e4b_pilot",
+  "e1e_dir": "research\\results\\e1e_pilot",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "width": 128,
+  "layers": 6,
+  "heads": 4,
+  "ff_width": 512,
+  "dropout": 0.05,
+  "cap_per_kind": 500,
+  "n5_posets": 3000,
+  "n6_posets": 4000,
+  "counts": {
+    "5": {
+      "heldout_templates": 7398,
+      "triplets": {
+        "blocker": 500,
+        "unknown": 500
+      }
+    },
+    "6": {
+      "heldout_templates": 49995,
+      "triplets": {
+        "blocker": 500,
+        "unknown": 500
+      }
+    }
+  }
+}

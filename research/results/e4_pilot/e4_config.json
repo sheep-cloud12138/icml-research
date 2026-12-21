@@ -1,0 +1,25 @@
+{
+  "out": "research\\results\\e4_pilot",
+  "e1e_dir": "research\\results\\e1e_pilot",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "width": 128,
+  "layers": 6,
+  "heads": 4,
+  "ff_width": 512,
+  "dropout": 0.05,
+  "four_per_kind": 250,
+  "seven_per_kind": 250,
+  "n7_posets": 1500,
+  "four_element_triplet_counts": {
+    "blocker": 20,
+    "unknown": 24
+  },
+  "seven_element_triplet_counts": {
+    "blocker": 250,
+    "unknown": 250
+  }
+}

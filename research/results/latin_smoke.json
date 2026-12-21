@@ -1,0 +1,97 @@
+{
+  "config": {
+    "bank_per_label": 300,
+    "folds": 1,
+    "seeds": [
+      0
+    ],
+    "train_per_label": 60,
+    "val_per_label": 20,
+    "test_per_label": 30,
+    "train_variants": 1,
+    "val_variants": 2,
+    "test_variants": 4,
+    "epochs": 3,
+    "patience": 4,
+    "batch_size": 128,
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "width": 128,
+    "layers": 6,
+    "heads": 4,
+    "ff_width": 512,
+    "dropout": 0.05,
+    "split_seed": 20261102,
+    "data_seed": 20261103,
+    "out": "research/results/latin_smoke.json",
+    "symbol_mode": "canonical",
+    "fact_mode": "canonical"
+  },
+  "bank_counts": {
+    "0": 300,
+    "1": 300,
+    "2": 300
+  },
+  "groups": 640,
+  "summary": {
+    "random_random": {
+      "balanced": 0.3333333333333333,
+      "true": 0.0,
+      "false": 0.0,
+      "unknown": 1.0,
+      "unknown_rate": 1.0,
+      "runs": 1
+    },
+    "canonical_canonical": {
+      "balanced": 0.3333333333333333,
+      "true": 0.0,
+      "false": 0.0,
+      "unknown": 1.0,
+      "unknown_rate": 1.0,
+      "runs": 1
+    }
+  },
+  "rows": [
+    {
+      "condition": "random_random",
+      "fold": 0,
+      "seed": 0,
+      "val_bal": 0.3333333333333333,
+      "test": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 90,
+        "counts": {
+          "true": 30,
+          "false": 30,
+          "unknown": 30
+        },
+        "entropy": 0.4910074472427368
+      }
+    },
+    {
+      "condition": "canonical_canonical",
+      "fold": 0,
+      "seed": 0,
+      "val_bal": 0.3333333333333333,
+      "test": {
+        "true": 0.0,
+        "false": 0.0,
+        "unknown": 1.0,
+        "balanced": 0.3333333333333333,
+        "unknown_rate": 1.0,
+        "n": 90,
+        "counts": {
+          "true": 30,
+          "false": 30,
+          "unknown": 30
+        },
+        "entropy": 0.69504714012146
+      }
+    }
+  ],
+  "elapsed_seconds": 2.8787026689999493
+}

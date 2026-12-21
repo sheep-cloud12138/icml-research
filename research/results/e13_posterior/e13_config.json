@@ -1,0 +1,23 @@
+{
+  "out": "research\\results\\e13_posterior",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 15,
+  "patience": 3,
+  "batch_size": 128,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "width": 128,
+  "layers": 6,
+  "heads": 4,
+  "ff_width": 512,
+  "dropout": 0.05,
+  "aux_weight": 0.1,
+  "device": "cuda",
+  "train_size": 6000,
+  "val_size": 900,
+  "test_size": 1280
+}

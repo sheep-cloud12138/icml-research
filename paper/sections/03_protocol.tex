@@ -1,0 +1,86 @@
+\section{Protocol}
+\label{sec:protocol}
+
+\paragraph{Model and optimization.}
+The main model is a six-layer encoder-only Transformer with width $128$, four
+attention heads, feed-forward width $512$, dropout $0.05$, learned token and
+positional embeddings, and a three-way linear classifier on the final-token
+representation. It is trained with AdamW (learning rate $10^{-3}$, weight decay
+$0.01$, batch size $128$), a cosine schedule, at most $15$ epochs, and early
+stopping with patience $3$ on a disjoint validation group fold. Each run takes
+seconds on a laptop GPU. Unless stated otherwise, every condition uses five
+folds and five seeds.
+
+\paragraph{Training representations.}
+We compare six conditions. $\RR$ fixed draws one random symbol permutation and
+one random fact order per training template and holds them fixed. $\RR$ online
+redraws both nuisances every epoch. $\CR$ online uses canonical facts and
+redraws symbols every epoch; $\CR$ fixed assigns one random symbol draw per
+template and holds it fixed. $\RC$ online uses canonical symbols and random
+facts. $\CC$ fixed uses both coordinates canonical. The notation is ordered as
+(symbols, facts). The comparison between the two $\RR$ conditions separates a
+fixed nuisance draw from genuine online augmentation. The $\CR$ fixed cell
+separates random symbol exposure from epoch-wise redrawing. All conditions share
+the same architecture, splits, and optimizer; seed sets are matched within each
+comparison.
+
+\paragraph{Four interfaces on every checkpoint.}
+We evaluate every checkpoint on four symbol/fact interfaces: $\CC$, $\CR$,
+$\RC$, and $\RR$. The facts and query are identical; only the surface
+representation changes. For a random interface we average the class
+probabilities of four independent nuisance draws; the canonical interface is
+deterministic. We report four named columns:
+\begin{itemize}[leftmargin=*,topsep=2pt,itemsep=1pt]
+\item \emph{native}: the representation used for that checkpoint during training;
+\item \emph{canonical}: symbols and facts are both canonicalized;
+\item \emph{raw seen}: random symbols and random facts using names $0$--$3$;
+\item \emph{raw unseen}: random symbols and random facts using names $4$--$7$.
+\end{itemize}
+The last column changes token IDs as well as the nuisance draw. It is a
+vocabulary boundary test, not a fair symbol-permutation test. The fair symbol
+test is the same-vocabulary comparison between $\CC$ and $\CR$ interfaces.
+
+\paragraph{Epistemic-status probes.}
+E57 uses the saved seed-4 checkpoint from each clean fold. For every layer we
+train a class-balanced logistic regression on the checkpoint's own training
+representation to separate \Unk{} from \False{}, select $C$ on the validation
+fold, and evaluate AUROC on the held-out fold. The primary readout is the
+final-token state after three blocks; we also report the pre-classifier state and
+the model's own \Unk{}-versus-\False{} softmax AUROC. A gate converts a predicted
+\False{} to \Unk{} when the probe score crosses a validation-selected threshold,
+with a maximum FALSE-recall drop of $0.05$.
+
+E61 removes the single-checkpoint limitation: it retrains $\RR$ fixed and $\CR$
+online from scratch for five folds and five seeds and repeats the probe. It
+reads three positions: the final token, the query span (the two query symbols
+and the arrow), and the mean of all non-padding tokens. It compares the linear
+probe with a one-hidden-layer MLP on the final token. The same training pools,
+surface controls, and held-out folds as E49 are used.
+
+E62 attaches the probe to the five fact-order doses of E50. With random symbols,
+we vary the probability of a random fact order
+$p_{\mathrm{fact}}\in\{0,0.25,0.5,0.75,1\}$. A probe and a behavior evaluation
+are run for each condition. The test uses four random draws with the same
+fact-order distribution. All probe predictions were frozen before execution.
+
+\paragraph{External premise-order test.}
+ProofWriter is a natural-language deductive-reasoning benchmark with
+True/False/Uncertain labels \citep{tafjord2021proofwriter}. We fine-tune
+Pythia-70M end-to-end with a three-way head on a balanced OWA subset, varying
+premise order and entity-name presentation while keeping the test theories
+disjoint. E58 is a small-subset exploratory test; E60 scales training to
+$2{,}676$ examples; E64 makes the three-way instruction explicit; E65 restores
+random entity names; E66 and E69 canonicalize names at inference; and E67
+attaches the layer-3 probe. Full data construction, splits, and prompts are in
+Appendix~\ref{app:details}. This is a scope test, not a claim that the synthetic
+oracle canonicalizer transfers unchanged to natural language.
+
+\paragraph{Metrics and uncertainty.}
+The primary metric is macro balanced accuracy over \True{}, \False{}, and \Unk{},
+with per-class recall reported when it clarifies a failure. We also report
+\Unk{}-to-\False{} rate and \Unk{}-versus-\False{} AUROC. For paired condition
+differences we average seeds within a fold and cluster-bootstrap whole folds
+($20{,}000$ draws); intervals describe fold-level variation and keep conditions
+paired. We do not treat seeds or individual templates as independent test sets.
+The prediction ledger in Appendix~\ref{app:predictions} is a design audit, not a
+family-wise significance test.

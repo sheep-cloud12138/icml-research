@@ -1,0 +1,24 @@
+{
+  "out": "research\\results\\e7_pilot",
+  "e1e_dir": "research\\results\\e1e_pilot",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "width": 128,
+  "layers": 6,
+  "heads": 4,
+  "ff_width": 512,
+  "dropout": 0.05,
+  "test_per_label": 700,
+  "probe_train_per_label": 1500,
+  "probe_val_per_label": 600,
+  "n7_test": 1500,
+  "n7_per_label": 500,
+  "device": "cuda",
+  "probe_train_size": 4500,
+  "probe_val_size": 1800,
+  "test_size": 3500,
+  "test7_size": 1500
+}

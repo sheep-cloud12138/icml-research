@@ -1,0 +1,136 @@
+\section{Introduction}
+\label{sec:intro}
+
+A relational prompt is a small theory. It states that some pairs are related,
+that others are not, and asks about a query. For example,
+\texttt{OPEN: 0->1, 1->2, 0!=3, 2!=3; QUERY: 0->2} forces the query to be
+\True{} by transitivity, while a query about an unrelated pair may remain
+\Unk{}. The theory is about roles, not the strings used to name them. Renaming
+every entity, or reordering the facts, leaves every answer unchanged. A model
+trained on a finite sample can nevertheless fit the training prompts with a
+token-indexed lookup or a positional shortcut
+\citep{geirhos2020shortcut}; the failure becomes visible when the surface form
+changes at test time.
+
+The distinction is not merely a logic puzzle. A knowledge graph may omit an
+edge because it was never observed, and a document may leave a relation
+unstated; in both cases \False{} is a stronger claim than the evidence supports.
+The cost of asserting \False{} rather than abstaining is task-dependent; we
+therefore study the label-level distinction before recommending a decision
+policy.
+
+In-context learning has been studied extensively on function classes and
+algorithmic tasks \citep{garg2022what,akyurek2023what}. Relational prompts add
+transitivity, antisymmetry, and genuine incomparability: a query can be forced
+true, forced false, or left undetermined. Order sensitivity is also documented:
+ICL is sensitive to context ordering \citep{fang2025rethinking}, positional
+encodings can break invariance \citep{chen2023positional}, and language models
+can address facts by order of mention rather than only by name
+\citep{zhou2026geometry}. These results establish that order matters, but not
+whether it controls the \Unk{}-versus-\False{} distinction, nor whether the
+intervention belongs in training or inference. Work on partial orders reports
+saturation as prompt complexity grows \citep{dutta2025assessing}, and the exact
+open-world trichotomy characterizes what a finite prompt identifies
+\citep{ansari2026identifiability}. Neither tells us whether an \Unk{} answer is
+represented separately from \False{}.
+
+\paragraph{Two accounts of the \Unk{} collapse.}
+The obvious failure mode is a closed-world commitment: the model answers
+\False{} whenever it cannot prove the query. Under a \emph{decision-threshold}
+account, an internal \Unk{}-versus-\False{} signal exists but the output layer or
+prior suppresses it; a calibrated probe or threshold change should recover
+\Unk{}. Under a \emph{representation} account, the training interface never
+forces the model to encode the distinction, so no readout recovers it. The two
+accounts make different predictions about intermediate states, not only final
+accuracy.
+
+The distinction matters because a common response is surface randomization.
+Sample a new symbol permutation and a new fact order for every training prompt.
+This is cheap symmetry-based augmentation, related to lexical symmetrization
+\citep{akyurek2023lexsym}. But augmentation and invariance are not the same: if
+the objective sees only $(g x,y)$ for $g\in G$, it never contains the constraint
+$f(gx)=f(x)$, and an expressive model can still use $g$ as a feature. The right
+question is not only whether to randomize, but where in the pipeline a symmetry
+belongs.
+
+\paragraph{This paper.}
+We study an exact open-world partial-order task. For $n=4$, all $219$ labeled
+partial orders are enumerable, and every prompt has an exact
+$\True/\False/\Unk$ label computed from its version space. We group prompts by
+their canonical orbit and hold out whole orbits, so no test canonical key
+appears in training under a different name. We compare fixed randomization,
+online randomization, and canonicalization of each coordinate, and evaluate
+every checkpoint on all four symbol/fact interfaces. Each experiment freezes a
+prediction before execution; post-hoc and exploratory runs are labeled.
+
+Our first result is evidence that the tested readouts fail to recover the
+distinction, not just a threshold failure.
+With random fact order, the fixed-random model reaches $0.732$ balanced
+accuracy but only $0.446$ \Unk{} recall. Across five folds and five retrained
+seeds, a layerwise logistic probe separates \Unk{} from \False{} at $0.728$
+AUROC after three blocks; query-span states reach $0.730$, mean-pooled states
+$0.728$, and a nonlinear MLP $0.733$. Canonical fact order during training raises
+\Unk{} recall to $0.909$, the linear probe to $0.960$, and the MLP to $0.963$;
+the paired CR$-$RR gap is positive in $24/25$ runs. At the readouts we test,
+the \Unk{}--\False{} distinction is not reliably available under random order.
+This is evidence against a simple ``available but suppressed'' account, not a
+circuit-level claim about all internal states.
+
+The second result is a stage decomposition. Canonical facts during training,
+random names during training, and canonicalization of both at inference reach
+$0.908$ balanced accuracy on the common canonical interface, $0.196$ above
+fixed random/random on that interface and $0.109$ above full canonicalization.
+Online randomization does not help: it changes raw-unseen accuracy by $0.009$,
+far below the pre-registered $0.05$. A single fixed random-name draw reaches
+$0.915$, statistically indistinguishable from online redrawing; the active
+ingredient is exposure to symbol variation, not epoch-wise augmentation. A
+fact-order dose experiment reinforces the mechanism: increasing the random
+fact-order probability from $0$ to $1$ lowers \Unk{} recall from $0.924$ to
+$0.465$ and the layer-3 probe from $0.961$ to $0.744$.
+
+A four-interface evaluation explains the asymmetry. The $\CR$ checkpoint is
+stable under same-vocabulary symbol permutation when facts remain canonical, but
+falls to roughly $0.4$--$0.5$ when facts are randomized at test time.
+Canonical-symbol training does the reverse: it is strong on its native interface
+and weak under a symbol permutation. Fact order is a training representation;
+names are an interface. A full Latin-square factorial reverses the ordering,
+showing that the rule is conditional on which coordinate carries structure.
+
+Finally, we test whether the diagnosis transfers outside the synthetic task. On
+ProofWriter, canonical premise order has a $+0.035$ matched-random overall
+accuracy effect in a small balanced subset, but does not repair \Unk{};
+increasing training to $2{,}676$ examples makes the overall effect zero and
+drives \Unk{} recall from $0.122$ to $0.006$. Inference-time name maps stay
+below $0.04$; canonical-name training with canonical premise order reaches only
+$0.058$. ProofWriter therefore remains a closed-world boundary. The
+controlled-English bridge instead follows the diagnostic: canonical names reach
+$0.69$--$0.70$ balanced and $0.50$--$0.66$ \Unk{} recall, whereas the symbolic
+\CR{} recipe reaches $0.406$ and $0.373$. A layer-3 probe recovers a weak
+external signal ($0.784$
+AUROC), but a validation-selected gate does not improve balanced accuracy.
+
+\paragraph{Contributions.}
+\begin{itemize}[leftmargin=*,topsep=2pt,itemsep=2pt]
+\item \textbf{A representation diagnostic.} Under random fact order, the
+\Unk{}-versus-\False{} distinction is weak at every readout we test; canonical
+fact order produces a strong linearly accessible representation. This is a
+five-fold, five-seed probe replication, not a single checkpoint.
+\item \textbf{A stage decomposition.} Canonical fact order is the training
+intervention; names are best handled at inference. The asymmetric $\CR$
+condition beats fixed random/random by $0.196$ and full canonicalization by
+$0.109$ on the common interface. Online augmentation is not a certificate of
+invariance.
+\item \textbf{A four-interface explanation.} The checkpoint that looks
+symbol-invariant on canonical facts is not invariant to fact order; the
+checkpoint trained on canonical symbols learns a name-indexed shortcut.
+\item \textbf{A scope map.} The effect survives five- and six-element poset
+shifts (Appendix Table~\ref{tab:structural}), but Latin squares, multi-token
+names, ProofWriter, and a controlled-English bridge reveal where the stage
+assignment changes.
+\end{itemize}
+
+The practical message is conditional and testable: measure \Unk{} separately,
+test which coordinate carries binding, and do not confuse randomization with
+invariance. If reordering facts destroys the address at which a role can be
+bound, fix the order during training and expose names to variation; if names
+carry binding, canonicalize names instead.
